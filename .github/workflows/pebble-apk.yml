@@ -96,16 +96,43 @@ jobs:
       - name: Report what broke
         if: failure()
         run: |
+          mkdir -p .ci
           {
-            echo "## Build failed"
+            echo "# Build failure"
+            echo ""
+            echo "Run $GITHUB_RUN_NUMBER, commit ${GITHUB_SHA:0:7}, $(date -u +%FT%TZ)"
+            echo ""
+            echo "## Kotlin and Java errors"
             echo ""
             echo '```'
-            grep -E "^e: |^w: .*pebble|error:|Unresolved reference|Type mismatch|None of the following" build.log \
-              | head -120 || echo "No Kotlin errors found — open the full log below."
+            grep -E "^e: |^w: .*(pebble|Pebble)|error:|Unresolved reference|Type mismatch|None of the following|Cannot access|Expecting" build.log \
+              | head -120 || echo "none found"
             echo '```'
             echo ""
-            echo "Full log is attached to this run as \`build.log\`."
-          } >> "$GITHUB_STEP_SUMMARY"
+            echo "## Gradle said"
+            echo ""
+            echo '```'
+            sed -n '/\* What went wrong/,/\* Try:/p' build.log | head -60 || true
+            echo '```'
+            echo ""
+            echo "## Failing task"
+            echo ""
+            echo '```'
+            grep -E "^> Task .*FAILED|FAILURE: Build failed|Could not resolve|Could not find" build.log | head -20 || true
+            echo '```'
+          } > .ci/last-failure.md
+          cat .ci/last-failure.md >> "$GITHUB_STEP_SUMMARY"
+
+          # Committed back on purpose. The GitHub App that drives this repo has
+          # Contents: write but no Actions: read, so the only way a failure can
+          # be read from outside the runner is for the runner to leave it in the
+          # tree. GITHUB_TOKEN pushes do not trigger workflows, so this cannot
+          # loop.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f .ci/last-failure.md
+          git commit -m "ci: record the last build failure [skip ci]" || true
+          git push || echo "could not push the failure note"
 
       - name: Keep the log
         if: always()
