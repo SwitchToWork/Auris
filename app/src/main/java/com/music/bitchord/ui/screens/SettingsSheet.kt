@@ -1093,7 +1093,7 @@ internal fun SettingsSubRow(
                 Text(
                     text = subtitle,
                     style = PebbleType.body,
-                    color = pal.muted,
+                    color = pebble.muted,
                     maxLines = 5,
                 )
             }
