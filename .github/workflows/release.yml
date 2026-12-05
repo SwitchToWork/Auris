@@ -1,7 +1,11 @@
 name: Release
+# The desktop builds (Linux AppImage/deb/rpm, macOS, Windows) are off for now:
+# this fork is being worked on for the phone, and a tagged release spent a long
+# time producing desktop packages nobody was installing. Nothing is deleted —
+# put the tag trigger back and the whole release pipeline returns.
 on:
-  push:
-    tags: ["v*.*.*"]
+  # push:
+  #   tags: ["v*.*.*"]
   workflow_dispatch:
     inputs:
       version:

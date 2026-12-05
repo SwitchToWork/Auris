@@ -142,20 +142,41 @@ jobs:
           path: build.log
           if-no-files-found: ignore
 
-      - name: Collect the APK
+      # app/build.gradle.kts splits by ABI — armeabi-v7a, arm64-v8a, x86_64 and
+      # a universal APK — so the build emits four files, not one. Copying them
+      # all onto one name kept whichever the glob reached last (x86_64, the
+      # emulator ABI), and the phone refused it with
+      # INSTALL_FAILED_NO_MATCHING_ABIS. Each keeps its ABI in the name now.
+      - name: Collect the APKs
         if: success()
         run: |
           mkdir -p out
-          for f in app/build/outputs/apk/dev/debug/*.apk; do
-            cp "$f" "out/auris-pebble-${GITHUB_RUN_NUMBER}.apk"
+          cd app/build/outputs/apk/dev/debug
+          for f in *.apk; do
+            case "$f" in
+              *universal*)   abi=universal ;;
+              *arm64-v8a*)   abi=arm64-v8a ;;
+              *armeabi-v7a*) abi=armeabi-v7a ;;
+              *x86_64*)      abi=x86_64 ;;
+              *)             abi=other ;;
+            esac
+            cp "$f" "$GITHUB_WORKSPACE/out/auris-pebble-${GITHUB_RUN_NUMBER}-${abi}.apk"
           done
+          cd "$GITHUB_WORKSPACE"
           ls -lh out
           {
-            echo "## auris-pebble-${GITHUB_RUN_NUMBER}.apk"
+            echo "## auris-pebble-${GITHUB_RUN_NUMBER}"
             echo ""
             echo "Package \`com.dev.bitchord\` — installs beside the app already on the phone."
             echo ""
-            echo "Download it from the **Artifacts** section of this run."
+            echo "| File | Use it on |"
+            echo "|---|---|"
+            echo "| \`…-universal.apk\` | anything — every ABI in one file |"
+            echo "| \`…-arm64-v8a.apk\` | any phone from the last several years |"
+            echo "| \`…-armeabi-v7a.apk\` | older 32-bit phones |"
+            echo "| \`…-x86_64.apk\` | emulators only |"
+            echo ""
+            echo "If you see \`INSTALL_FAILED_NO_MATCHING_ABIS\`, you have the wrong one: use universal."
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the APK

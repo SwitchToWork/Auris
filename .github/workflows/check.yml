@@ -1,9 +1,14 @@
 name: Check
 
+# Desktop builds are off for now: this fork is being worked on for the phone,
+# and a Linux and a Windows job on every push spent more runner time than the
+# Android job they were checking. The two desktop jobs still exist — dispatch
+# this workflow by hand and they run.
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: check-${{ github.workflow }}-${{ github.ref }}
@@ -12,6 +17,7 @@ concurrency:
 jobs:
   desktop-linux:
     name: Desktop · Linux
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
@@ -54,6 +60,7 @@ jobs:
 
   desktop-windows:
     name: Desktop · Windows
+    if: github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
