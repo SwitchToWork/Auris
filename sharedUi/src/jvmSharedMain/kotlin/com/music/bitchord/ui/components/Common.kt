@@ -514,7 +514,7 @@ private fun SongRowContent(
             .drawBehind { drawRect(activeBackground.value) }
             .longPressMenuClickable(onClick = onClick, onLongClick = onLongPress)
             .contextClick(onMore ?: onLongPress)
-            .padding(horizontal = PAGE_GUTTER, vertical = 4.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (trackNumber != null) {

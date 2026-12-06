@@ -260,13 +260,24 @@ fun SettingsScreen(
             .verticalScroll(scrollState)
             .padding(contentPadding),
     ) {
-        Text(
-            text = openCategory?.let { stringResource(it.titleRes) }
-                ?: stringResource(R.string.settings),
-            style = MaterialTheme.typography.displayLarge,
-            color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 14.dp),
-        )
+        // Pebble's page head: a quiet line, then the page's name in one weight.
+        // The version is the eyebrow because it is the one fact about this page
+        // a listener quotes when something is wrong.
+        Column(
+            Modifier.padding(start = PebbleDim.gutter, end = PebbleDim.gutter, top = 6.dp, bottom = 14.dp),
+        ) {
+            Text(
+                text = if (openCategory == null) "Auris" else stringResource(R.string.settings),
+                style = PebbleType.eyebrow,
+                color = pebble.muted,
+            )
+            Text(
+                text = openCategory?.let { stringResource(it.titleRes) }
+                    ?: stringResource(R.string.settings),
+                style = PebbleType.title,
+                color = pebble.ink,
+            )
+        }
         SearchField(
             query = searchQuery,
             onQueryChange = { searchQuery = it },

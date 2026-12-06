@@ -957,16 +957,7 @@ private fun SharedTransitionScope.ExpandedTabs(
                                     tab.icon()
                                 }
                             },
-                            title = {
-                                Box(
-                                    Modifier.animateEnterExitTab(
-                                        sharedTransitionScope = this@ExpandedTabs,
-                                        animatedVisibilityScope = animatedVisibilityScope
-                                    )
-                                ) {
-                                    tab.title()
-                                }
-                            },
+                            title = {},
                             isInline = false,
                             // An equal share of the pill each, the way the plain nav bar
                             // divides its own width, rather than each tab being as wide as
@@ -1051,15 +1042,16 @@ private fun Tab(
     modifier: Modifier = Modifier,
     isStandalone: Boolean = false
 ) {
-    Column(
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier
+    // Pebble's bar carries glyphs, not captions. A five-word caption row under
+    // five glyphs is a second line of text on the busiest edge of every screen,
+    // and at 390dp it is what forces the labels to be truncated to "Podca…".
+    // The title composable is still passed and still built — callers keep their
+    // selection semantics — it simply is not drawn.
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier,
     ) {
         icon()
-        if (!isStandalone && !isInline) {
-            title()
-        }
     }
 }
 
@@ -1321,7 +1313,7 @@ object FloatingTabBarDefaults {
     fun sizes(
         tabBarContentPadding: PaddingValues = PaddingValues(vertical = 4.dp, horizontal = 4.dp),
         tabInlineContentPadding: PaddingValues = PaddingValues(10.dp),
-        tabExpandedContentPadding: PaddingValues = PaddingValues(vertical = 6.dp, horizontal = 20.dp),
+        tabExpandedContentPadding: PaddingValues = PaddingValues(vertical = 14.dp, horizontal = 14.dp),
         componentSpacing: Dp = 8.dp,
         tabSpacing: Dp = 0.dp,
     ): FloatingTabBarSizes = FloatingTabBarSizes(
