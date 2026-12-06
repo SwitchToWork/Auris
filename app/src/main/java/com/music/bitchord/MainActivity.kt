@@ -3800,7 +3800,12 @@ internal fun BitChordApp(
                 song = song,
                 presentation = presentation,
                 signedIn = signedInState.value,
-                likeStatus = likeStatusesState.value[song.videoId] ?: LikeStatus.INDIFFERENT,
+                likeStatus = likeStatusesState.value[song.videoId]
+                    ?: if (song.videoId in AppSettings.localFavourites.value) {
+                        LikeStatus.LIKE
+                    } else {
+                        LikeStatus.INDIFFERENT
+                    },
                 onPlayNext = { playNext(song); sheets.songMenu.song = null },
                 onAddToQueue = { addToQueue(song); sheets.songMenu.song = null },
                 onStartRadio = { startRadio(song); sheets.songMenu.song = null },

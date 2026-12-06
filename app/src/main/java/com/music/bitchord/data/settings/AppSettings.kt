@@ -2409,6 +2409,20 @@ object AppSettings {
     /** True when this song is starred on the device. */
     fun isLocalFavourite(videoId: String): Boolean = videoId in localFavourites.value
 
+    /**
+     * Everything this listener has starred, account and device together.
+     *
+     * The two sets are merged where they are read: nothing is uploaded and
+     * nothing is copied down. Signing in shows both at once with no migration
+     * step, and signing out stops fetching without emptying the screen.
+     */
+    fun favouriteIds(accountLikes: Set<String> = emptySet()): Set<String> =
+        accountLikes + localFavourites.value
+
+    /** True when a song is starred either on the account or on the device. */
+    fun isFavourite(videoId: String, accountLikes: Set<String> = emptySet()): Boolean =
+        videoId in accountLikes || videoId in localFavourites.value
+
     /** Star or unstar a song locally, and return the state it landed in. */
     fun toggleLocalFavourite(videoId: String): Boolean {
         val now = localFavourites.value
