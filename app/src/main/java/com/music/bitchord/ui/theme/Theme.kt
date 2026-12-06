@@ -87,6 +87,25 @@ val SFProDisplay = FontFamily(
  * Pebble's type scale, stated in Material's names: heavy and tight headings,
  * 15/14 body, and the largest sizes reserved for numbers.
  */
+/**
+ * OneGitSans — one variable font carrying every weight, so each step of the
+ * scale asks for its weight by variation rather than by a separate file. The
+ * weights the scale names are the ones declared, which is also what stops
+ * Compose from synthesising a fake bold.
+ */
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+val PebbleSans = FontFamily(
+    listOf(400, 500, 600, 700, 800).map { w ->
+        Font(
+            resId = R.font.onegit_sans,
+            weight = FontWeight(w),
+            variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(
+                androidx.compose.ui.text.font.FontVariation.weight(w),
+            ),
+        )
+    },
+)
+
 private val BitChordTypography = Typography(
     displayLarge = TextStyle(fontWeight = FontWeight.W700, fontSize = 34.sp, letterSpacing = (-0.9).sp, lineHeight = 38.sp),
     displayMedium = TextStyle(fontWeight = FontWeight.W700, fontSize = 30.sp, letterSpacing = (-0.7).sp, lineHeight = 34.sp),
