@@ -235,7 +235,7 @@ object TrackLog {
         count: Int,
         elsewhere: Int,
     ) = buildString {
-        appendLine("Auris log — ${song.title} — ${song.artist}")
+        appendLine("Pebblify log — ${song.title} — ${song.artist}")
         appendLine("id=${song.videoId} duration=${song.durationText ?: "?"} album=${song.albumName ?: "?"}")
         appendLine("playing: ${stats.describe()}")
         smart?.let { appendLine("automix: ${it.describe()}") }
