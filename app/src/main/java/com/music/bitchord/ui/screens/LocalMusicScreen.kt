@@ -1551,7 +1551,7 @@ private fun LocalSearchField(
             .fillMaxWidth()
             .height(44.dp)
             .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(12.dp))
-            .padding(horizontal = 12.dp),
+            .padding(horizontal = PebbleDim.gutter),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(

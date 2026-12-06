@@ -44,6 +44,7 @@ import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import dev.chrisbanes.haze.HazeState
 import com.music.bitchord.ui.pebble.PebbleType
+import com.music.bitchord.ui.pebble.PebbleDim
 
 /**
  * Manual provider chooser for the lyrics half-player.
@@ -135,7 +136,7 @@ private fun LyricsProviderRow(
                 haptics.play(Haptic.Select)
                 onClick()
             }
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(

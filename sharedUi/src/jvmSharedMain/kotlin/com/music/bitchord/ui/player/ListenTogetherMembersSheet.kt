@@ -40,6 +40,7 @@ import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import dev.chrisbanes.haze.HazeState
 import com.music.bitchord.ui.pebble.PebbleType
+import com.music.bitchord.ui.pebble.PebbleDim
 
 /**
  * Who's in the party right now, from the same button that used to drop
@@ -88,7 +89,7 @@ private fun MemberDrawerRow(member: PartyMember, isYou: Boolean) {
             .fillMaxWidth()
             .clip(ROW_SHAPE)
             .background(Color.White.copy(alpha = if (isYou) 0.10f else 0.05f))
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
@@ -161,7 +162,7 @@ private fun ManageRow(code: String?, onClick: () -> Unit) {
                 haptics.play(Haptic.Select)
                 onClick()
             }
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(

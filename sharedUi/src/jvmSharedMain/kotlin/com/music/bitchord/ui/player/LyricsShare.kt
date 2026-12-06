@@ -44,6 +44,7 @@ import com.music.bitchord.ui.haptics.Haptics
 import com.music.bitchord.ui.haptics.rememberHaptics
 import org.jetbrains.compose.resources.stringResource
 import com.music.bitchord.ui.pebble.PebbleType
+import com.music.bitchord.ui.pebble.PebbleDim
 
 /**
  * One picked passage, as the string that goes on the card.
@@ -295,7 +296,7 @@ internal fun LyricsPickBar(
     val haptics = rememberHaptics()
     Row(
         modifier = modifier
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(horizontal = PebbleDim.gutter, vertical = 12.dp)
             .fillMaxWidth()
             .clip(RoundedCornerShape(22.dp))
             .background(Color(0xFF141414).copy(alpha = 0.92f))
@@ -363,7 +364,7 @@ private fun RowScope.PickAction(
             .clip(RoundedCornerShape(22.dp))
             .background(background)
             .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 18.dp, vertical = 15.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 15.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {

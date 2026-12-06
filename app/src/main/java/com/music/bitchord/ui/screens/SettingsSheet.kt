@@ -670,7 +670,7 @@ internal fun AccountCard(
                     else -> Modifier
                 },
             )
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (account?.thumbnailUrl != null) {

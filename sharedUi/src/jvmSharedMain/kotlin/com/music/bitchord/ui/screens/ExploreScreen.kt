@@ -205,7 +205,7 @@ private fun MoodGenreCard(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .align(Alignment.TopStart)
-                .padding(horizontal = 14.dp, vertical = 12.dp),
+                .padding(horizontal = PebbleDim.gutter, vertical = 12.dp),
         )
     }
 }

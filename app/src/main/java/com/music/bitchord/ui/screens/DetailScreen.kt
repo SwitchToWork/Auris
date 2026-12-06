@@ -1175,7 +1175,7 @@ private fun DetailSearchField(
             .clip(PILL_SHAPE)
             .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.6f))
             .border(0.5.dp, Color.White.copy(alpha = 0.10f), PILL_SHAPE)
-            .padding(horizontal = 12.dp),
+            .padding(horizontal = PebbleDim.gutter),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -1907,7 +1907,7 @@ private fun StatChip(icon: ImageVector, text: String, palette: ArtworkPalette) {
                 shape = CircleShape,
                 fallbackColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.6f),
             )
-            .padding(horizontal = 12.dp, vertical = 6.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 6.dp),
     ) {
         Icon(
             imageVector = icon,
@@ -2021,7 +2021,7 @@ private fun SectionHeading(
                 color = palette.accent,
                 modifier = Modifier
                     .clickable(onClick = onShowAll)
-                    .padding(start = 12.dp, top = 4.dp, bottom = 4.dp),
+                    .padding(start = PebbleDim.gutter, top = 4.dp, bottom = 4.dp),
             )
         }
     }
@@ -2428,7 +2428,7 @@ private fun ShelfSortRow(
                         }
                     }
                 }
-                .padding(horizontal = 14.dp, vertical = 8.dp),
+                .padding(horizontal = PebbleDim.gutter, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(

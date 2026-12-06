@@ -64,6 +64,7 @@ import dev.chrisbanes.haze.materials.HazeMaterials
 import java.util.Locale
 import kotlin.math.roundToInt
 import com.music.bitchord.ui.pebble.PebbleType
+import com.music.bitchord.ui.pebble.PebbleDim
 
 private val ControlShape = RoundedCornerShape(22.dp)
 private const val StepMs = 100
@@ -103,7 +104,7 @@ internal fun LyricsOffsetSheet(
                 .fillMaxWidth()
                 .clip(ControlShape)
                 .background(Color.White.copy(alpha = 0.05f))
-                .padding(horizontal = 12.dp, vertical = 14.dp),
+                .padding(horizontal = PebbleDim.gutter, vertical = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
@@ -156,7 +157,7 @@ internal fun LyricsOffsetSheet(
                     haptics.play(Haptic.Tap)
                     PlayerSettings.setLyricsOffsetMs(0)
                 }
-                .padding(horizontal = 18.dp, vertical = 9.dp),
+                .padding(horizontal = PebbleDim.gutter, vertical = 9.dp),
         )
     }
 }

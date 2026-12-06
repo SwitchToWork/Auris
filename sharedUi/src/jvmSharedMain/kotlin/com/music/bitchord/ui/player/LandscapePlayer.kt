@@ -63,6 +63,7 @@ import com.music.bitchord.data.canvas.CanvasArtwork
 import com.music.bitchord.data.model.LikeStatus
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.ui.pebble.PebbleType
+import com.music.bitchord.ui.pebble.PebbleDim
 
 /**
  * The widest the two columns are allowed to get between them, centred in
@@ -596,7 +597,7 @@ internal fun LandscapeLyricsPane(
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .padding(horizontal = 12.dp),
+                    .padding(horizontal = PebbleDim.gutter),
                 contentAlignment = Alignment.Center,
             ) {
                 LyricsStatusWithChange(

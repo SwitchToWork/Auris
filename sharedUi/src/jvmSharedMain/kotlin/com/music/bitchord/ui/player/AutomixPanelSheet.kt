@@ -78,6 +78,7 @@ import org.jetbrains.compose.resources.stringResource
 import kotlin.math.max
 import kotlin.math.roundToInt
 import com.music.bitchord.ui.pebble.PebbleType
+import com.music.bitchord.ui.pebble.PebbleDim
 
 /**
  * The Automix panel: what the analyser found, what it planned, and the
@@ -544,7 +545,7 @@ private fun AutomixBarsChip(
                 .clip(RoundedCornerShape(12.dp))
                 .background(Color.White.copy(alpha = 0.08f))
                 .clickable { open = true }
-                .padding(horizontal = 16.dp, vertical = 9.dp),
+                .padding(horizontal = PebbleDim.gutter, vertical = 9.dp),
         ) {
             Text(
                 text = label,
@@ -599,7 +600,7 @@ private fun AutomixPreviewButton(playing: Boolean, onToggle: () -> Unit) {
             .clip(RoundedCornerShape(12.dp))
             .background(if (playing) AutomixGreen.copy(alpha = 0.18f) else Color.White.copy(alpha = 0.08f))
             .clickable(onClick = onToggle)
-            .padding(horizontal = 14.dp, vertical = 9.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 9.dp),
     ) {
         Icon(
             imageVector = if (playing) Icons.Rounded.Stop else PebbleIcons.Play,
@@ -636,7 +637,7 @@ private fun AutomixPresetCards(
             text = stringResource(Res.string.automix_panel_presets),
             style = PebbleType.label,
             color = AutomixInkTertiary,
-            modifier = Modifier.padding(horizontal = 12.dp),
+            modifier = Modifier.padding(horizontal = PebbleDim.gutter),
         )
         Spacer(Modifier.weight(1f).height(1.dp).background(Color.White.copy(alpha = 0.08f)))
     }
@@ -1122,7 +1123,7 @@ private fun AutomixFactsCard(
             .fillMaxWidth()
             .clip(RoundedCornerShape(22.dp))
             .background(Color.White.copy(alpha = 0.05f))
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 12.dp),
     ) {
         Row(Modifier.fillMaxWidth()) {
             AutomixTrackFacts(

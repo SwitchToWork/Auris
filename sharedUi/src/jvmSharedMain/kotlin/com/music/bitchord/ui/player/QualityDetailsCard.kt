@@ -27,6 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.music.bitchord.data.NerdStats
 import com.music.bitchord.ui.pebble.PebbleType
+import com.music.bitchord.ui.pebble.PebbleDim
 
 /**
  * What the quality badge is actually telling you.
@@ -55,7 +56,7 @@ internal fun QualityDetailsCard(
     Column(
         modifier = modifier
             .then(if (framed) Modifier.qualityCardFrame() else Modifier.fillMaxWidth())
-            .padding(horizontal = 16.dp, vertical = 13.dp)
+            .padding(horizontal = PebbleDim.gutter, vertical = 13.dp)
             .then(if (framed) Modifier.width(252.dp) else Modifier),
     ) {
         QualityRow("Source", stats.sourceName?.takeIf { it.isNotBlank() } ?: "—", labelColor, valueColor)

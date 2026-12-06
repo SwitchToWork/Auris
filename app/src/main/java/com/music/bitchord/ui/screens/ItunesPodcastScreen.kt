@@ -181,7 +181,7 @@ fun ItunesPodcastScreen(
                                     .clip(RoundedCornerShape(22.dp))
                                     .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
                                     .clickable { onPlay(sorted, index) }
-                                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                                    .padding(horizontal = PebbleDim.gutter, vertical = 12.dp),
                             ) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,

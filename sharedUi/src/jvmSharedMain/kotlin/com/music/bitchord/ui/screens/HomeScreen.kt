@@ -1191,7 +1191,7 @@ internal fun SectionHeader(
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
                     .clickable(onClick = onShowAll)
-                    .padding(start = 12.dp, top = 4.dp, bottom = 4.dp),
+                    .padding(start = PebbleDim.gutter, top = 4.dp, bottom = 4.dp),
             )
         } else if (onNavigate != null) {
             Icon(

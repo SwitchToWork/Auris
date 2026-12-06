@@ -771,7 +771,7 @@ private fun LazyListScope.recentSearches(
                 modifier = Modifier
                     .clip(RoundedCornerShape(percent = 50))
                     .clickable(onClick = onClear)
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                    .padding(horizontal = PebbleDim.gutter, vertical = 6.dp),
             )
         }
     }

@@ -134,7 +134,7 @@ private fun ContinueEpisodeRow(
             .clip(RoundedCornerShape(22.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 10.dp),
     ) {
         AsyncImage(
             model = episode.thumbnailUrl,

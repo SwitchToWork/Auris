@@ -234,7 +234,7 @@ private fun RadioFeatureCard(item: ShelfItem?, onClick: () -> Unit) {
         Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .padding(start = 18.dp, end = 18.dp, bottom = 16.dp),
+                .padding(start = PebbleDim.gutter, end = PebbleDim.gutter, bottom = 16.dp),
         ) {
             Text(
                 text = stringResource(Res.string.radio_featured).uppercase(),
@@ -294,7 +294,7 @@ private fun GenresRow(onClick: () -> Unit) {
             .clip(RoundedCornerShape(22.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant)
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 14.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 14.dp),
     ) {
         Box(
             modifier = Modifier
@@ -340,7 +340,7 @@ private fun StartStationRow(onClick: () -> Unit) {
             .clip(RoundedCornerShape(22.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant)
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 14.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 14.dp),
     ) {
         Box(
             modifier = Modifier

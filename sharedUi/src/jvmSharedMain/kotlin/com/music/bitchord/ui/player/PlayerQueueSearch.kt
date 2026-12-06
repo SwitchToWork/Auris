@@ -70,6 +70,7 @@ import com.music.bitchord.ui.utils.containSheetGestures
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import com.music.bitchord.ui.pebble.PebbleType
+import com.music.bitchord.ui.pebble.PebbleDim
 
 /**
  * The queue's search bar: the row at the head of the queue that opens the
@@ -91,7 +92,7 @@ internal fun QueueSearchBar(
             .clip(RoundedCornerShape(12.dp))
             .background(Color.White.copy(alpha = 0.08f))
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 11.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -291,14 +292,14 @@ internal fun PlayerQueueSearchBox(
                     focus = focus,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 12.dp),
+                        .padding(horizontal = PebbleDim.gutter),
                 )
 
                 if (suggestionsAvailable) {
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .padding(start = 12.dp, end = 12.dp, top = 10.dp),
+                            .padding(start = PebbleDim.gutter, end = PebbleDim.gutter, top = 10.dp),
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         QueueSuggestion.entries.forEach { entry ->
@@ -365,7 +366,7 @@ internal fun PlayerQueueSearchBox(
                             ),
                             style = PebbleType.caption,
                             color = Color.White.copy(alpha = 0.5f),
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 14.dp),
+                            modifier = Modifier.padding(horizontal = PebbleDim.gutter, vertical = 14.dp),
                         )
 
                         else -> LazyColumn(
@@ -401,7 +402,7 @@ internal fun PlayerQueueSearchBox(
                         text = stringResource(Res.string.queue_search_offline),
                         style = PebbleType.label,
                         color = Color.White.copy(alpha = 0.5f),
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
+                        modifier = Modifier.padding(horizontal = PebbleDim.gutter, vertical = 4.dp),
                     )
                 }
 
@@ -417,7 +418,7 @@ internal fun PlayerQueueSearchBox(
                         text = notice.orEmpty(),
                         style = PebbleType.label,
                         color = Color.White.copy(alpha = 0.85f),
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 2.dp),
+                        modifier = Modifier.padding(horizontal = PebbleDim.gutter, vertical = 2.dp),
                     )
                 }
             }
@@ -443,7 +444,7 @@ private fun SearchInput(
             .height(44.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(SearchFieldFill)
-            .padding(horizontal = 12.dp),
+            .padding(horizontal = PebbleDim.gutter),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(

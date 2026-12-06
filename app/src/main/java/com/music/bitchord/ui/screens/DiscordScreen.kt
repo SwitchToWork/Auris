@@ -459,7 +459,7 @@ private fun DiscordAccountCard(
             .clip(GroupShape)
             .background(cardColor)
             .then(if (connected) Modifier else Modifier.clickable(onClick = onConnect))
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(48.dp)) {
