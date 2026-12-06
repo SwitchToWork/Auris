@@ -140,9 +140,16 @@ object PebbleIcons {
         icon("HeartFilled", 2f, true, "M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.6 12 20 12 20z")
     }
     val MusicNote: ImageVector by lazy {
-        icon("MusicNote", 2f, false, "M9 18V6l10-2v12", "M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z", "M19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z")
+        icon(
+            "MusicNote", 0f, true,
+            "M9.6,5.4 L19.6,3.4 L19.6,15.2 L17.8,15.2 L17.8,6.1 L11.4,7.4 L11.4,18.4 L9.6,18.4 Z",
+            "M11.4,18.4 A2.7,2.7 0 1 1 6,18.4 A2.7,2.7 0 1 1 11.4,18.4 Z",
+            "M19.6,15.4 A2.7,2.7 0 1 1 14.2,15.4 A2.7,2.7 0 1 1 19.6,15.4 Z",
+        )
     }
-    val Album: ImageVector by lazy { icon("Album", 2f, false, "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z", "M14.6 12a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0z") }
+    val Album: ImageVector by lazy {
+        icon("Album", 0f, true, "M21,12 A9,9 0 1 1 3,12 A9,9 0 1 1 21,12 Z", "M14.6,12 A2.6,2.6 0 1 1 9.4,12 A2.6,2.6 0 1 1 14.6,12 Z")
+    }
     val Library: ImageVector by lazy {
         icon("Library", 2f, false, "M4 4v16M9 4v16", "M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5z")
     }
@@ -158,7 +165,12 @@ object PebbleIcons {
         icon("Users", 2f, false, "M12.4 8a3.4 3.4 0 1 1-6.8 0 3.4 3.4 0 0 1 6.8 0z", "M2.5 20a6.5 6.5 0 0 1 13 0", "M17 5.2a3.4 3.4 0 0 1 0 6.6M18 20a6.4 6.4 0 0 0-2-4.6")
     }
     val Person: ImageVector by lazy {
-        icon("Person", 2f, false, "M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0z", "M4.5 21a7.5 7.5 0 0 1 15 0")
+        // person.fill: a solid head and a solid shoulder, not a ring and a line.
+        icon(
+            "Person", 0f, true,
+            "M12,4.2 A4.1,4.1 0 1 1 12,12.4 A4.1,4.1 0 1 1 12,4.2 Z",
+            "M4.2,21 A7.8,7.8 0 0 1 19.8,21 Z",
+        )
     }
     val Folder: ImageVector by lazy {
         icon("Folder", 2f, false, "M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z")
