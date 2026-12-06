@@ -620,8 +620,10 @@ fun ArtworkMeshBackdrop(
             // and along the bottom. The default treatment clamps instead, which
             // cannot lose alpha — this is only here so nothing downstream can
             // reintroduce the bug.
-            .background(fallback)
-            .then(if (canBlur) Modifier.blur(blurRadius) else Modifier),
+            // No blur: this canvas redraws every frame while the mesh drifts,
+            // and a full-screen blur on every one of those frames is the most
+            // expensive thing the player can do. The gradient is already soft.
+            .background(fallback),
     ) {
         val seamY = seam().toPx().coerceIn(0f, size.height)
         shown?.let { drawMesh(it, seamY, alpha = 1f) }
