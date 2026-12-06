@@ -452,7 +452,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.itemsIndexedShelves(
         item(key = "auris:leading-cards", contentType = LazyContent.SHELF) {
             Column(Modifier.padding(bottom = 26.dp)) {
                 ShelfRow(
-                    contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
+                    contentPadding = PaddingValues(horizontal = PebbleDim.gutter),
                     horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     item(key = "leading", contentType = LazyContent.LEADING_CARD) { topPickLeading() }
@@ -565,7 +565,7 @@ private fun RecentShelf(
             BoxWithConstraints {
                 val columnWidth = trackColumnWidth(maxWidth)
                 ShelfRow(
-                    contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
+                    contentPadding = PaddingValues(horizontal = PebbleDim.gutter),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     // A column is most of the row wide, so a fling turns one
                     // page of four tracks rather than skating past several.
@@ -595,7 +595,7 @@ private fun RecentShelf(
             BoxWithConstraints {
                 val cardWidth = heroCardWidth(maxWidth)
                 ShelfRow(
-                    contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
+                    contentPadding = PaddingValues(horizontal = PebbleDim.gutter),
                     horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     itemsIndexed(
@@ -627,7 +627,7 @@ private fun RecentSectionHeader(
 ) {
     Row(
         modifier = Modifier
-            .padding(horizontal = PAGE_GUTTER, vertical = 10.dp)
+            .padding(horizontal = PebbleDim.gutter, vertical = 10.dp)
             .fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -726,8 +726,8 @@ fun CompactTrackRow(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(48.dp)
-                    .clip(RoundedCornerShape(7.dp))
-                    .thumbnailBorder(RoundedCornerShape(7.dp))
+                    .clip(RoundedCornerShape(12.dp))
+                    .thumbnailBorder(RoundedCornerShape(12.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant),
             )
             if (isCurrent && isPlaying) SearchPlayingBars(Modifier.align(Alignment.Center))
@@ -830,7 +830,7 @@ private fun HomeChipRow(
         modifier = Modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState())
-            .padding(horizontal = PAGE_GUTTER, vertical = 8.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -1032,7 +1032,7 @@ private fun ReplayTileArt() {
     Box(
         modifier = Modifier
             .size(48.dp)
-            .clip(RoundedCornerShape(6.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(REPLAY_GRADIENT)
             .padding(5.dp),
     ) {
@@ -1071,7 +1071,7 @@ private fun FlowTileArt() {
         contentScale = ContentScale.Crop,
         modifier = Modifier
             .size(48.dp)
-            .clip(RoundedCornerShape(6.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(FLOW_GRADIENT),
     )
 }
@@ -1402,7 +1402,7 @@ private fun HeroShelf(
             val cardWidth = heroCardWidth(maxWidth)
             ShelfRow(
                 state = rememberLazyListState(),
-                contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
+                contentPadding = PaddingValues(horizontal = PebbleDim.gutter),
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 itemsIndexed(
@@ -1513,7 +1513,7 @@ internal fun Shelf(
         )
         val keys = rememberShelfKeys(shelf.items)
         ShelfRow(
-            contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
+            contentPadding = PaddingValues(horizontal = PebbleDim.gutter),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             leadingCard?.let { card ->

@@ -257,7 +257,7 @@ fun LibraryScreen(
                     selected = currentSegment,
                     onSelect = { setSegment(it) },
                     onCreate = onNewFolder,
-                    modifier = Modifier.padding(horizontal = PAGE_GUTTER, vertical = 6.dp),
+                    modifier = Modifier.padding(horizontal = PebbleDim.gutter, vertical = 6.dp),
                 )
             }
             item(key = "search") {
@@ -266,7 +266,7 @@ fun LibraryScreen(
                     onQueryChange = setQuery,
                     onSubmit = {},
                     placeholder = stringResource(Res.string.library_search_hint),
-                    modifier = Modifier.padding(horizontal = PAGE_GUTTER, vertical = 6.dp),
+                    modifier = Modifier.padding(horizontal = PebbleDim.gutter, vertical = 6.dp),
                 )
             }
 
@@ -487,7 +487,7 @@ private fun LibraryEmptySegment() {
         text = stringResource(Res.string.library_empty_segment),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(horizontal = PAGE_GUTTER, vertical = 26.dp),
+        modifier = Modifier.padding(horizontal = PebbleDim.gutter, vertical = 26.dp),
     )
 }
 
@@ -510,7 +510,7 @@ private fun LibraryLinkList(links: List<LibraryLink>, onClick: (ShelfItem) -> Un
                     .fillMaxWidth()
                     .heightIn(min = 54.dp)
                     .clickable { onClick(link.item) }
-                    .padding(horizontal = PAGE_GUTTER),
+                    .padding(horizontal = PebbleDim.gutter),
             ) {
                 if (link.logo != null) {
                     // A mark, not a glyph: white on dark, black on light, with
@@ -547,7 +547,7 @@ private fun LibraryLinkList(links: List<LibraryLink>, onClick: (ShelfItem) -> Un
             }
             if (index < links.lastIndex) {
                 HorizontalDivider(
-                    modifier = Modifier.padding(start = PAGE_GUTTER + LINK_ICON_SIZE + LINK_ICON_GAP),
+                    modifier = Modifier.padding(start = PebbleDim.gutter + LINK_ICON_SIZE + LINK_ICON_GAP),
                     thickness = 0.5.dp,
                     color = MaterialTheme.colorScheme.outline,
                 )
@@ -596,7 +596,7 @@ private fun PlaylistShelf(
                 subtitle = shelf.subtitle,
                 trailing = { ViewTypeToggle(viewType = viewType, onToggle = toggle) },
             )
-            Column(Modifier.padding(horizontal = PAGE_GUTTER)) {
+            Column(Modifier.padding(horizontal = PebbleDim.gutter)) {
                 NewPlaylistRow(onClick = onNewPlaylist)
                 shelf.items.forEach { item ->
                     PlaylistListRow(
@@ -674,7 +674,7 @@ private fun NewPlaylistRow(onClick: () -> Unit) {
         Box(
             modifier = Modifier
                 .size(44.dp)
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(12.dp))
                 .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center,
         ) {
@@ -726,7 +726,7 @@ private fun PlaylistListRow(
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .size(44.dp)
-                .clip(RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(12.dp))
                 .background(MaterialTheme.colorScheme.surfaceVariant),
         )
         Spacer(Modifier.width(12.dp))
@@ -799,7 +799,7 @@ internal fun LibraryGridShelf(
             onShowAll = onShowAll.takeIf { shelf.items.size + leadingCount > LIBRARY_ROW_MAX_ITEMS },
         )
         ShelfRow(
-            contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
+            contentPadding = PaddingValues(horizontal = PebbleDim.gutter),
             horizontalArrangement = Arrangement.spacedBy(LIBRARY_GRID_SPACING),
         ) {
             leadingCard?.let { card ->
@@ -861,7 +861,7 @@ fun LibraryGridPage(
             contentPadding = contentPadding,
             horizontalArrangement = Arrangement.spacedBy(LIBRARY_GRID_SPACING),
             verticalArrangement = Arrangement.spacedBy(20.dp),
-            modifier = Modifier.padding(horizontal = PAGE_GUTTER),
+            modifier = Modifier.padding(horizontal = PebbleDim.gutter),
         ) {
             if (onNewPlaylist != null) {
                 item(key = "leading", contentType = LazyContent.LEADING_CARD) {
