@@ -454,7 +454,7 @@ internal fun FeelStep(
     OnboardingPage(
         badge = { PageBadge(PebblifyIcons.Spark) },
         title = "Make it yours",
-        subtitle = "Pebblify' player is glass over the music — the whole app takes its colour from the cover.",
+        subtitle = "Your player, your colours — the app takes its accent from the one you pick.",
         footer = footer,
     ) {
         NowPlayingPreview(song = song, palette = palette, glass = liquidGlass, frosted = frosted)
