@@ -77,6 +77,7 @@ import com.music.bitchord.ui.utils.containSheetGestures
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials
+import com.music.bitchord.ui.pebble.PebbleType
 
 internal val DRAWER_SHAPE = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)
 
@@ -422,7 +423,7 @@ private fun DrawerBody(
             )
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleLarge.copy(
+                style = PebbleType.row.copy(
                     fontSize = 19.sp,
                     fontWeight = FontWeight.Bold,
                 ),

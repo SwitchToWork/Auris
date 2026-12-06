@@ -43,6 +43,7 @@ import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.Haptics
 import com.music.bitchord.ui.haptics.rememberHaptics
 import org.jetbrains.compose.resources.stringResource
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * One picked passage, as the string that goes on the card.
@@ -375,7 +376,7 @@ private fun RowScope.PickAction(
         Spacer(Modifier.width(10.dp))
         Text(
             text = label,
-            style = MaterialTheme.typography.titleMedium,
+            style = PebbleType.row,
             fontWeight = FontWeight.W700,
             color = foreground,
             maxLines = 1,

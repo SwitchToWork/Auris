@@ -813,12 +813,12 @@ private fun AddSourceRow(onClick: () -> Unit, title: String? = null) {
                 // line underneath stays the same because the instruction — paste
                 // a link — is the same.
                 text = title ?: stringResource(R.string.add_addon),
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
                 color = MaterialTheme.colorScheme.primary,
             )
             Text(
                 text = stringResource(R.string.add_addon_detail),
-                style = MaterialTheme.typography.bodyMedium,
+                style = PebbleType.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,
             )
@@ -891,14 +891,14 @@ private fun BluetoothCodecPermissionRow() {
                 text = stringResource(
                     if (denied) R.string.lossless_output_permission_denied else R.string.lossless_output_permission,
                 ),
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
                 color = if (denied) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
             )
             Text(
                 text = stringResource(
                     if (denied) R.string.lossless_output_permission_denied_detail else R.string.lossless_output_permission_detail,
                 ),
-                style = MaterialTheme.typography.bodyMedium,
+                style = PebbleType.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,
             )
@@ -968,7 +968,7 @@ private fun SourceRow(
     ) {
         Text(
             text = "$position",
-            style = MaterialTheme.typography.bodyLarge,
+            style = PebbleType.body,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier
                 .width(18.dp)
@@ -997,7 +997,7 @@ private fun SourceRow(
         ) {
             Text(
                 text = config.displayName,
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
                 color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -1029,7 +1029,7 @@ private fun SourceRow(
                     )
                     else -> config.statusLine(health)
                 },
-                style = MaterialTheme.typography.bodyMedium,
+                style = PebbleType.caption,
                 color = when {
                     // A warning, not a fault: the addon is fine, the output is
                     // what has to change — but it is something to act on.
@@ -1049,7 +1049,7 @@ private fun SourceRow(
             statusBadge?.let { badge ->
                 Text(
                     text = badge.text,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = PebbleType.caption,
                     color = if (badge.warning) {
                         MaterialTheme.colorScheme.error
                     } else {

@@ -125,6 +125,7 @@ import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import com.music.bitchord.ui.icons.BitChordIcons
 import java.util.Locale
+import com.music.bitchord.ui.pebble.PebbleType
 
 private const val LOCAL_TAB_SONGS = 0
 private const val LOCAL_TAB_ARTISTS = 1
@@ -666,12 +667,12 @@ private fun SongGridCard(
         Spacer(Modifier.height(8.dp))
         ExplicitSongTitle(
             song = song,
-            style = MaterialTheme.typography.titleMedium,
+            style = PebbleType.row,
             color = if (isCurrent && searchPlayingStyle) PlayingAccent else MaterialTheme.colorScheme.onBackground,
         )
         Text(
             text = song.artist.ifBlank { stringResource(R.string.unknown_artist) },
-            style = MaterialTheme.typography.bodySmall,
+            style = PebbleType.caption,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -798,14 +799,14 @@ private fun ArtistRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = name,
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = pluralStringResource(R.plurals.song_count_plural, songCount, songCount),
-                style = MaterialTheme.typography.bodySmall,
+                style = PebbleType.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -864,7 +865,7 @@ private fun ArtistGridCard(
         Spacer(Modifier.height(8.dp))
         Text(
             text = name,
-            style = MaterialTheme.typography.titleMedium,
+            style = PebbleType.row,
             color = MaterialTheme.colorScheme.onBackground,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -872,7 +873,7 @@ private fun ArtistGridCard(
         )
         Text(
             text = pluralStringResource(R.plurals.song_count_plural, songCount, songCount),
-            style = MaterialTheme.typography.bodySmall,
+            style = PebbleType.caption,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -1098,7 +1099,7 @@ private fun AlbumGridCard(
         Spacer(Modifier.height(8.dp))
         Text(
             text = entry.title,
-            style = MaterialTheme.typography.titleMedium,
+            style = PebbleType.row,
             color = MaterialTheme.colorScheme.onBackground,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -1119,7 +1120,7 @@ private fun AlbumGridCard(
                 }
                 append(songCount)
             },
-            style = MaterialTheme.typography.bodySmall,
+            style = PebbleType.caption,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -1155,7 +1156,7 @@ private fun AlbumRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = entry.title,
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -1179,7 +1180,7 @@ private fun AlbumRow(
                     }
                     append(songCount)
                 },
-                style = MaterialTheme.typography.bodySmall,
+                style = PebbleType.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -1300,7 +1301,7 @@ private fun DrillDownHeader(
         Spacer(Modifier.height(14.dp))
         Text(
             text = label,
-            style = MaterialTheme.typography.headlineMedium,
+            style = PebbleType.section,
             color = MaterialTheme.colorScheme.onBackground,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             maxLines = 1,
@@ -1312,7 +1313,7 @@ private fun DrillDownHeader(
                 if (artworkUrl == null) append("Artist").append(" · ")
                 append(pluralStringResource(R.plurals.track_count_plural, songs.size, songs.size))
             },
-            style = MaterialTheme.typography.bodyMedium,
+            style = PebbleType.caption,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
@@ -1369,7 +1370,7 @@ private fun DrillDownActionRow(
             Spacer(Modifier.width(6.dp))
             Text(
                 text = stringResource(R.string.play),
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 color = MaterialTheme.colorScheme.onSurface,
             )
         }
@@ -1564,7 +1565,7 @@ private fun LocalSearchField(
             if (query.isEmpty()) {
                 Text(
                     text = stringResource(R.string.search_this_folder),
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = PebbleType.body,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -1572,7 +1573,7 @@ private fun LocalSearchField(
                 value = query,
                 onValueChange = onQueryChange,
                 singleLine = true,
-                textStyle = MaterialTheme.typography.bodyLarge.copy(
+                textStyle = PebbleType.body.copy(
                     color = MaterialTheme.colorScheme.onBackground,
                 ),
                 cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
@@ -1690,7 +1691,7 @@ private fun DownloadSelectionBar(
         }
         Text(
             text = "$count ${stringResource(R.string.selected)}",
-            style = MaterialTheme.typography.titleSmall,
+            style = PebbleType.label,
             color = if (isSystemInDarkTheme()) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f),
         )
@@ -1776,7 +1777,7 @@ private fun SectionHeader(
         )
         Text(
             text = title,
-            style = MaterialTheme.typography.labelMedium,
+            style = PebbleType.label,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }

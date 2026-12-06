@@ -964,7 +964,7 @@ private fun ReleaseHeader(
         ) {
             Text(
                 text = page.title,
-                style = MaterialTheme.typography.headlineMedium,
+                style = PebbleType.section,
                 color = palette.onBackground,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
@@ -976,7 +976,7 @@ private fun ReleaseHeader(
                 Spacer(Modifier.height(2.dp))
                 Text(
                     text = credit,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = PebbleType.row,
                     color = palette.accent,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
@@ -999,7 +999,7 @@ private fun ReleaseHeader(
                 Spacer(Modifier.height(5.dp))
                 Text(
                     text = meta,
-                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.7.sp),
+                    style = PebbleType.label.copy(letterSpacing = 0.7.sp),
                     color = palette.onBackgroundVariant,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
@@ -1121,12 +1121,12 @@ private fun KeepPlaylistWholeRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = stringResource(R.string.auto_download_songs),
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Text(
                 text = stringResource(R.string.auto_download_songs_subtitle),
-                style = MaterialTheme.typography.bodyMedium,
+                style = PebbleType.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -1189,7 +1189,7 @@ private fun DetailSearchField(
             if (query.isEmpty()) {
                 Text(
                     text = stringResource(R.string.search_this_list),
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = PebbleType.body,
                     color = palette.onBackgroundVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -1199,7 +1199,7 @@ private fun DetailSearchField(
                 value = query,
                 onValueChange = onQueryChange,
                 singleLine = true,
-                textStyle = MaterialTheme.typography.bodyLarge.copy(color = palette.onBackground),
+                textStyle = PebbleType.body.copy(color = palette.onBackground),
                 cursorBrush = SolidColor(palette.accent),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1671,7 +1671,7 @@ private fun PlayPill(
             Spacer(Modifier.width(8.dp))
             Text(
                 text = stringResource(R.string.play),
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 color = contentColor,
             )
         }
@@ -1918,7 +1918,7 @@ private fun StatChip(icon: ImageVector, text: String, palette: ArtworkPalette) {
         Spacer(Modifier.width(6.dp))
         Text(
             text = text,
-            style = MaterialTheme.typography.labelMedium,
+            style = PebbleType.label,
             color = palette.onBackgroundVariant,
         )
     }
@@ -1949,7 +1949,7 @@ private fun AboutSection(
     Column {
         Text(
             text = title,
-            style = MaterialTheme.typography.titleMedium,
+            style = PebbleType.row,
             color = palette.onBackground,
             modifier = Modifier.padding(
                 start = horizontalPadding,
@@ -1960,7 +1960,7 @@ private fun AboutSection(
         )
         if (text != null) Text(
             text = text,
-            style = MaterialTheme.typography.bodyLarge,
+            style = PebbleType.body,
             fontWeight = FontWeight.Medium,
             color = palette.onBackgroundVariant,
             maxLines = if (expanded) Int.MAX_VALUE else 3,
@@ -2010,14 +2010,14 @@ private fun SectionHeading(
     ) {
         Text(
             text = title,
-            style = MaterialTheme.typography.headlineMedium,
+            style = PebbleType.section,
             color = palette.onBackground,
             modifier = Modifier.weight(1f, fill = false),
         )
         if (onShowAll != null) {
             Text(
                 text = stringResource(R.string.show_all),
-                style = MaterialTheme.typography.titleSmall,
+                style = PebbleType.label,
                 color = palette.accent,
                 modifier = Modifier
                     .clickable(onClick = onShowAll)
@@ -2063,12 +2063,12 @@ private fun CompactSongRow(
         Column(Modifier.weight(1f)) {
             ExplicitSongTitle(
                 song = song,
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 color = if (isCurrent) palette.accent else palette.onBackground,
             )
             Text(
                 text = song.artist,
-                style = MaterialTheme.typography.bodyMedium,
+                style = PebbleType.caption,
                 color = palette.onBackgroundVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -2122,13 +2122,13 @@ private fun SuggestedSongRow(
         Column(Modifier.weight(1f)) {
             ExplicitSongTitle(
                 song = song,
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 color = if (isCurrent) palette.accent else palette.onBackground,
             )
             Spacer(Modifier.height(2.dp))
             Text(
                 text = song.artist,
-                style = MaterialTheme.typography.bodyMedium,
+                style = PebbleType.caption,
                 color = palette.onBackgroundVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -2238,21 +2238,21 @@ private fun TopReleaseCard(
         Column(Modifier.weight(1f)) {
             Text(
                 text = item.subtitle,
-                style = MaterialTheme.typography.bodyMedium,
+                style = PebbleType.caption,
                 color = palette.onBackgroundVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = item.title,
-                style = MaterialTheme.typography.titleLarge,
+                style = PebbleType.row,
                 color = palette.onBackground,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = stringResource(item.recentLabel()),
-                style = MaterialTheme.typography.bodyMedium,
+                style = PebbleType.caption,
                 color = palette.onBackgroundVariant,
                 maxLines = 1,
             )
@@ -2317,14 +2317,14 @@ private fun SectionCard(
         Spacer(Modifier.height(8.dp))
         Text(
             text = item.title,
-            style = MaterialTheme.typography.titleMedium,
+            style = PebbleType.row,
             color = palette.onBackground,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
         Text(
             text = item.subtitle,
-            style = MaterialTheme.typography.bodyMedium,
+            style = PebbleType.caption,
             color = palette.onBackgroundVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

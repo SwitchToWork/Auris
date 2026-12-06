@@ -43,6 +43,7 @@ import com.music.bitchord.data.model.Song
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.SongRow
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * The Quick Picks page.
@@ -104,7 +105,7 @@ fun QuickPicksScreen(
                                 R.string.quick_picks_empty
                             },
                         ),
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = PebbleType.body,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -171,7 +172,7 @@ private fun QuickPicksHeader(
                     R.string.quick_picks_subtitle
                 },
             ),
-            style = MaterialTheme.typography.bodyLarge,
+            style = PebbleType.body,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -200,7 +201,7 @@ private fun QuickPicksHeader(
                     Spacer(Modifier.width(6.dp))
                     Text(
                         stringResource(R.string.quick_picks_play_all),
-                        style = MaterialTheme.typography.titleMedium,
+                        style = PebbleType.row,
                         fontWeight = FontWeight.SemiBold,
                     )
                 }

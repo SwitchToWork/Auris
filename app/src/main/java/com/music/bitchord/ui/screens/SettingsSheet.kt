@@ -562,7 +562,7 @@ private fun AurisPassHeader(account: Account?) {
         AurisPass(name = passName)
         Text(
             text = stringResource(R.string.auris_pass_subtitle),
-            style = MaterialTheme.typography.bodyMedium,
+            style = PebbleType.caption,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
@@ -597,7 +597,7 @@ private fun SettingsColophon() {
             }
             append("\n~YouTube Music & Listen Together Backend")
         },
-        style = MaterialTheme.typography.labelSmall,
+        style = PebbleType.label,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
         modifier = Modifier
@@ -711,7 +711,7 @@ internal fun AccountCard(
                     ?: stringResource(
                         if (signedIn) R.string.youtube_music_account else R.string.tap_to_sign_in_google,
                     ),
-                style = MaterialTheme.typography.bodyMedium,
+                style = PebbleType.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -1091,7 +1091,7 @@ internal fun SettingsSubRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = PebbleType.body,
                     color = MaterialTheme.colorScheme.onBackground,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -1122,7 +1122,7 @@ internal fun SettingsSubRow(
 internal fun Badge(text: String) {
     Text(
         text = text.uppercase(Locale.ROOT),
-        style = MaterialTheme.typography.labelSmall,
+        style = PebbleType.label,
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier
             .clip(RoundedCornerShape(12.dp))
@@ -1187,7 +1187,7 @@ internal fun SliderRow(
             Column(Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = PebbleType.body,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
                 if (subtitle != null) {
@@ -1201,7 +1201,7 @@ internal fun SliderRow(
             Spacer(Modifier.width(12.dp))
             Text(
                 text = value,
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -1231,7 +1231,7 @@ internal fun DestructiveRow(
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyLarge,
+            style = PebbleType.body,
             color = MaterialTheme.colorScheme.primary,
         )
     }
@@ -1295,7 +1295,7 @@ internal fun SegmentedControl(
             ) {
                 Text(
                     text = label,
-                    style = MaterialTheme.typography.labelMedium,
+                    style = PebbleType.label,
                     color = labelColor,
                     // Four segments on a phone leave ~85dp each. "Now Playing"
                     // on one line was clipped to "Now" and the rest of the word

@@ -112,7 +112,7 @@ internal fun PlayerColorsSheet(onDismiss: () -> Unit) {
             Spacer(Modifier.height(4.dp))
             Text(
                 text = stringResource(R.string.custom_now_playing_help),
-                style = MaterialTheme.typography.bodyMedium,
+                style = PebbleType.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(14.dp))
@@ -258,14 +258,14 @@ internal fun HomeShelfOrderSheet(homeShelfTitles: List<String>, onDismiss: () ->
             Spacer(Modifier.height(4.dp))
             Text(
                 text = stringResource(R.string.custom_home_help),
-                style = MaterialTheme.typography.bodyMedium,
+                style = PebbleType.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(10.dp))
             if (current.isEmpty()) {
                 Text(
                     text = stringResource(R.string.custom_home_empty),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = PebbleType.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(vertical = 16.dp),
                 )
@@ -284,7 +284,7 @@ internal fun HomeShelfOrderSheet(homeShelfTitles: List<String>, onDismiss: () ->
                     ) {
                         Text(
                             text = title,
-                            style = MaterialTheme.typography.bodyLarge,
+                            style = PebbleType.body,
                             color = if (isHidden) {
                                 MaterialTheme.colorScheme.onSurfaceVariant
                             } else {
@@ -420,7 +420,7 @@ internal fun FontSheet(onDismiss: () -> Unit) {
             Spacer(Modifier.height(4.dp))
             Text(
                 text = stringResource(R.string.custom_fonts_help),
-                style = MaterialTheme.typography.bodyMedium,
+                style = PebbleType.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(10.dp))
@@ -449,7 +449,7 @@ internal fun FontSheet(onDismiss: () -> Unit) {
                 ) {
                     Text(
                         text = labels[index],
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = PebbleType.body,
                         color = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.weight(1f),
                     )
@@ -466,7 +466,7 @@ internal fun FontSheet(onDismiss: () -> Unit) {
             if (choice == AppFonts.CHOICE_CUSTOM && !chosenPath.isNullOrBlank()) {
                 Text(
                     text = chosenPath.substringAfterLast('/'),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = PebbleType.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(start = 6.dp, top = 4.dp),
                 )
@@ -536,14 +536,14 @@ private fun NowPlayingPreview(
         Spacer(Modifier.height(14.dp))
         Text(
             text = stringResource(R.string.custom_preview_title),
-            style = MaterialTheme.typography.titleLarge,
+            style = PebbleType.row,
             color = textColor,
             maxLines = 1,
             modifier = Modifier.clickable(onClick = onPickText),
         )
         Text(
             text = stringResource(R.string.custom_preview_artist),
-            style = MaterialTheme.typography.bodyMedium,
+            style = PebbleType.caption,
             color = textColor.copy(alpha = 0.65f),
             maxLines = 1,
             modifier = Modifier.clickable(onClick = onPickText),
@@ -569,7 +569,7 @@ private fun NowPlayingPreview(
         Spacer(Modifier.height(12.dp))
         Text(
             text = stringResource(R.string.custom_preview_lyric),
-            style = MaterialTheme.typography.bodyLarge,
+            style = PebbleType.body,
             color = lyricsColor,
             maxLines = 2,
             modifier = Modifier.clickable(onClick = onPickLyrics),
@@ -594,7 +594,7 @@ private fun ColorSettingRow(label: String, value: Int?, onPick: () -> Unit) {
         Spacer(Modifier.width(14.dp))
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyLarge,
+            style = PebbleType.body,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.weight(1f),
         )

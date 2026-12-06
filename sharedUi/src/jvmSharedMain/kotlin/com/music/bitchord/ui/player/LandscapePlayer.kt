@@ -62,6 +62,7 @@ import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.data.canvas.CanvasArtwork
 import com.music.bitchord.data.model.LikeStatus
 import com.music.bitchord.data.model.Song
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * The widest the two columns are allowed to get between them, centred in
@@ -467,7 +468,7 @@ internal fun LandscapeCredits(
                 var titleOverflowing by remember { mutableStateOf(false) }
                 MarqueeText(
                     text = song.title,
-                    style = MaterialTheme.typography.titleLarge,
+                    style = PebbleType.row,
                     color = Color.White,
                     onOverflowChange = { titleOverflowing = it },
                     leading = if (song.isExplicit == true) {
@@ -483,7 +484,7 @@ internal fun LandscapeCredits(
                     credits = remember(song.artist, song.artists, song.artistId) {
                         artistCredits(song.artist, song.artists, song.artistId)
                     },
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.W500),
+                    style = PebbleType.row.copy(fontWeight = FontWeight.W500),
                     color = Color.White.copy(alpha = 0.55f),
                     // A title that's also scrolling gets to go first — starting
                     // together reads as clutter, so the artist waits a beat.
@@ -564,7 +565,7 @@ internal fun LandscapeLyricsPane(
                 // column blank for as long as the track keeps playing.
                 Text(
                     text = placeholder,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = PebbleType.row,
                     // The panel's ink, like every other word in it: the
                     // placeholder sits over the artwork, and it was the one
                     // line in the pane that stayed white while the lyrics

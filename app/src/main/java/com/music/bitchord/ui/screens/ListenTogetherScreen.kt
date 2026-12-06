@@ -501,7 +501,7 @@ fun ListenTogetherScreen(
             (failure ?: state.error)?.let { message ->
                 Text(
                     text = message,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = PebbleType.caption,
                     color = MaterialTheme.colorScheme.error,
                     modifier = Modifier.padding(start = GROUP_INSET + 4.dp, end = GROUP_INSET + 4.dp, top = 12.dp),
                 )
@@ -644,7 +644,7 @@ private fun ServerConnectionLine(connection: ServerConnectionState) {
         Spacer(Modifier.width(6.dp))
         Text(
             text = label,
-            style = MaterialTheme.typography.bodySmall,
+            style = PebbleType.caption,
             color = tint,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -773,7 +773,7 @@ private fun CodeCell(
         if (char != null) {
             Text(
                 text = char.toString(),
-                style = MaterialTheme.typography.titleLarge,
+                style = PebbleType.row,
                 color = if (enabled) {
                     MaterialTheme.colorScheme.onBackground
                 } else {
@@ -864,13 +864,13 @@ private fun InAParty(
                 Column(Modifier.weight(1f)) {
                     Text(
                         stringResource(R.string.listen_together_party_size),
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = PebbleType.body,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
-                    Text(stringResource(R.string.listen_together_host_controls), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.listen_together_host_controls), style = PebbleType.caption, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 TextButton(onClick = { onSetCapacity(state.maxMembers - 1) }, enabled = state.maxMembers > maxOf(2, state.members.size)) { Text("−", color = MaterialTheme.colorScheme.onSurface) }
-                Text("${state.maxMembers}", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.width(28.dp), textAlign = TextAlign.Center)
+                Text("${state.maxMembers}", style = PebbleType.row, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.width(28.dp), textAlign = TextAlign.Center)
                 TextButton(onClick = { onSetCapacity(state.maxMembers + 1) }, enabled = state.maxMembers < 10) { Text("+", color = MaterialTheme.colorScheme.onSurface) }
             }
             RowDivider()
@@ -1035,7 +1035,7 @@ private fun MemberRow(member: PartyMember, isYou: Boolean, canKick: Boolean = fa
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = member.displayName,
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = PebbleType.body,
                     color = MaterialTheme.colorScheme.onBackground,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -1051,7 +1051,7 @@ private fun MemberRow(member: PartyMember, isYou: Boolean, canKick: Boolean = fa
             if (!member.connected) {
                 Text(
                     text = stringResource(R.string.listen_together_away),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = PebbleType.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -1085,7 +1085,7 @@ private fun PartyActivityList(entries: List<PartyActivity>) {
                 val timestamp = DateFormat.format("HH:mm:ss", entry.atMs)
                 Text(
                     text = "[$timestamp] ${entry.by}: ${entry.detail.ifBlank { entry.action }}",
-                    style = MaterialTheme.typography.bodySmall,
+                    style = PebbleType.caption,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

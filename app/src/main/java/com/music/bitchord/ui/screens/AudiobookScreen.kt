@@ -88,7 +88,7 @@ fun AudiobookScreen(
             Column(Modifier.weight(1f)) {
                 Text(
                     text = book.title,
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = PebbleType.section,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onBackground,
                     maxLines = 3,
@@ -179,7 +179,7 @@ private fun ChapterRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = chapter.title,
-                style = MaterialTheme.typography.titleSmall,
+                style = PebbleType.label,
                 color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -192,7 +192,7 @@ private fun ChapterRow(
             if (meta.isNotBlank()) {
                 Text(
                     text = meta,
-                    style = MaterialTheme.typography.labelMedium,
+                    style = PebbleType.label,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -206,14 +206,14 @@ private fun ChapterRow(
         if (listened) {
             Text(
                 text = stringResource(R.string.media_listened),
-                style = MaterialTheme.typography.labelSmall,
+                style = PebbleType.label,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(start = 8.dp),
             )
         } else if (frac != null && frac > 0f && posMs > 0L) {
             Text(
                 text = stringResource(R.string.media_resume, formatMs(posMs)),
-                style = MaterialTheme.typography.labelSmall,
+                style = PebbleType.label,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(start = 8.dp),
             )

@@ -70,7 +70,7 @@ fun AudiobooksScreen(
         )
         Text(
             text = stringResource(R.string.audiobooks_subtitle),
-            style = MaterialTheme.typography.bodyMedium,
+            style = PebbleType.caption,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = PebbleDim.gutter),
         )
@@ -132,7 +132,7 @@ private fun AudiobookRow(book: Audiobook, onClick: () -> Unit) {
         Column(Modifier.weight(1f)) {
             Text(
                 text = book.title,
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 2,
@@ -141,7 +141,7 @@ private fun AudiobookRow(book: Audiobook, onClick: () -> Unit) {
             if (book.author.isNotBlank()) {
                 Text(
                     text = book.author,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = PebbleType.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -155,7 +155,7 @@ private fun AudiobookRow(book: Audiobook, onClick: () -> Unit) {
             if (meta.isNotBlank()) {
                 Text(
                     text = meta,
-                    style = MaterialTheme.typography.labelMedium,
+                    style = PebbleType.label,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

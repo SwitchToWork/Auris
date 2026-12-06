@@ -81,7 +81,7 @@ fun JamesDspSheet(onDismiss: () -> Unit) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = stringResource(R.string.jamesdsp),
-                        style = MaterialTheme.typography.headlineSmall,
+                        style = PebbleType.section,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
@@ -107,7 +107,7 @@ fun JamesDspSheet(onDismiss: () -> Unit) {
                 } else {
                     stringResource(R.string.jamesdsp_unavailable)
                 },
-                style = MaterialTheme.typography.bodySmall,
+                style = PebbleType.caption,
                 color = if (available) {
                     MaterialTheme.colorScheme.onSurfaceVariant
                 } else {
@@ -158,7 +158,7 @@ fun JamesDspSheet(onDismiss: () -> Unit) {
 
             Text(
                 text = stringResource(R.string.jamesdsp_reverb),
-                style = MaterialTheme.typography.titleSmall,
+                style = PebbleType.label,
                 modifier = Modifier.padding(top = 12.dp, bottom = 6.dp),
             )
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -181,11 +181,11 @@ fun JamesDspSheet(onDismiss: () -> Unit) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = stringResource(R.string.jamesdsp_limiter),
-                        style = MaterialTheme.typography.titleSmall,
+                        style = PebbleType.label,
                     )
                     Text(
                         text = stringResource(R.string.jamesdsp_limiter_subtitle),
-                        style = MaterialTheme.typography.bodySmall,
+                        style = PebbleType.caption,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -208,7 +208,7 @@ fun JamesDspSheet(onDismiss: () -> Unit) {
             ) {
                 Text(
                     text = stringResource(R.string.jamesdsp_license),
-                    style = MaterialTheme.typography.labelSmall,
+                    style = PebbleType.label,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                 )
@@ -244,7 +244,7 @@ private fun EffectSlider(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleSmall,
+                style = PebbleType.label,
                 modifier = Modifier.weight(1f),
             )
             Text(

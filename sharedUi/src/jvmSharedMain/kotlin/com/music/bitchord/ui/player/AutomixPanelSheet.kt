@@ -77,6 +77,7 @@ import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.max
 import kotlin.math.roundToInt
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * The Automix panel: what the analyser found, what it planned, and the
@@ -298,7 +299,7 @@ private fun ColumnScope.AutomixPanelBody(
 
     Text(
         text = stringResource(Res.string.automix_scrub_hint),
-        style = MaterialTheme.typography.labelSmall,
+        style = PebbleType.label,
         color = AutomixInkTertiary,
         modifier = Modifier
             .align(Alignment.CenterHorizontally)
@@ -417,7 +418,7 @@ private fun AutomixTrackHeading(panel: AutomixPanelState, draft: AutomixOverride
         Column(Modifier.weight(1f)) {
             Text(
                 text = panel.title.ifBlank { stringResource(Res.string.now_playing) },
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                style = PebbleType.row.copy(fontWeight = FontWeight.SemiBold),
                 color = AutomixInk,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -428,7 +429,7 @@ private fun AutomixTrackHeading(panel: AutomixPanelState, draft: AutomixOverride
                 } else {
                     stringResource(Res.string.automix_panel_next, panel.nextTitle)
                 },
-                style = MaterialTheme.typography.bodySmall,
+                style = PebbleType.caption,
                 color = AutomixInkTertiary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -449,7 +450,7 @@ private fun AutomixTrackHeading(panel: AutomixPanelState, draft: AutomixOverride
 private fun AutomixTag(text: String, color: Color) {
     Text(
         text = text,
-        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+        style = PebbleType.label.copy(fontWeight = FontWeight.SemiBold),
         color = color,
         maxLines = 1,
         modifier = Modifier
@@ -508,7 +509,7 @@ private fun AutomixLegendItem(color: Color, text: String) {
         )
         Text(
             text = text,
-            style = MaterialTheme.typography.labelSmall,
+            style = PebbleType.label,
             color = AutomixInkTertiary,
             modifier = Modifier.padding(start = 6.dp),
         )
@@ -633,7 +634,7 @@ private fun AutomixPresetCards(
         Spacer(Modifier.weight(1f).height(1.dp).background(Color.White.copy(alpha = 0.08f)))
         Text(
             text = stringResource(Res.string.automix_panel_presets),
-            style = MaterialTheme.typography.labelMedium,
+            style = PebbleType.label,
             color = AutomixInkTertiary,
             modifier = Modifier.padding(horizontal = 12.dp),
         )
@@ -745,7 +746,7 @@ private fun AutomixSettingRow(
         )
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyMedium,
+            style = PebbleType.caption,
             color = AutomixInk,
             modifier = Modifier.padding(start = 12.dp),
         )
@@ -756,7 +757,7 @@ private fun AutomixSettingRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = value,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = PebbleType.caption,
                     color = AutomixInkTertiary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -799,7 +800,7 @@ private fun AutomixSwitchRow(
         )
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyMedium,
+            style = PebbleType.caption,
             color = AutomixInk,
             modifier = Modifier.padding(start = 12.dp),
         )
@@ -874,7 +875,7 @@ private fun AutomixMenu(
                 text = {
                     Text(
                         text = option.label,
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = PebbleType.caption,
                         color = if (option.selected) AutomixInk else AutomixInkSecondary,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -1179,7 +1180,7 @@ private fun AutomixFactsCard(
                 facts.forEach { fact ->
                     Text(
                         text = fact,
-                        style = MaterialTheme.typography.labelSmall,
+                        style = PebbleType.label,
                         color = AutomixInkSecondary,
                         modifier = Modifier
                             .clip(RoundedCornerShape(12.dp))
@@ -1201,7 +1202,7 @@ private fun AutomixTrackFacts(
     Column(modifier) {
         Text(
             text = heading,
-            style = MaterialTheme.typography.labelSmall,
+            style = PebbleType.label,
             color = AutomixInkFaint,
         )
         // "Waiting for analysis" and "fetching the audio to analyse" are
@@ -1215,7 +1216,7 @@ private fun AutomixTrackFacts(
                 fetching -> stringResource(Res.string.automix_fetching)
                 else -> stateLabel(digest)
             },
-            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+            style = PebbleType.label.copy(fontWeight = FontWeight.SemiBold),
             color = AutomixInk,
             modifier = Modifier.padding(top = 4.dp),
             maxLines = 1,
@@ -1246,7 +1247,7 @@ private fun AutomixTrackFacts(
                     Res.string.automix_fetching_percent,
                     (digest.progress * 100f).roundToInt().coerceIn(0, 99),
                 ),
-                style = MaterialTheme.typography.labelSmall,
+                style = PebbleType.label,
                 color = AutomixInkFaint,
                 modifier = Modifier.padding(top = 4.dp),
                 maxLines = 1,
@@ -1260,7 +1261,7 @@ private fun AutomixTrackFacts(
             ) {
                 Text(
                     text = key,
-                    style = MaterialTheme.typography.labelSmall,
+                    style = PebbleType.label,
                     color = AutomixInkSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -1268,7 +1269,7 @@ private fun AutomixTrackFacts(
                 camelotBadge(key)?.let { badge ->
                     Text(
                         text = badge,
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        style = PebbleType.label.copy(fontWeight = FontWeight.Bold),
                         color = AutomixViolet,
                         modifier = Modifier
                             .padding(start = 6.dp)
@@ -1281,7 +1282,7 @@ private fun AutomixTrackFacts(
         } else if (digest.provisional) {
             Text(
                 text = stringResource(Res.string.automix_panel_partial),
-                style = MaterialTheme.typography.labelSmall,
+                style = PebbleType.label,
                 color = AutomixInkFaint,
                 modifier = Modifier.padding(top = 4.dp),
             )

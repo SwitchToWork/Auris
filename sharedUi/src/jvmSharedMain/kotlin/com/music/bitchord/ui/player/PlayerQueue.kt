@@ -81,6 +81,7 @@ import com.music.bitchord.data.model.Song
 import com.music.bitchord.playback.autoplaySectionStart
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * Swallows whatever scroll the queue list itself didn't use. The player is a
@@ -286,12 +287,12 @@ internal fun InlineQueue(
             // on; the word above them is a signpost, not a title.
             Text(
                 text = stringResource(Res.string.queue),
-                style = MaterialTheme.typography.titleSmall,
+                style = PebbleType.label,
                 color = Color.White.copy(alpha = 0.62f),
                 modifier = Modifier.weight(1f),
             )
             if (tracks.user.isNotEmpty()) {
-                QueueClearButton(MaterialTheme.typography.labelMedium, controlsLocked, onClear)
+                QueueClearButton(PebbleType.label, controlsLocked, onClear)
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -435,7 +436,7 @@ private fun QueueHeading(
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = title,
-            style = MaterialTheme.typography.titleMedium,
+            style = PebbleType.row,
             color = Color.White.copy(alpha = 0.75f),
             modifier = Modifier.weight(1f),
         )
@@ -474,14 +475,14 @@ private fun AutoplayHeading(hasTracks: Boolean, modifier: Modifier = Modifier) {
         Column {
             Text(
                 text = stringResource(Res.string.autoplay),
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 color = Color.White,
             )
             Text(
                 text = stringResource(
                     if (hasTracks) Res.string.autoplay_queue_description else Res.string.autoplay_empty_description,
                 ),
-                style = MaterialTheme.typography.bodyMedium,
+                style = PebbleType.caption,
                 color = Color.White.copy(alpha = 0.55f),
             )
         }
@@ -785,12 +786,12 @@ private fun InlineQueueRow(
         Column(Modifier.weight(1f)) {
             ExplicitSongTitle(
                 song = song,
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 color = if (isCurrent) Color.White else Color.White.copy(alpha = 0.92f),
             )
             Text(
                 text = song.artist,
-                style = MaterialTheme.typography.bodySmall,
+                style = PebbleType.caption,
                 color = Color.White.copy(alpha = 0.58f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

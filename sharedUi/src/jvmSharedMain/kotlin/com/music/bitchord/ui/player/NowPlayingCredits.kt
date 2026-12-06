@@ -33,6 +33,7 @@ import com.music.bitchord.sharedui.resources.*
 import com.music.bitchord.ui.components.isRtlText
 import com.music.bitchord.ui.haptics.Haptic
 import org.jetbrains.compose.resources.stringResource
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * The portrait player's title and artist, with the like and menu glyphs
@@ -126,7 +127,7 @@ internal fun PortraitCredits(
                 Column {
                     MarqueeText(
                         text = shown.title,
-                        style = MaterialTheme.typography.titleLarge.copy(
+                        style = PebbleType.row.copy(
                             fontSize = CREDITS_TITLE_SIZE,
                             lineHeight = 27.sp,
                             fontWeight = FontWeight.Bold,
@@ -150,7 +151,7 @@ internal fun PortraitCredits(
                         credits = remember(shown.artist, shown.artists, shown.artistId) {
                             artistCredits(shown.artist, shown.artists, shown.artistId)
                         },
-                        style = MaterialTheme.typography.bodyLarge.copy(
+                        style = PebbleType.body.copy(
                             fontSize = CREDITS_ARTIST_SIZE,
                             lineHeight = 24.sp,
                             fontWeight = FontWeight.Normal,
@@ -192,7 +193,7 @@ internal fun PortraitCredits(
                                 } else {
                                     "AI"
                                 },
-                                style = MaterialTheme.typography.labelSmall,
+                                style = PebbleType.label,
                                 color = ink.copy(alpha = 0.75f),
                             )
                         }

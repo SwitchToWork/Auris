@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.music.bitchord.data.NerdStats
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * What the quality badge is actually telling you.
@@ -96,13 +97,13 @@ private fun QualityRow(
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Text(
             text = label,
-            style = MaterialTheme.typography.labelMedium,
+            style = PebbleType.label,
             color = labelColor,
         )
         Spacer(Modifier.weight(1f))
         Text(
             text = value,
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+            style = PebbleType.label.copy(fontWeight = FontWeight.SemiBold),
             color = valueColor,
         )
     }

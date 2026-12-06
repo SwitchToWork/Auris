@@ -43,6 +43,7 @@ import com.music.bitchord.ui.LyricsProviderState
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import dev.chrisbanes.haze.HazeState
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * Manual provider chooser for the lyrics half-player.
@@ -174,7 +175,7 @@ private fun LyricsProviderRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = source.label,
-                style = MaterialTheme.typography.bodyLarge.copy(
+                style = PebbleType.body.copy(
                     fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal,
                 ),
                 color = Color.White.copy(alpha = if (current) 1f else 0.85f),
@@ -183,7 +184,7 @@ private fun LyricsProviderRow(
             )
             Text(
                 text = status,
-                style = MaterialTheme.typography.labelMedium,
+                style = PebbleType.label,
                 color = Color.White.copy(alpha = if (current) 0.7f else 0.5f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

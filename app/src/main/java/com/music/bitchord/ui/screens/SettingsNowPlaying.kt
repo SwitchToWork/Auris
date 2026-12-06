@@ -49,6 +49,7 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.music.bitchord.ui.pebble.PebbleType
 
 /** The Now Playing category: the player's look, its artwork and its lyrics. */
 @Composable
@@ -371,7 +372,7 @@ internal fun NowPlayingSettings(
                 ) {
                     Text(
                         text = spotifyCanvasTitle,
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = PebbleType.body,
                         color = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.weight(1f),
                         maxLines = 1,

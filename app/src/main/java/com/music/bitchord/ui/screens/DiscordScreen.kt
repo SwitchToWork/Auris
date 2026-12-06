@@ -523,7 +523,7 @@ private fun DiscordAccountCard(
                     connected -> stringResource(R.string.discord_account)
                     else -> stringResource(R.string.tap_to_sign_in_discord)
                 },
-                style = MaterialTheme.typography.bodyMedium,
+                style = PebbleType.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -555,12 +555,12 @@ private fun NoticeCard(text: String, onDismiss: () -> Unit) {
         ) {
             Text(
                 text = text,
-                style = MaterialTheme.typography.bodyMedium,
+                style = PebbleType.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
                 text = stringResource(R.string.got_it),
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
                     .align(Alignment.End)
@@ -603,7 +603,7 @@ private fun RichPresencePreview(
     Column(Modifier.fillMaxWidth().padding(16.dp)) {
         Text(
             text = "$verb $heading".uppercase(Locale.ROOT),
-            style = MaterialTheme.typography.labelSmall,
+            style = PebbleType.label,
             fontWeight = FontWeight.W700,
             color = MaterialTheme.colorScheme.onBackground,
         )
@@ -634,7 +634,7 @@ private fun RichPresencePreview(
                 // point of the "Lead with the song" switch.
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp),
+                    style = PebbleType.body.copy(fontSize = 15.sp),
                     fontWeight = if (useDetails) FontWeight.W700 else FontWeight.W400,
                     color = MaterialTheme.colorScheme.onBackground,
                     maxLines = 1,
@@ -642,7 +642,7 @@ private fun RichPresencePreview(
                 )
                 Text(
                     text = artist,
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp),
+                    style = PebbleType.caption.copy(fontSize = 14.sp),
                     fontWeight = if (useDetails) FontWeight.W400 else FontWeight.W700,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -651,7 +651,7 @@ private fun RichPresencePreview(
                 audioQuality?.let {
                     Text(
                         text = it,
-                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
+                        style = PebbleType.caption.copy(fontSize = 13.sp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -715,7 +715,7 @@ private fun PresenceButton(label: String, enabled: Boolean, onClick: () -> Unit)
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
+            style = PebbleType.caption.copy(fontSize = 13.sp),
             color = MaterialTheme.colorScheme.onBackground.copy(alpha = if (enabled) 1f else 0.5f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -759,12 +759,12 @@ private fun ProgressLine(positionMs: Long, durationMs: Long) {
         ) {
             Text(
                 text = formatClock(positionMs),
-                style = MaterialTheme.typography.labelSmall,
+                style = PebbleType.label,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
                 text = formatClock(durationMs),
-                style = MaterialTheme.typography.labelSmall,
+                style = PebbleType.label,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -924,14 +924,14 @@ private fun ButtonEditorAlert(
             Text(
                 text = if (first) stringResource(R.string.first_button)
                 else stringResource(R.string.second_button),
-                style = MaterialTheme.typography.bodyLarge.copy(fontSize = 17.sp, fontWeight = FontWeight.W600),
+                style = PebbleType.body.copy(fontSize = 17.sp, fontWeight = FontWeight.W600),
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
             )
             Text(
                 text = stringResource(R.string.discord_button_variables),
                 modifier = Modifier.padding(top = 4.dp, bottom = 14.dp),
-                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp, lineHeight = 17.sp),
+                style = PebbleType.caption.copy(fontSize = 13.sp, lineHeight = 17.sp),
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
             )
@@ -949,7 +949,7 @@ private fun ButtonEditorAlert(
             Text(
                 text = stringResource(R.string.discord_button_link),
                 modifier = Modifier.padding(top = 6.dp),
-                style = MaterialTheme.typography.bodySmall,
+                style = PebbleType.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )

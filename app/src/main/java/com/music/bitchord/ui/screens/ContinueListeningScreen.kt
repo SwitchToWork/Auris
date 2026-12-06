@@ -43,6 +43,7 @@ import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.settings.MediaProgress
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.PillTextField
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * Everything the listener has played, and nothing they have not.
@@ -95,7 +96,7 @@ fun ContinueListeningScreen(
                     text = stringResource(
                         if (episodes.isEmpty()) R.string.continue_listening_empty else R.string.no_results,
                     ),
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = PebbleType.body,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = PebbleDim.gutter, vertical = 24.dp),
                 )
@@ -148,7 +149,7 @@ private fun ContinueEpisodeRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = episode.title,
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 2,
@@ -167,7 +168,7 @@ private fun ContinueEpisodeRow(
             if (meta.isNotBlank()) {
                 Text(
                     text = meta,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = PebbleType.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

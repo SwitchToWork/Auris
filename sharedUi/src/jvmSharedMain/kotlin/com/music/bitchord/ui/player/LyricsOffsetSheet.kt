@@ -63,6 +63,7 @@ import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials
 import java.util.Locale
 import kotlin.math.roundToInt
+import com.music.bitchord.ui.pebble.PebbleType
 
 private val ControlShape = RoundedCornerShape(22.dp)
 private const val StepMs = 100
@@ -90,7 +91,7 @@ internal fun LyricsOffsetSheet(
     ) {
         Text(
             text = stringResource(Res.string.lyrics_offset_description),
-            style = MaterialTheme.typography.bodyMedium,
+            style = PebbleType.caption,
             color = Color.White.copy(alpha = 0.55f),
             modifier = Modifier
                 .fillMaxWidth()
@@ -107,7 +108,7 @@ internal fun LyricsOffsetSheet(
         ) {
             Text(
                 text = formatOffset(offsetMs),
-                style = MaterialTheme.typography.headlineMedium.copy(
+                style = PebbleType.section.copy(
                     fontWeight = FontWeight.SemiBold,
                 ),
                 color = Color.White,
@@ -174,7 +175,7 @@ private fun OffsetButton(
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.titleLarge,
+            style = PebbleType.row,
             color = Color.White.copy(alpha = if (enabled) 0.85f else 0.25f),
         )
     }

@@ -39,6 +39,7 @@ import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import dev.chrisbanes.haze.HazeState
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * Who's in the party right now, from the same button that used to drop
@@ -115,7 +116,7 @@ private fun MemberDrawerRow(member: PartyMember, isYou: Boolean) {
         Column(Modifier.weight(1f)) {
             Text(
                 text = member.displayName,
-                style = MaterialTheme.typography.bodyLarge.copy(
+                style = PebbleType.body.copy(
                     fontWeight = if (isYou) FontWeight.SemiBold else FontWeight.Normal,
                 ),
                 color = Color.White.copy(alpha = if (isYou) 1f else 0.85f),
@@ -136,7 +137,7 @@ private fun MemberDrawerRow(member: PartyMember, isYou: Boolean) {
                 Spacer(Modifier.height(2.dp))
                 Text(
                     text = subtitle,
-                    style = MaterialTheme.typography.labelMedium,
+                    style = PebbleType.label,
                     color = Color.White.copy(alpha = 0.55f),
                 )
             }
@@ -181,7 +182,7 @@ private fun ManageRow(code: String?, onClick: () -> Unit) {
         Column(Modifier.weight(1f)) {
             Text(
                 text = stringResource(Res.string.listen_together_manage),
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
                 color = Color.White.copy(alpha = 0.85f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -190,7 +191,7 @@ private fun ManageRow(code: String?, onClick: () -> Unit) {
                 Spacer(Modifier.height(2.dp))
                 Text(
                     text = stringResource(Res.string.listen_together_in_party, code),
-                    style = MaterialTheme.typography.labelMedium,
+                    style = PebbleType.label,
                     color = Color.White.copy(alpha = 0.55f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

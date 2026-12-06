@@ -54,6 +54,7 @@ import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.delay
 import java.util.Locale
 import kotlin.math.roundToInt
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * Where the music is coming out, and how loud.
@@ -191,7 +192,7 @@ private fun PartyRow(inParty: Boolean, members: Int, onClick: () -> Unit) {
         Column(Modifier.weight(1f)) {
             Text(
                 text = stringResource(Res.string.listen_together),
-                style = MaterialTheme.typography.bodyLarge.copy(
+                style = PebbleType.body.copy(
                     fontWeight = if (inParty) FontWeight.SemiBold else FontWeight.Normal,
                 ),
                 color = Color.White.copy(alpha = if (inParty) 1f else 0.85f),
@@ -202,7 +203,7 @@ private fun PartyRow(inParty: Boolean, members: Int, onClick: () -> Unit) {
                 Spacer(Modifier.height(2.dp))
                 Text(
                     text = stringResource(Res.string.listen_together_open_count, members),
-                    style = MaterialTheme.typography.labelMedium,
+                    style = PebbleType.label,
                     color = Color.White.copy(alpha = 0.55f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -259,7 +260,7 @@ private fun SpatialToggleRow(on: Boolean, onClick: () -> Unit) {
         Column(Modifier.weight(1f)) {
             Text(
                 text = stringResource(Res.string.spatial_audio_title),
-                style = MaterialTheme.typography.bodyLarge.copy(
+                style = PebbleType.body.copy(
                     fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal,
                 ),
                 color = Color.White.copy(alpha = if (on) 1f else 0.85f),
@@ -272,7 +273,7 @@ private fun SpatialToggleRow(on: Boolean, onClick: () -> Unit) {
                     if (on) Res.string.spatial_audio_on_subtitle
                     else Res.string.spatial_audio_off_subtitle,
                 ),
-                style = MaterialTheme.typography.labelMedium,
+                style = PebbleType.label,
                 color = Color.White.copy(alpha = 0.55f),
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -334,7 +335,7 @@ private fun AudioPipelineRow(onClick: () -> Unit) {
         Column(Modifier.weight(1f)) {
             Text(
                 text = stringResource(Res.string.audio_pipeline),
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
                 color = Color.White.copy(alpha = 0.85f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -342,7 +343,7 @@ private fun AudioPipelineRow(onClick: () -> Unit) {
             Spacer(Modifier.height(2.dp))
             Text(
                 text = subtitle,
-                style = MaterialTheme.typography.labelMedium,
+                style = PebbleType.label,
                 color = Color.White.copy(alpha = 0.55f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -399,7 +400,7 @@ private fun CastRow(cast: CastUi, onClick: () -> Unit) {
         Column(Modifier.weight(1f)) {
             Text(
                 text = cast.connectedName ?: stringResource(Res.string.cast),
-                style = MaterialTheme.typography.bodyLarge.copy(
+                style = PebbleType.body.copy(
                     fontWeight = if (casting) FontWeight.SemiBold else FontWeight.Normal,
                 ),
                 color = Color.White.copy(alpha = if (casting) 1f else 0.85f),
@@ -415,7 +416,7 @@ private fun CastRow(cast: CastUi, onClick: () -> Unit) {
                         else -> Res.string.cast_row_subtitle
                     },
                 ),
-                style = MaterialTheme.typography.labelMedium,
+                style = PebbleType.label,
                 color = Color.White.copy(alpha = 0.55f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -476,7 +477,7 @@ private fun OutputRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = outputLabel(device, accountName),
-                style = MaterialTheme.typography.bodyLarge.copy(
+                style = PebbleType.body.copy(
                     fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
                 ),
                 color = Color.White.copy(alpha = if (active) 1f else 0.85f),
@@ -487,7 +488,7 @@ private fun OutputRow(
                 Spacer(Modifier.height(2.dp))
                 Text(
                     text = stringResource(Res.string.audio_output_playing),
-                    style = MaterialTheme.typography.labelMedium,
+                    style = PebbleType.label,
                     color = Color.White.copy(alpha = 0.55f),
                 )
             }

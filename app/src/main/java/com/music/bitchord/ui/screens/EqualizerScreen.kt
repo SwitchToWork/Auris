@@ -77,6 +77,7 @@ import com.music.bitchord.ui.haptics.rememberHaptics
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * The app's own equaliser, in the two shapes people have already been taught to
@@ -453,7 +454,7 @@ private fun ToneReadout(x: Int, y: Int) {
         Spacer(Modifier.width(8.dp))
         Text(
             text = signed(x),
-            style = MaterialTheme.typography.bodyLarge,
+            style = PebbleType.body,
             color = MaterialTheme.colorScheme.onBackground,
         )
         Spacer(Modifier.width(22.dp))
@@ -466,7 +467,7 @@ private fun ToneReadout(x: Int, y: Int) {
         Spacer(Modifier.width(8.dp))
         Text(
             text = signed(y),
-            style = MaterialTheme.typography.bodyLarge,
+            style = PebbleType.body,
             color = MaterialTheme.colorScheme.onBackground,
         )
     }
@@ -498,7 +499,7 @@ private fun ChoiceRow(
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyLarge,
+            style = PebbleType.body,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.weight(1f),
         )
@@ -548,7 +549,7 @@ private fun BandSliders(
             ) {
                 Text(
                     text = formatGain(value),
-                    style = MaterialTheme.typography.labelSmall,
+                    style = PebbleType.label,
                     color = if (abs(value) < 0.05f) {
                         MaterialTheme.colorScheme.onSurfaceVariant
                     } else {
@@ -567,7 +568,7 @@ private fun BandSliders(
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = formatFrequency(hz),
-                    style = MaterialTheme.typography.labelSmall,
+                    style = PebbleType.label,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
@@ -725,19 +726,19 @@ private fun BalanceControl(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = stringResource(R.string.equalizer_balance_left),
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Text(
                 text = String.format(Locale.getDefault(), "%.2f", balance),
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.weight(1f),
             )
             Text(
                 text = stringResource(R.string.equalizer_balance_right),
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
                 color = MaterialTheme.colorScheme.onBackground,
             )
         }

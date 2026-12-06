@@ -55,6 +55,7 @@ import com.music.bitchord.data.listentogether.PartyPreview
 import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.PillTextField
 import com.music.bitchord.ui.components.QrCode
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * Which of the party sheets is up, if any.
@@ -210,7 +211,7 @@ internal fun PartyLanding(
         Spacer(Modifier.height(20.dp))
         Text(
             text = stringResource(R.string.listen_together_landing_title),
-            style = MaterialTheme.typography.headlineMedium.copy(
+            style = PebbleType.section.copy(
                 fontWeight = FontWeight.Bold,
                 fontSize = 30.sp,
             ),
@@ -220,7 +221,7 @@ internal fun PartyLanding(
         Spacer(Modifier.height(8.dp))
         Text(
             text = stringResource(R.string.listen_together_landing_subtitle),
-            style = MaterialTheme.typography.bodyLarge,
+            style = PebbleType.body,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
@@ -233,7 +234,7 @@ internal fun PartyLanding(
         ) {
             Text(
                 text = stringResource(R.string.listen_together_create_action),
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 fontWeight = FontWeight.SemiBold,
             )
         }
@@ -245,7 +246,7 @@ internal fun PartyLanding(
         ) {
             Text(
                 text = stringResource(R.string.listen_together_join_existing),
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -257,7 +258,7 @@ internal fun PartyLanding(
 private fun SheetHeader(title: String, subtitle: String? = null) {
     Text(
         text = title,
-        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+        style = PebbleType.row.copy(fontWeight = FontWeight.Bold),
         color = MaterialTheme.colorScheme.onBackground,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
@@ -266,7 +267,7 @@ private fun SheetHeader(title: String, subtitle: String? = null) {
         Spacer(Modifier.height(6.dp))
         Text(
             text = subtitle,
-            style = MaterialTheme.typography.bodyMedium,
+            style = PebbleType.caption,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
@@ -288,7 +289,7 @@ private fun SheetError(message: String?) {
     Spacer(Modifier.height(14.dp))
     Text(
         text = message,
-        style = MaterialTheme.typography.bodyMedium,
+        style = PebbleType.caption,
         color = MaterialTheme.colorScheme.error,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
@@ -344,12 +345,12 @@ internal fun CreatePartySheet(
             Column(Modifier.weight(1f)) {
                 Text(
                     stringResource(R.string.listen_together_party_size),
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = PebbleType.body,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
                     stringResource(R.string.listen_together_party_size_subtitle),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = PebbleType.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -358,7 +359,7 @@ internal fun CreatePartySheet(
             }
             Text(
                 "$maxMembers",
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.width(32.dp),
                 textAlign = TextAlign.Center,
@@ -378,7 +379,7 @@ internal fun CreatePartySheet(
                 text = stringResource(
                     if (busy) R.string.listen_together_creating else R.string.listen_together_create_action,
                 ),
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 fontWeight = FontWeight.SemiBold,
             )
         }
@@ -390,7 +391,7 @@ internal fun CreatePartySheet(
 @Composable
 private fun StepperButton(label: String, enabled: Boolean, onClick: () -> Unit) {
     TextButton(onClick = onClick, enabled = enabled) {
-        Text(label, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface)
+        Text(label, style = PebbleType.row, color = MaterialTheme.colorScheme.onSurface)
     }
 }
 
@@ -462,7 +463,7 @@ internal fun JoinPartySheet(
                 text = stringResource(
                     if (busy) R.string.listen_together_joining else R.string.listen_together_join_action,
                 ),
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 fontWeight = FontWeight.SemiBold,
             )
         }
@@ -511,7 +512,7 @@ internal fun MemberAvatarStack(
                 } else {
                     Text(
                         text = name.take(1).uppercase(),
-                        style = MaterialTheme.typography.titleMedium,
+                        style = PebbleType.row,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -528,7 +529,7 @@ internal fun MemberAvatarStack(
             ) {
                 Text(
                     text = "+$extra",
-                    style = MaterialTheme.typography.titleMedium,
+                    style = PebbleType.row,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onPrimary,
                 )
@@ -565,7 +566,7 @@ internal fun JoinConfirmSheet(
             text = preview.hostName.takeIf { it.isNotBlank() }
                 ?.let { stringResource(R.string.listen_together_join_question, it) }
                 ?: stringResource(R.string.listen_together_join_question_unnamed),
-            style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+            style = PebbleType.section.copy(fontWeight = FontWeight.Bold),
             color = MaterialTheme.colorScheme.onBackground,
             textAlign = TextAlign.Center,
             maxLines = 2,
@@ -591,7 +592,7 @@ internal fun JoinConfirmSheet(
                         preview.memberCount,
                         preview.maxMembers,
                     ),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = PebbleType.caption,
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
@@ -624,7 +625,7 @@ internal fun JoinConfirmSheet(
                         else -> R.string.listen_together_join_action
                     },
                 ),
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 fontWeight = FontWeight.SemiBold,
             )
         }
@@ -636,14 +637,14 @@ internal fun JoinConfirmSheet(
         ) {
             Text(
                 text = stringResource(R.string.listen_together_not_now),
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         Spacer(Modifier.height(4.dp))
         Text(
             text = stringResource(R.string.listen_together_preview_footer),
-            style = MaterialTheme.typography.bodySmall,
+            style = PebbleType.caption,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
@@ -681,7 +682,7 @@ internal fun InviteSheet(
             Spacer(Modifier.width(8.dp))
             Text(
                 text = stringResource(R.string.listen_together_share_link),
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 fontWeight = FontWeight.SemiBold,
             )
         }
@@ -693,13 +694,13 @@ internal fun InviteSheet(
             Column(Modifier.weight(1f).padding(end = 16.dp)) {
                 Text(
                     text = stringResource(R.string.listen_together_scan_qr),
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = PebbleType.body,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = stringResource(R.string.listen_together_scan_qr_subtitle),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = PebbleType.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.height(10.dp))
@@ -714,7 +715,7 @@ internal fun InviteSheet(
                 ) {
                     Text(
                         text = code,
-                        style = MaterialTheme.typography.titleMedium.copy(
+                        style = PebbleType.row.copy(
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 3.sp,
                         ),

@@ -49,6 +49,7 @@ import com.music.bitchord.ui.components.MediaDownloadButton
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.icons.BitChordIcons
 import androidx.compose.ui.res.stringResource
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * An Apple-catalogue podcast: its cover and name at the top, its latest
@@ -105,7 +106,7 @@ fun ItunesPodcastScreen(
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = show.name,
-                        style = MaterialTheme.typography.headlineSmall,
+                        style = PebbleType.section,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onBackground,
                         maxLines = 2,
@@ -114,7 +115,7 @@ fun ItunesPodcastScreen(
                     if (show.artist.isNotBlank()) {
                         Text(
                             text = show.artist,
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = PebbleType.caption,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -187,14 +188,14 @@ fun ItunesPodcastScreen(
                             ) {
                                 Text(
                                     text = "${index + 1}.",
-                                    style = MaterialTheme.typography.bodyMedium,
+                                    style = PebbleType.caption,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.width(32.dp),
                                 )
                                 Column(Modifier.weight(1f)) {
                                     Text(
                                         text = song.title,
-                                        style = MaterialTheme.typography.bodyLarge,
+                                        style = PebbleType.body,
                                         color = MaterialTheme.colorScheme.onBackground,
                                         maxLines = 2,
                                         overflow = TextOverflow.Ellipsis,
@@ -203,7 +204,7 @@ fun ItunesPodcastScreen(
                                     if (meta.isNotBlank()) {
                                         Text(
                                             text = meta,
-                                            style = MaterialTheme.typography.bodySmall,
+                                            style = PebbleType.caption,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
@@ -216,14 +217,14 @@ fun ItunesPodcastScreen(
                                 if (listened) {
                                     Text(
                                         text = stringResource(R.string.media_listened),
-                                        style = MaterialTheme.typography.labelSmall,
+                                        style = PebbleType.label,
                                         color = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.padding(start = 8.dp),
                                     )
                                 } else if (frac != null && frac > 0f && posMs > 0L) {
                                     Text(
                                         text = stringResource(R.string.media_resume, formatMs(posMs)),
-                                        style = MaterialTheme.typography.labelSmall,
+                                        style = PebbleType.label,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.padding(start = 8.dp),
                                     )

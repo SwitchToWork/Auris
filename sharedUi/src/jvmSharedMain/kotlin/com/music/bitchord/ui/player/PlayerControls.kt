@@ -124,6 +124,7 @@ import com.music.bitchord.data.model.Song
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 import kotlin.math.roundToInt
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * How long the shuffle glyph ignores further taps after one lands.
@@ -174,7 +175,7 @@ internal fun PlaybackOriginCaption(
     val alphas = LocalPlayerAlphas.current
     Text(
         text = text,
-        style = MaterialTheme.typography.labelSmall.copy(
+        style = PebbleType.label.copy(
             shadow = Shadow(
                 color = LocalPlayerInkGlow.current.value,
                 offset = Offset(0f, 1f),
@@ -229,7 +230,7 @@ internal fun PlaybackOriginCaptionStacked(
     ) {
         Text(
             text = label.uppercase(),
-            style = MaterialTheme.typography.labelSmall.copy(
+            style = PebbleType.label.copy(
                 fontSize = 9.sp,
                 lineHeight = 11.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -245,7 +246,7 @@ internal fun PlaybackOriginCaptionStacked(
         )
         Text(
             text = title,
-            style = MaterialTheme.typography.bodyMedium.copy(
+            style = PebbleType.caption.copy(
                 fontSize = 12.sp,
                 lineHeight = 15.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -345,7 +346,7 @@ internal fun PlayerScrubber(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                val timeStyle = MaterialTheme.typography.labelMedium.copy(
+                val timeStyle = PebbleType.label.copy(
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,
                     shadow = Shadow(LocalPlayerInkGlow.current.value, blurRadius = 9f),
@@ -443,9 +444,9 @@ private fun MixingLabel(pulse: MixPulse, modifier: Modifier = Modifier) {
     Text(
         text = stringResource(Res.string.mixing),
         modifier = modifier.graphicsLayer { alpha = pulse.cover * pulse.alpha(1f, restShare = MIXING_LABEL_REST) },
-        style = MaterialTheme.typography.labelMedium.copy(
+        style = PebbleType.label.copy(
             fontWeight = FontWeight.SemiBold,
-            fontSize = (MaterialTheme.typography.labelMedium.fontSize.value + 1).sp,
+            fontSize = (PebbleType.label.fontSize.value + 1).sp,
             shadow = Shadow(LocalPlayerInkGlow.current.value, blurRadius = 9f),
         ),
         color = ink.copy(alpha = alphas.secondary),
@@ -649,7 +650,7 @@ internal fun SleeveNerdStats(
     // stretch of an animated cover — sky, snow, a pale sleeve — washes it out
     // entirely. The shadow costs nothing on a dark background and is what
     // keeps it legible on a bright one.
-    val nerdStyle = MaterialTheme.typography.labelSmall.copy(
+    val nerdStyle = PebbleType.label.copy(
         shadow = Shadow(
             color = Color.Black.copy(alpha = 0.55f),
             offset = Offset(0f, 1f),
@@ -1661,7 +1662,7 @@ internal fun OutputCaption(
     if (!badge.inParty && isHiResOutput) {
         ShimmerText(
             text = outputName,
-            style = MaterialTheme.typography.labelSmall.copy(
+            style = PebbleType.label.copy(
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
@@ -1671,7 +1672,7 @@ internal fun OutputCaption(
     } else {
         Text(
             text = if (badge.inParty) jamName else outputName,
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+            style = PebbleType.label.copy(fontSize = 11.sp),
             // Text, so it takes the text role: the tertiary role is for icons
             // and only promises them 3:1 — see [inkHolds].
             color = ink.copy(alpha = alphas.secondary),
@@ -2139,7 +2140,7 @@ private fun CreditLine(
 internal fun ExplicitBadge(color: Color) {
     Text(
         text = "E",
-        style = MaterialTheme.typography.labelSmall,
+        style = PebbleType.label,
         color = color,
         modifier = Modifier
             .border(1.dp, color.copy(alpha = 0.72f), RoundedCornerShape(12.dp))
@@ -2350,8 +2351,8 @@ private fun LosslessLabel(
         } else {
             Text(
                 text = text,
-                style = MaterialTheme.typography.labelMedium.copy(
-                    fontSize = (MaterialTheme.typography.labelMedium.fontSize.value + 2).sp,
+                style = PebbleType.label.copy(
+                    fontSize = (PebbleType.label.fontSize.value + 2).sp,
                 ),
                 color = ink.copy(alpha = alphas.secondary * QUALITY_BADGE_ALPHA),
                 maxLines = 1,
@@ -2377,13 +2378,13 @@ private fun LosslessLabel(
 private fun ShimmerText(
     text: String,
     modifier: Modifier = Modifier,
-    style: TextStyle = MaterialTheme.typography.labelMedium.copy(
+    style: TextStyle = PebbleType.label.copy(
         fontWeight = FontWeight.SemiBold,
         // One size for the badge whichever way it is drawn: this default is the
         // quality badge's own look, and the plain labels beside it are asked
         // for the same +2. They drifted apart when only one of the two was
         // raised, which left "Lossless" the small one.
-        fontSize = (MaterialTheme.typography.labelMedium.fontSize.value + 2).sp,
+        fontSize = (PebbleType.label.fontSize.value + 2).sp,
     ),
     baseAlpha: Float = LocalPlayerAlphas.current.secondary,
 ) {

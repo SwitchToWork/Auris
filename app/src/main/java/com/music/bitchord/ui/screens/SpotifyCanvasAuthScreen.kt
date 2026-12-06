@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.R
+import com.music.bitchord.ui.pebble.PebbleType
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -68,7 +69,7 @@ fun SpotifyCanvasAuthScreen(
         ) {
             Text(
                 text = stringResource(R.string.spotify_canvas_setup_description),
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
                 modifier = Modifier.padding(bottom = 16.dp)
             )
 
@@ -97,7 +98,7 @@ fun SpotifyCanvasAuthScreen(
             
             Text(
                 text = stringResource(R.string.spotify_canvas_setup_steps),
-                style = MaterialTheme.typography.bodyMedium,
+                style = PebbleType.caption,
                 modifier = Modifier.padding(top = 16.dp, bottom = 24.dp)
             )
 
@@ -143,11 +144,11 @@ private fun SpotifyCanvasSettingToggle(
         ) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
             )
             Text(
                 text = subtitle,
-                style = MaterialTheme.typography.bodyMedium,
+                style = PebbleType.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }

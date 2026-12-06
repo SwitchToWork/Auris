@@ -101,6 +101,7 @@ import com.music.bitchord.ui.components.PlayingAccent
 import com.music.bitchord.ui.components.ROW_DIVIDER_INSET
 import com.music.bitchord.ui.components.SongRow
 import com.music.bitchord.ui.components.songListSkeleton
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * Flow, per the approved proposal: dark gradient hero, left-aligned title
@@ -229,7 +230,7 @@ fun FlowScreen(
                 ) {
                     Text(
                         text = stringResource(R.string.flow_mix_title, songs.size),
-                        style = MaterialTheme.typography.titleSmall,
+                        style = PebbleType.label,
                         fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.weight(1f),
                     )
@@ -371,7 +372,7 @@ private fun FlowHero(
         ) { subtitle ->
             Text(
                 text = subtitle,
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
                 color = dim,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -399,7 +400,7 @@ private fun FlowHero(
             ) { text ->
                 Text(
                     text = text,
-                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.7.sp),
+                    style = PebbleType.label.copy(letterSpacing = 0.7.sp),
                     color = dim,
                 )
             }
@@ -407,7 +408,7 @@ private fun FlowHero(
                 Box(Modifier.size(5.dp).clip(CircleShape).background(dim))
                 Text(
                     text = stringResource(R.string.flow_growing),
-                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.7.sp),
+                    style = PebbleType.label.copy(letterSpacing = 0.7.sp),
                     color = dim,
                 )
             }
@@ -451,7 +452,7 @@ private fun FlowHero(
                 Spacer(Modifier.width(6.dp))
                 Text(
                     stringResource(R.string.play),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = PebbleType.row,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
@@ -640,7 +641,7 @@ private fun FlowTunerGroup(
         ) {
             Text(
                 text = stringResource(R.string.flow_genres),
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Spacer(Modifier.height(10.dp))
@@ -725,7 +726,7 @@ private fun FlowTunerSlider(
             Spacer(Modifier.width(ICON_GAP))
             Text(
                 text = title,
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
                 color = MaterialTheme.colorScheme.onBackground,
             )
         }
@@ -737,12 +738,12 @@ private fun FlowTunerSlider(
         ) {
             Text(
                 text = startLabel,
-                style = MaterialTheme.typography.labelMedium,
+                style = PebbleType.label,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
                 text = endLabel,
-                style = MaterialTheme.typography.labelMedium,
+                style = PebbleType.label,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -755,7 +756,7 @@ private fun FlowTunerSlider(
         )
         Text(
             text = subtitle,
-            style = MaterialTheme.typography.bodyMedium,
+            style = PebbleType.caption,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(start = ICON_SIZE + ICON_GAP, top = 2.dp),
         )
@@ -775,14 +776,14 @@ private fun FlowLockedCard(status: FlowStatus) {
             Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.flow_locked_title),
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(4.dp))
             Text(
                 text = stringResource(R.string.flow_locked_subtitle, status.neededMore),
-                style = MaterialTheme.typography.bodyMedium,
+                style = PebbleType.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
@@ -804,14 +805,14 @@ private fun FlowBans(
                 Spacer(Modifier.width(6.dp))
                 Text(
                     stringResource(R.string.flow_banned),
-                    style = MaterialTheme.typography.titleSmall,
+                    style = PebbleType.label,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(Modifier.height(8.dp))
             bannedIds.take(20).forEach { id ->
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                    Text(id.take(11), modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                    Text(id.take(11), modifier = Modifier.weight(1f), style = PebbleType.caption)
                     AssistChip(onClick = { onUnban(id) }, label = { Text(stringResource(R.string.remove)) })
                 }
             }

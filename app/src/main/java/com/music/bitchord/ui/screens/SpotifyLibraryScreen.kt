@@ -106,7 +106,7 @@ fun SpotifyLibraryScreen(
                 Column(Modifier.padding(horizontal = 20.dp)) {
                     Text(
                         text = stringResource(R.string.spotify_connect_subtitle),
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = PebbleType.body,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(Modifier.height(16.dp))
@@ -172,7 +172,7 @@ private fun LibraryRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
                 color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -180,7 +180,7 @@ private fun LibraryRow(
             if (subtitle.isNotBlank()) {
                 Text(
                     text = subtitle,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = PebbleType.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

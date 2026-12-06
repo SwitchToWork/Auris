@@ -28,6 +28,7 @@ import com.music.bitchord.ui.components.rememberMenuButtonOrigin
 import com.music.bitchord.data.settings.BitPerfectPath
 import com.music.bitchord.ui.components.AurisSlider
 import java.util.Locale
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * Wraps a row that bit-perfect output bypasses, fading it while bit-perfect is
@@ -66,7 +67,7 @@ internal fun SettingsValueSubRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
                 color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -74,7 +75,7 @@ internal fun SettingsValueSubRow(
             if (subtitle != null) {
                 Text(
                     text = subtitle,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = PebbleType.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 3,
                 )
@@ -83,7 +84,7 @@ internal fun SettingsValueSubRow(
         Spacer(Modifier.width(12.dp))
         Text(
             text = value,
-            style = MaterialTheme.typography.bodyLarge,
+            style = PebbleType.body,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
@@ -100,14 +101,14 @@ internal fun DacVolumeSubRow(level: Float, outputDb: Double?, onLevel: (Float) -
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = stringResource(R.string.dac_volume),
-                style = MaterialTheme.typography.bodyLarge,
+                style = PebbleType.body,
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.weight(1f),
             )
             if (outputDb != null) {
                 Text(
                     text = String.format(Locale.ROOT, "%.1f dB", outputDb),
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = PebbleType.body,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -115,7 +116,7 @@ internal fun DacVolumeSubRow(level: Float, outputDb: Double?, onLevel: (Float) -
         AurisSlider(value = level.coerceIn(0f, 1f), onValueChange = onLevel)
         Text(
             text = stringResource(R.string.dac_volume_subtitle),
-            style = MaterialTheme.typography.bodyMedium,
+            style = PebbleType.caption,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }

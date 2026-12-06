@@ -30,6 +30,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppSettings
 import java.util.Locale
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * Manager for artists hidden from search, Flow and recommendations.
@@ -63,11 +64,11 @@ fun BlockedArtistsSheet(onDismiss: () -> Unit) {
         ) {
             Text(
                 text = stringResource(R.string.blocked_artists),
-                style = MaterialTheme.typography.titleLarge,
+                style = PebbleType.row,
             )
             Text(
                 text = stringResource(R.string.blocked_artists_subtitle),
-                style = MaterialTheme.typography.bodyMedium,
+                style = PebbleType.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp),
             )
@@ -87,7 +88,7 @@ fun BlockedArtistsSheet(onDismiss: () -> Unit) {
             if (rows.isEmpty()) {
                 Text(
                     text = stringResource(R.string.blocked_artists_empty),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = PebbleType.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 16.dp),
                 )
@@ -108,7 +109,7 @@ fun BlockedArtistsSheet(onDismiss: () -> Unit) {
                     ) {
                         Text(
                             text = name,
-                            style = MaterialTheme.typography.bodyLarge,
+                            style = PebbleType.body,
                             modifier = Modifier
                                 .weight(1f)
                                 .padding(vertical = 12.dp),

@@ -144,6 +144,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import com.music.bitchord.ui.pebble.PebbleType
 
 
 /**
@@ -484,7 +485,7 @@ internal fun LyricsStatusWithChange(
     ) {
         Text(
             text = status,
-            style = MaterialTheme.typography.titleMedium,
+            style = PebbleType.row,
             color = ink.copy(alpha = 0.55f),
             textDecoration = if (onStatusClick != null) TextDecoration.Underline else null,
             maxLines = 1,
@@ -1870,7 +1871,7 @@ internal fun LyricsPanel(
             Box(empty, contentAlignment = Alignment.Center) {
                 Text(
                     text = stringResource(Res.string.no_lyrics_for_track),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = PebbleType.row,
                     // The panel's ink, like every other word in it: a message
                     // that says there are no lyrics is part of the panel, and it
                     // sat over the artwork in white while the lines around it
@@ -1928,7 +1929,7 @@ internal fun LyricsPanel(
                     ) {
                         Text(
                             text = sectionTitle.uppercase(),
-                            style = MaterialTheme.typography.labelMedium.copy(
+                            style = PebbleType.label.copy(
                                 letterSpacing = 1.3.sp,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 11.5.sp,
@@ -2084,7 +2085,7 @@ internal fun LyricsPanel(
                         textAlign = if (alignEnd) TextAlign.End else TextAlign.Start,
                     )
                 } else {
-                    MaterialTheme.typography.headlineMedium.copy(
+                    PebbleType.section.copy(
                         fontSize = 30.sp,
                         lineHeight = 38.sp,
                         fontWeight = FontWeight.ExtraBold,
@@ -2641,7 +2642,7 @@ private fun CurrentLyricLine(
     // [computeNowPlayingPalette].
     val ink = LocalPlayerLyrics.current ?: LocalPlayerInk.current.value
     val alphas = LocalPlayerAlphas.current
-    val lineStyle = MaterialTheme.typography.titleMedium.copy(
+    val lineStyle = PebbleType.row.copy(
         shadow = Shadow(LocalPlayerInkGlow.current.value, blurRadius = 9f),
     )
     if (!isSynced) {
@@ -2805,7 +2806,7 @@ private fun LyricsUnavailableLine(trackKey: Any, modifier: Modifier = Modifier) 
     )
     Text(
         text = stringResource(Res.string.lyrics_not_available),
-        style = MaterialTheme.typography.titleMedium.copy(
+        style = PebbleType.row.copy(
             shadow = Shadow(LocalPlayerInkGlow.current.value, blurRadius = 9f),
         ),
         color = LocalPlayerLyrics.current ?: LocalPlayerInk.current.value,
@@ -2822,7 +2823,7 @@ private fun LyricsUnavailableLine(trackKey: Any, modifier: Modifier = Modifier) 
 private fun LyricsLoadingLine(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        style = MaterialTheme.typography.titleMedium.copy(
+        style = PebbleType.row.copy(
             shadow = Shadow(LocalPlayerInkGlow.current.value, blurRadius = 9f),
         ),
         color = (LocalPlayerLyrics.current ?: LocalPlayerInk.current.value)

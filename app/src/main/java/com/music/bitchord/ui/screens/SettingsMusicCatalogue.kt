@@ -19,6 +19,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.util.AppRelaunch
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * What somebody might type looking for the catalogue switch.
@@ -68,12 +69,12 @@ internal fun MusicCatalogueSettings(
                     Column {
                         Text(
                             text = homeProvider.localizedLabel(),
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = PebbleType.caption,
                             color = MaterialTheme.colorScheme.primary,
                         )
                         Text(
                             text = subtitle,
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = PebbleType.caption,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 5,
                         )

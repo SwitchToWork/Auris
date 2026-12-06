@@ -69,6 +69,7 @@ import com.music.bitchord.ui.haptics.rememberHaptics
 import com.music.bitchord.ui.utils.containSheetGestures
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * The queue's search bar: the row at the head of the queue that opens the
@@ -102,7 +103,7 @@ internal fun QueueSearchBar(
         Spacer(Modifier.width(10.dp))
         Text(
             text = stringResource(Res.string.queue_search_hint),
-            style = MaterialTheme.typography.bodyMedium,
+            style = PebbleType.caption,
             color = Color.White.copy(alpha = 0.55f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -310,7 +311,7 @@ internal fun PlayerQueueSearchBox(
                                         QueueSuggestion.ALBUM -> Res.string.queue_suggest_album
                                     },
                                 ),
-                                style = MaterialTheme.typography.labelMedium.copy(
+                                style = PebbleType.label.copy(
                                     fontWeight = if (chosen) FontWeight.SemiBold else FontWeight.Normal,
                                 ),
                                 color = if (chosen) Color.White else Color.White.copy(alpha = 0.55f),
@@ -362,7 +363,7 @@ internal fun PlayerQueueSearchBox(
                                     Res.string.queue_search_no_results
                                 },
                             ),
-                            style = MaterialTheme.typography.bodySmall,
+                            style = PebbleType.caption,
                             color = Color.White.copy(alpha = 0.5f),
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 14.dp),
                         )
@@ -398,7 +399,7 @@ internal fun PlayerQueueSearchBox(
                 if (catalogueDown) {
                     Text(
                         text = stringResource(Res.string.queue_search_offline),
-                        style = MaterialTheme.typography.labelSmall,
+                        style = PebbleType.label,
                         color = Color.White.copy(alpha = 0.5f),
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
                     )
@@ -414,7 +415,7 @@ internal fun PlayerQueueSearchBox(
                 ) {
                     Text(
                         text = notice.orEmpty(),
-                        style = MaterialTheme.typography.labelMedium,
+                        style = PebbleType.label,
                         color = Color.White.copy(alpha = 0.85f),
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 2.dp),
                     )
@@ -456,7 +457,7 @@ private fun SearchInput(
             if (query.isEmpty()) {
                 Text(
                     text = stringResource(Res.string.queue_search_hint),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = PebbleType.caption,
                     color = Color.White.copy(alpha = 0.45f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -468,7 +469,7 @@ private fun SearchInput(
                 singleLine = true,
                 textStyle = TextStyle(
                     color = Color.White,
-                    fontSize = MaterialTheme.typography.bodyLarge.fontSize,
+                    fontSize = PebbleType.body.fontSize,
                 ),
                 cursorBrush = SolidColor(Color.White),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
@@ -549,13 +550,13 @@ private fun QueueSearchRow(
         Column(Modifier.weight(1f)) {
             ExplicitSongTitle(
                 song = song,
-                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
+                style = PebbleType.label.copy(fontWeight = FontWeight.Medium),
                 color = Color.White.copy(alpha = 0.92f),
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = song.artist,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = PebbleType.caption,
                     color = Color.White.copy(alpha = 0.55f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -565,7 +566,7 @@ private fun QueueSearchRow(
                     Spacer(Modifier.width(6.dp))
                     Text(
                         text = stringResource(Res.string.downloaded),
-                        style = MaterialTheme.typography.labelSmall,
+                        style = PebbleType.label,
                         color = Color.White.copy(alpha = 0.4f),
                         maxLines = 1,
                     )
