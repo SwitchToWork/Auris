@@ -64,7 +64,7 @@ import dev.chrisbanes.haze.materials.HazeMaterials
 import java.util.Locale
 import kotlin.math.roundToInt
 
-private val ControlShape = RoundedCornerShape(16.dp)
+private val ControlShape = RoundedCornerShape(22.dp)
 private const val StepMs = 100
 private const val DismissDragFraction = 0.25f
 

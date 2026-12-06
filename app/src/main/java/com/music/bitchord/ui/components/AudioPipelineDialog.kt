@@ -945,7 +945,7 @@ private fun FidelitySummary(assessment: AudioFidelity.Assessment) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 12.dp, end = 12.dp, top = 14.dp, bottom = 2.dp)
-            .background(Color.White.copy(alpha = 0.05f), RoundedCornerShape(18.dp))
+            .background(Color.White.copy(alpha = 0.05f), RoundedCornerShape(22.dp))
             .padding(horizontal = 16.dp, vertical = 14.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {

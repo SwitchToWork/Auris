@@ -739,7 +739,7 @@ private fun InlineQueueRow(
             // Pebble's tile corner and a row's worth of vertical air. The lifted
             // copy keeps the same shape, so the row does not change silhouette
             // while it is being dragged.
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(22.dp))
             .background(if (lifted) Color.White.copy(alpha = 0.07f) else Color.Transparent)
             // Disabled rather than ignored: a tap that ripples and then does
             // nothing reads as the app having missed it.

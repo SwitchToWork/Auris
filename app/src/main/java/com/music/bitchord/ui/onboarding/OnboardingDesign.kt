@@ -287,7 +287,7 @@ internal fun OnbTextAction(text: String, onClick: () -> Unit) {
 internal fun OnbCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
-    shape: RoundedCornerShape = RoundedCornerShape(24.dp),
+    shape: RoundedCornerShape = RoundedCornerShape(28.dp),
     content: @Composable () -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }

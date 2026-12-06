@@ -649,7 +649,7 @@ internal fun NowPlayingPreview(
                 Box(
                     modifier = Modifier
                         .size(104.dp)
-                        .clip(RoundedCornerShape(18.dp))
+                        .clip(RoundedCornerShape(22.dp))
                         .background(Onb.SurfaceHigh),
                 ) {
                     if (song?.thumbnailUrl != null) {

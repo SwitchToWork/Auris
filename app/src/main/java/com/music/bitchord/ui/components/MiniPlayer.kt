@@ -214,7 +214,7 @@ internal fun Modifier.miniArtPadding(art: MiniArt): Modifier = layout { measurab
  * Pebble's mini player is a card, not a pill: 20dp, the same family as the
  * 28dp page cards, one step down because it is a smaller thing.
  */
-private val PillShape = RoundedCornerShape(20.dp)
+private val PillShape = RoundedCornerShape(22.dp)
 
 /** Distance that makes a horizontal drag an intentional track change. */
 private val TRACK_SWIPE_THRESHOLD = 72.dp

@@ -273,7 +273,7 @@ internal fun PlayerQueueSearchBox(
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(18.dp))
+                    .clip(RoundedCornerShape(22.dp))
                     .background(SearchSurface)
                     .padding(vertical = 12.dp),
             ) {

@@ -140,7 +140,7 @@ private fun Modifier.qualityCardFrame(): Modifier {
             scaleX = scale.value
             scaleY = scale.value
         }
-        .clip(RoundedCornerShape(16.dp))
+        .clip(RoundedCornerShape(22.dp))
         .background(Color(0xF01C1C20))
-        .border(0.5.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(16.dp))
+        .border(0.5.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(22.dp))
 }

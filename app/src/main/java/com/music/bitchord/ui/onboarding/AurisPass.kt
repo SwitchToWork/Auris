@@ -83,7 +83,7 @@ internal fun AurisPass(
     tilt: () -> Pair<Float, Float> = { 0f to 0f },
     since: Int = remember { Calendar.getInstance().get(Calendar.YEAR) },
 ) {
-    val shape = RoundedCornerShape(24.dp)
+    val shape = RoundedCornerShape(28.dp)
 
     Box(
         modifier = modifier

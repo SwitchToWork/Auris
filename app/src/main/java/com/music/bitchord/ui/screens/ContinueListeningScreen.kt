@@ -129,7 +129,7 @@ private fun ContinueEpisodeRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = PebbleDim.gutter, vertical = 4.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(22.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),
