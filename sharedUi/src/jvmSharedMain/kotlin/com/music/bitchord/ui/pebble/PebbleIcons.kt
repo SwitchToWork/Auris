@@ -92,10 +92,16 @@ object PebbleIcons {
     val More: ImageVector by lazy { icon("More", 3.4f, false, "M12 5.5h.01", "M12 12h.01", "M12 18.5h.01") }
 
     // ── Transport ────────────────────────────────────────────────
-    val Play: ImageVector by lazy { icon("Play", 2f, false, "M7 4.6l12.4 7.4L7 19.4z") }
-    val Pause: ImageVector by lazy { icon("Pause", 2.2f, false, "M9 5v14", "M15 5v14") }
-    val Next: ImageVector by lazy { icon("Next", 2f, false, "M6 5l10 7-10 7z", "M19 5v14") }
-    val Previous: ImageVector by lazy { icon("Previous", 2f, false, "M18 5L8 12l10 7z", "M5 5v14") }
+    val Play: ImageVector by lazy { icon("Play", 0f, true, "M7.4,4.9 L19.6,12 L7.4,19.1 Z") }
+    val Pause: ImageVector by lazy {
+        icon("Pause", 0f, true, "M8.4,5 L10.9,5 L10.9,19 L8.4,19 Z", "M13.1,5 L15.6,5 L15.6,19 L13.1,19 Z")
+    }
+    val Next: ImageVector by lazy {
+        icon("Next", 0f, true, "M6.4,5.4 L15.6,12 L6.4,18.6 Z", "M17.2,5 L19.4,5 L19.4,19 L17.2,19 Z")
+    }
+    val Previous: ImageVector by lazy {
+        icon("Previous", 0f, true, "M17.6,5.4 L8.4,12 L17.6,18.6 Z", "M4.6,5 L6.8,5 L6.8,19 L4.6,19 Z")
+    }
     // Filled transport, for the small player. A mini player is two marks on a
     // card; at 24dp an outline triangle beside a filled artwork reads as a
     // disabled control, which is what the bar looked like.
