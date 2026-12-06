@@ -45,10 +45,8 @@ import org.jetbrains.compose.resources.stringResource
  * of the collapse or of Spotify's chrome fading.
  */
 /** The disc behind the player's round buttons: the page's card colour, near-white. */
-private val PlayerPebbleDisc = Color(0xFFFFFFFF).copy(alpha = 0.94f)
 
 /** What is drawn on that disc. The palette's ink, not the player's sleeve ink. */
-private val PlayerPebbleInk = Color(0xFF1D2A17)
 
 @Composable
 internal fun PlayerTopStrip(
@@ -163,16 +161,17 @@ internal fun PlayerTopStrip(
                     .offset(x = PLAYER_GUTTER - 10.dp, y = 24.dp)
                     .size(44.dp)
                     .graphicsLayer { alpha = chromeAlpha() }
-                    // Pebble's round button: a white disc with a soft edge, not
-                    // a bare glyph floating on the sleeve. The player's own ink
-                    // is judged against the cover's top band, which is right for
-                    // type and wrong for a control — a chevron the colour of the
-                    // sleeve is a chevron that disappears on a pale cover.
-                    // Flat. A shadow here was the only soft edge in a design of
-                    // flat cards, and on a dark sleeve it showed as a pale halo
-                    // bleeding off the corner rather than as depth.
-                    .clip(CircleShape)
-                    .background(PlayerPebbleDisc)
+                    // A bare chevron, no disc.
+                    //
+                    // The white circle was a container the player does not
+                    // otherwise use, and on a bright sleeve it read as a hole
+                    // punched in the artwork. The glyph is drawn in headerInk
+                    // instead — the same colour the caption and the system icons
+                    // are judged to, against the cover's top band — so it
+                    // belongs to the artwork rather than sitting on top of it.
+                    //
+                    // The tap target is still 44dp: removing the disc removes
+                    // the container, not the thing you press.
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -183,8 +182,8 @@ internal fun PlayerTopStrip(
                 Icon(
                     painter = PlayerIcons.ChevronDown.painter(),
                     contentDescription = null,
-                    tint = PlayerPebbleInk,
-                    modifier = Modifier.size(22.dp),
+                    tint = headerInk.value,
+                    modifier = Modifier.size(26.dp),
                 )
             }
             // [p] is the shared album-to-panel transition. Keeping this in
