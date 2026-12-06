@@ -889,7 +889,7 @@ internal fun BitChordApp(
     // that cannot be reached is not a tab anybody can stay on.
     LaunchedEffect(podcastsEnabled) {
         if (!podcastsEnabled) {
-            if (nav.selectedTab == TAB_PODCASTS) {
+            if (nav.selectedTab == TAB_PODCASTS || nav.selectedTab == TAB_RADIO) {
                 nav.selectedTab = TAB_HOME
                 podcastUi.showContinueListening = false
                 podcastUi.episodeMenu = null
@@ -1501,21 +1501,19 @@ internal fun BitChordApp(
     // tab is the second tab — so what the bar is given is the visible list,
     // and what comes back from a tap is an index into that list, which is
     // turned back into the tab it stands for here.
-    val tabDefs = remember(homeLabel, podcastsLabel, radioLabel, libraryLabel, searchLabel) {
+    // Three tabs: Home, Library, Search. Podcasts and Radio are gone from the
+    // bar — this build is a music player, and a tab that leads to a catalogue
+    // nobody asked for is a tab that takes a third of the bar.
+    val tabDefs = remember(homeLabel, libraryLabel, searchLabel) {
         listOf(
             TAB_HOME to BottomTab(homeLabel, BitChordIcons.Home),
             // Quick Picks is not a tab: it is a section of Home, with the
-            // arrow at the end of its heading opening the whole set. The
-            // navbar was crowded enough already.
-            TAB_PODCASTS to BottomTab(podcastsLabel, PebbleIcons.Equalizer),
-            TAB_RADIO to BottomTab(radioLabel, Icons.Rounded.Radio),
+            // arrow at the end of its heading opening the whole set.
             TAB_LIBRARY to BottomTab(libraryLabel, BitChordIcons.TabLibrary),
             TAB_SEARCH to BottomTab(searchLabel, BitChordIcons.TabSearch),
         )
     }
-    // Podcasts off means the tab is gone, not greyed out: a tab that leads
-    // nowhere is a tab that lies.
-    val visibleTabDefs = tabDefs.filter { it.first != TAB_PODCASTS || podcastsEnabled }
+    val visibleTabDefs = tabDefs
 
     val scope = rememberCoroutineScope()
 

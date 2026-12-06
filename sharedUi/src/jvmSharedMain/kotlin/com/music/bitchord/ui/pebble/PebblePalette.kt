@@ -110,15 +110,18 @@ object SageDark {
     // Pebble page is a *tint*, so even at night it carries the sage: green-grey
     // rather than blue-grey, with the cards lifted far enough to read as slabs
     // on it. That lift is what makes a card a card without a shadow.
-    val bg = Color(0xFF191C17)
-    val bgTop = Color(0xFF1E221B)
-    val card = Color(0xFF272B23)
-    val panel = Color(0xFF31352B)
+    // Pitch black. On an OLED panel a black pixel is off, so the page is the
+    // panel and every card is the smallest lift that still reads as a slab —
+    // not a grey that spends battery drawing light nobody asked for.
+    val bg = Color(0xFF000000)
+    val bgTop = Color(0xFF060706)
+    val card = Color(0xFF14160F)
+    val panel = Color(0xFF1C1F16)
     val ink = Color(0xFFF1F3EC)
     val muted = Color(0xFFAAB3A1)
-    val hair = Color(0xFF3A3F34)
-    val chip = Color(0xFF31352B)
-    val seg = Color(0xFF363A30)
+    val hair = Color(0xFF262A1E)
+    val chip = Color(0xFF1C1F16)
+    val seg = Color(0xFF22261A)
     val accent = Color(0xFFA8C97D)
     val accentDeep = Color(0xFFC0DC97)
     val soft = Color(0xFF37402C)
