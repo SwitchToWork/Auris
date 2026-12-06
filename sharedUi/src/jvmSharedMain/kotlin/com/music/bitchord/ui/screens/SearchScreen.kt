@@ -489,7 +489,7 @@ private fun TopResultCard(
             Column(Modifier.weight(1f)) {
                 Text(
                     text = song.title,
-                    style = MaterialTheme.typography.titleLarge,
+                    style = PebbleType.row,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -497,8 +497,8 @@ private fun TopResultCard(
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = song.artist,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = PebbleType.caption,
+                    color = pebble.muted,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
