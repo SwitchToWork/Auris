@@ -224,6 +224,7 @@ fun DownloadManagerSheet(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
             }
             if (session.busy) {
                 TextButton(
+                    shape = RoundedCornerShape(50),
                     onClick = {
                         // Only what is still going. Cancelling a finished row
                         // would drop it from the list, which is the one thing
@@ -236,6 +237,7 @@ fun DownloadManagerSheet(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
                 }
             } else {
                 TextButton(
+                    shape = RoundedCornerShape(50),
                     onClick = {
                         DownloadSession.clear()
                         onDismiss()

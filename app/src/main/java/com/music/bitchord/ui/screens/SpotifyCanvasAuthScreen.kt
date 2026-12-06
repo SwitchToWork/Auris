@@ -33,6 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.R
 import com.music.bitchord.ui.pebble.PebbleType
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -111,6 +112,7 @@ fun SpotifyCanvasAuthScreen(
             )
 
             Button(
+                shape = RoundedCornerShape(50),
                 onClick = { 
                     AppSettings.setSpotifySpdcToken(tokenInput.trim())
                     onNavigateUp()

@@ -513,6 +513,7 @@ private fun TopResultCard(
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             OutlinedButton(
+                shape = RoundedCornerShape(50),
                 onClick = onPlay,
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
             ) {
@@ -521,6 +522,7 @@ private fun TopResultCard(
                 Text(stringResource(Res.string.play))
             }
             OutlinedButton(
+                shape = RoundedCornerShape(50),
                 onClick = onPlaylist,
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
             ) {

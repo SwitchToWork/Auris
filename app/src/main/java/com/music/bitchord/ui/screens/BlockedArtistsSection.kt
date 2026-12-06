@@ -31,6 +31,7 @@ import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppSettings
 import java.util.Locale
 import com.music.bitchord.ui.pebble.PebbleType
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 /**
  * Manager for artists hidden from search, Flow and recommendations.
@@ -115,6 +116,7 @@ fun BlockedArtistsSheet(onDismiss: () -> Unit) {
                                 .padding(vertical = 12.dp),
                         )
                         TextButton(
+                            shape = RoundedCornerShape(50),
                             onClick = { AppSettings.unblockArtist(entry) },
                             // A sheet on its way out stops answering — see AppSheet.
                             enabled = LocalMenuInteractive.current,

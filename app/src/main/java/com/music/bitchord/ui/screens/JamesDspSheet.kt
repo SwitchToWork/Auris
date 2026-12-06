@@ -38,6 +38,7 @@ import com.music.bitchord.playback.audio.JamesDspConfig
 import com.music.bitchord.playback.audio.JamesDspNative
 import com.music.bitchord.ui.components.AurisSlider
 import kotlin.math.roundToInt
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 /** Reverb presets exposed in v1, mapped to libjamesdsp's SF2 preset indices. */
 private data class ReverbChoice(val labelRes: Int, val preset: Int)
@@ -214,6 +215,7 @@ fun JamesDspSheet(onDismiss: () -> Unit) {
                 )
                 Spacer(Modifier.width(12.dp))
                 TextButton(
+                    shape = RoundedCornerShape(50),
                     onClick = {
                         AppSettings.setJamesDspBassGain(0f)
                         AppSettings.setJamesDspStereoLevel(0f)

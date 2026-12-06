@@ -240,6 +240,7 @@ internal fun PartyLanding(
         }
         Spacer(Modifier.height(6.dp))
         TextButton(
+            shape = RoundedCornerShape(50),
             onClick = onJoin,
             enabled = enabled,
             modifier = Modifier.fillMaxWidth().height(48.dp),
@@ -632,6 +633,7 @@ internal fun JoinConfirmSheet(
         SheetError(error)
         Spacer(Modifier.height(4.dp))
         TextButton(
+            shape = RoundedCornerShape(50),
             onClick = onDismiss,
             modifier = Modifier.fillMaxWidth().height(48.dp),
         ) {
@@ -709,6 +711,7 @@ internal fun InviteSheet(
                 // characters out is still the fastest way into a party in the
                 // same room.
                 TextButton(
+                    shape = RoundedCornerShape(50),
                     onClick = onCopyCode,
                     contentPadding = ButtonDefaults.TextButtonWithIconContentPadding,
                     modifier = Modifier.offset(x = (-12).dp),

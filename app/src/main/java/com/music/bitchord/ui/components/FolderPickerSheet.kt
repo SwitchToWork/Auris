@@ -118,6 +118,7 @@ fun FolderPickerSheet(
             }
             Spacer(Modifier.height(12.dp))
             Button(
+                shape = RoundedCornerShape(50),
                 onClick = { onAdd(folders.filter { it.id in selected }) },
                 enabled = selected.isNotEmpty(),
                 modifier = Modifier
@@ -271,6 +272,7 @@ private fun NewFolderForm(
             }
         }
         Button(
+            shape = RoundedCornerShape(50),
             onClick = submit,
             enabled = name.isNotBlank(),
             modifier = Modifier

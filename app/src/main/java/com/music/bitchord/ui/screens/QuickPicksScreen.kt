@@ -44,6 +44,7 @@ import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.SongRow
 import com.music.bitchord.ui.pebble.PebbleType
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 /**
  * The Quick Picks page.
@@ -188,6 +189,7 @@ private fun QuickPicksHeader(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Button(
+                    shape = RoundedCornerShape(50),
                     onClick = onPlayAll,
                     enabled = enabled,
                     colors = ButtonDefaults.buttonColors(

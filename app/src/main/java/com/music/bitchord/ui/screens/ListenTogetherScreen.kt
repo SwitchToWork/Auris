@@ -885,8 +885,10 @@ private fun InAParty(
                     Text(stringResource(R.string.listen_together_host_controls), style = PebbleType.caption, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 TextButton(onClick = { onSetCapacity(state.maxMembers - 1) }, enabled = state.maxMembers > maxOf(2, state.members.size)) { Text("−", color = MaterialTheme.colorScheme.onSurface) }
+                    shape = RoundedCornerShape(50),
                 Text("${state.maxMembers}", style = PebbleType.row, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.width(28.dp), textAlign = TextAlign.Center)
                 TextButton(onClick = { onSetCapacity(state.maxMembers + 1) }, enabled = state.maxMembers < 10) { Text("+", color = MaterialTheme.colorScheme.onSurface) }
+                    shape = RoundedCornerShape(50),
             }
             RowDivider()
             SettingsRow(
@@ -1076,6 +1078,7 @@ private fun MemberRow(member: PartyMember, isYou: Boolean, canKick: Boolean = fa
             Badge(stringResource(R.string.listen_together_host))
         } else if (canKick) {
             TextButton(onClick = onKick) { Text(stringResource(R.string.listen_together_remove)) }
+                shape = RoundedCornerShape(50),
         }
     }
 }

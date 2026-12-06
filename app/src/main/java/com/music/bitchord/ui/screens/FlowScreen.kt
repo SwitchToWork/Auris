@@ -667,6 +667,7 @@ private fun FlowTunerGroup(
             if (FLOW_TUNER_GENRES.size > FLOW_GENRES_COLLAPSED) {
                 val hidden = FLOW_TUNER_GENRES.size - FLOW_GENRES_COLLAPSED
                 TextButton(
+                    shape = RoundedCornerShape(50),
                     onClick = { showAllGenres = !showAllGenres },
                     modifier = Modifier.padding(top = 6.dp),
                 ) {
@@ -688,6 +689,7 @@ private fun FlowTunerGroup(
                     .padding(horizontal = ROW_INSET, vertical = 12.dp),
             ) {
                 Button(
+                    shape = RoundedCornerShape(50),
                     onClick = onApply,
                     modifier = Modifier.fillMaxWidth(),
                     enabled = !rebuilding,

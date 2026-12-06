@@ -1721,6 +1721,7 @@ private fun DownloadSelectionBar(
             Text(stringResource(R.string.delete), color = Color(0xFFFF453A))
         }
         TextButton(onClick = onCancel) { Text(stringResource(R.string.cancel)) }
+            shape = RoundedCornerShape(50),
     }
 }
 

@@ -42,6 +42,7 @@ import com.music.bitchord.data.sources.mornye.SflxSetting
 import com.music.bitchord.data.sources.mornye.SflxSignedSession
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 /**
  * Installing an extension from a link.
@@ -114,6 +115,7 @@ fun SflxInstallDialog(
                 // package is picked by name — the same two steps every other
                 // store gets.
                 TextButton(
+                    shape = RoundedCornerShape(50),
                     enabled = !fetching && offer == null,
                     onClick = {
                         scope.launch {
@@ -145,6 +147,7 @@ fun SflxInstallDialog(
                             )
                         }
                         TextButton(
+                            shape = RoundedCornerShape(50),
                             onClick = {
                                 SflxCatalog.install(current)
                                 offer = null
@@ -183,6 +186,7 @@ fun SflxInstallDialog(
         },
         confirmButton = {
             TextButton(
+                shape = RoundedCornerShape(50),
                 enabled = link.isNotBlank() && !fetching && offer == null,
                 onClick = { scope.launch { SflxCatalog.inspect(link).onSuccess { offer = it } } },
             ) { Text("Fetch") }
@@ -228,6 +232,7 @@ private fun StoreEntryRow(entry: SflxRegistryEntry, onInstall: () -> Unit) {
                 }
             }
             TextButton(onClick = onInstall) { Text(if (update) "Update" else "Install") }
+                shape = RoundedCornerShape(50),
         }
     }
 }
@@ -313,6 +318,7 @@ fun SflxSettingsDialog(
         },
         confirmButton = {
             TextButton(
+                shape = RoundedCornerShape(50),
                 onClick = {
                     val next = JsonObject(
                         values.filterValues { it.isNotBlank() }.mapValues { (_, value) ->
@@ -330,6 +336,7 @@ fun SflxSettingsDialog(
                 // removing it belongs on its own sheet and not only in the
                 // source list's editor.
                 TextButton(
+                    shape = RoundedCornerShape(50),
                     onClick = {
                         // Dismissed first: the sheet describes a package that is
                         // about to stop existing, and removal deletes files and
@@ -346,6 +353,7 @@ fun SflxSettingsDialog(
                     Text("Uninstall", color = MaterialTheme.colorScheme.error)
                 }
                 TextButton(onClick = onDismiss) { Text("Cancel") }
+                    shape = RoundedCornerShape(50),
             }
         },
     )
@@ -396,6 +404,7 @@ private fun SessionStatusBlock(
             }
             if (status.authenticated) {
                 TextButton(onClick = onForget) { Text("Forget") }
+                    shape = RoundedCornerShape(50),
             }
         }
     }

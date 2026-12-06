@@ -177,6 +177,7 @@ internal fun PlayerColorsSheet(onDismiss: () -> Unit) {
                 }
             }
             TextButton(
+                shape = RoundedCornerShape(50),
                 onClick = { AppSettings.resetPlayerColors() },
                 modifier = Modifier.padding(top = 8.dp),
             ) {
@@ -333,6 +334,7 @@ internal fun HomeShelfOrderSheet(homeShelfTitles: List<String>, onDismiss: () ->
                 }
             }
             TextButton(
+                shape = RoundedCornerShape(50),
                 onClick = {
                     AppSettings.setHomeShelfOrder(emptyList())
                     AppSettings.showAllHomeShelves()
@@ -684,9 +686,11 @@ private fun ColorPickerDialog(
         },
         confirmButton = {
             TextButton(onClick = onReset) { Text(stringResource(R.string.custom_use_artwork)) }
+                shape = RoundedCornerShape(50),
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+                shape = RoundedCornerShape(50),
         },
     )
 }

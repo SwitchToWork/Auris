@@ -190,6 +190,7 @@ fun PlaylistPickerSheet(
                 }
                 Spacer(Modifier.height(12.dp))
                 Button(
+                    shape = RoundedCornerShape(50),
                     onClick = { onAdd(playlists.filter { it.playlistId in selected }) },
                     enabled = selected.isNotEmpty(),
                     modifier = Modifier
@@ -445,6 +446,7 @@ private fun NewPlaylistForm(
 
         Spacer(Modifier.height(20.dp))
         Button(
+            shape = RoundedCornerShape(50),
             onClick = submit,
             enabled = name.isNotBlank(),
             modifier = Modifier
