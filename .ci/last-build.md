@@ -1,9 +1,20 @@
 # Last build
 
-Run 78 · commit 053a20d · status **cancelled**
+Run 80 · commit bcf2e6d · status **failure**
 
-Stopped before it finished (status cancelled).
+## Errors
 
-A cancelled run means a newer commit was pushed while this one
-was building — only the newest is built. Nothing is wrong with
-the code; there is simply no APK from this run.
+```
+e: file:///home/runner/work/Auris/Auris/sharedUi/src/jvmSharedMain/kotlin/com/music/bitchord/ui/pebble/PebblifyIcons.kt:33:13 Unresolved reference 'group'.
+```
+
+## Gradle said
+
+```
+* What went wrong:
+Execution failed for task ':sharedUi:compileDebugKotlinAndroid'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Compilation error. See log for more details
+
+* Try:
+```
