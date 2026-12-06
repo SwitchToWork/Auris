@@ -213,7 +213,7 @@ fun PlaylistPickerSheet(
                 }
             }
         }
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(16.dp))
     }
 }
 

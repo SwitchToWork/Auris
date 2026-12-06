@@ -288,7 +288,7 @@ fun FlowScreen(
                 FlowBans(bannedIds = bannedIds, onUnban = onUnban)
             }
         }
-        item(key = "flow:spacer") { Spacer(Modifier.height(24.dp)) }
+        item(key = "flow:spacer") { Spacer(Modifier.height(16.dp)) }
     }
 }
 

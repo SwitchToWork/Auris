@@ -601,7 +601,7 @@ private fun SettingsColophon() {
         textAlign = TextAlign.Center,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 24.dp, bottom = 8.dp),
+            .padding(top = 16.dp, bottom = 8.dp),
     )
 }
 

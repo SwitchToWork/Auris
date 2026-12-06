@@ -366,7 +366,7 @@ internal fun CreatePartySheet(
                 onMaxMembersChange(maxMembers + 1)
             }
         }
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(16.dp))
         Button(
             onClick = onCreate,
             enabled = enabled && !busy,
@@ -684,7 +684,7 @@ internal fun InviteSheet(
                 fontWeight = FontWeight.SemiBold,
             )
         }
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(16.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,

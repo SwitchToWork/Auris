@@ -89,7 +89,7 @@ fun BlockedArtistsSheet(onDismiss: () -> Unit) {
                     text = stringResource(R.string.blocked_artists_empty),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 24.dp),
+                    modifier = Modifier.padding(top = 16.dp),
                 )
                 return@Column
             }

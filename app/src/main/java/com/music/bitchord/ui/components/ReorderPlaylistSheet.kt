@@ -242,7 +242,7 @@ private fun ReorderableSongList(order: MutableList<Song>, enabled: Boolean) {
                     .then(if (dragging) Modifier else Modifier.animateItem(fadeInSpec = null, fadeOutSpec = null)),
             )
         }
-        item(key = "reorder-footer") { Spacer(Modifier.height(24.dp)) }
+        item(key = "reorder-footer") { Spacer(Modifier.height(16.dp)) }
     }
 }
 

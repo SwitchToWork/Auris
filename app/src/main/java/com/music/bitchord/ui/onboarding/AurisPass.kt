@@ -208,7 +208,7 @@ private fun PassStub(name: () -> String) {
             maxLines = 1,
             modifier = Modifier.graphicsLayer { rotationZ = -90f },
         )
-        Spacer(Modifier.height(26.dp))
+        Spacer(Modifier.height(18.dp))
         PassMatrix(seed = serial, modifier = Modifier.size(56.dp))
         Spacer(Modifier.weight(1f))
         Text(

@@ -559,7 +559,7 @@ private fun GlassStrength(value: Float, onChange: (Float) -> Unit) {
         Box(
             modifier = Modifier
                 .fillMaxWidth(clamped)
-                .height(24.dp),
+                .height(16.dp),
             contentAlignment = Alignment.CenterEnd,
         ) {
             Box(

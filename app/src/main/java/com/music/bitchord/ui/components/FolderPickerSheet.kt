@@ -125,7 +125,7 @@ fun FolderPickerSheet(
                 Text(stringResource(R.string.add_to_folder))
             }
         }
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(16.dp))
     }
 }
 

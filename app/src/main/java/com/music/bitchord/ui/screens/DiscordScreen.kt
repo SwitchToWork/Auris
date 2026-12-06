@@ -434,7 +434,7 @@ fun DiscordScreen(
             }
         }
 
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(16.dp))
     }
 }
 
@@ -542,7 +542,7 @@ private fun NoticeCard(text: String, onDismiss: () -> Unit) {
             .fillMaxWidth()
             // Same 26dp gap SettingsGroup leaves above itself, so this sits in
             // the rhythm of the groups either side of it.
-            .padding(start = GROUP_INSET, end = GROUP_INSET, top = 26.dp),
+            .padding(start = GROUP_INSET, end = GROUP_INSET, top = 18.dp),
     ) {
         Column(
             modifier = Modifier
