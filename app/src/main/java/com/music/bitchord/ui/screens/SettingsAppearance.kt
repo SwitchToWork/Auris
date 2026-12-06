@@ -102,93 +102,10 @@ internal fun AppearanceSettings(
                 onClick = { AppSettings.setReduceDynamicBlur(!reduceDynamicBlur) },
             )
         }
-        val liquidGlassTitle = stringResource(R.string.liquid_glass)
-        row(liquidGlassTitle, "glass", "blur") {
-            SettingsRow(
-                icon = PebbleIcons.Spark,
-                title = liquidGlassTitle,
-                subtitle = stringResource(
-                    if (liquidGlassSupported) {
-                        R.string.liquid_glass_subtitle
-                    } else {
-                        R.string.liquid_glass_unavailable
-                    },
-                ),
-                enabled = liquidGlassSupported,
-                trailing = {
-                    SettingsSwitch(
-                        checked = liquidGlass,
-                        onCheckedChange = AppSettings::setLiquidGlass,
-                        enabled = liquidGlassSupported,
-                    )
-                },
-                onClick = { AppSettings.setLiquidGlass(!liquidGlass) },
-            )
-        }
-        // The slider below the toggle, shown only where the toggle itself
-        // can be on: on a device the engine can't run on, the intensity is
-        // a knob with nothing to turn.
-        if (liquidGlassSupported) {
-            val liquidGlassIntensityTitle = stringResource(R.string.liquid_glass_intensity)
-            row(liquidGlassIntensityTitle, "glass", "intensity", "performance") {
-                SliderRow(
-                    icon = PebbleIcons.Sliders,
-                    title = liquidGlassIntensityTitle,
-                    subtitle = stringResource(R.string.liquid_glass_intensity_subtitle),
-                    value = "${(liquidGlassIntensity * 100).roundToInt()}%",
-                    sliderValue = liquidGlassIntensity,
-                    onSliderValue = { AppSettings.setLiquidGlassIntensity(it) },
-                    valueRange = AppSettings.MIN_LIQUID_GLASS_INTENSITY..
-                        AppSettings.MAX_LIQUID_GLASS_INTENSITY,
-                    steps = 8,
-                )
-            }
-            // Frosted instead of refracting: the same glass with its lens
-            // pass skipped, for phones the shader is too much for. A
-            // sub-row rather than a row of its own because it qualifies
-            // the Liquid Glass switch above it.
-            val glassPerformanceTitle = stringResource(R.string.glass_performance)
-            row(glassPerformanceTitle, "glass", "performance", "refraction", "frosted", "lag") {
-                SettingsSubRow(
-                    title = glassPerformanceTitle,
-                    checked = glassPerformance,
-                    onCheckedChange = AppSettings::setGlassPerformance,
-                    subtitle = stringResource(R.string.glass_performance_subtitle),
-                )
-            }
-        }
-        if (liquidGlassSupported) {
-            val foldingNavTitle = stringResource(R.string.folding_nav_bar)
-            row(foldingNavTitle, "glass", "fold", "nav") {
-                SettingsRow(
-                    icon = Icons.Rounded.ViewWeek,
-                    title = foldingNavTitle,
-                    subtitle = stringResource(R.string.folding_nav_bar_subtitle),
-                    trailing = {
-                        SettingsSwitch(
-                            checked = foldingNavBar,
-                            onCheckedChange = AppSettings::setFoldingNavBar,
-                        )
-                    },
-                    onClick = { AppSettings.setFoldingNavBar(!foldingNavBar) },
-                )
-            }
-        }
-        val hapticsTitle = stringResource(R.string.liquid_glass_haptics)
-        row(hapticsTitle, "haptics", "glass", "vibrate") {
-            SettingsRow(
-                icon = Icons.Rounded.Vibration,
-                title = hapticsTitle,
-                subtitle = stringResource(R.string.liquid_glass_haptics_subtitle),
-                trailing = {
-                    SettingsSwitch(
-                        checked = liquidGlassHaptics,
-                        onCheckedChange = AppSettings::setLiquidGlassHaptics,
-                    )
-                },
-                onClick = { AppSettings.setLiquidGlassHaptics(!liquidGlassHaptics) },
-            )
-        }
+        // Liquid Glass is gone. Pebble is flat: a card on a tinted page, no
+        // frosted layer and no lens shader anywhere in the app. The settings
+        // for it were three rows of switches that tuned a material that no
+        // longer exists.
         val hideStatusBarTitle = stringResource(R.string.hide_status_bar_in_player)
         row(hideStatusBarTitle, "status", "bar", "clock", "immersive", "fullscreen", "player") {
             SettingsRow(
