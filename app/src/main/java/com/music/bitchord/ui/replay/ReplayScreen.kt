@@ -57,6 +57,7 @@ import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.data.stats.ArtistFacts
 import com.music.bitchord.data.stats.ReplayPeriod
 import com.music.bitchord.data.stats.ReplaySummary
+import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.ShelfRow
 import com.music.bitchord.ui.icons.BitChordIcons
@@ -272,7 +273,7 @@ private fun Heading(state: ReplayState, onPeriodChange: (ReplayPeriod) -> Unit, 
         )
         Text(
             text = stringResource(R.string.replay),
-            style = MaterialTheme.typography.displayLarge,
+            style = PebbleType.title,
             fontWeight = FontWeight.W800,
             color = textColor,
         )

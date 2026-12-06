@@ -49,6 +49,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.sp
 import com.music.bitchord.data.sources.addon.AddonClient
 import com.music.bitchord.data.sources.addon.AddonSetting
+import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.EditorField
 import kotlinx.coroutines.withContext
 import androidx.compose.material.icons.rounded.Add
@@ -255,7 +256,7 @@ fun SourcesScreen(
     ) {
         Text(
             text = stringResource(R.string.source),
-            style = MaterialTheme.typography.displayLarge,
+            style = PebbleType.title,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 14.dp),
         )

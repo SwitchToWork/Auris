@@ -30,6 +30,7 @@ import com.music.bitchord.sharedui.resources.retry
 import com.music.bitchord.sharedui.resources.search_podcasts
 import com.music.bitchord.sharedui.resources.search_results
 import com.music.bitchord.sharedui.resources.your_shows
+import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.PAGE_GUTTER
@@ -106,7 +107,7 @@ fun PodcastsScreen(
                     item {
                         Text(
                             text = stringResource(Res.string.podcasts),
-                            style = MaterialTheme.typography.displayLarge,
+                            style = PebbleType.title,
                             color = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier.padding(
                                 start = PebbleDim.gutter,

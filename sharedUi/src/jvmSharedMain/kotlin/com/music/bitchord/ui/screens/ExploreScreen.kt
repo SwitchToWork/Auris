@@ -47,6 +47,7 @@ import com.music.bitchord.data.model.MoodGenre
 import com.music.bitchord.data.model.MoodGenreSection
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.UiState
+import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.PAGE_GUTTER
@@ -86,7 +87,7 @@ fun ExploreScreen(
                     item {
                         Text(
                             text = stringResource(Res.string.explore),
-                            style = MaterialTheme.typography.displayLarge,
+                            style = PebbleType.title,
                             color = MaterialTheme.colorScheme.onBackground,
                             // 14dp under the title, the same gap Library leaves
                             // above its first card (8dp title + 6dp Replay row).
@@ -315,7 +316,7 @@ fun MoodGenrePlaylistsScreen(
         item {
             Text(
                 text = title,
-                style = MaterialTheme.typography.displayLarge,
+                style = PebbleType.title,
                 color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

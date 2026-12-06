@@ -95,7 +95,7 @@ fun SpotifyLibraryScreen(
                 Spacer(Modifier.width(12.dp))
                 Text(
                     text = stringResource(R.string.spotify),
-                    style = MaterialTheme.typography.displayLarge,
+                    style = PebbleType.title,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
             }

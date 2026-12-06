@@ -77,7 +77,7 @@ fun AccountAndScrobblingScreen(
     ) {
         Text(
             text = stringResource(R.string.account_integrations),
-            style = MaterialTheme.typography.displayLarge,
+            style = PebbleType.title,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 14.dp),
         )

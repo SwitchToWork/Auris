@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.ConfirmationAlert
 import com.music.bitchord.ui.components.menu.HostedSheet
 import android.content.Intent
@@ -442,7 +443,7 @@ fun ListenTogetherScreen(
     ) {
         Text(
             text = stringResource(R.string.listen_together),
-            style = MaterialTheme.typography.displayLarge,
+            style = PebbleType.title,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 14.dp),
         )

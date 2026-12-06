@@ -29,6 +29,7 @@ import coil3.compose.AsyncImage
 import com.music.bitchord.R
 import com.music.bitchord.data.audiobook.Audiobook
 import com.music.bitchord.data.model.UiState
+import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.PAGE_GUTTER
@@ -58,7 +59,7 @@ fun AudiobooksScreen(
     ) {
         Text(
             text = stringResource(R.string.audiobooks),
-            style = MaterialTheme.typography.displayLarge,
+            style = PebbleType.title,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.padding(
                 start = PebbleDim.gutter,

@@ -73,6 +73,7 @@ import com.music.bitchord.data.model.HEADER_ART_PX
 import com.music.bitchord.data.model.ROW_ART_PX
 import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.data.stats.ReplaySummary
+import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.player.MeshGradientBackground
 import com.music.bitchord.ui.player.MeshPalette
 import com.music.bitchord.ui.player.rememberArtworkColors
@@ -526,7 +527,7 @@ private fun Headline(parts: List<HeadlineRun>) {
                 ) { append(run.text) }
             }
         },
-        style = MaterialTheme.typography.displayLarge,
+        style = PebbleType.title,
         fontSize = 30.sp,
         lineHeight = 37.sp,
         modifier = Modifier.fillMaxWidth(),
@@ -680,7 +681,7 @@ private fun ColumnScope.Genres(summary: ReplaySummary, headline: List<HeadlineRu
     Spacer(Modifier.weight(1f))
     Text(
         text = lead.title,
-        style = MaterialTheme.typography.displayLarge,
+        style = PebbleType.title,
         fontSize = 60.sp,
         lineHeight = 62.sp,
         fontWeight = FontWeight.W800,

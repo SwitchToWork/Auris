@@ -47,6 +47,7 @@ import com.music.bitchord.data.model.MoodGenre
 import com.music.bitchord.data.model.MoodGenreSection
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.UiState
+import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.PAGE_GUTTER
@@ -102,7 +103,7 @@ fun RadioScreen(
             item(key = "title") {
                 Text(
                     text = stringResource(Res.string.radio),
-                    style = MaterialTheme.typography.displayLarge,
+                    style = PebbleType.title,
                     color = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.padding(
                         start = PebbleDim.gutter,
