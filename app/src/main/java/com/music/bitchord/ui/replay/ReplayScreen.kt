@@ -275,13 +275,14 @@ private fun Heading(state: ReplayState, onPeriodChange: (ReplayPeriod) -> Unit, 
         Text(
             text = stringResource(R.string.replay),
             style = PebbleType.title,
-            fontWeight = FontWeight.W800,
             color = textColor,
         )
+        // The line under the name is a caption, not a second title: 13.5 in
+        // muted, which is what every other page puts under its name.
         Text(
             text = state.summary?.localizedLabel(context) ?: state.period.localizedChip(context),
-            style = MaterialTheme.typography.titleMedium,
-            color = textColor.copy(alpha = 0.6f),
+            style = PebbleType.caption,
+            color = textColor.copy(alpha = 0.62f),
         )
         Spacer(Modifier.height(14.dp))
         PeriodPicker(state.period, onPeriodChange, dark)
