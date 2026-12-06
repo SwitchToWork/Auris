@@ -340,7 +340,10 @@ fun HomeScreen(
                         onFlowClick = onFlowClick,
                         onOpenReplay = if (leadingCardsAsTiles) null else onOpenReplay,
                         onOpenQuickPicks = onOpenQuickPicks,
-                        firstIsHero = leadHero && !recentlyPlayedLoading,
+                        // Pebble has no full-bleed hero. Every shelf is the same
+                        // row of cards, one size, so the page reads as a list of
+                        // things rather than as a poster followed by some rows.
+                        firstIsHero = false,
                         recentsViewType = recentsViewType,
                         onRecentsViewTypeToggle = {
                             AppUi.host.setHomeRecentsViewType(
@@ -761,12 +764,18 @@ fun CompactTrackRow(
  */
 @Composable
 private fun HomeTitle(title: String, modifier: Modifier = Modifier) {
-    val style = MaterialTheme.typography.displayLarge
-    Column(modifier = modifier.padding(horizontal = PAGE_GUTTER, vertical = 8.dp)) {
+    Column(
+        modifier = modifier.padding(
+            start = PebbleDim.gutter,
+            end = PebbleDim.gutter,
+            top = 6.dp,
+            bottom = 10.dp,
+        ),
+    ) {
         Text(
             text = title,
-            style = style,
-            color = MaterialTheme.colorScheme.onBackground,
+            style = PebbleType.title,
+            color = pebble.ink,
         )
     }
 }
@@ -779,11 +788,18 @@ private fun HomeTitle(title: String, modifier: Modifier = Modifier) {
  */
 @Composable
 private fun HomeGreeting(greeting: String, modifier: Modifier = Modifier) {
-    Column(modifier = modifier.padding(horizontal = PAGE_GUTTER, vertical = 8.dp)) {
+    Column(
+        modifier = modifier.padding(
+            start = PebbleDim.gutter,
+            end = PebbleDim.gutter,
+            top = 6.dp,
+            bottom = 10.dp,
+        ),
+    ) {
         Text(
             text = greeting,
-            style = MaterialTheme.typography.displayLarge,
-            color = MaterialTheme.colorScheme.onBackground,
+            style = PebbleType.title,
+            color = pebble.ink,
         )
     }
 }
