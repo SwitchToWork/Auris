@@ -41,3 +41,36 @@ Found by reading, so the next pass doesn't have to explore again. Companion to
 Layout moves, behaviour does not. Every callback, state holder, gesture and
 setting stays where it is. If a change would require touching `MainViewModel`,
 it is out of scope.
+
+---
+
+## Done since this map was written
+
+Each of these is a commit on `main`, verified before pushing.
+
+| Screen | Slice | Commit |
+|---|---|---|
+| Detail | header gutter → 20dp | `821a3c5c6` |
+| Detail | divider inset → under the text | `2c9c8a74f` |
+| Detail | header left-aligned, on Pebble type | `bf863b50b` |
+| Detail | action row start-aligned, play first | `9dd4ccf5b` |
+| Detail | tracklist in one card | `46fcd951b` |
+| Flow | start button as a 52dp pill | `933a064e1` |
+| Flow | hero title on Pebble type | `fbe5ecf18` |
+| Replay | head weight and caption | `9b391cf8e` |
+| Replay | headline weights 700/500 | `ea1d9561d` |
+| Replay | story wordmark | `b16e8aee0` |
+| Discord / Sources / Listen Together | page heads | `679297ca7` |
+| Everywhere | rebrand to Pebblify | `7b033d50f` |
+
+## What is left, in the order worth doing
+
+1. **Equaliser** — `TonePad` at `EqualizerScreen.kt:313` and `BandSliders` at
+   `:533`. Both already use `PebbleType` and the sage scheme; what is missing is
+   the band chart as `PebbleBars` rather than a hand-drawn canvas.
+2. **Local music, History, Downloads** — the same card treatment Detail's
+   tracklist got: wrap the row in a `Box` with a 28dp first/last corner and
+   `palette.elevated` behind it.
+3. **Podcasts, Radio** — tile grids, `PebbleTile` in a two-column grid.
+4. **Detail's hero** — a full-bleed artwork with a logo overlay and a
+   scroll-linked backdrop. This is a rebuild of the backdrop, not a slice.
