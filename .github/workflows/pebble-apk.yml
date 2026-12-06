@@ -9,26 +9,22 @@ name: Pebble APK
 #
 # What you get: the `dev` flavour's release APK — R8, shrunk, non-debuggable —
 # signed with the debug key so it installs over the existing build. Package
-# com.dev.bitchord, so it upgrades in place rather than adding another app.
+# com.dev.pebblify, so it upgrades in place rather than adding another app.
 # installs BESIDE the app already on the phone rather than over it, and needs
 # no keystore and no repository secrets. For the signed, minified build, run
 # the "Android Draft APK" workflow instead; it is the same project with the
 # fork's key wired in.
 #
 # Getting it: Actions → Pebble APK → the finished run → Artifacts →
-# auris-pebble-apk. Or, if you dispatched it with "attach a release" ticked,
+# pebblify-apk. Or, if you dispatched it with "attach a release" ticked,
 # from that release's Assets.
 
 on:
-  # The Pebblify branch only.
-  #
-  # Every branch used to build, which meant a change mirrored onto main and onto
-  # pebblify produced two APKs of the same code — twice the runner time for one
-  # installable, and the second one arrives late enough to look like a different
-  # build. pebblify is the branch that ships; main is kept in step but does not
-  # spend a runner.
-  #
-  # Paths are still scoped so a README edit does not build anything.
+  # Every push that can change what the app looks like. Scoped by path so a
+  # README edit does not spend ten minutes of runner time, but wide enough
+  # that nobody has to remember to touch a specific file.
+  # pebblify only — see the note on main. Mirroring a change onto both branches
+  # used to produce two APKs of the same code.
   push:
     branches: ["pebblify"]
     paths:
@@ -40,11 +36,11 @@ on:
       - "settings.gradle.kts"
       - "gradle.properties"
       - ".github/workflows/pebble-apk.yml"
-  pull_request:
-    paths:
-      - "app/**"
-      - "sharedUi/**"
-      - "shared/**"
+  # No pull_request trigger.
+  #
+  # A push to pebblify with an open PR fired this twice — once for the push and
+  # once for the PR — and the two runs land in different concurrency groups, so
+  # neither cancels the other. Two APKs of the same commit, minutes apart.
   workflow_dispatch:
     inputs:
       release:
@@ -66,7 +62,12 @@ permissions:
 # write its report. That is fixed at the source now — the record step runs on
 # every outcome, so whatever finishes leaves its result in .ci/last-build.md.
 concurrency:
-  group: pebble-apk-${{ github.ref }}
+  # One group, not one per ref.
+  #
+  # Keyed by ref, a push and its pull_request were different groups and both
+  # built. Keyed by workflow alone, the newest always wins and the older run is
+  # cancelled — which is the behaviour wanted: one APK per push.
+  group: pebble-apk
   cancel-in-progress: true
 
 jobs:
@@ -98,7 +99,7 @@ jobs:
       #
       # It is the release runtime — R8, shrinking, non-debuggable — signed with
       # the debug key when no release keystore is present, so it installs over
-      # the existing com.dev.bitchord build and keeps its data. A debug APK is
+      # the existing com.dev.pebblify build and keeps its data. A debug APK is
       # interpreted, unminified and carries the debug runtime: measuring
       # smoothness on one measures the compiler, not the app.
       #
@@ -200,13 +201,13 @@ jobs:
               *x86_64*)      abi=x86_64 ;;
               *)             abi=other ;;
             esac
-            cp "$f" "out/auris-pebble-${GITHUB_RUN_NUMBER}-${abi}.apk"
+            cp "$f" "out/pebblify-${GITHUB_RUN_NUMBER}-${abi}.apk"
           done
           ls -lh out
           {
-            echo "## auris-pebble-${GITHUB_RUN_NUMBER}"
+            echo "## pebblify-${GITHUB_RUN_NUMBER}"
             echo ""
-            echo "Package \`com.dev.bitchord\` — release build, upgrades the app already on the phone."
+            echo "Package \`com.dev.pebblify\` — release build, upgrades the app already on the phone."
             echo ""
             echo "| File | Use it on |"
             echo "|---|---|"
@@ -220,7 +221,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: auris-pebble-apk
+          name: pebblify-apk
           path: out/*.apk
           if-no-files-found: error
           retention-days: 30
@@ -237,7 +238,7 @@ jobs:
           body: |
             Debug APK of the Pebble redesign, built from ${{ github.sha }}.
 
-            Package `com.dev.bitchord` — release build, installs over the existing app and keeps its data.
+            Package `com.dev.pebblify` — release build, installs over the existing app and keeps its data.
           files: out/*.apk
           draft: false
           prerelease: true
