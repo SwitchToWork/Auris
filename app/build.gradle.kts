@@ -340,6 +340,8 @@ kotlin {
         // instead, so the widest call is 253 words and fits. The flag costs a
         // little indirection and buys back the crash.
         freeCompilerArgs.add("-Xlambdas=class")
+        // Read metadata newer than this compiler — see the note on main.
+        freeCompilerArgs.add("-Xskip-metadata-version-check")
     }
 }
 
