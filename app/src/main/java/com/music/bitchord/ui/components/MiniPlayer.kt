@@ -34,6 +34,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.music.bitchord.ui.pebble.pebble
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -209,7 +210,11 @@ internal fun Modifier.miniArtPadding(art: MiniArt): Modifier = layout { measurab
  * keeps a pill a pill instead of a rounded rectangle. Same idiom as
  * [FloatingBottomBar] directly below it, so the two shapes are the same family.
  */
-private val PillShape = RoundedCornerShape(percent = 50)
+/**
+ * Pebble's mini player is a card, not a pill: 20dp, the same family as the
+ * 28dp page cards, one step down because it is a smaller thing.
+ */
+private val PillShape = RoundedCornerShape(20.dp)
 
 /** Distance that makes a horizontal drag an intentional track change. */
 private val TRACK_SWIPE_THRESHOLD = 72.dp
@@ -506,17 +511,11 @@ fun MiniPlayer(
                 onBlocked = onBlockedControl,
             )
             .clip(shape)
-            .then(
-                if (reduceDynamicBlur) {
-                    Modifier.background(MaterialTheme.colorScheme.surface)
-                } else {
-                    Modifier.optimizedHazeEffect(
-                        state = hazeState,
-                        style = HazeMaterials.thin(MaterialTheme.colorScheme.surface),
-                    )
-                },
-            )
-            .border(0.5.dp, Color.White.copy(alpha = 0.10f), shape)
+            // Flat card, no frost and no rim. Pebble has no glass: a card on a
+            // tinted page reads as raised on its own, and the blur was the most
+            // expensive thing drawn on every screen that has this bar. The
+            // reduce-blur switch still exists for the rest of the app.
+            .background(pebble.card)
             // Deliberately silent: the whole bar is the target, so it catches
             // stray taps meant for the page behind it, and the sheet rising is
             // its own confirmation. The glyphs on it still buzz.
