@@ -634,8 +634,8 @@ private fun RecentSectionHeader(
         Column(Modifier.weight(1f)) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.onBackground,
+                style = PebbleType.section,
+                color = pebble.muted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

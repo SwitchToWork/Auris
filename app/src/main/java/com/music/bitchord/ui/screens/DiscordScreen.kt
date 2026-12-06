@@ -510,8 +510,8 @@ private fun DiscordAccountCard(
             Text(
                 text = if (connected) name.ifEmpty { stringResource(R.string.connected) }
                 else stringResource(R.string.not_connected),
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onBackground,
+                style = PebbleType.row,
+                color = pebble.ink,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

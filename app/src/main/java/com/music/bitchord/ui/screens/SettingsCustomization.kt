@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.pebble.pebble
+import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.menu.HostedSheetDialog
 import com.music.bitchord.ui.components.menu.HostedSheet
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -103,8 +105,8 @@ internal fun PlayerColorsSheet(onDismiss: () -> Unit) {
         ) {
             Text(
                 text = stringResource(R.string.custom_now_playing),
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onBackground,
+                style = PebbleType.row,
+                color = pebble.ink,
             )
             Spacer(Modifier.height(4.dp))
             Text(
@@ -249,8 +251,8 @@ internal fun HomeShelfOrderSheet(homeShelfTitles: List<String>, onDismiss: () ->
         ) {
             Text(
                 text = stringResource(R.string.custom_home),
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onBackground,
+                style = PebbleType.row,
+                color = pebble.ink,
             )
             Spacer(Modifier.height(4.dp))
             Text(
@@ -411,8 +413,8 @@ internal fun FontSheet(onDismiss: () -> Unit) {
         ) {
             Text(
                 text = stringResource(R.string.custom_fonts),
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onBackground,
+                style = PebbleType.row,
+                color = pebble.ink,
             )
             Spacer(Modifier.height(4.dp))
             Text(

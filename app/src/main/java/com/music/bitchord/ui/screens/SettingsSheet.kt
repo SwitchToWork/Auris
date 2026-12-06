@@ -699,8 +699,8 @@ internal fun AccountCard(
             Text(
                 text = account?.name
                     ?: stringResource(if (signedIn) R.string.signed_in else R.string.not_signed_in),
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onBackground,
+                style = PebbleType.row,
+                color = pebble.ink,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
