@@ -36,11 +36,11 @@ on:
       - "settings.gradle.kts"
       - "gradle.properties"
       - ".github/workflows/pebble-apk.yml"
-  pull_request:
-    paths:
-      - "app/**"
-      - "sharedUi/**"
-      - "shared/**"
+  # No pull_request trigger.
+  #
+  # A push to pebblify with an open PR fired this twice — once for the push and
+  # once for the PR — and the two runs land in different concurrency groups, so
+  # neither cancels the other. Two APKs of the same commit, minutes apart.
   workflow_dispatch:
     inputs:
       release:
@@ -62,7 +62,12 @@ permissions:
 # write its report. That is fixed at the source now — the record step runs on
 # every outcome, so whatever finishes leaves its result in .ci/last-build.md.
 concurrency:
-  group: pebble-apk-${{ github.ref }}
+  # One group, not one per ref.
+  #
+  # Keyed by ref, a push and its pull_request were different groups and both
+  # built. Keyed by workflow alone, the newest always wins and the older run is
+  # cancelled — which is the behaviour wanted: one APK per push.
+  group: pebble-apk
   cancel-in-progress: true
 
 jobs:
