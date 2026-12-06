@@ -960,18 +960,21 @@ private fun ReleaseHeader(
         Spacer(Modifier.fillMaxWidth().height(artHeight + HEADER_DROP))
 
         // Text + action row stacked, pinned to the bottom of the Box.
+        // Left-aligned, not centred. Apple centres a release's name under its
+        // cover; Pebble puts it against the gutter with the facts under it, so
+        // the title, the credit and the first track all start on one line.
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .padding(bottom = 14.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
+            horizontalAlignment = Alignment.Start,
         ) {
             Text(
                 text = page.title,
-                style = PebbleType.section,
+                style = PebbleType.title,
                 color = palette.onBackground,
-                textAlign = TextAlign.Center,
+                textAlign = TextAlign.Start,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(horizontal = HEADER_GUTTER),
@@ -983,7 +986,7 @@ private fun ReleaseHeader(
                     text = credit,
                     style = PebbleType.row,
                     color = palette.accent,
-                    textAlign = TextAlign.Center,
+                    textAlign = TextAlign.Start,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
@@ -1004,9 +1007,9 @@ private fun ReleaseHeader(
                 Spacer(Modifier.height(5.dp))
                 Text(
                     text = meta,
-                    style = PebbleType.label.copy(letterSpacing = 0.7.sp),
+                    style = PebbleType.caption,
                     color = palette.onBackgroundVariant,
-                    textAlign = TextAlign.Center,
+                    textAlign = TextAlign.Start,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(horizontal = HEADER_GUTTER),
