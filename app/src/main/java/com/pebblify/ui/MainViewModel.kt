@@ -1260,7 +1260,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         // instead. It used to return here, which meant a listener without an
         // account could not keep anything at all.
         if (!signedIn.value) {
-            AppSettings.toggleLocalFavourite(song.videoId)
+            AppSettings.toggleLocalFavourite(song)
             return
         }
         if (!RatingTarget.isRowId(song.videoId)) {

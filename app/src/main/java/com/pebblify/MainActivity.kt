@@ -3224,7 +3224,7 @@ internal fun BitChordApp(
             // account's stars to the ones kept here; signing out stops fetching
             // them but does not take them off the screen mid-song.
             likeStatus = likeStatuses[song.videoId]
-                ?: if (song.videoId in localFavourites) LikeStatus.LIKE else LikeStatus.INDIFFERENT,
+                ?: if (localFavourites.any { it.id == song.videoId }) LikeStatus.LIKE else LikeStatus.INDIFFERENT,
             onToggleLike = { viewModel.toggleLike(song) },
             // The service owns both the queue and the Shuffle state. Keeping
             // the toggle on that side prevents the UI from changing the icon
@@ -3811,7 +3811,7 @@ internal fun BitChordApp(
                 signedIn = signedInState.value,
                 // Merged the same way as the portrait player.
                 likeStatus = likeStatusesState.value[song.videoId]
-                    ?: if (song.videoId in AppSettings.localFavourites.value) {
+                    ?: if (AppSettings.localFavourites.value.any { it.id == song.videoId }) {
                         LikeStatus.LIKE
                     } else {
                         LikeStatus.INDIFFERENT

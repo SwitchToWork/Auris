@@ -696,7 +696,7 @@ object AppSettings {
      * rather than instead of it. Signing in later does not import these; they
      * stay the device's own.
      */
-    val localFavourites = MutableStateFlow<Set<String>>(emptySet())
+    val localFavourites = MutableStateFlow<List<LocalFavourite>>(emptyList())
 
     /** The hex a listener typed, used when [accentPreset] is CUSTOM. */
     val customAccent = MutableStateFlow(AccentPreset.SAGE.hex)
@@ -1735,7 +1735,7 @@ object AppSettings {
         }.getOrDefault(AccentPreset.SAGE)
         customAccent.value = prefs.getString(KEY_ACCENT_CUSTOM, null) ?: AccentPreset.SAGE.hex
         wavyProgress.value = prefs.getBoolean(KEY_WAVY_PROGRESS, false)
-        localFavourites.value = prefs.getStringSet(KEY_LOCAL_FAVOURITES, emptySet()).orEmpty()
+        localFavourites.value = readLocalFavourites()
         // Classipod is gone. Anyone who had it selected is moved to the Pebble
         // shell, because its switch no longer exists and a stored value would
         // otherwise strand them in a UI with no way out.
@@ -2407,7 +2407,11 @@ object AppSettings {
     }
 
     /** True when this song is starred on the device. */
-    fun isLocalFavourite(videoId: String): Boolean = videoId in localFavourites.value
+    fun isLocalFavourite(videoId: String): Boolean =
+        localFavourites.value.any { it.id == videoId }
+
+    /** The ids, for the places that only ask "is this one starred". */
+    fun localFavouriteIds(): Set<String> = localFavourites.value.mapTo(mutableSetOf()) { it.id }
 
     /**
      * Everything this listener has starred, account and device together.
@@ -2425,14 +2429,57 @@ object AppSettings {
     fun isFavourite(videoId: String, accountLikes: Set<String> = emptySet()): Boolean =
         videoId in accountLikes || videoId in localFavourites.value
 
-    /** Star or unstar a song locally, and return the state it landed in. */
-    fun toggleLocalFavourite(videoId: String): Boolean {
+    /**
+     * Star or unstar a song locally, and return the state it landed in.
+     *
+     * Takes the song rather than its id because a list needs a title to draw.
+     * The earlier version kept ids only, which was enough for a star and not
+     * enough for the screen the star implies.
+     */
+    fun toggleLocalFavourite(song: Song): Boolean {
         val now = localFavourites.value
-        val starred = videoId !in now
-        val next = if (starred) now + videoId else now - videoId
+        val starred = now.none { it.id == song.videoId }
+        val next = if (starred) {
+            now + LocalFavourite(
+                id = song.videoId,
+                title = song.title,
+                artist = song.artist,
+                artwork = song.artwork,
+            )
+        } else {
+            now.filterNot { it.id == song.videoId }
+        }
         localFavourites.value = next
-        prefs.edit().putStringSet(KEY_LOCAL_FAVOURITES, next).apply()
+        writeLocalFavourites(next)
         return starred
+    }
+
+    /** One starred song, as the list needs it. */
+    data class LocalFavourite(
+        val id: String,
+        val title: String,
+        val artist: String,
+        val artwork: String? = null,
+    )
+
+    private fun writeLocalFavourites(list: List<LocalFavourite>) {
+        val encoded = list.joinToString("\n") { f ->
+            listOf(f.id, f.title, f.artist, f.artwork.orEmpty()).joinToString("\u001F")
+        }
+        prefs.edit().putString(KEY_LOCAL_FAVOURITES, encoded).apply()
+    }
+
+    private fun readLocalFavourites(): List<LocalFavourite> {
+        val raw = prefs.getString(KEY_LOCAL_FAVOURITES, null) ?: return emptyList()
+        // A set of ids from the previous shape is read as a list of bare entries
+        // so an early star is not silently dropped.
+        val legacy = prefs.getStringSet(KEY_LOCAL_FAVOURITES_LEGACY, null).orEmpty()
+        val parsed = raw.split("\n").mapNotNull { line ->
+            val parts = line.split("\u001F")
+            if (parts.size < 3 || parts[0].isBlank()) null
+            else LocalFavourite(parts[0], parts[1], parts[2], parts.getOrNull(3)?.takeIf { it.isNotBlank() })
+        }
+        return (parsed + legacy.map { LocalFavourite(it, it, "") }).distinctBy { it.id }
     }
 
     fun setWavyProgress(value: Boolean) {
@@ -3434,6 +3481,7 @@ object AppSettings {
     private const val KEY_ACCENT = "accent_preset"
     private const val KEY_WAVY_PROGRESS = "wavy_progress"
     private const val KEY_LOCAL_FAVOURITES = "local_favourites"
+    private const val KEY_LOCAL_FAVOURITES_LEGACY = "local_favourites_ids"
     private const val KEY_ACCENT_CUSTOM = "accent_custom"
     private const val KEY_APP_UI = "app_ui"
     private const val KEY_CLASSIPOD_COLORWAY = "classipod_colorway"
