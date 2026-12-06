@@ -6928,6 +6928,19 @@ private fun RootOverlays(
             },
             onCreate = onCreate@{ title, privacy ->
                 if (!stillOpen()) return@onCreate
+                // No account, no server to make it on — so it is made here.
+                //
+                // The store already keeps playlists on the device; nothing was
+                // reaching it from this sheet, so a listener with no account
+                // could fill a playlist and never start one.
+                if (!signedIn()) {
+                    com.pebblify.data.spotify.LocalPlaylistStore.savePlaylist(
+                        title = title,
+                        songs = target,
+                    )
+                    dismiss()
+                    return@onCreate
+                }
                 when (target.size) {
                     1 -> viewModel.createPlaylist(title, privacy, target.first())
                     else -> viewModel.createPlaylistWithVideoIds(
