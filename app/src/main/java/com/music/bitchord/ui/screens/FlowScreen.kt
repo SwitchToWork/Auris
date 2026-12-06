@@ -103,6 +103,7 @@ import com.music.bitchord.ui.components.SongRow
 import com.music.bitchord.ui.components.songListSkeleton
 import com.music.bitchord.ui.pebble.PebbleType
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.music.bitchord.ui.pebble.pebble
 
 /**
  * Flow, per the approved proposal: dark gradient hero, left-aligned title
@@ -320,8 +321,8 @@ private fun FlowHero(
     onToggleLike: () -> Unit,
     onTune: () -> Unit,
 ) {
-    val fg = MaterialTheme.colorScheme.onBackground
-    val dim = MaterialTheme.colorScheme.onSurfaceVariant
+    val fg = pebble.ink
+    val dim = pebble.muted
     // The hero settles in rather than being there: it is the first thing after
     // a tab change, and a page that fades and rises reads as arriving instead
     // of as having been underneath the previous one.
@@ -348,8 +349,7 @@ private fun FlowHero(
         ) {
             Text(
                 text = stringResource(R.string.flow),
-                style = MaterialTheme.typography.displaySmall,
-                fontWeight = FontWeight.Bold,
+                style = PebbleType.title,
                 color = fg,
             )
             Spacer(Modifier.width(8.dp))
