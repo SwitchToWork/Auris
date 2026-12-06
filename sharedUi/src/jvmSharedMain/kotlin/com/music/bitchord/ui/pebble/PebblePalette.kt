@@ -168,12 +168,13 @@ object PebblePalette {
         ink = SageDark.ink, muted = SageDark.muted, hair = SageDark.hair, chip = SageDark.chip, seg = SageDark.seg,
         accent = SageDark.accent, accentDeep = SageDark.accentDeep, onAccent = readableOn(SageDark.accent),
         soft = SageDark.soft, ok = SageDark.ok, warn = SageDark.warn, danger = SageDark.danger,
-    ) else PebblePal(
-        dark = false, bg = Sage.bg, bgTop = Sage.bgTop, card = Sage.card, panel = Sage.panel,
-        ink = Sage.ink, muted = Sage.muted, hair = Sage.hair, chip = Sage.chip, seg = Sage.seg,
-        accent = Sage.accent, accentDeep = Sage.accentDeep, onAccent = readableOn(Sage.accent),
-        soft = Sage.soft, ok = Sage.ok, warn = Sage.warn, danger = Sage.danger,
-    )
+        )
+        else -> PebblePal(
+            dark = false, bg = Sage.bg, bgTop = Sage.bgTop, card = Sage.card, panel = Sage.panel,
+            ink = Sage.ink, muted = Sage.muted, hair = Sage.hair, chip = Sage.chip, seg = Sage.seg,
+            accent = Sage.accent, accentDeep = Sage.accentDeep, onAccent = readableOn(Sage.accent),
+            soft = Sage.soft, ok = Sage.ok, warn = Sage.warn, danger = Sage.danger,
+        )
     }
 
     /**
