@@ -38,7 +38,7 @@ internal fun HomeLibrarySettings(
         val homeFlowVisibleTitle = stringResource(R.string.show_flow_on_home)
         row(homeFlowVisibleTitle, "flow", "home", "hide") {
             SettingsRow(
-                icon = Icons.Rounded.Home,
+                icon = PebbleIcons.HomeFilled,
                 title = homeFlowVisibleTitle,
                 subtitle = stringResource(R.string.show_flow_on_home_subtitle),
                 trailing = {
@@ -90,7 +90,7 @@ internal fun HomeLibrarySettings(
         val homeReplayVisibleTitle = stringResource(R.string.show_replay_on_home)
         row(homeReplayVisibleTitle, "replay", "home", "hide", "card") {
             SettingsRow(
-                icon = Icons.Rounded.Replay,
+                icon = PebbleIcons.Replay,
                 title = homeReplayVisibleTitle,
                 subtitle = stringResource(R.string.show_replay_on_home_subtitle),
                 trailing = {
@@ -105,7 +105,7 @@ internal fun HomeLibrarySettings(
         val shelfOrderTitle = stringResource(R.string.settings_home_order)
         row(shelfOrderTitle, "shelf", "shelves", "order", "reorder", "arrange", "home") {
             SettingsRow(
-                icon = Icons.Rounded.ViewList,
+                icon = PebbleIcons.List,
                 title = shelfOrderTitle,
                 subtitle = stringResource(R.string.custom_home_help),
                 onClick = { sheets.showShelfOrder = true },

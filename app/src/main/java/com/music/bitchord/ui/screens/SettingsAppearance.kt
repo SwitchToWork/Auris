@@ -50,7 +50,7 @@ internal fun AppearanceSettings(
     SearchableSettingsGroup(search, SettingsCategory.APPEARANCE) {
         val themeTitle = stringResource(R.string.theme)
         row(themeTitle, "dark mode", "light mode") {
-            SettingsRow(icon = Icons.Rounded.Brightness4, title = themeTitle)
+            SettingsRow(icon = PebbleIcons.Theme, title = themeTitle)
             SegmentedControl(
                 options = ThemeMode.entries.map { it.localizedLabel() },
                 selectedIndex = ThemeMode.entries.indexOf(theme),
@@ -75,7 +75,7 @@ internal fun AppearanceSettings(
         val reduceAnimationTitle = stringResource(R.string.reduce_animation)
         row(reduceAnimationTitle, "motion") {
             SettingsRow(
-                icon = Icons.Rounded.MotionPhotosOff,
+                icon = PebbleIcons.MotionOff,
                 title = reduceAnimationTitle,
                 subtitle = stringResource(R.string.reduce_animation_subtitle),
                 trailing = {
@@ -90,7 +90,7 @@ internal fun AppearanceSettings(
         val reduceDynamicBlurTitle = stringResource(R.string.reduce_dynamic_blur)
         row(reduceDynamicBlurTitle, "blur", "performance") {
             SettingsRow(
-                icon = Icons.Rounded.BlurOff,
+                icon = PebbleIcons.BlurOff,
                 title = reduceDynamicBlurTitle,
                 subtitle = stringResource(R.string.reduce_dynamic_blur_subtitle),
                 trailing = {
@@ -109,7 +109,7 @@ internal fun AppearanceSettings(
         val hideStatusBarTitle = stringResource(R.string.hide_status_bar_in_player)
         row(hideStatusBarTitle, "status", "bar", "clock", "immersive", "fullscreen", "player") {
             SettingsRow(
-                icon = Icons.Rounded.Fullscreen,
+                icon = PebbleIcons.Expand,
                 title = hideStatusBarTitle,
                 subtitle = stringResource(R.string.hide_status_bar_in_player_subtitle),
                 trailing = {
@@ -131,7 +131,7 @@ internal fun AppearanceSettings(
         }
         row(fontsTitle, "typeface", "face", "font") {
             SettingsRow(
-                icon = Icons.Rounded.TextFields,
+                icon = PebbleIcons.TextField,
                 title = fontsTitle,
                 value = fontValue,
                 onClick = { sheets.showFontSheet = true },

@@ -76,7 +76,7 @@ internal fun AccountSettings(
         val redditTitle = stringResource(R.string.community_reddit)
         row(redditTitle, "community", "subreddit", "forum") {
             SettingsRow(
-                icon = Icons.Rounded.Forum,
+                icon = PebbleIcons.Forum,
                 // Reddit's orange, as the old community card drew it.
                 iconTint = Color(0xFFFF4500),
                 title = redditTitle,

@@ -280,7 +280,7 @@ internal fun NowPlayingSettings(
             val fullScreenCoverArtTitle = stringResource(R.string.full_screen_cover_art)
             row(fullScreenCoverArtTitle, "artwork", "player") {
                 SettingsRow(
-                    icon = Icons.Rounded.Fullscreen,
+                    icon = PebbleIcons.Expand,
                     title = fullScreenCoverArtTitle,
                     subtitle = stringResource(R.string.full_screen_cover_art_subtitle),
                     trailing = {
@@ -302,7 +302,7 @@ internal fun NowPlayingSettings(
         val zoomOutAlbumArtTitle = stringResource(R.string.zoom_out_album_art)
         row(zoomOutAlbumArtTitle, "artwork", "player", "zoom") {
             SettingsRow(
-                icon = Icons.Rounded.ZoomOut,
+                icon = PebbleIcons.ZoomOut,
                 title = zoomOutAlbumArtTitle,
                 subtitle = stringResource(R.string.zoom_out_album_art_subtitle),
                 trailing = {
@@ -317,7 +317,7 @@ internal fun NowPlayingSettings(
         val legacyMeshGradientTitle = stringResource(R.string.legacy_mesh_gradient)
         row(legacyMeshGradientTitle, "background", "player") {
             SettingsRow(
-                icon = Icons.Rounded.Gradient,
+                icon = PebbleIcons.Gradient,
                 title = legacyMeshGradientTitle,
                 subtitle = stringResource(R.string.legacy_mesh_gradient_subtitle),
                 trailing = {
@@ -335,7 +335,7 @@ internal fun NowPlayingSettings(
         // the switch that brings the Spotify row back rather than nothing.
         row(animatedCoverArtTitle, "canvas", "video", "spotify") {
             SettingsRow(
-                icon = Icons.Rounded.Animation,
+                icon = PebbleIcons.Animation,
                 title = animatedCoverArtTitle,
                 subtitle = stringResource(R.string.animated_cover_art_subtitle),
                 trailing = {
@@ -453,7 +453,7 @@ internal fun NowPlayingSettings(
         val hideVolumeBarTitle = stringResource(R.string.hide_volume_bar)
         row(hideVolumeBarTitle, "volume", "player") {
             SettingsRow(
-                icon = Icons.Rounded.VolumeOff,
+                icon = PebbleIcons.VolumeOff,
                 title = hideVolumeBarTitle,
                 subtitle = stringResource(R.string.hide_volume_bar_subtitle),
                 trailing = {

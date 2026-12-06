@@ -93,7 +93,7 @@ internal fun PlaybackSettings(
         val preferMusicOnlyTitle = stringResource(R.string.prefer_music_only)
         row(preferMusicOnlyTitle, "video", "audio", "music video") {
             SettingsRow(
-                icon = Icons.Rounded.SmartDisplay,
+                icon = PebbleIcons.Display,
                 title = preferMusicOnlyTitle,
                 subtitle = stringResource(R.string.prefer_music_only_subtitle),
                 trailing = {
@@ -305,7 +305,7 @@ internal fun PlaybackSettings(
         val stopMusicOnCloseTitle = stringResource(R.string.stop_music_on_close)
         row(stopMusicOnCloseTitle, "notification", "background") {
             SettingsRow(
-                icon = Icons.Rounded.MusicOff,
+                icon = PebbleIcons.MusicOff,
                 title = stopMusicOnCloseTitle,
                 subtitle = stringResource(R.string.stop_music_on_close_subtitle),
                 trailing = {

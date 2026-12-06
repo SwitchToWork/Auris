@@ -85,7 +85,7 @@ internal fun DownloadsSettings(
         val concurrentDownloadsTitle = stringResource(R.string.concurrent_downloads)
         row(concurrentDownloadsTitle, "one", "six", divided = false) {
             SliderRow(
-                icon = Icons.Rounded.Layers,
+                icon = PebbleIcons.Layers,
                 title = concurrentDownloadsTitle,
                 subtitle = stringResource(R.string.concurrent_downloads_subtitle),
                 value = concurrentDownloads.toString(),

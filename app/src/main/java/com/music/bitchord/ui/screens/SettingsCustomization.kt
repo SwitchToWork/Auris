@@ -304,7 +304,7 @@ internal fun HomeShelfOrderSheet(homeShelfTitles: List<String>, onDismiss: () ->
                                 imageVector = if (isHidden) {
                                     PebbleIcons.Hidden
                                 } else {
-                                    Icons.Rounded.Visibility
+                                    PebbleIcons.Eye
                                 },
                                 contentDescription = stringResource(
                                     if (isHidden) R.string.custom_show_shelf else R.string.custom_hide_shelf,
@@ -320,13 +320,13 @@ internal fun HomeShelfOrderSheet(homeShelfTitles: List<String>, onDismiss: () ->
                             enabled = index > 0,
                             onClick = { AppSettings.setHomeShelfOrder(current.moved(index, index - 1)) },
                         ) {
-                            Icon(Icons.Rounded.ArrowUpward, contentDescription = null)
+                            Icon(PebbleIcons.ArrowUp, contentDescription = null)
                         }
                         IconButton(
                             enabled = index < current.lastIndex,
                             onClick = { AppSettings.setHomeShelfOrder(current.moved(index, index + 1)) },
                         ) {
-                            Icon(Icons.Rounded.ArrowDownward, contentDescription = null)
+                            Icon(PebbleIcons.ArrowDown, contentDescription = null)
                         }
                     }
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))

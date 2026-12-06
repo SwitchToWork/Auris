@@ -246,7 +246,7 @@ internal fun AudioSettings(
         row(loudnessTitle, "loudness", "volume", "normalize", "replaygain", "lufs") {
             BypassedByBitPerfect(bitPerfectReady) {
                 SettingsRow(
-                    icon = Icons.Rounded.VolumeUp,
+                    icon = PebbleIcons.VolumeHigh,
                     title = loudnessTitle,
                     subtitle = stringResource(R.string.loudness_normalization_subtitle),
                     trailing = {
@@ -276,7 +276,7 @@ internal fun AudioSettings(
         row(seamlessUpgradeTitle, "lossless", "flac", "quality", "upgrade", "crossfade", "gapless") {
             BypassedByBitPerfect(bitPerfectReady) {
                 SettingsRow(
-                    icon = Icons.Rounded.SwapHoriz,
+                    icon = PebbleIcons.Swap,
                     title = seamlessUpgradeTitle,
                     subtitle = stringResource(R.string.seamless_quality_upgrades_subtitle),
                     trailing = {

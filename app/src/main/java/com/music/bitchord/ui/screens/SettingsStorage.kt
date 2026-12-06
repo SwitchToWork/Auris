@@ -54,7 +54,7 @@ internal fun StorageSettings(
         val showCacheFolderTitle = stringResource(R.string.show_cache_folder)
         row(showCacheFolderTitle, "cache", "cached songs", "library", "folder") {
             SettingsRow(
-                icon = Icons.Rounded.Cached,
+                icon = PebbleIcons.Refresh,
                 title = showCacheFolderTitle,
                 subtitle = stringResource(R.string.show_cache_folder_subtitle),
                 trailing = {
@@ -170,7 +170,7 @@ internal fun StorageSettings(
         val filterNonMusicAudioTitle = stringResource(R.string.filter_non_music_audio)
         row(filterNonMusicAudioTitle, "podcast", "recording") {
             SettingsRow(
-                icon = Icons.Rounded.FilterAlt,
+                icon = PebbleIcons.Filter,
                 title = filterNonMusicAudioTitle,
                 subtitle = stringResource(R.string.filter_non_music_audio_subtitle),
                 trailing = {

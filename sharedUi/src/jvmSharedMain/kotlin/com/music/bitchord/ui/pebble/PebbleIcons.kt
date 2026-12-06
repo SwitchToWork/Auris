@@ -288,6 +288,53 @@ object PebbleIcons {
         icon("VolumeHigh", 2f, false, "M4,9.4h3.2L11,6v12l-3.8-3.4H4z", "M14.6,9.6a3.4,3.4 0 0 1 0,4.8", "M17.4,7a7,7 0 0 1 0,10")
     }
 
+    // ── Settings ────────────────────────────────────────────────
+    val Expand: ImageVector by lazy { icon("Expand", 2f, false, "M4,9V4h5M20,9V4h-5M4,15v5h5M20,15v5h-5") }
+    val ZoomOut: ImageVector by lazy {
+        icon("ZoomOut", 2f, false, "M11,18a7,7 0 1 1 0-14a7,7 0 1 1 0,14z", "M16.5,16.5L21,21", "M8,11h6")
+    }
+    val Eye: ImageVector by lazy {
+        icon("Eye", 2f, false, "M2.6,12S6,6.4 12,6.4 21.4,12 21.4,12 18,17.6 12,17.6 2.6,12 2.6,12z", "M14.4,12a2.4,2.4 0 1 1-4.8,0a2.4,2.4 0 1 1 4.8,0z")
+    }
+    val TextField: ImageVector by lazy { icon("TextField", 2f, false, "M4,6.4h16M12,6.4v11.2M8.6,17.6h6.8") }
+    val Swap: ImageVector by lazy { icon("Swap", 2f, false, "M4,8.4h15M16,5.4l3,3-3,3M20,15.6H5M8,12.6l-3,3 3,3") }
+    val Display: ImageVector by lazy {
+        icon("Display", 2f, false, "M3,5.4h18v10.4H3z", "M8.6,20h6.8M12,15.8V20")
+    }
+    val Replay: ImageVector by lazy {
+        icon("Replay", 2f, false, "M3.6,12a8.4,8.4 0 1 0 2.6-6.1", "M3.4,3.6v5h5")
+    }
+    val Podcast: ImageVector by lazy {
+        icon("Podcast", 2f, false, "M12,9.4a2.6,2.6 0 1 1 0,5.2a2.6,2.6 0 1 1 0-5.2z", "M7.6,7.6a6.2,6.2 0 0 0 0,8.8M16.4,7.6a6.2,6.2 0 0 1 0,8.8", "M12,14.6V20.6")
+    }
+    val MusicOff: ImageVector by lazy {
+        icon("MusicOff", 2f, false, "M9,18V8.4l8-1.8", "M9,18a2.4,2.4 0 1 1-4.8,0a2.4,2.4 0 1 1 4.8,0z", "M3,3l18,18")
+    }
+    val MotionOff: ImageVector by lazy {
+        icon("MotionOff", 2f, false, "M21,12a9,9 0 0 1-14.4,7.2", "M3,12a9,9 0 0 1 14.4-7.2", "M4,20L20,4")
+    }
+    val Layers: ImageVector by lazy {
+        icon("Layers", 2f, false, "M12,3.6l8.4,4.6L12,12.8 3.6,8.2z", "M3.6,12.4l8.4,4.6 8.4-4.6", "M3.6,16.4l8.4,4.6 8.4-4.6")
+    }
+    val Gradient: ImageVector by lazy {
+        icon("Gradient", 2f, false, "M3.6,3.6h16.8v16.8H3.6z", "M3.6,12h16.8", "M12,3.6v16.8")
+    }
+    val Forum: ImageVector by lazy {
+        icon("Forum", 2f, false, "M3.6,5.4h12.4v8.4H9.4l-3.4,3v-3H3.6z", "M17.6,8.4h2.8v8.4h-2.4v3l-3-3h-3.4")
+    }
+    val Filter: ImageVector by lazy { icon("Filter", 2f, false, "M3.6,5.4h16.8l-6.6,7.6v6l-3.6-1.8v-4.2z") }
+    val Theme: ImageVector by lazy {
+        icon("Theme", 2f, false, "M20.4,13.6A8.4,8.4 0 1 1 10.4,3.6a6.8,6.8 0 0 0 10,10z")
+    }
+    val BlurOff: ImageVector by lazy {
+        icon("BlurOff", 2f, false, "M6,6h.01", "M12,6h.01", "M18,6h.01", "M6,12h.01", "M12,12h.01", "M18,12h.01", "M6,18h.01", "M12,18h.01", "M18,18h.01", "M3,3l18,18")
+    }
+    val ArrowUp: ImageVector by lazy { icon("ArrowUp", 2f, false, "M12,19.6V4.4M6.4,10L12,4.4l5.6,5.6") }
+    val ArrowDown: ImageVector by lazy { icon("ArrowDown", 2f, false, "M12,4.4v15.2M17.6,14L12,19.6 6.4,14") }
+    val Animation: ImageVector by lazy {
+        icon("Animation", 2f, false, "M12,8.6a3.4,3.4 0 1 1 0,6.8a3.4,3.4 0 1 1 0-6.8z", "M4.2,12a7.8,7.8 0 0 1 15.6,0", "M19.8,12a7.8,7.8 0 0 1-15.6,0")
+    }
+
     val Sort: ImageVector by lazy { icon("Sort", 2f, false, "M4 7h13M4 12h9M4 17h5", "M18 8v11M15.5 16.5L18 19l2.5-2.5") }
     val Equalizer: ImageVector by lazy { icon("Equalizer", 2f, false, "M6 20V10M12 20V4M18 20v-7") }
 }

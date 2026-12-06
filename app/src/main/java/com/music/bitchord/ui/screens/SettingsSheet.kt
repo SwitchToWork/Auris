@@ -876,8 +876,8 @@ private val SettingsCategory.icon: ImageVector
         SettingsCategory.PLAYBACK -> PebbleIcons.Play
         SettingsCategory.DOWNLOADS -> PebbleIcons.Download
         SettingsCategory.NOW_PLAYING -> PebbleIcons.MusicNote
-        SettingsCategory.HOME_LIBRARY -> Icons.Rounded.Home
-        SettingsCategory.PODCASTS -> Icons.Rounded.Podcasts
+        SettingsCategory.HOME_LIBRARY -> PebbleIcons.HomeFilled
+        SettingsCategory.PODCASTS -> PebbleIcons.Podcast
         SettingsCategory.APPEARANCE -> PebbleIcons.Palette
         SettingsCategory.PERFORMANCE -> PebbleIcons.Gauge
         SettingsCategory.STORAGE -> PebbleIcons.Storage
