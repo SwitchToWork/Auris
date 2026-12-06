@@ -806,6 +806,26 @@ fun DetailScreen(
                         // song menu's Remove from cache, so it is the one that
                         // animates the removal — the same motion as History.
                         // Every other page keeps its rows as they were.
+                        // Pebble puts a list in a card: the first row rounds its
+                        // top corners, the last its bottom, and one slab runs
+                        // behind every row between them. The card is inset 12 and
+                        // the row keeps its own 20dp gutter, so the text lands 32
+                        // from the edge — a card's padding plus a row's, which is
+                        // where Pebble puts it.
+                        val cardShape = RoundedCornerShape(
+                            topStart = if (position == 0) 28.dp else 0.dp,
+                            topEnd = if (position == 0) 28.dp else 0.dp,
+                            bottomStart = if (position == matches.lastIndex) 28.dp else 0.dp,
+                            bottomEnd = if (position == matches.lastIndex) 28.dp else 0.dp,
+                        )
+                        val inCard: @Composable () -> Unit = {
+                            Box(
+                                Modifier
+                                    .padding(horizontal = 12.dp)
+                                    .clip(cardShape)
+                                    .background(palette.elevated),
+                            ) { row() }
+                        }
                         if (cacheFolder) {
                             Column(
                                 Modifier.animateItem(
@@ -813,9 +833,9 @@ fun DetailScreen(
                                     fadeOutSpec = ROW_REMOVAL_FADE_OUT,
                                     placementSpec = ROW_REMOVAL_PLACEMENT,
                                 ),
-                            ) { row() }
+                            ) { inCard() }
                         } else {
-                            row()
+                            inCard()
                         }
                     }
                 }
