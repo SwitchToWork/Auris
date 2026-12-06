@@ -330,7 +330,7 @@ fun SearchScreen(
                                         start = PebbleDim.gutter,
                                         end = PebbleDim.gutter,
                                         top = 16.dp,
-                                        bottom = 6.dp,
+                                        bottom = 9.dp,
                                     ),
                                     style = MaterialTheme.typography.titleSmall,
                                     color = MaterialTheme.colorScheme.onSurface,
@@ -587,7 +587,7 @@ private fun SuggestionRow(
                 start = PebbleDim.gutter,
                 end = 8.dp,
                 top = 6.dp,
-                bottom = 6.dp,
+                bottom = 9.dp,
             ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -603,8 +603,8 @@ private fun SuggestionRow(
             // in the field, not a server-provided completion. Naming it makes
             // the otherwise duplicated wording read as intentional.
             text = if (isQueryAction) """${stringResource(Res.string.search)} "$term"""" else term,
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onBackground,
+            style = PebbleType.row,
+            color = pebble.ink,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
@@ -621,7 +621,7 @@ private fun SuggestionRow(
                     Icons.Rounded.NorthWest,
                     contentDescription = stringResource(Res.string.recent_search_edit, term),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(18.dp),
+                    modifier = Modifier.size(16.dp),
                 )
             }
         } else {
@@ -704,15 +704,15 @@ private fun TypeaheadSongRow(
             .padding(horizontal = PebbleDim.gutter, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(52.dp)) {
+        Box(Modifier.size(48.dp)) {
             AsyncImage(
                 model = song.artworkAt(ROW_ART_PX),
                 contentDescription = null,
                 modifier = Modifier
-                    .size(52.dp)
+                    .size(48.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .thumbnailBorder(RoundedCornerShape(12.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                    .background(pebble.panel),
             )
             if (isCurrent && isPlaying) SearchPlayingBars(Modifier.align(Alignment.Center))
         }
@@ -720,7 +720,7 @@ private fun TypeaheadSongRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = song.title,
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 color = if (isCurrent) PlayingAccent else MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -729,7 +729,7 @@ private fun TypeaheadSongRow(
             Text(
                 text = listOfNotNull(song.artist).joinToString(" · "),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = pebble.muted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -801,18 +801,18 @@ private fun RecentSearchEntityRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(start = PebbleDim.gutter, end = 8.dp, top = 6.dp, bottom = 6.dp),
+            .padding(start = PebbleDim.gutter, end = 8.dp, top = 9.dp, bottom = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(52.dp)) {
+        Box(Modifier.size(48.dp)) {
             AsyncImage(
                 model = entity.artworkUrl,
                 contentDescription = null,
                 modifier = Modifier
-                    .size(52.dp)
+                    .size(48.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .thumbnailBorder(RoundedCornerShape(12.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                    .background(pebble.panel),
             )
             if (isCurrent && isPlaying) {
                 SearchPlayingBars(Modifier.align(Alignment.Center))
@@ -822,7 +822,7 @@ private fun RecentSearchEntityRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = entity.title,
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 color = if (isCurrent) PlayingAccent else MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -831,7 +831,7 @@ private fun RecentSearchEntityRow(
             Text(
                 text = entity.subtitle.ifBlank { entity.entityType.name.lowercase(Locale.ROOT).replaceFirstChar { it.uppercase(Locale.ROOT) } },
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = pebble.muted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -847,7 +847,7 @@ private fun RecentSearchEntityRow(
                 Icons.Rounded.Close,
                 contentDescription = stringResource(Res.string.recent_search_remove, entity.title),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(18.dp),
+                modifier = Modifier.size(16.dp),
             )
         }
     }
@@ -868,7 +868,7 @@ private fun BrowseRow(item: BrowseItem, onClick: () -> Unit, onLongPress: (() ->
             model = item.thumbnailUrl.artworkAt(ROW_ART_PX),
             contentDescription = null,
             modifier = Modifier
-                .size(52.dp)
+                .size(48.dp)
                 .clip(
                     if (item.type == BrowseType.ARTIST) CircleShape
                     else RoundedCornerShape(8.dp),
@@ -877,21 +877,21 @@ private fun BrowseRow(item: BrowseItem, onClick: () -> Unit, onLongPress: (() ->
                     if (item.type == BrowseType.ARTIST) CircleShape
                     else RoundedCornerShape(8.dp),
                 )
-                .background(MaterialTheme.colorScheme.surfaceVariant),
+                .background(pebble.panel),
         )
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(
                 text = item.title,
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onBackground,
+                style = PebbleType.row,
+                color = pebble.ink,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = item.subtitle.ifBlank { item.type.name.lowercase(Locale.ROOT).replaceFirstChar { it.uppercase(Locale.ROOT) } },
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = pebble.muted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
