@@ -214,10 +214,63 @@ fun SearchScreen(
         }
     }
     Column(modifier = modifier.fillMaxSize()) {
+        // Search field and filter tabs stay fixed at the top, outside the
+        // scrolling list, so they're always reachable rather than scrolling
+        // away with the results or recent searches beneath them.
+        // The FrostedTopBar is visible on this tab (showing "Search"), so we
+        // clear it fully — status bar inset + bar height + breathing gap — so
+        // the search field sits cleanly below the bar instead of overlapping it.
+        // The field lands where the other tabs' page title lands.
+        //
+        // Level with the other tabs' page head.
+        //
+        // Measured from a screen recording rather than guessed: on the home
+        // feed the first element lands at 12.2% of the screen height and here
+        // it landed at 8.8% — about 29dp higher — so switching tabs dragged the
+        // field up and back.
+        Column(modifier = Modifier.padding(top = topPadding + SEARCH_HEAD_LIFT)) {
+            if (showField) {
+                SearchField(
+                    query = query,
+                    onQueryChange = onQueryChange,
+                    onSubmit = onSubmit,
+                    focusRequester = focusRequester,
+                    placeholder = if (searchingLibrary) {
+                        stringResource(Res.string.search_library_hint)
+                    } else {
+                        stringResource(Res.string.search_hint)
+                    },
+                    modifier = Modifier.padding(start = PebbleDim.gutter, end = PebbleDim.gutter, bottom = 4.dp),
+                )
+            }
+            if (sourceSwitcher != null) {
+                AnimatedVisibility(
+                    visible = query.isEmpty(),
+                    enter = fadeIn() + expandVertically(),
+                    exit = fadeOut() + shrinkVertically(),
+                ) {
+                    Box(Modifier.padding(start = PebbleDim.gutter, end = PebbleDim.gutter, bottom = 4.dp)) {
+                        sourceSwitcher()
+                    }
+                }
+            }
+            // The filters only mean something once there is a result set to narrow;
+            // they stay up for an empty or failed search too, or picking a filter
+            // that finds nothing would take away the control needed to leave it.
+            // They are YouTube's categories, so the Library source has none.
+            if (results != null && !suggesting && !searchingLibrary) {
+                SearchFilterTabs(
+                    filter = filter,
+                    onFilterChange = onFilterChange,
+                    availableFilters = availableFilters,
+                )
+            }
+        }
+
         LazyColumn(
             state = listState,
             modifier = Modifier.weight(1f).fillMaxWidth(),
-            contentPadding = PaddingValues(top = topPadding + SEARCH_HEAD_LIFT),
+            contentPadding = PaddingValues(bottom = contentPadding.calculateBottomPadding()),
         ) {
             when {
                 searchingLibrary -> librarySearchResults(
@@ -352,96 +405,6 @@ fun SearchScreen(
                 }
             }
         }
-        // The field lives at the bottom, under the thumb.
-        //
-        // It used to sit at the top with the list beneath it, which meant a
-        // one-handed reach for the most-used control on the tab. At the foot it
-        // is where the hand already is, and the list scrolls above it instead
-        // of behind it.
-        Column(
-            modifier = Modifier.padding(bottom = contentPadding.calculateBottomPadding()),
-        ) {
-        //
-        // Level with the other tabs' page head.
-        //
-        Column(modifier = Modifier.padding(top = topPadding + SEARCH_HEAD_LIFT)) {
-            if (showField) {
-                SearchField(
-                    query = query,
-                    onQueryChange = onQueryChange,
-                    onSubmit = onSubmit,
-                    focusRequester = focusRequester,
-                    placeholder = if (searchingLibrary) {
-                        stringResource(Res.string.search_library_hint)
-                    } else {
-                        stringResource(Res.string.search_hint)
-                    },
-                    modifier = Modifier.padding(start = PebbleDim.gutter, end = PebbleDim.gutter, bottom = 4.dp),
-                )
-            }
-            if (sourceSwitcher != null) {
-                AnimatedVisibility(
-                    visible = query.isEmpty(),
-                    enter = fadeIn() + expandVertically(),
-                    exit = fadeOut() + shrinkVertically(),
-                ) {
-                    Box(Modifier.padding(start = PebbleDim.gutter, end = PebbleDim.gutter, bottom = 4.dp)) {
-                        sourceSwitcher()
-                    }
-                }
-            }
-            // The filters only mean something once there is a result set to narrow;
-            // they stay up for an empty or failed search too, or picking a filter
-            // that finds nothing would take away the control needed to leave it.
-            // They are YouTube's categories, so the Library source has none.
-            if (results != null && !suggesting && !searchingLibrary) {
-                SearchFilterTabs(
-                    filter = filter,
-                    onFilterChange = onFilterChange,
-                    availableFilters = availableFilters,
-                )
-            }
-        }
-
-            if (showField) {
-                SearchField(
-                    query = query,
-                    onQueryChange = onQueryChange,
-                    onSubmit = onSubmit,
-                    focusRequester = focusRequester,
-                    placeholder = if (searchingLibrary) {
-                        stringResource(Res.string.search_library_hint)
-                    } else {
-                        stringResource(Res.string.search_hint)
-                    },
-                    modifier = Modifier.padding(start = PebbleDim.gutter, end = PebbleDim.gutter, bottom = 4.dp),
-                )
-            }
-            if (sourceSwitcher != null) {
-                AnimatedVisibility(
-                    visible = query.isEmpty(),
-                    enter = fadeIn() + expandVertically(),
-                    exit = fadeOut() + shrinkVertically(),
-                ) {
-                    Box(Modifier.padding(start = PebbleDim.gutter, end = PebbleDim.gutter, bottom = 4.dp)) {
-                        sourceSwitcher()
-                    }
-                }
-            }
-            // The filters only mean something once there is a result set to narrow;
-            // they stay up for an empty or failed search too, or picking a filter
-            // that finds nothing would take away the control needed to leave it.
-            // They are YouTube's categories, so the Library source has none.
-            if (results != null && !suggesting && !searchingLibrary) {
-                SearchFilterTabs(
-                    filter = filter,
-                    onFilterChange = onFilterChange,
-                    availableFilters = availableFilters,
-                )
-            }
-        }
-        }
-
     }
 }
 
@@ -994,6 +957,7 @@ private fun SearchFilterTabs(
                 },
             )
         }
+    }
 }
 
 /** Rounded, but well short of a capsule — the corner reads as a cut, not a curve. */

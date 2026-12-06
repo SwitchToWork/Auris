@@ -69,6 +69,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
+import androidx.compose.runtime.compositionLocalOf
 
 /**
  * Pebble's shapes and spacing, in one place.
@@ -91,6 +92,16 @@ object PebbleDim {
     /** Room a floating bar takes out of the page, so nothing ends up underneath it. */
     val navClearance = 96.dp
 }
+
+/**
+ * Whether the playing bar draws as a waveform.
+ *
+ * A local rather than a settings read: the slider lives in sharedUi, which knows
+ * nothing about the app's settings store — the app depends on it, not the other
+ * way round. The app provides this from its own preference, the same way the
+ * glass flag used to arrive.
+ */
+val LocalWavyProgress = compositionLocalOf { false }
 
 /** The page: a wash from [PebblePal.bgTop] down to [PebblePal.bg], and everything else on top. */
 @Composable
