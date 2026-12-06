@@ -37,6 +37,8 @@ android {
     kotlin {
         compilerOptions {
             jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+            // See app/build.gradle.kts: newer library metadata.
+            freeCompilerArgs.add("-Xskip-metadata-version-check")
         }
     }
 }

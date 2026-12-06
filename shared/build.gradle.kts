@@ -10,12 +10,18 @@ kotlin {
     androidTarget {
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
+            // ktor and innertubex ship newer metadata than this compiler
+            // accepts; see the note in app/build.gradle.kts.
+            freeCompilerArgs.add("-Xskip-metadata-version-check")
         }
     }
 
     jvm {
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
+            // ktor and innertubex ship newer metadata than this compiler
+            // accepts; see the note in app/build.gradle.kts.
+            freeCompilerArgs.add("-Xskip-metadata-version-check")
         }
     }
 

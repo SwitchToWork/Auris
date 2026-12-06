@@ -144,6 +144,8 @@ dependencies {
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_21)
+        // See app/build.gradle.kts: newer library metadata.
+        freeCompilerArgs.add("-Xskip-metadata-version-check")
     }
 }
 
