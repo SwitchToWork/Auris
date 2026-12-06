@@ -189,11 +189,26 @@ object PebblePalette {
         val base = sage(dark || pitchBlack, pitchBlack)
         val soft = if (base.dark) lerp(accent, base.bg, 0.72f) else lerp(accent, base.card, 0.80f)
         // The accent, and nothing else — see the note on the pebblify branch.
+        // A hint of the colour through the room — see the note on the pebblify
+        // branch. Six percent in dark, five in light, two through the page.
+        val mix = if (base.dark) 0.06f else 0.05f
+        val surface = if (base.dark) {
+            lerp(base.card, accent, mix)
+        } else {
+            lerp(base.card, accent, mix * 0.5f)
+        }
         return base.copy(
             accent = accent,
             accentDeep = if (base.dark) lerp(accent, Color.White, 0.22f) else lerp(accent, Color.Black, 0.18f),
             onAccent = readableOn(accent),
             soft = soft,
+            card = surface,
+            panel = lerp(base.panel, surface, 0.55f),
+            chip = lerp(base.chip, surface, 0.55f),
+            seg = lerp(base.seg, surface, 0.55f),
+            hair = lerp(base.hair, accent, mix * 1.4f),
+            bg = lerp(base.bg, accent, 0.02f),
+            bgTop = lerp(base.bgTop, accent, 0.03f),
         )
     }
 
