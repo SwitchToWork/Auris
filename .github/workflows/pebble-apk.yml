@@ -23,8 +23,10 @@ on:
   # Every push that can change what the app looks like. Scoped by path so a
   # README edit does not spend ten minutes of runner time, but wide enough
   # that nobody has to remember to touch a specific file.
+  # pebblify only — see the note on main. Mirroring a change onto both branches
+  # used to produce two APKs of the same code.
   push:
-    branches: ["**"]
+    branches: ["pebblify"]
     paths:
       - "app/**"
       - "shared/**"
