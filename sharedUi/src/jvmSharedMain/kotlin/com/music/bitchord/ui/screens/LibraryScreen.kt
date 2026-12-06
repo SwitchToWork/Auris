@@ -12,8 +12,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.sp
+import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.pebble.PebblePill
 import com.music.bitchord.ui.pebble.PebbleRoundButton
+import com.music.bitchord.ui.pebble.PebbleType
+import com.music.bitchord.ui.pebble.pebble
 import com.music.bitchord.ui.components.SearchField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
@@ -223,12 +226,29 @@ fun LibraryScreen(
         ) {
             if (showTitle) {
                 item(key = "title", contentType = LazyContent.HEADER) {
-                    Text(
-                        text = stringResource(Res.string.library),
-                        style = MaterialTheme.typography.displayLarge,
-                        color = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier.padding(horizontal = PAGE_GUTTER, vertical = 8.dp),
-                    )
+                    // Pebble's page head: the collection named in a quiet line,
+                    // the page named under it. The eyebrow is what makes two
+                    // pages with similar names — Library, Local files —
+                    // distinguishable at a glance.
+                    Column(
+                        Modifier.padding(
+                            start = PebbleDim.gutter,
+                            end = PebbleDim.gutter,
+                            top = 4.dp,
+                            bottom = 10.dp,
+                        ),
+                    ) {
+                        Text(
+                            text = stringResource(Res.string.on_device),
+                            style = PebbleType.eyebrow,
+                            color = pebble.muted,
+                        )
+                        Text(
+                            text = stringResource(Res.string.library),
+                            style = PebbleType.title,
+                            color = pebble.ink,
+                        )
+                    }
                 }
             }
             item(key = "replay") { replay() }
