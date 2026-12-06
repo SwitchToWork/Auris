@@ -439,7 +439,6 @@ private fun FlowHero(
                 // Pebble's primary button: a 52dp pill filled with the accent,
                 // not Material's default rounded rectangle. Flow's start is the
                 // one thing on this page to press, so it is the one filled thing.
-                shape = RoundedCornerShape(50),
                 colors = androidx.compose.material3.ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary,

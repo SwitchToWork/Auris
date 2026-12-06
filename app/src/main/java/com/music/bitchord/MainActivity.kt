@@ -7758,7 +7758,6 @@ private fun WebSessionHost(
                 }
                 if (pageReady) {
                     TextButton(onClick = {
-                        shape = RoundedCornerShape(50),
                         captureFailed = false
                         confirmingProfile = true
                         captureRequest++

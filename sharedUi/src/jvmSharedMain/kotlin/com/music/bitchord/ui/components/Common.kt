@@ -866,7 +866,6 @@ fun SignInBanner(
         }
         Spacer(Modifier.width(12.dp))
         Button(onClick = onSignIn) { Text(stringResource(Res.string.sign_in)) }
-            shape = RoundedCornerShape(50),
         if (onDismiss != null) {
             Spacer(Modifier.width(4.dp))
             IconButton(onClick = { showWarning = true }) {

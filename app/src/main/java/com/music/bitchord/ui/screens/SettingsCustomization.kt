@@ -686,11 +686,9 @@ private fun ColorPickerDialog(
         },
         confirmButton = {
             TextButton(onClick = onReset) { Text(stringResource(R.string.custom_use_artwork)) }
-                shape = RoundedCornerShape(50),
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
-                shape = RoundedCornerShape(50),
         },
     )
 }

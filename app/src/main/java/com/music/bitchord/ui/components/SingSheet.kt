@@ -126,7 +126,6 @@ fun SingSheet(onDismiss: () -> Unit) {
         )
         Spacer(Modifier.height(8.dp))
         TextButton(onClick = {
-            shape = RoundedCornerShape(50),
             AppSettings.setSingLevel(0f)
             onDismiss()
         }) {

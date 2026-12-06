@@ -232,7 +232,6 @@ private fun StoreEntryRow(entry: SflxRegistryEntry, onInstall: () -> Unit) {
                 }
             }
             TextButton(onClick = onInstall) { Text(if (update) "Update" else "Install") }
-                shape = RoundedCornerShape(50),
         }
     }
 }
@@ -353,7 +352,6 @@ fun SflxSettingsDialog(
                     Text("Uninstall", color = MaterialTheme.colorScheme.error)
                 }
                 TextButton(onClick = onDismiss) { Text("Cancel") }
-                    shape = RoundedCornerShape(50),
             }
         },
     )
@@ -404,7 +402,6 @@ private fun SessionStatusBlock(
             }
             if (status.authenticated) {
                 TextButton(onClick = onForget) { Text("Forget") }
-                    shape = RoundedCornerShape(50),
             }
         }
     }

@@ -40,7 +40,6 @@ fun OfflineBanner(
         Surface(
             color = MaterialTheme.colorScheme.surfaceVariant,
             contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            shape = RoundedCornerShape(50),
         ) {
             Row(
                 modifier = Modifier
