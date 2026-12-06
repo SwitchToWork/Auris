@@ -2387,6 +2387,7 @@ object AppSettings {
     fun setThemeMode(value: ThemeMode) {
         themeMode.value = value
         prefs.edit().putString(KEY_THEME, value.name).apply()
+    }
 
     fun setAccentPreset(value: AccentPreset) {
         accentPreset.value = value
@@ -2400,7 +2401,6 @@ object AppSettings {
         val value = "#" + clean.uppercase()
         customAccent.value = value
         prefs.edit().putString(KEY_ACCENT_CUSTOM, value).apply()
-    }
     }
 
     fun setAppUi(value: AppUi) {
