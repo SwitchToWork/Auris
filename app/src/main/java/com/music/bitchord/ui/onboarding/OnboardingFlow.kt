@@ -82,6 +82,8 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.music.bitchord.ui.pebble.pebble
+import com.music.bitchord.ui.pebble.ProvidePebblePal
+import com.music.bitchord.ui.pebble.PebblePalette
 
 /**
  * The first-run flow.
@@ -108,6 +110,21 @@ import com.music.bitchord.ui.pebble.pebble
  */
 @Composable
 fun SetupWizard(
+    onFinished: () -> Unit,
+    onReveal: (Float) -> Unit = {},
+    modifier: Modifier = Modifier,
+) {
+    // The flow sits on a dark mesh whatever theme the app is in, so it has to be
+    // given a dark palette rather than inherit one. It was reading the app's
+    // palette: in Light, that meant dark ink and dim grey on a dark backdrop —
+    // legible in dark mode and barely legible otherwise.
+    ProvidePebblePal(PebblePalette.sage(dark = true)) {
+        SetupWizardBody(onFinished = onFinished, onReveal = onReveal, modifier = modifier)
+    }
+}
+
+@Composable
+private fun SetupWizardBody(
     onFinished: () -> Unit,
     onReveal: (Float) -> Unit = {},
     modifier: Modifier = Modifier,
