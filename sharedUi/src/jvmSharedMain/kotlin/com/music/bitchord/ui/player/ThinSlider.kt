@@ -121,8 +121,11 @@ fun ThinSlider(
      * scrubs, exactly as before.
      */
     onTransitionWindowLongPress: (() -> Unit)? = null,
-    idleHeight: Dp = 7.dp,
-    activeHeight: Dp = 12.dp,
+    // Pebble's meter: a 6dp pill that swells to 10 under the finger. Apple's
+    // scrubber was 7 and 12 — a hair thicker, which on a tinted page made the
+    // bar read as a rule rather than as a value.
+    idleHeight: Dp = 6.dp,
+    activeHeight: Dp = 10.dp,
     /**
      * How far the invisible hit box reaches above and below the drawn bar.
      *
