@@ -122,7 +122,10 @@ val PAGE_GUTTER = 16.dp
 val BAR_GUTTER = PAGE_GUTTER
 
 /** Where a divider under a track row starts: clear of the 52dp of artwork. */
-val ROW_DIVIDER_INSET = PAGE_GUTTER + 68.dp
+// Where a divider starts: under the text, not under the sleeve. The row is a
+// 20dp gutter, a 48dp sleeve and a 14dp gap, so 82dp — written as the sum of
+// those parts rather than as a number, so it follows the row when it changes.
+val ROW_DIVIDER_INSET = PebbleDim.gutter + 62.dp
 
 /**
  * A numbered row's track-number column, the number centred in it: room for
