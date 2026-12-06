@@ -95,8 +95,12 @@ android {
         // Haze falls back to a translucent scrim below that.
         minSdk = 26
         targetSdk = 36
-        versionCode = 134
-        versionName = "3.0.29"
+        // The source is the 3.3 tag and this is the Pebble build of it, but the
+        // strings still said 3.0.29 — so an APK built from here was
+        // indistinguishable from one cut months ago. A version number that does
+        // not move is a version number that cannot tell you what you installed.
+        versionCode = 135
+        versionName = "3.3.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
