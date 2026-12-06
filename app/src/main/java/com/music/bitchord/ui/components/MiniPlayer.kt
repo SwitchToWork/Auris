@@ -34,6 +34,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.pebble.pebble
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -543,7 +544,7 @@ fun MiniPlayer(
             // rather than near them. The title alone, not the whole column —
             // the title is what has to arrive in the right place, and the
             // artist line follows it into the bar on its own.
-            val titleStyle = MaterialTheme.typography.titleMedium
+            val titleStyle = PebbleType.row
             val titlePx = with(LocalDensity.current) { titleStyle.fontSize.toPx() }
             Column(Modifier.weight(1f)) {
                 Box(Modifier.playerDockText(dock, titlePx)) {
@@ -555,7 +556,7 @@ fun MiniPlayer(
                 }
                 Text(
                     text = song.artist,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = PebbleType.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
