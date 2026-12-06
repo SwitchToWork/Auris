@@ -10,6 +10,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.ui.icons.BitChordIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 
 /** The Performance category: high performance mode and its refresh rate. */
 @Composable
@@ -24,7 +25,7 @@ internal fun PerformanceSettings(
         val highPerformanceModeTitle = stringResource(R.string.high_performance_mode)
         row(highPerformanceModeTitle, "frame rate", "refresh rate", "hz", "battery", "smooth") {
             SettingsRow(
-                icon = BitChordIcons.Performance,
+                icon = PebblifyIcons.Gauge,
                 title = highPerformanceModeTitle,
                 subtitle = if (highPerformanceMode) {
                     stringResource(R.string.high_performance_active, selectedPerformanceRefreshRate)
@@ -56,7 +57,7 @@ internal fun PerformanceSettings(
             val refreshRateTitle = stringResource(R.string.refresh_rate)
             row(refreshRateTitle, "hz", "frame rate") {
                 SettingsRow(
-                    icon = BitChordIcons.FrameRate,
+                    icon = PebblifyIcons.Speed,
                     title = refreshRateTitle,
                 )
                 SegmentedControl(

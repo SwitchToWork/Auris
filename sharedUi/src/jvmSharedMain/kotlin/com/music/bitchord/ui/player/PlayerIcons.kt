@@ -82,16 +82,16 @@ object PlayerIcons {
     // ---- Transport -------------------------------------------------------
 
     /** The play button, while paused. */
-    val Play = PlayerIcon.Vector(BitChordIcons.PlayerPlay)
+    val Play = PlayerIcon.Vector(PebblifyIcons.Play)
 
     /** The play button, while playing. See [Play]. */
-    val Pause = PlayerIcon.Vector(BitChordIcons.PlayerPause)
+    val Pause = PlayerIcon.Vector(PebblifyIcons.Pause)
 
     /** Step forward. `apple_skip_next`. */
-    val SkipNext = PlayerIcon.Drawable(Res.drawable.apple_skip_next)
+    val SkipNext = PlayerIcon.Vector(PebblifyIcons.Next)
 
     /** Step back. `apple_skip_previous`. */
-    val SkipPrevious = PlayerIcon.Drawable(Res.drawable.apple_skip_previous)
+    val SkipPrevious = PlayerIcon.Vector(PebblifyIcons.Previous)
 
     // ---- Volume ----------------------------------------------------------
 
@@ -107,7 +107,7 @@ object PlayerIcons {
     // ---- Queue, lyrics, ellipsis -----------------------------------------
 
     /** The queue, in the player's bottom row. */
-    val Queue = PlayerIcon.Vector(BitChordIcons.PlayerQueue)
+    val Queue = PlayerIcon.Vector(PebblifyIcons.Queue)
 
     /**
      * The queue with repeat arrows in its badge.
@@ -117,13 +117,13 @@ object PlayerIcons {
      * which mode is on. See [QueueWithRepeatOne], [QueueWithShuffle] and
      * [QueueWithAutoplay].
      */
-    val QueueWithRepeat = PlayerIcon.Vector(BitChordIcons.PlayerQueueRepeat)
+    val QueueWithRepeat = PlayerIcon.Vector(PebblifyIcons.Queue)
 
     /** The queue with a pair of crossing arrows: shuffle is on. */
-    val QueueWithShuffle = PlayerIcon.Vector(BitChordIcons.PlayerQueueShuffle)
+    val QueueWithShuffle = PlayerIcon.Vector(PebblifyIcons.Queue)
 
     /** The queue with the lemniscate: autoplay is on. */
-    val QueueWithAutoplay = PlayerIcon.Vector(BitChordIcons.PlayerQueueAutoplay)
+    val QueueWithAutoplay = PlayerIcon.Vector(PebblifyIcons.Queue)
 
     /**
      * The dismiss chevron at the top of the player.
@@ -132,10 +132,10 @@ object PlayerIcons {
      * one stroke weight, and two strokes that meet at a rounded point are the
      * whole of it.
      */
-    val ChevronDown = PlayerIcon.Vector(BitChordIcons.PlayerChevronDown)
+    val ChevronDown = PlayerIcon.Vector(PebblifyIcons.Chevron)
 
     /** Lyrics, in the player's bottom row. */
-    val Lyrics = PlayerIcon.Vector(BitChordIcons.PlayerLyrics)
+    val Lyrics = PlayerIcon.Vector(PebblifyIcons.Lyrics)
 
     /**
      * The three-dot menu, in the credits row.
@@ -181,7 +181,7 @@ object PlayerIcons {
      * green once it is on a receiver, so nothing about the mark changes shape
      * when a route is picked.
      */
-    val AirPlay = PlayerIcon.Vector(BitChordIcons.PlayerAirPlay)
+    val AirPlay = PlayerIcon.Vector(PebblifyIcons.Cast)
 
     // ---- Playback modes --------------------------------------------------
 
@@ -192,7 +192,7 @@ object PlayerIcons {
     val Repeat = PlayerIcon.Vector(PebblifyIcons.Repeat)
 
     /** Autoplay's lemniscate, in the three-up capsule. */
-    val Autoplay = PlayerIcon.Vector(BitChordIcons.PlayerAutoplay)
+    val Autoplay = PlayerIcon.Vector(PebblifyIcons.PlayCircle)
 
     /**
      * A neutral audio-output glyph, for the quality label's fallback.
