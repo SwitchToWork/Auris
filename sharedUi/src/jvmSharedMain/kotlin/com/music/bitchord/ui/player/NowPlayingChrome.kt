@@ -44,13 +44,13 @@ import org.jetbrains.compose.resources.stringResource
  * [chromeAlpha] and [captionAlpha] — so the strip never recomposes for a frame
  * of the collapse or of Spotify's chrome fading.
  */
-@Composable
 /** The disc behind the player's round buttons: the page's card colour, near-white. */
 private val PlayerPebbleDisc = Color(0xFFFFFFFF).copy(alpha = 0.94f)
 
 /** What is drawn on that disc. The palette's ink, not the player's sleeve ink. */
 private val PlayerPebbleInk = Color(0xFF1D2A17)
 
+@Composable
 internal fun PlayerTopStrip(
     height: Dp,
     statusBarTop: Dp,
