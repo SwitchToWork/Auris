@@ -602,7 +602,7 @@ fun MiniPlayer(
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            imageVector = PebbleIcons.Play,
+                            imageVector = PebbleIcons.PlayFilled,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier
@@ -615,7 +615,7 @@ fun MiniPlayer(
                                 },
                         )
                         Icon(
-                            imageVector = PebbleIcons.Pause,
+                            imageVector = PebbleIcons.PauseFilled,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier

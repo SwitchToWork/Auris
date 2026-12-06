@@ -96,6 +96,20 @@ object PebbleIcons {
     val Pause: ImageVector by lazy { icon("Pause", 2.2f, false, "M9 5v14", "M15 5v14") }
     val Next: ImageVector by lazy { icon("Next", 2f, false, "M6 5l10 7-10 7z", "M19 5v14") }
     val Previous: ImageVector by lazy { icon("Previous", 2f, false, "M18 5L8 12l10 7z", "M5 5v14") }
+    // Filled transport, for the small player. A mini player is two marks on a
+    // card; at 24dp an outline triangle beside a filled artwork reads as a
+    // disabled control, which is what the bar looked like.
+    val PlayFilled: ImageVector by lazy {
+        icon("PlayFilled", 0f, true, "M8,5.2 L19.4,12 L8,18.8 Z")
+    }
+    val PauseFilled: ImageVector by lazy {
+        icon(
+            "PauseFilled", 0f, true,
+            "M7.6,4.8 L10.6,4.8 A0.9,0.9 0 0 1 11.5,5.7 L11.5,18.3 A0.9,0.9 0 0 1 10.6,19.2 L7.6,19.2 A0.9,0.9 0 0 1 6.7,18.3 L6.7,5.7 A0.9,0.9 0 0 1 7.6,4.8 Z",
+            "M13.4,4.8 L16.4,4.8 A0.9,0.9 0 0 1 17.3,5.7 L17.3,18.3 A0.9,0.9 0 0 1 16.4,19.2 L13.4,19.2 A0.9,0.9 0 0 1 12.5,18.3 L12.5,5.7 A0.9,0.9 0 0 1 13.4,4.8 Z",
+        )
+    }
+
     val Shuffle: ImageVector by lazy {
         icon(
             "Shuffle", 2f, false,
