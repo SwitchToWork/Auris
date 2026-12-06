@@ -159,7 +159,15 @@ object PebbleIcons {
         icon("Mic", 2f, false, "M15 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z", "M9 6v5a3 3 0 0 0 6 0V6", "M5 11a7 7 0 0 0 14 0M12 18v3")
     }
     val Download: ImageVector by lazy { icon("Download", 2f, false, "M12 3v12M7 11l5 5 5-5M4 20h16") }
-    val Trash: ImageVector by lazy { icon("Trash", 2f, false, "M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13") }
+    val Trash: ImageVector by lazy {
+        // A lid line, a body and two slats — a bin, not a sweep.
+        icon(
+            "Trash", 2f, false,
+            "M4.4,7h15.2", "M9.4,7V4.6h5.2V7",
+            "M6.6,7l.9,12.4a1.6,1.6 0 0 0 1.6,1.5h5.8a1.6,1.6 0 0 0 1.6-1.5L17.4,7",
+            "M10.2,10.6v7M13.8,10.6v7",
+        )
+    }
     val Clock: ImageVector by lazy { icon("Clock", 2f, false, "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z", "M12 7.5V12l3.2 2") }
     val Users: ImageVector by lazy {
         icon("Users", 2f, false, "M12.4 8a3.4 3.4 0 1 1-6.8 0 3.4 3.4 0 0 1 6.8 0z", "M2.5 20a6.5 6.5 0 0 1 13 0", "M17 5.2a3.4 3.4 0 0 1 0 6.6M18 20a6.4 6.4 0 0 0-2-4.6")
@@ -340,7 +348,15 @@ object PebbleIcons {
     val Headphones: ImageVector by lazy { icon("Headphones", 2f, false, "M4,15v-3a8,8 0 0 1 16,0v3", "M4,15h3v5H5.5A1.5,1.5 0 0 1 4,18.5z", "M20,15h-3v5h1.5a1.5,1.5 0 0 0 1.5-1.5z") }
     val Bluetooth: ImageVector by lazy { icon("Bluetooth", 2f, false, "M8,7l8,10-4,3V4l4,3L8,17") }
     val Usb: ImageVector by lazy { icon("Usb", 2f, false, "M12,4v12", "M9.4,7.6L12,4l2.6,3.6", "M12,16a2,2 0 1 1 0-4a2,2 0 1 1 0,4z", "M12,13h-4v2.4M12,11h4v-2.4") }
-    val Radio: ImageVector by lazy { icon("Radio", 2f, false, "M4,9h16v10H4z", "M8,4l10,5", "M8.6,14h.01") }
+    val Radio: ImageVector by lazy {
+        // dot.radiowaves: the dot, then arcs growing either side of it.
+        icon(
+            "Radio", 2f, false,
+            "M14.4,12a2.4,2.4 0 1 1-4.8,0a2.4,2.4 0 1 1 4.8,0z",
+            "M15.8,9.4a3.6,3.6 0 0 1 0,5.2M8.2,9.4a3.6,3.6 0 0 0 0,5.2",
+            "M18.4,7a7,7 0 0 1 0,10M5.6,7a7,7 0 0 0 0,10",
+        )
+    }
     val Stop: ImageVector by lazy { icon("Stop", 2f, false, "M6.4,6.4h11.2v11.2H6.4z") }
     val RepeatOne: ImageVector by lazy { icon("RepeatOne", 2f, false, "M4,9V7a2,2 0 0 1 2-2h12M20,15v2a2,2 0 0 1-2,2H6M17,3l3,3-3,3M7,19l-3-3 3-3", "M11,10.6l1.4-.9V15") }
     val PlayCircle: ImageVector by lazy { icon("PlayCircle", 2f, false, "M21,12a9,9 0 1 1-18,0a9,9 0 1 1 18,0z", "M10.4,8.4l5.2,3.6-5.2,3.6z") }
@@ -352,7 +368,14 @@ object PebbleIcons {
     val Key: ImageVector by lazy { icon("Key", 2f, false, "M15.4,8.6a3.4,3.4 0 1 1-4.8,0a3.4,3.4 0 0 1 4.8,0z", "M10.6,12.2L4,18.8v2h2l1-1v-1.6h1.6v-1.6") }
     val Image: ImageVector by lazy { icon("Image", 2f, false, "M3.6,5.4h16.8v13.2H3.6z", "M8.4,10.6a1.4,1.4 0 1 1 0-2.8a1.4,1.4 0 0 1 0,2.8z", "M3.6,16l4.6-4.4 3.6,3.4 3-2.8 5.6,5") }
     val Tv: ImageVector by lazy { icon("Tv", 2f, false, "M3,7h18v11H3z", "M8,21h8") }
-    val Videocam: ImageVector by lazy { icon("Videocam", 2f, false, "M3,7h11v10H3z", "M14,11l6-3v8l-6-3z") }
+    val Videocam: ImageVector by lazy {
+        // video.fill: a rounded body with a lens barrel set off from it.
+        icon(
+            "Videocam", 2f, false,
+            "M3.4,8.2a2,2 0 0 1 2-2h6.4a2,2 0 0 1 2,2v7.6a2,2 0 0 1-2,2H5.4a2,2 0 0 1-2-2z",
+            "M15.6,11.2l4.2-2.4v6.4l-4.2-2.4z",
+        )
+    }
     val MicOff: ImageVector by lazy { icon("MicOff", 2f, false, "M9,9V6a3,3 0 0 1 6,0v5", "M5,11a7,7 0 0 0 10.4,6.1", "M12,18v3", "M4,4l16,16") }
     val Block: ImageVector by lazy { icon("Block", 2f, false, "M21,12a9,9 0 1 1-18,0a9,9 0 1 1 18,0z", "M6,18L18,6") }
     val Login: ImageVector by lazy { icon("Login", 2f, false, "M14,4h5v16h-5", "M3,12h11", "M10.4,8.6L14,12l-3.6,3.4") }
