@@ -69,6 +69,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
+import androidx.compose.runtime.compositionLocalOf
 
 /**
  * Pebble's shapes and spacing, in one place.
@@ -91,6 +92,9 @@ object PebbleDim {
     /** Room a floating bar takes out of the page, so nothing ends up underneath it. */
     val navClearance = 96.dp
 }
+
+/** Whether the playing bar draws as a waveform. Provided by the app. */
+val LocalWavyProgress = compositionLocalOf { false }
 
 /** The page: a wash from [PebblePal.bgTop] down to [PebblePal.bg], and everything else on top. */
 @Composable

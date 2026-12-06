@@ -56,8 +56,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import kotlin.math.sin
-import com.music.bitchord.data.settings.AppSettings
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.music.bitchord.ui.pebble.LocalWavyProgress
 
 /** How much taller the Automix window's slice grows while its panel is open. */
 private const val WINDOW_INFLATE = 1.7f
@@ -133,6 +133,8 @@ fun ThinSlider(
     // bar read as a rule rather than as a value.
     idleHeight: Dp = 6.dp,
     activeHeight: Dp = 10.dp,
+    /** Draw the fill as a waveform rather than a capsule. */
+    wavyProgress: Boolean = LocalWavyProgress.current,
     /**
      * How far the invisible hit box reaches above and below the drawn bar.
      *
@@ -287,8 +289,7 @@ fun ThinSlider(
             },
         contentAlignment = Alignment.Center,
     ) {
-        val wavyProgress by AppSettings.wavyProgress.collectAsStateWithLifecycle()
-    Canvas(
+        Canvas(
             Modifier
                 .fillMaxWidth()
                 // Taller than the track so the window's slice has somewhere to

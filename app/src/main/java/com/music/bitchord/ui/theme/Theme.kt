@@ -29,6 +29,7 @@ import com.music.bitchord.ui.pebble.Sage
 import com.music.bitchord.ui.pebble.SageDark
 import com.music.bitchord.ui.pebble.SagePitch
 import com.music.bitchord.ui.pebble.ProvidePebblePal
+import com.music.bitchord.ui.pebble.LocalWavyProgress
 
 // Apple Music's signature red. No longer the primary accent, but kept for the
 // spots (Replay's rank badge) that want that specific red regardless of theme.
@@ -244,7 +245,11 @@ fun BitChordTheme(
             )
         }
     }
-    CompositionLocalProvider(LocalScriptFontFamilies provides scriptFamilies) {
+    val wavyProgress by AppSettings.wavyProgress.collectAsStateWithLifecycle()
+    CompositionLocalProvider(
+        LocalScriptFontFamilies provides scriptFamilies,
+        LocalWavyProgress provides wavyProgress,
+    ) {
         MaterialTheme(
             // The accent has to reach the Material scheme as well as Pebble's
             // roles. Every switch, slider, button and selected pill reads
