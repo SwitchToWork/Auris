@@ -216,7 +216,12 @@ private val PILL_SHAPE = RoundedCornerShape(12.dp)
 private const val SEARCH_ITEM_INDEX = 1
 
 /** The inset the header text and the action pills share. */
-private val HEADER_GUTTER = PAGE_GUTTER + 8.dp
+/**
+ * The header's gutter. Pebble's page gutter, not the page's plus eight: a detail
+ * page and the list under it start at the same place, so the sleeve, the title
+ * and the first track all line up down the left edge.
+ */
+private val HEADER_GUTTER = PebbleDim.gutter
 
 /** Extra breathing room for the editorial copy on album and artist pages. */
 private val ABOUT_GUTTER = PAGE_GUTTER + 6.dp
