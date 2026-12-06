@@ -424,8 +424,7 @@ private fun StoryChrome(
             Spacer(Modifier.width(7.dp))
             Text(
                 text = "Pebblify",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.W700,
+                style = PebbleType.row,
                 color = Color.White.copy(alpha = 0.9f),
             )
         }
