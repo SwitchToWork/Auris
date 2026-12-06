@@ -63,6 +63,7 @@ import com.music.bitchord.data.settings.EqualizerMode
 import com.music.bitchord.playback.AudioOutputStatus
 import com.music.bitchord.playback.EqLayout
 import com.music.bitchord.playback.EqualizerPreset
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import java.util.Locale
@@ -117,7 +118,7 @@ fun EqualizerScreen(
             topSpacing = 8.dp,
         ) {
             SettingsRow(
-                icon = Icons.Rounded.Tune,
+                icon = PebbleIcons.Sliders,
                 title = stringResource(R.string.equalizer),
                 trailing = {
                     Switch(
@@ -196,7 +197,7 @@ fun EqualizerScreen(
                 EqualizerMode.MANUAL -> {
                     SettingsGroup {
                         SettingsRow(
-                            icon = Icons.Rounded.GraphicEq,
+                            icon = PebbleIcons.Equalizer,
                             title = stringResource(R.string.equalizer_preset),
                             value = preset.localizedLabel(),
                             onClick = { pickingPreset = true },
@@ -264,7 +265,7 @@ fun EqualizerScreen(
         // somebody else's equaliser would be claiming ground we do not hold.
         SettingsGroup(footer = stringResource(R.string.system_equalizer_footer)) {
             SettingsRow(
-                icon = Icons.Rounded.GraphicEq,
+                icon = PebbleIcons.Equalizer,
                 title = stringResource(R.string.system_equalizer),
                 subtitle = stringResource(R.string.system_equalizer_subtitle),
                 onClick = { openEqualizer(context, sessionId) },
@@ -501,7 +502,7 @@ private fun ChoiceRow(
         )
         if (selected) {
             Icon(
-                imageVector = Icons.Rounded.Check,
+                imageVector = PebbleIcons.Check,
                 contentDescription = stringResource(R.string.selected),
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(22.dp),
@@ -859,7 +860,7 @@ private fun PresetSheet(selected: EqualizerPreset, onSelect: (EqualizerPreset) -
                     )
                     if (chosen) {
                         Icon(
-                            Icons.Rounded.Check,
+                            PebbleIcons.Check,
                             contentDescription = stringResource(R.string.selected),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(22.dp),

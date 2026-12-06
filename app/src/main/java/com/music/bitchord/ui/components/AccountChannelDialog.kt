@@ -214,7 +214,7 @@ private fun ChannelRow(channel: AccountChannel, selected: Boolean, onClick: () -
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    Icons.Rounded.Person,
+                    PebbleIcons.Person,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(17.dp),
@@ -246,7 +246,7 @@ private fun ChannelRow(channel: AccountChannel, selected: Boolean, onClick: () -
         if (selected) {
             Spacer(Modifier.width(8.dp))
             Icon(
-                imageVector = Icons.Rounded.Check,
+                imageVector = PebbleIcons.Check,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(19.dp),

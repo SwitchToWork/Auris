@@ -12,6 +12,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.longPressMenuClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -792,7 +793,7 @@ private fun ReleaseHeader(
                             if (id == null) {
                                 m
                             } else {
-                                m.clip(RoundedCornerShape(6.dp))
+                                m.clip(RoundedCornerShape(12.dp))
                                     .clickable { onArtistClick(id, artist.artist) }
                             }
                         },
@@ -870,7 +871,7 @@ private fun ReleaseHeader(
                     // reading the page, so it is the one that earns a button and
                     // the download moved to the overflow beside it.
                     CircleIconButton(
-                        icon = if (searching) Icons.Rounded.Close else BitChordIcons.Search,
+                        icon = if (searching) PebbleIcons.Close else BitChordIcons.Search,
                         contentDescription = stringResource(
                             if (searching) R.string.close_search else R.string.search_this_list,
                         ),
@@ -880,7 +881,7 @@ private fun ReleaseHeader(
                     )
                     onMore?.let { more ->
                         CircleIconButton(
-                            icon = Icons.Rounded.MoreHoriz,
+                            icon = PebbleIcons.More,
                             contentDescription = stringResource(R.string.more),
                             palette = palette,
                             onClick = { more(songs) },
@@ -976,7 +977,7 @@ private fun DetailSearchField(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = Icons.Rounded.Close,
+                imageVector = PebbleIcons.Close,
                 contentDescription = stringResource(
                     if (query.isEmpty()) R.string.close_search else R.string.clear_search,
                 ),
@@ -1289,7 +1290,7 @@ private fun ActionRow(
 
         if (subscription != null) {
             CircleIconButton(
-                icon = if (subscription.subscribed) Icons.Rounded.Star else Icons.Rounded.StarBorder,
+                icon = if (subscription.subscribed) PebbleIcons.Star else PebbleIcons.Star,
                 contentDescription = stringResource(
                     if (subscription.subscribed) R.string.unsubscribe else R.string.subscribe,
                 ),
@@ -1468,14 +1469,14 @@ private fun ArtistStatsRow(
         // screen without either wrapping into two.
         subscriberCountText?.let {
             StatChip(
-                icon = Icons.Rounded.Person,
+                icon = PebbleIcons.Person,
                 text = stringResource(R.string.subscribers, it.substringBefore(' ')),
                 palette = palette,
             )
         }
         monthlyListenerCount?.let {
             StatChip(
-                icon = Icons.Rounded.GraphicEq,
+                icon = PebbleIcons.Equalizer,
                 text = stringResource(R.string.monthly_listeners, it.substringBefore(' ')),
                 palette = palette,
             )
@@ -1638,8 +1639,8 @@ private fun CompactSongRow(
                 contentDescription = null,
                 modifier = Modifier
                     .size(48.dp)
-                    .clip(RoundedCornerShape(7.dp))
-                    .thumbnailBorder(RoundedCornerShape(7.dp))
+                    .clip(RoundedCornerShape(12.dp))
+                    .thumbnailBorder(RoundedCornerShape(12.dp))
                     .background(palette.elevated),
             )
             if (isCurrent && isPlaying) SearchPlayingBars(Modifier.align(Alignment.Center))
@@ -1698,8 +1699,8 @@ private fun SuggestedSongRow(
                 contentDescription = null,
                 modifier = Modifier
                     .size(52.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .thumbnailBorder(RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(12.dp))
+                    .thumbnailBorder(RoundedCornerShape(12.dp))
                     .background(palette.elevated),
             )
             if (isCurrent && isPlaying) SearchPlayingBars(Modifier.align(Alignment.Center))
@@ -1734,7 +1735,7 @@ private fun SuggestedSongRow(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                Icons.Rounded.Add,
+                PebbleIcons.Plus,
                 contentDescription = stringResource(R.string.add_to_playlist),
                 tint = palette.accent,
                 modifier = Modifier.size(20.dp),
@@ -1859,7 +1860,7 @@ private fun TopReleaseCard(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = if (saved) Icons.Rounded.Check else Icons.Rounded.Add,
+                    imageVector = if (saved) PebbleIcons.Check else PebbleIcons.Plus,
                     contentDescription = stringResource(
                         if (saved) R.string.remove_from_library else R.string.add_to_library,
                     ),
@@ -1897,8 +1898,8 @@ private fun SectionCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(1f)
-                .clip(RoundedCornerShape(10.dp))
-                .thumbnailBorder(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(12.dp))
+                .thumbnailBorder(RoundedCornerShape(12.dp))
                 .background(palette.elevated),
         )
         Spacer(Modifier.height(8.dp))

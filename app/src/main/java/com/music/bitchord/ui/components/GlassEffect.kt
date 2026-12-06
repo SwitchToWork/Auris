@@ -285,7 +285,7 @@ val LocalAppleMusicUi = staticCompositionLocalOf { false }
 @Composable
 fun Modifier.liquidGlass(
     config: GlassEffectConfig,
-    shape: CornerBasedShape = RoundedCornerShape(0.dp),
+    shape: CornerBasedShape = RoundedCornerShape(12.dp),
     applyEdgeEffects: Boolean = true,
     blurRadiusDp: Float = config.blurRadius,
     // Component-specific specular rim opacity.

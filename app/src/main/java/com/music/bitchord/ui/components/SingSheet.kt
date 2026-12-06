@@ -53,7 +53,7 @@ fun SingSheet(onDismiss: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(
-            imageVector = if (level > 0.001f) Icons.Rounded.Mic else Icons.Rounded.MicOff,
+            imageVector = if (level > 0.001f) PebbleIcons.Mic else Icons.Rounded.MicOff,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(40.dp),

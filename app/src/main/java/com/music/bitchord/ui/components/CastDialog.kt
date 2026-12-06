@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.playback.cast.CastController
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import dev.chrisbanes.haze.HazeState
@@ -134,7 +135,7 @@ private fun CastDeviceRow(
     ) {
         Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
             Icon(
-                imageVector = if (connected) Icons.Rounded.CastConnected else Icons.Rounded.Cast,
+                imageVector = if (connected) Icons.Rounded.CastConnected else PebbleIcons.Cast,
                 contentDescription = null,
                 tint = Color.White.copy(alpha = if (connected) 1f else 0.8f),
                 modifier = Modifier.size(20.dp),
@@ -170,7 +171,7 @@ private fun CastDeviceRow(
                 strokeWidth = 1.75.dp,
             )
             connected -> Icon(
-                imageVector = Icons.Rounded.Check,
+                imageVector = PebbleIcons.Check,
                 contentDescription = null,
                 tint = Color.White,
                 modifier = Modifier.size(18.dp),

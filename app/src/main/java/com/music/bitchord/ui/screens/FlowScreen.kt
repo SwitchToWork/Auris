@@ -77,6 +77,7 @@ import com.music.bitchord.data.flow.FlowTuner
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.UiState
 import com.music.bitchord.data.model.isSameTrackAs
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.PlayingAccent
@@ -200,7 +201,7 @@ fun FlowScreen(
                         modifier = Modifier.weight(1f),
                     )
                     TextButton(onClick = onNewMix) {
-                        Icon(Icons.Rounded.Refresh, null, modifier = Modifier.size(16.dp))
+                        Icon(PebbleIcons.Refresh, null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(4.dp))
                         Text(stringResource(R.string.flow_new_mix))
                     }
@@ -368,7 +369,7 @@ private fun FlowHero(
                 contentPadding = PaddingValues(horizontal = 28.dp, vertical = 14.dp),
                 modifier = Modifier.weight(1f),
             ) {
-                Icon(Icons.Rounded.PlayArrow, null, modifier = Modifier.size(22.dp))
+                Icon(PebbleIcons.Play, null, modifier = Modifier.size(22.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(
                     stringResource(R.string.play),
@@ -382,14 +383,14 @@ private fun FlowHero(
                 onClick = onShuffle,
             )
             FlowGlassCircle(
-                icon = if (currentLiked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                icon = if (currentLiked) PebbleIcons.Heart else PebbleIcons.Heart,
                 description = stringResource(R.string.like),
                 onClick = onToggleLike,
                 filled = currentLiked,
             )
             Box(contentAlignment = Alignment.TopEnd) {
                 FlowGlassCircle(
-                    icon = Icons.Rounded.Tune,
+                    icon = PebbleIcons.Sliders,
                     description = stringResource(R.string.flow_tuner),
                     onClick = onTune,
                     selected = tunerOpen,

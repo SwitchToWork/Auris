@@ -64,6 +64,7 @@ import com.music.bitchord.data.model.CARD_ART_PX
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.data.settings.AppSettings
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.AlertAction
 import com.music.bitchord.ui.components.AlertRule
 import com.music.bitchord.ui.components.AlertScaffold
@@ -298,7 +299,7 @@ fun DiscordScreen(
             )
             RowDivider()
             SettingsRow(
-                icon = Icons.Rounded.GraphicEq,
+                icon = PebbleIcons.Equalizer,
                 title = stringResource(R.string.discord_show_audio_quality),
                 subtitle = stringResource(R.string.discord_show_audio_quality_subtitle),
                 enabled = connected && rpcEnabled,
@@ -317,7 +318,7 @@ fun DiscordScreen(
             )
             RowDivider()
             SettingsRow(
-                icon = Icons.Rounded.Tune,
+                icon = PebbleIcons.Sliders,
                 title = stringResource(R.string.customize_card),
                 subtitle = stringResource(R.string.customize_card_subtitle),
                 enabled = connected && rpcEnabled,
@@ -347,7 +348,7 @@ fun DiscordScreen(
                     )
                     RowDivider()
                     SettingsRow(
-                        icon = Icons.Rounded.Tune,
+                        icon = PebbleIcons.Sliders,
                         title = stringResource(R.string.activity),
                         value = kindOf(activityType).localizedLabel(),
                         onClick = { onOpenDialog(DiscordDialog.ACTIVITY_TYPE) },
@@ -560,7 +561,7 @@ private fun NoticeCard(text: String, onDismiss: () -> Unit) {
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
                     .align(Alignment.End)
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(12.dp))
                     .clickable(onClick = onDismiss)
                     .padding(horizontal = 8.dp, vertical = 10.dp),
             )
@@ -606,7 +607,7 @@ private fun RichPresencePreview(
         Spacer(Modifier.height(12.dp))
 
         Row(verticalAlignment = Alignment.Top) {
-            val artShape = RoundedCornerShape(6.dp)
+            val artShape = RoundedCornerShape(12.dp)
             if (song?.thumbnailUrl != null) {
                 AsyncImage(
                     model = song.artworkAt(CARD_ART_PX),
@@ -703,7 +704,7 @@ private fun PresenceButton(label: String, enabled: Boolean, onClick: () -> Unit)
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.outline.copy(alpha = if (enabled) 0.9f else 0.4f))
             .clickable(enabled = enabled, onClick = onClick)
             .padding(vertical = 9.dp),
@@ -738,7 +739,7 @@ private fun ProgressLine(positionMs: Long, durationMs: Long) {
             Modifier
                 .fillMaxWidth()
                 .height(4.dp)
-                .clip(RoundedCornerShape(2.dp))
+                .clip(RoundedCornerShape(12.dp))
                 .background(MaterialTheme.colorScheme.outline),
         ) {
             Box(

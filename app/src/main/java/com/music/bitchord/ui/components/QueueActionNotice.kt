@@ -57,7 +57,7 @@ fun QueueActionNoticeHost(
             Surface(
                 color = Color(0xFF282828),
                 contentColor = Color.White,
-                shape = RoundedCornerShape(5.dp),
+                shape = RoundedCornerShape(12.dp),
                 shadowElevation = 4.dp,
                 modifier = Modifier
                     .fillMaxWidth()

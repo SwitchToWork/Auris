@@ -50,7 +50,7 @@ fun ExplicitSongTitle(
                 style = MaterialTheme.typography.labelSmall,
                 color = color,
                 modifier = Modifier
-                    .border(1.dp, color.copy(alpha = 0.72f), RoundedCornerShape(2.dp))
+                    .border(1.dp, color.copy(alpha = 0.72f), RoundedCornerShape(12.dp))
                     .padding(horizontal = 3.dp),
             )
             Spacer(Modifier.width(6.dp))
@@ -71,7 +71,7 @@ fun ExplicitSongTitle(
                 color = color.copy(alpha = 0.85f),
                 maxLines = 1,
                 modifier = Modifier
-                    .border(1.dp, color.copy(alpha = 0.5f), RoundedCornerShape(3.dp))
+                    .border(1.dp, color.copy(alpha = 0.5f), RoundedCornerShape(12.dp))
                     .padding(horizontal = 4.dp, vertical = 1.dp),
             )
         }

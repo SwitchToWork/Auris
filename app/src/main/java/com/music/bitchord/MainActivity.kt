@@ -149,6 +149,7 @@ import kotlinx.coroutines.withContext
 import com.music.bitchord.data.model.durationMillis
 import com.music.bitchord.data.scrobbling.LastFM
 import com.music.bitchord.data.settings.AppSettings
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.SingSheet
 import com.music.bitchord.data.settings.LibrarySort
 import com.music.bitchord.data.settings.ThemeMode
@@ -3965,7 +3966,7 @@ private fun BitChordApp(
                                     },
                                 ) {
                                     Icon(
-                                        Icons.Rounded.History,
+                                        PebbleIcons.Clock,
                                         contentDescription = stringResource(R.string.listening_history),
                                         tint = MaterialTheme.colorScheme.onSurface,
                                     )
@@ -3980,7 +3981,7 @@ private fun BitChordApp(
                                 Box {
                                     IconButton(onClick = { librarySortMenuOpen = true }) {
                                         Icon(
-                                            Icons.Rounded.Sort,
+                                            PebbleIcons.Sort,
                                             contentDescription = stringResource(R.string.sort_library),
                                             tint = MaterialTheme.colorScheme.onSurface,
                                         )
@@ -3993,7 +3994,7 @@ private fun BitChordApp(
                                             DropdownMenuItem(
                                                 text = { Text(option.localizedLabel()) },
                                                 trailingIcon = if (option == librarySort) {
-                                                    { Icon(Icons.Rounded.Check, contentDescription = null) }
+                                                    { Icon(PebbleIcons.Check, contentDescription = null) }
                                                 } else null,
                                                 onClick = {
                                                     AppSettings.setLibrarySort(option)
@@ -4016,7 +4017,7 @@ private fun BitChordApp(
                                 // can see the content it blurs.
                                 IconButton(onClick = { songSortMenuOpen = true }) {
                                     Icon(
-                                        Icons.Rounded.Sort,
+                                        PebbleIcons.Sort,
                                         contentDescription = stringResource(R.string.sort_songs),
                                         tint = MaterialTheme.colorScheme.onSurface,
                                     )
@@ -4041,7 +4042,7 @@ private fun BitChordApp(
                                     },
                                 ) {
                                     Icon(
-                                        Icons.Rounded.IosShare,
+                                        PebbleIcons.Share,
                                         contentDescription = stringResource(R.string.share),
                                         tint = MaterialTheme.colorScheme.onSurface,
                                     )
@@ -5571,7 +5572,7 @@ private fun WebSessionHost(
             ) {
                 IconButton(onClick = onDismiss) {
                     Icon(
-                        Icons.Rounded.Close,
+                        PebbleIcons.Close,
                         contentDescription = stringResource(R.string.close),
                         tint = MaterialTheme.colorScheme.onBackground,
                     )
@@ -5656,7 +5657,7 @@ private fun DiscordLoginHost(
             ) {
                 IconButton(onClick = onDismiss) {
                     Icon(
-                        Icons.Rounded.Close,
+                        PebbleIcons.Close,
                         contentDescription = stringResource(R.string.close),
                         tint = MaterialTheme.colorScheme.onBackground,
                     )
@@ -5785,7 +5786,7 @@ private fun FrostedSortMenu(
                             )
                             if (option == selected) {
                                 Icon(
-                                    Icons.Rounded.Check,
+                                    PebbleIcons.Check,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.primary,
                                 )

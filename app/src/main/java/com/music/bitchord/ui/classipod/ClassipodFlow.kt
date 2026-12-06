@@ -271,7 +271,7 @@ private fun StepperRow(
                             } else {
                                 lcd.dim.copy(alpha = 0.3f)
                             },
-                            shape = androidx.compose.foundation.shape.RoundedCornerShape(2.dp),
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
                         ),
                 )
             }

@@ -521,7 +521,7 @@ private class DockFrame {
 private class LandscapeDockPose(val left: Float, val top: Float, val scale: Float)
 
 /** The placeholder tile's corners — one shape, not a new one every frame it moves. */
-private val TileShape = RoundedCornerShape(8.dp)
+private val TileShape = RoundedCornerShape(12.dp)
 
 /**
  * [content], for as long as [shown] says so.
@@ -2505,8 +2505,8 @@ fun NowPlayingScreen(
                         .width(38.dp)
                         .height(5.dp)
                         .graphicsLayer { alpha = spotifyChromeAlpha }
-                        .shadow(2.dp, RoundedCornerShape(3.dp), clip = false)
-                        .clip(RoundedCornerShape(3.dp))
+                        .shadow(2.dp, RoundedCornerShape(12.dp), clip = false)
+                        .clip(RoundedCornerShape(12.dp))
                         .background(LocalPlayerInk.current.copy(alpha = 0.70f)),
                 )
                 // [p] is the shared album-to-panel transition. Keeping this in

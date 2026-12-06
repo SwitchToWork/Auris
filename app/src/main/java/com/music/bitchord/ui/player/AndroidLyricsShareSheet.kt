@@ -38,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.music.bitchord.R
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import com.music.bitchord.ui.replay.ShareAction
@@ -114,7 +115,7 @@ internal fun AndroidLyricsShareSheet(
             val preview = Modifier
                 .fillMaxWidth((0.72f * ratio).coerceIn(0.36f, 0.92f))
                 .aspectRatio(ratio)
-                .clip(RoundedCornerShape(18.dp))
+                .clip(RoundedCornerShape(22.dp))
             if (bitmap == null) {
                 Box(
                     modifier = preview
@@ -162,7 +163,7 @@ internal fun AndroidLyricsShareSheet(
             ) {
                 ShareAction(
                     label = stringResource(R.string.save),
-                    icon = Icons.Rounded.Download,
+                    icon = PebbleIcons.Download,
                     accent = false,
                     enabled = image != null,
                     modifier = Modifier.weight(1f),
@@ -188,7 +189,7 @@ internal fun AndroidLyricsShareSheet(
                 )
                 ShareAction(
                     label = stringResource(R.string.share),
-                    icon = Icons.Rounded.IosShare,
+                    icon = PebbleIcons.Share,
                     accent = true,
                     enabled = image != null,
                     modifier = Modifier.weight(1f),

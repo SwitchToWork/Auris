@@ -91,6 +91,7 @@ import kotlin.math.roundToInt
 import com.music.bitchord.download.DownloadState
 import com.music.bitchord.download.Downloads
 import com.music.bitchord.playback.SleepTimer
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.thumbnailBorder
 import com.music.bitchord.ui.icons.BitChordIcons
 import com.music.bitchord.ui.theme.ArtworkPalette
@@ -296,7 +297,7 @@ fun SongActionsSheet(
 
         if (signedIn && !isOffline) {
             ActionRow(
-                icon = if (liked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                icon = if (liked) PebbleIcons.Heart else PebbleIcons.Heart,
                 label = if (liked) stringResource(R.string.remove_from_liked) else stringResource(R.string.like),
                 tint = if (liked) palette.accent else null,
                 accent = palette.accent,
@@ -348,20 +349,20 @@ fun SongActionsSheet(
         )
         when (val id = song.albumId) {
             null -> if (resolvingLinks) {
-                LoadingActionRow(Icons.Rounded.Album, stringResource(R.string.open_album), palette)
+                LoadingActionRow(PebbleIcons.Album, stringResource(R.string.open_album), palette)
             }
             else -> ActionRow(
-                Icons.Rounded.Album,
+                PebbleIcons.Album,
                 stringResource(R.string.open_album),
                 accent = palette.accent,
             ) { onOpenAlbum(id) }
         }
         when (val id = song.artistId) {
             null -> if (resolvingLinks) {
-                LoadingActionRow(Icons.Rounded.Person, stringResource(R.string.open_artist), palette)
+                LoadingActionRow(PebbleIcons.Person, stringResource(R.string.open_artist), palette)
             }
             else -> ActionRow(
-                Icons.Rounded.Person,
+                PebbleIcons.Person,
                 stringResource(R.string.open_artist),
                 accent = palette.accent,
             ) { onOpenArtist(id) }
@@ -380,7 +381,7 @@ fun SongActionsSheet(
         // streamed songs do.
         onLyricsOffset?.let {
             ActionRow(
-                icon = Icons.Rounded.Tune,
+                icon = PebbleIcons.Sliders,
                 label = stringResource(R.string.lyrics_offset),
                 accent = palette.accent,
                 onClick = it,
@@ -391,7 +392,7 @@ fun SongActionsSheet(
         // a library entry, and all four are player-only for that reason.
         onOpenSing?.let {
             ActionRow(
-                icon = Icons.Rounded.Mic,
+                icon = PebbleIcons.Mic,
                 label = stringResource(R.string.sing),
                 value = singStatus(),
                 accent = palette.accent,
@@ -400,7 +401,7 @@ fun SongActionsSheet(
         }
         onOpenReplay?.let {
             ActionRow(
-                icon = Icons.Rounded.History,
+                icon = PebbleIcons.Clock,
                 label = stringResource(R.string.your_replay),
                 accent = palette.accent,
                 onClick = it,
@@ -418,7 +419,7 @@ fun SongActionsSheet(
         }
         onOpenListenTogether?.let {
             ActionRow(
-                icon = Icons.Rounded.Groups,
+                icon = PebbleIcons.Users,
                 label = stringResource(R.string.listen_together),
                 value = listenTogetherMembers?.toString(),
                 accent = palette.accent,
@@ -427,7 +428,7 @@ fun SongActionsSheet(
         }
         if (!isOffline) {
             onShare?.let {
-                ActionRow(Icons.Rounded.Share, stringResource(R.string.share), accent = palette.accent, onClick = it)
+                ActionRow(PebbleIcons.Share, stringResource(R.string.share), accent = palette.accent, onClick = it)
             }
         }
         // Beside share: the row's own art is a thumbnail, so this fetches
@@ -630,14 +631,14 @@ private fun DownloadRow(song: Song, palette: ArtworkPalette, isOffline: Boolean,
 
     when (val state = active[song.videoId]) {
         is DownloadState.Queued -> ActionRow(
-            icon = Icons.Rounded.Downloading,
+            icon = PebbleIcons.Download,
             label = stringResource(R.string.queued),
             value = stringResource(R.string.cancel),
             accent = palette.accent,
         ) { Downloads.cancel(song.videoId) }
 
         is DownloadState.Running -> ActionRow(
-            icon = Icons.Rounded.Downloading,
+            icon = PebbleIcons.Download,
             label = stringResource(R.string.download_notification_title),
             // Indeterminate until the first response names a length; a
             // stuck "0%" reads as broken where a bare label reads as starting.
@@ -659,7 +660,7 @@ private fun DownloadRow(song: Song, palette: ArtworkPalette, isOffline: Boolean,
 
         null -> if (file != null) {
             ActionRow(
-                icon = Icons.Rounded.DownloadDone,
+                icon = PebbleIcons.Download,
                 label = stringResource(R.string.saved_to_downloads),
                 value = stringResource(R.string.delete),
                 tint = palette.accent,
@@ -667,7 +668,7 @@ private fun DownloadRow(song: Song, palette: ArtworkPalette, isOffline: Boolean,
             ) { scope.launch { Downloads.delete(context, song.videoId) } }
         } else if (!isOffline) {
             ActionRow(
-                icon = Icons.Rounded.Download,
+                icon = PebbleIcons.Download,
                 label = stringResource(R.string.download),
                 accent = palette.accent,
                 onClick = onDownload,
@@ -697,7 +698,7 @@ private fun WebDavUploadRow(
     val active by WebDavUploads.active.collectAsStateWithLifecycle()
     when (val state = active[song.videoId]) {
         is WebDavUploads.TrackState.Running -> ActionRow(
-            icon = Icons.Rounded.FileUpload,
+            icon = PebbleIcons.Share,
             label = stringResource(R.string.upload_to_webdav),
             value = "${(state.fraction * 100).toInt()}%",
             tint = palette.accent,
@@ -706,7 +707,7 @@ private fun WebDavUploadRow(
             onClick = {},
         )
         is WebDavUploads.TrackState.Failed -> ActionRow(
-            icon = Icons.Rounded.FileUpload,
+            icon = PebbleIcons.Share,
             label = state.reason,
             value = stringResource(R.string.try_again),
             tint = MaterialTheme.colorScheme.error,
@@ -714,7 +715,7 @@ private fun WebDavUploadRow(
             onClick = onUpload,
         )
         else -> ActionRow(
-            icon = Icons.Rounded.FileUpload,
+            icon = PebbleIcons.Share,
             label = stringResource(R.string.upload_to_webdav),
             accent = palette.accent,
             onClick = onUpload,
@@ -787,7 +788,7 @@ private fun SleepTimerPicker(palette: ArtworkPalette, onBack: () -> Unit) {
             }
         }
         if (chosen != null || afterTrack) {
-            ActionRow(Icons.Rounded.Close, stringResource(R.string.turn_off_timer), accent = palette.accent) {
+            ActionRow(PebbleIcons.Close, stringResource(R.string.turn_off_timer), accent = palette.accent) {
                 SleepTimer.cancel()
                 onBack()
             }
@@ -818,7 +819,7 @@ private fun SleepOption(
         )
         if (selected) {
             Icon(
-                Icons.Rounded.Check,
+                PebbleIcons.Check,
                 contentDescription = stringResource(R.string.running),
                 tint = accent,
                 modifier = Modifier.size(22.dp),
@@ -1004,8 +1005,8 @@ internal fun SheetTrackHeader(
             contentDescription = null,
             modifier = Modifier
                 .size(52.dp)
-                .clip(RoundedCornerShape(8.dp))
-                .thumbnailBorder(RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(12.dp))
+                .thumbnailBorder(RoundedCornerShape(12.dp))
                 .background(MaterialTheme.colorScheme.surfaceVariant),
         )
         Spacer(Modifier.width(14.dp))

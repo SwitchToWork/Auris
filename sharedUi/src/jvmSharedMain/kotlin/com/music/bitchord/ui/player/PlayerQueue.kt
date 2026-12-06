@@ -1,6 +1,7 @@
 package com.music.bitchord.ui.player
 
 import com.music.bitchord.sharedui.resources.*
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.ExplicitSongTitle
 
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -706,7 +707,7 @@ private fun InlineQueueRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(if (lifted) Color.White.copy(alpha = 0.06f) else Color.Transparent)
             // Disabled rather than ignored: a tap that ripples and then does
             // nothing reads as the app having missed it.
@@ -743,8 +744,8 @@ private fun InlineQueueRow(
             contentDescription = null,
             modifier = Modifier
                 .size(44.dp)
-                .clip(RoundedCornerShape(6.dp))
-                .thumbnailBorder(RoundedCornerShape(6.dp))
+                .clip(RoundedCornerShape(12.dp))
+                .thumbnailBorder(RoundedCornerShape(12.dp))
                 .background(Color.White.copy(alpha = 0.08f)),
         )
         Spacer(Modifier.width(12.dp))
@@ -765,7 +766,7 @@ private fun InlineQueueRow(
         }
         if (isCurrent) {
             Icon(
-                Icons.Rounded.GraphicEq,
+                PebbleIcons.Equalizer,
                 contentDescription = stringResource(Res.string.now_playing),
                 tint = Color.White,
                 modifier = Modifier.size(18.dp),
@@ -781,7 +782,7 @@ private fun InlineQueueRow(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    Icons.Rounded.Close,
+                    PebbleIcons.Close,
                     contentDescription = stringResource(Res.string.remove_from_queue),
                     tint = Color.White.copy(alpha = 0.55f),
                     modifier = Modifier.size(18.dp),

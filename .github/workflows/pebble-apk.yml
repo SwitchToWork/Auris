@@ -1,0 +1,212 @@
+name: Pebble APK
+
+# Builds an installable APK of the Pebble redesign, automatically.
+#
+# Why CI and not a laptop: the phone build wants a JDK, an Android SDK, and
+# 4 GB of heap for the Kotlin daemon. That is a twenty-minute setup for someone
+# who only wants to see the redesign on a real phone, and it is already paid
+# for on every push here.
+#
+# What you get: the `dev` flavour's debug APK — package com.dev.bitchord, so it
+# installs BESIDE the app already on the phone rather than over it, and needs
+# no keystore and no repository secrets. For the signed, minified build, run
+# the "Android Draft APK" workflow instead; it is the same project with the
+# fork's key wired in.
+#
+# Getting it: Actions → Pebble APK → the finished run → Artifacts →
+# auris-pebble-apk. Or, if you dispatched it with "attach a release" ticked,
+# from that release's Assets.
+
+on:
+  # Every push that can change what the app looks like. Scoped by path so a
+  # README edit does not spend ten minutes of runner time, but wide enough
+  # that nobody has to remember to touch a specific file.
+  push:
+    branches: ["**"]
+    paths:
+      - "app/**"
+      - "shared/**"
+      - "sharedUi/**"
+      - "gradle/**"
+      - "build.gradle.kts"
+      - "settings.gradle.kts"
+      - "gradle.properties"
+      - ".github/workflows/pebble-apk.yml"
+  pull_request:
+    paths:
+      - "app/**"
+      - "sharedUi/**"
+      - "shared/**"
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Also attach the APK to a GitHub Release"
+        type: boolean
+        default: false
+
+# Only the release step needs to write. Everything else is a read of the repo.
+permissions:
+  contents: write
+
+# A second push to the same branch cancels the first build: the newer commit is
+# the one worth looking at, and a queue of stale APKs helps nobody.
+# A second push does NOT cancel the first run. It used to, and that is exactly
+# how a failure disappeared: the run that had the error was killed by the next
+# push before it could write the report, so the only evidence left in the repo
+# was an older failure. Runs queue instead.
+concurrency:
+  group: pebble-apk-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      # 21 rather than 17: the project compiles to JVM 17 but the toolchain that
+      # runs Gradle is happier on 21, and the runner image ships it.
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: "temurin"
+          cache: gradle
+
+      - name: Make the wrapper executable
+        run: chmod +x gradlew
+
+      # The Android module is only included when local.properties points at an
+      # SDK (see settings.gradle.kts) — without this the build silently
+      # configures the desktop targets only and never produces an APK.
+      - name: Point the build at the SDK
+        run: echo "sdk.dir=$ANDROID_HOME" > local.properties
+
+      # No test task in front of this. :app:assembleDevDebug compiles every
+      # module the app is made of, so a build that does not compile never
+      # produces an APK — which is the gate that matters for a design build.
+      # Run :app:testDevDebugUnitTest locally before pushing anything that
+      # changes behaviour rather than looks.
+      - name: Build the debug APK
+        run: |
+          set -o pipefail
+          ./gradlew :app:assembleDevDebug --stacktrace --no-daemon 2>&1 | tee build.log
+
+      # A failed first build is the expected outcome for code that has never
+      # been through a compiler. Printing the errors into the run summary means
+      # the fix is one screenshot away instead of a scroll through 20,000 lines
+      # of Gradle output.
+      - name: Record the outcome
+        if: always()
+        run: |
+          mkdir -p .ci
+          {
+            echo "# Last build"
+            echo ""
+            echo "Run $GITHUB_RUN_NUMBER · commit ${GITHUB_SHA:0:7} · status **${{ job.status }}**"
+            echo ""
+            if grep -qE "^e: |error:|FAILURE:" build.log 2>/dev/null; then
+              echo "## Errors"
+              echo ""
+              echo '```'
+              grep -E "^e: |error:|Unresolved reference|Type mismatch|None of the following|Cannot access|Expecting" build.log | head -120
+              echo '```'
+              echo ""
+              echo "## Gradle said"
+              echo ""
+              echo '```'
+              sed -n '/\* What went wrong/,/\* Try:/p' build.log | head -60
+              echo '```'
+            else
+              echo "No errors in the log."
+              echo ""
+              echo '```'
+              ls -1 app/build/outputs/apk/dev/debug/*.apk 2>/dev/null || echo "no APKs"
+              echo '```'
+            fi
+          } > .ci/last-build.md
+          cat .ci/last-build.md >> "$GITHUB_STEP_SUMMARY"
+
+          # Committed back on purpose. The GitHub App that drives this repo has
+          # Contents: write but no Actions: read, so the only way a run can be
+          # read from outside the runner is for the runner to leave it in the
+          # tree. GITHUB_TOKEN pushes do not trigger workflows, so this cannot
+          # loop.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f .ci/last-build.md
+          git commit -m "ci: record the last build [${{ job.status }}] [skip ci]" || true
+          git pull --rebase --autostash -q || true
+          git push || echo "could not push the build note"
+
+      - name: Keep the log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
+
+      # app/build.gradle.kts splits by ABI — armeabi-v7a, arm64-v8a, x86_64 and
+      # a universal APK — so the build emits four files, not one. Copying them
+      # all onto one name kept whichever the glob reached last (x86_64, the
+      # emulator ABI), and the phone refused it with
+      # INSTALL_FAILED_NO_MATCHING_ABIS. Each keeps its ABI in the name now.
+      - name: Collect the APKs
+        if: success()
+        run: |
+          mkdir -p out
+          cd app/build/outputs/apk/dev/debug
+          for f in *.apk; do
+            case "$f" in
+              *universal*)   abi=universal ;;
+              *arm64-v8a*)   abi=arm64-v8a ;;
+              *armeabi-v7a*) abi=armeabi-v7a ;;
+              *x86_64*)      abi=x86_64 ;;
+              *)             abi=other ;;
+            esac
+            cp "$f" "$GITHUB_WORKSPACE/out/auris-pebble-${GITHUB_RUN_NUMBER}-${abi}.apk"
+          done
+          cd "$GITHUB_WORKSPACE"
+          ls -lh out
+          {
+            echo "## auris-pebble-${GITHUB_RUN_NUMBER}"
+            echo ""
+            echo "Package \`com.dev.bitchord\` — installs beside the app already on the phone."
+            echo ""
+            echo "| File | Use it on |"
+            echo "|---|---|"
+            echo "| \`…-universal.apk\` | anything — every ABI in one file |"
+            echo "| \`…-arm64-v8a.apk\` | any phone from the last several years |"
+            echo "| \`…-armeabi-v7a.apk\` | older 32-bit phones |"
+            echo "| \`…-x86_64.apk\` | emulators only |"
+            echo ""
+            echo "Testing builds carry one ABI (\`pebbleAbis\` in gradle.properties). If a phone refuses with \`INSTALL_FAILED_NO_MATCHING_ABIS\`, set it to \`arm64-v8a\` and push."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: auris-pebble-apk
+          path: out/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      # Optional, and off unless the run was dispatched with the box ticked: a
+      # Release is a permanent download link, which is what you want when the
+      # APK is going to a person rather than being looked at once.
+      - name: Attach it to a release
+        if: success() && github.event_name == 'workflow_dispatch' && inputs.release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: pebble-${{ github.run_number }}
+          name: Auris Pebble ${{ github.run_number }}
+          body: |
+            Debug APK of the Pebble redesign, built from ${{ github.sha }}.
+
+            Package `com.dev.bitchord` — installs beside the existing app.
+          files: out/*.apk
+          draft: false
+          prerelease: true

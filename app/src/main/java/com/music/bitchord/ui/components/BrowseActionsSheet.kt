@@ -48,6 +48,7 @@ import com.music.bitchord.data.model.UserPlaylist
 import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.download.DownloadState
 import com.music.bitchord.download.Downloads
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.icons.BitChordIcons
 import java.util.Locale
 
@@ -212,7 +213,7 @@ fun BrowseActionsSheet(
                 HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outline)
             }
 
-            onPlay?.let { ActionRow(Icons.Rounded.PlayArrow, stringResource(R.string.play), onClick = it) }
+            onPlay?.let { ActionRow(PebbleIcons.Play, stringResource(R.string.play), onClick = it) }
             onShuffle?.let { ActionRow(BitChordIcons.Shuffle, stringResource(R.string.shuffle), onClick = it) }
             ActionRow(
                 Icons.AutoMirrored.Rounded.PlaylistPlay,
@@ -273,7 +274,7 @@ fun BrowseActionsSheet(
                 )
             }
             onShare?.let {
-                ActionRow(Icons.Rounded.Share, stringResource(R.string.share), onClick = it)
+                ActionRow(PebbleIcons.Share, stringResource(R.string.share), onClick = it)
             }
             onTogglePin?.let {
                 ActionRow(
@@ -303,7 +304,7 @@ fun BrowseActionsSheet(
                         onClick = onDelete,
                     )
                 } else {
-                    ActionRow(Icons.Rounded.Delete, stringResource(R.string.delete_playlist)) { confirmingDelete = true }
+                    ActionRow(PebbleIcons.Trash, stringResource(R.string.delete_playlist)) { confirmingDelete = true }
                 }
             }
             if (onDeleteDownload != null) {
@@ -315,7 +316,7 @@ fun BrowseActionsSheet(
                         onClick = onDeleteDownload,
                     )
                 } else {
-                    ActionRow(Icons.Rounded.Delete, stringResource(R.string.delete_download)) {
+                    ActionRow(PebbleIcons.Trash, stringResource(R.string.delete_download)) {
                         confirmingDeleteDownload = true
                     }
                 }
@@ -328,7 +329,7 @@ fun BrowseActionsSheet(
 /** Which release the sheet is about: the same row the shelf card was. */
 @Composable
 private fun BrowseSheetHeader(target: BrowseTarget) {
-    val shape = if (target.type == BrowseType.ARTIST) CircleShape else RoundedCornerShape(8.dp)
+    val shape = if (target.type == BrowseType.ARTIST) CircleShape else RoundedCornerShape(12.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()

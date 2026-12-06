@@ -485,7 +485,7 @@ private fun NpStatusBar(isPlaying: Boolean, lcd: ClassipodTheme.Lcd) {
                 modifier = Modifier.weight(1f),
             )
             Icon(
-                if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                if (isPlaying) PebbleIcons.Pause else PebbleIcons.Play,
                 null,
                 tint = ClassipodTheme.PLAYBACK_BLUE,
                 modifier = Modifier.size(17.dp),

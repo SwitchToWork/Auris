@@ -77,6 +77,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.ui.SearchSource
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.backdrop.catalog.components.LocalLiquidBottomTabScale
 import com.music.bitchord.ui.components.backdrop.catalog.utils.InteractiveHighlight
 import com.music.bitchord.ui.components.foldingtabbar.FoldingTabBar
@@ -365,7 +366,7 @@ private fun SearchBarPlaceholder(
                 .padding(8.dp),
         ) {
             Icon(
-                imageVector = Icons.Rounded.ArrowBack,
+                imageVector = PebbleIcons.Back,
                 contentDescription = null,
                 tint = contentColor,
                 modifier = Modifier.fillMaxSize(),
@@ -401,9 +402,9 @@ private fun SearchBarPlaceholder(
             ) {
                 Icon(
                     imageVector = if (state.searchSource == SearchSource.LIBRARY) {
-                        Icons.Rounded.LibraryMusic
+                        PebbleIcons.Library
                     } else {
-                        Icons.Rounded.Language
+                        PebbleIcons.Globe
                     },
                     contentDescription = null,
                     tint = contentColor,
@@ -463,7 +464,7 @@ private fun NavBarSearchInputBar(
                 .padding(12.dp),
         ) {
             Icon(
-                imageVector = Icons.Rounded.ArrowBack,
+                imageVector = PebbleIcons.Back,
                 contentDescription = null,
                 tint = contentColor,
                 modifier = Modifier.fillMaxSize(),
@@ -509,7 +510,7 @@ private fun NavBarSearchInputBar(
                     .padding(12.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Close,
+                    imageVector = PebbleIcons.Close,
                     contentDescription = null,
                     tint = contentColor,
                     modifier = Modifier.fillMaxSize(),
@@ -529,9 +530,9 @@ private fun NavBarSearchInputBar(
             ) {
                 Icon(
                     imageVector = if (state.searchSource == SearchSource.LIBRARY) {
-                        Icons.Rounded.LibraryMusic
+                        PebbleIcons.Library
                     } else {
-                        Icons.Rounded.Language
+                        PebbleIcons.Globe
                     },
                     contentDescription = null,
                     tint = contentColor,

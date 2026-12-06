@@ -22,6 +22,7 @@ import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.download.Downloads
 import com.music.bitchord.download.SavedCollection
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.ReplayCardRowSkeleton
 import com.music.bitchord.ui.replay.ReplayCardRow
@@ -55,13 +56,13 @@ fun libraryLinks(): List<LibraryLink> {
     )
     return listOfNotNull(
         link(
-            Icons.Rounded.Download,
+            PebbleIcons.Download,
             stringResource(R.string.downloads),
             stringResource(R.string.downloaded_songs),
             "local:downloads",
         ),
         link(
-            Icons.Rounded.Folder,
+            PebbleIcons.Folder,
             stringResource(R.string.local_music),
             stringResource(R.string.audio_files_on_device),
             "local:all",
@@ -69,7 +70,7 @@ fun libraryLinks(): List<LibraryLink> {
         // Opt-in from Settings → Storage: what the song cache is holding from
         // YouTube and JioSaavn. See [com.music.bitchord.playback.AudioCache.cachedSongs].
         link(
-            Icons.Rounded.Storage,
+            PebbleIcons.Storage,
             stringResource(R.string.cached_songs),
             stringResource(R.string.cached_songs_subtitle),
             CACHE_FOLDER_BROWSE_ID,

@@ -128,6 +128,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.SingletonImageLoader
 import coil3.compose.AsyncImage
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.isGlassSupported
 import com.music.bitchord.ui.components.languageDisplayNameRes
 import com.music.bitchord.ui.components.DonationRow
@@ -408,7 +409,7 @@ fun SettingsScreen(
             // them is named on the row itself.
             row(accountTitle, "scrobbling", "last.fm", "listenbrainz") {
                 SettingsRow(
-                    icon = Icons.Rounded.Person,
+                    icon = PebbleIcons.Person,
                     title = accountTitle,
                     subtitle = account?.email?.takeIf { it.isNotBlank() }
                         ?: stringResource(if (signedIn) R.string.signed_in else R.string.not_signed_in),
@@ -421,7 +422,7 @@ fun SettingsScreen(
             val listenTogetherTitle = stringResource(R.string.listen_together)
             row(listenTogetherTitle, "jam", "party", "sync", "friends") {
                 SettingsRow(
-                    icon = Icons.Rounded.Groups,
+                    icon = PebbleIcons.Users,
                     title = listenTogetherTitle,
                     subtitle = party.code?.let {
                         stringResource(R.string.listen_together_in_party, it)
@@ -486,7 +487,7 @@ fun SettingsScreen(
             val onWifiTitle = stringResource(R.string.on_wifi)
             row(onWifiTitle, "wi-fi", "streaming quality") {
                 SettingsRow(
-                    icon = Icons.Rounded.Wifi,
+                    icon = PebbleIcons.Wifi,
                     title = onWifiTitle,
                     badge = stringResource(R.string.in_use).takeIf { metered == false },
                     value = wifiQuality.localizedLabel(),
@@ -551,7 +552,7 @@ fun SettingsScreen(
             val downloadQualityTitle = stringResource(R.string.download_quality)
             row(downloadQualityTitle, "offline", "lossless") {
                 SettingsRow(
-                    icon = Icons.Rounded.Download,
+                    icon = PebbleIcons.Download,
                     title = downloadQualityTitle,
                     subtitle = stringResource(R.string.download_quality_subtitle, downloadQuality.perTrack),
                     value = downloadQuality.localizedLabel(),
@@ -604,7 +605,7 @@ fun SettingsScreen(
             val outputPrecisionTitle = stringResource(R.string.output_precision)
             row(outputPrecisionTitle, "pcm", "bit depth", "sample rate", "dac") {
                 SettingsRow(
-                    icon = Icons.Rounded.GraphicEq,
+                    icon = PebbleIcons.Equalizer,
                     title = outputPrecisionTitle,
                     subtitle = buildString {
                         append(outputStatus.sink)
@@ -680,7 +681,7 @@ fun SettingsScreen(
             val automixTitle = stringResource(R.string.automix)
             row(automixTitle, "crossfade", "smart fade", "mix") {
                 SettingsRow(
-                    icon = Icons.Rounded.AutoAwesome,
+                    icon = PebbleIcons.Spark,
                     title = automixTitle,
                     subtitle = if (smartFade) {
                         stringResource(R.string.automix_enabled_subtitle)
@@ -702,7 +703,7 @@ fun SettingsScreen(
             }
             row("Automix engine", "v2", "legacy", "phrase", "dj") {
                 SettingsRow(
-                    icon = Icons.Rounded.AutoAwesome,
+                    icon = PebbleIcons.Spark,
                     title = "Automix engine",
                     subtitle = if (automixEngine == com.music.bitchord.data.settings.AutomixEngine.V2) {
                         "V2 phrase-aware transitions (default). Switch back if a mix sounds wrong."
@@ -724,7 +725,7 @@ fun SettingsScreen(
             val automixPerformanceTitle = stringResource(R.string.automix_performance)
             row(automixPerformanceTitle, "cpu", "battery") {
                 SettingsRow(
-                    icon = Icons.Rounded.Tune,
+                    icon = PebbleIcons.Sliders,
                     title = automixPerformanceTitle,
                     subtitle = stringResource(R.string.automix_performance_subtitle),
                     value = automixPerformance.localizedLabel(),
@@ -799,7 +800,7 @@ fun SettingsScreen(
             val equalizerTitle = stringResource(R.string.equalizer)
             row(equalizerTitle, "eq", "bass", "treble") {
                 SettingsRow(
-                    icon = Icons.Rounded.Tune,
+                    icon = PebbleIcons.Sliders,
                     title = equalizerTitle,
                     subtitle = stringResource(R.string.equalizer_subtitle),
                     onClick = onEqualizer,
@@ -821,7 +822,7 @@ fun SettingsScreen(
             val appUiTitle = stringResource(R.string.app_ui)
             row(appUiTitle, "interface", "ipod", "classipod") {
                 SettingsRow(
-                    icon = Icons.Rounded.MusicNote,
+                    icon = PebbleIcons.MusicNote,
                     title = appUiTitle,
                     subtitle = stringResource(R.string.app_ui_subtitle),
                 )
@@ -873,7 +874,7 @@ fun SettingsScreen(
             val liquidGlassTitle = stringResource(R.string.liquid_glass)
             row(liquidGlassTitle, "glass", "blur") {
                 SettingsRow(
-                    icon = Icons.Rounded.AutoAwesome,
+                    icon = PebbleIcons.Spark,
                     title = liquidGlassTitle,
                     subtitle = stringResource(
                         if (liquidGlassSupported) {
@@ -904,7 +905,7 @@ fun SettingsScreen(
                 val liquidGlassIntensityTitle = stringResource(R.string.liquid_glass_intensity)
                 row(liquidGlassIntensityTitle, "glass", "intensity", "performance") {
                     SliderRow(
-                        icon = Icons.Rounded.Tune,
+                        icon = PebbleIcons.Sliders,
                         title = liquidGlassIntensityTitle,
                         subtitle = stringResource(R.string.liquid_glass_intensity_subtitle),
                         value = "${(liquidGlassIntensity * 100).roundToInt()}%",
@@ -1085,7 +1086,7 @@ fun SettingsScreen(
                 val lyricsSourcesTitle = stringResource(R.string.lyrics_sources)
                 row(lyricsSourcesTitle, "lyrics", "lrclib", "musixmatch") {
                     SettingsRow(
-                        icon = Icons.Rounded.Language,
+                        icon = PebbleIcons.Globe,
                         title = lyricsSourcesTitle,
                         subtitle = lyricsSources
                             .sortedBy { it.ordinal }
@@ -1178,7 +1179,7 @@ fun SettingsScreen(
             val localMusicFolderTitle = stringResource(R.string.local_music_folder)
             row(localMusicFolderTitle, "folder", "offline", "files") {
                 SettingsRow(
-                    icon = Icons.Rounded.Folder,
+                    icon = PebbleIcons.Folder,
                     title = localMusicFolderTitle,
                     subtitle = LocalMediaRepository.selectedFolderLabel(localMusicFolderUri)
                         ?: stringResource(R.string.all_audio_folders),
@@ -1189,7 +1190,7 @@ fun SettingsScreen(
                 val useAllAudioFoldersTitle = stringResource(R.string.use_all_audio_folders)
                 row(useAllAudioFoldersTitle, "folder") {
                     SettingsRow(
-                        icon = Icons.Rounded.LibraryMusic,
+                        icon = PebbleIcons.Library,
                         title = useAllAudioFoldersTitle,
                         subtitle = stringResource(R.string.use_all_audio_folders_subtitle),
                         onClick = { AppSettings.setLocalMusicFolderUri("") },
@@ -1246,7 +1247,7 @@ fun SettingsScreen(
             val songCacheLimitTitle = stringResource(R.string.song_cache_limit)
             row(songCacheLimitTitle, "cache", "space", "unlimited") {
                 SliderRow(
-                    icon = Icons.Rounded.Storage,
+                    icon = PebbleIcons.Storage,
                     title = songCacheLimitTitle,
                     subtitle = when {
                         cacheUnlimited -> stringResource(R.string.song_cache_unlimited_subtitle)
@@ -1325,7 +1326,7 @@ fun SettingsScreen(
             val exportDataTitle = stringResource(R.string.export_data)
             row(exportDataTitle, "backup") {
                 SettingsRow(
-                    icon = Icons.Rounded.FileUpload,
+                    icon = PebbleIcons.Share,
                     title = exportDataTitle,
                     subtitle = exportStatus ?: stringResource(R.string.export_data_subtitle),
                     onClick = { exportPicker.launch(Backup.suggestedName()) },
@@ -1371,7 +1372,7 @@ fun SettingsScreen(
             val dontRepeatSongsTitle = stringResource(R.string.dont_repeat_songs)
             row(dontRepeatSongsTitle, "radio", "suggestions") {
                 SettingsRow(
-                    icon = Icons.Rounded.History,
+                    icon = PebbleIcons.Clock,
                     title = dontRepeatSongsTitle,
                     subtitle = stringResource(R.string.dont_repeat_songs_subtitle),
                     trailing = {
@@ -1452,7 +1453,7 @@ fun SettingsScreen(
                 val selectedLanguage = AppCompatDelegate.getApplicationLocales().get(0)?.language
                     ?: Locale.getDefault().language
                 SettingsRow(
-                    icon = Icons.Rounded.Language,
+                    icon = PebbleIcons.Globe,
                     title = appLanguageTitle,
                     subtitle = stringResource(languageDisplayNameRes(selectedLanguage)),
                     onClick = onAppLanguage,
@@ -1464,7 +1465,7 @@ fun SettingsScreen(
             val smartAlignmentTitle = stringResource(R.string.smart_version_alignment)
             row(smartAlignmentTitle, "alignment", "sync", "waveform", "video", "audio", "skit", "intro") {
                 SettingsRow(
-                    icon = Icons.Rounded.GraphicEq,
+                    icon = PebbleIcons.Equalizer,
                     title = smartAlignmentTitle,
                     subtitle = stringResource(R.string.smart_version_alignment_subtitle),
                     trailing = {
@@ -1515,7 +1516,7 @@ fun SettingsScreen(
             }
             row("donate", "donation", "crypto", "support", "tip", "money") {
                 SettingsRow(
-                    icon = Icons.Rounded.Favorite,
+                    icon = PebbleIcons.Heart,
                     title = stringResource(R.string.support),
                     subtitle = stringResource(R.string.support_donate_subtitle),
                     onClick = null,
@@ -1528,7 +1529,7 @@ fun SettingsScreen(
             }
             row("ko-fi", "kofi", "kushagra", "donate", "upstream", "author") {
                 SettingsRow(
-                    icon = Icons.Rounded.Favorite,
+                    icon = PebbleIcons.Heart,
                     title = stringResource(R.string.support_kushagra_kofi),
                     subtitle = stringResource(R.string.support_kushagra_subtitle),
                     onClick = { SupportDonations.openKoFi(context) },
@@ -1856,7 +1857,7 @@ private fun Context.countOfMonths(months: Int): String = if (months == 0) {
 
 /** Which ceiling the open picker is editing. */
 private enum class QualityTarget(val icon: ImageVector) {
-    WIFI(Icons.Rounded.Wifi),
+    WIFI(PebbleIcons.Wifi),
     CELLULAR(Icons.Rounded.SignalCellularAlt),
 }
 
@@ -1984,7 +1985,7 @@ internal fun AccountCard(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    Icons.Rounded.Person,
+                    PebbleIcons.Person,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -2085,7 +2086,7 @@ private fun QualitySheet(
                 if (chosen) {
                     Spacer(Modifier.width(12.dp))
                     Icon(
-                        Icons.Rounded.Check,
+                        PebbleIcons.Check,
                         contentDescription = stringResource(R.string.selected),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(22.dp),
@@ -2109,7 +2110,7 @@ private fun AutomixPerformanceSheet(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                imageVector = Icons.Rounded.Tune,
+                imageVector = PebbleIcons.Sliders,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.size(22.dp),
@@ -2162,7 +2163,7 @@ private fun AutomixPerformanceSheet(
                 if (chosen) {
                     Spacer(Modifier.width(12.dp))
                     Icon(
-                        Icons.Rounded.Check,
+                        PebbleIcons.Check,
                         contentDescription = stringResource(R.string.selected),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(22.dp),
@@ -2194,7 +2195,7 @@ private fun DownloadQualitySheet(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                imageVector = Icons.Rounded.Download,
+                imageVector = PebbleIcons.Download,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.size(22.dp),
@@ -2244,7 +2245,7 @@ private fun DownloadQualitySheet(
                 if (chosen) {
                     Spacer(Modifier.width(12.dp))
                     Icon(
-                        Icons.Rounded.Check,
+                        PebbleIcons.Check,
                         contentDescription = stringResource(R.string.selected),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(22.dp),
@@ -2257,7 +2258,7 @@ private fun DownloadQualitySheet(
 
 // ---- Building blocks --------------------------------------------------------
 
-internal val GroupShape = RoundedCornerShape(14.dp)
+internal val GroupShape = RoundedCornerShape(22.dp)
 internal val GROUP_INSET = 16.dp
 internal val ROW_INSET = 16.dp
 internal val ICON_SIZE = 22.dp
@@ -2565,7 +2566,7 @@ internal fun Badge(text: String) {
         style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier
-            .clip(RoundedCornerShape(5.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f))
             .padding(horizontal = 6.dp, vertical = 2.dp),
     )
@@ -2574,7 +2575,7 @@ internal fun Badge(text: String) {
 @Composable
 internal fun Chevron() {
     Icon(
-        Icons.Rounded.ChevronRight,
+        PebbleIcons.Chevron,
         contentDescription = null,
         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
         modifier = Modifier.size(20.dp),
@@ -2685,7 +2686,7 @@ internal fun SegmentedControl(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.outline)
             // Enough of a margin for the track to read as a track. At 2dp the
             // selected pill sat all but flush against the container's own edge,
@@ -2717,7 +2718,7 @@ internal fun SegmentedControl(
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(12.dp))
                     .background(pill)
                     .clickable(enabled = enabled) {
                         if (!chosen) {
