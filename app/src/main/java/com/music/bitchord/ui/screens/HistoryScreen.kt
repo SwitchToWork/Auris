@@ -34,6 +34,9 @@ import com.music.bitchord.ui.components.ROW_REMOVAL_FADE_OUT
 import com.music.bitchord.ui.components.ROW_REMOVAL_PLACEMENT
 import com.music.bitchord.ui.components.SongRow
 import com.music.bitchord.ui.components.songListSkeleton
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 /**
  * What the account has been listening to, most recent first.
@@ -110,6 +113,23 @@ fun HistoryScreen(
                             )
                             .then(removalPulse(removalFailure?.takeIf { it.token == song.feedbackToken })),
                     ) {
+                        // Pebble puts the list in a card: first row rounds its
+                        // top, last its bottom, one slab behind everything
+                        // between. The card is inset 12 and the row keeps its
+                        // own gutter, so text lands where Detail's tracklist
+                        // puts it.
+                        val cardShape = RoundedCornerShape(
+                            topStart = if (index == 0) 28.dp else 0.dp,
+                            topEnd = if (index == 0) 28.dp else 0.dp,
+                            bottomStart = if (index == songs.lastIndex) 28.dp else 0.dp,
+                            bottomEnd = if (index == songs.lastIndex) 28.dp else 0.dp,
+                        )
+                        Box(
+                            Modifier
+                                .padding(horizontal = 12.dp)
+                                .clip(cardShape)
+                                .background(MaterialTheme.colorScheme.surface),
+                        ) {
                         SongRow(
                             song = song,
                             onClick = {
@@ -126,9 +146,10 @@ fun HistoryScreen(
                         if (index < songs.lastIndex) {
                             HorizontalDivider(
                                 modifier = Modifier.padding(start = ROW_DIVIDER_INSET),
-                                thickness = 0.5.dp,
-                                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                                thickness = 1.dp,
+                                color = MaterialTheme.colorScheme.outlineVariant,
                             )
+                        }
                         }
                     }
                 }
