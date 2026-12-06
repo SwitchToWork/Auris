@@ -90,7 +90,7 @@ fun FolderPickerSheet(
             onClick = { creating = true },
         )
         HorizontalDivider(
-            modifier = Modifier.padding(vertical = 6.dp),
+            modifier = Modifier.padding(vertical = 9.dp),
             thickness = 0.5.dp,
             color = MaterialTheme.colorScheme.outline,
         )

@@ -462,7 +462,7 @@ private fun LetterStrip(
 ) {
     val letters = remember { ('A'..'Z').map { it.toString() } }
     androidx.compose.foundation.lazy.LazyRow(
-        modifier = modifier.padding(vertical = 4.dp),
+        modifier = modifier.padding(vertical = 8.dp),
         contentPadding = PaddingValues(horizontal = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {

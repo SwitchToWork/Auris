@@ -2649,7 +2649,7 @@ private fun CurrentLyricLine(
             modifier = modifier
                 .clip(RoundedCornerShape(8.dp))
                 .clickable(onClick = onClick)
-                .padding(vertical = 4.dp),
+                .padding(vertical = 8.dp),
         ) {
             Icon(
                 imageVector = BitChordIcons.MusicNote,
@@ -2714,7 +2714,7 @@ private fun CurrentLyricLine(
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
             .clickable(onClick = onClick)
-            .padding(vertical = 4.dp),
+            .padding(vertical = 8.dp),
     ) {
         if (instrumental) {
             Icon(
@@ -2811,7 +2811,7 @@ private fun LyricsUnavailableLine(trackKey: Any, modifier: Modifier = Modifier) 
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier
-            .padding(vertical = 4.dp)
+            .padding(vertical = 8.dp)
             .graphicsLayer { this.alpha = alpha },
     )
 }
@@ -2828,7 +2828,7 @@ private fun LyricsLoadingLine(text: String, modifier: Modifier = Modifier) {
             .copy(alpha = LocalPlayerAlphas.current.secondary),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
-        modifier = modifier.padding(vertical = 4.dp),
+        modifier = modifier.padding(vertical = 8.dp),
     )
 }
 

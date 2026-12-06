@@ -647,7 +647,7 @@ private fun ColumnScope.Leaderboard(
     Spacer(Modifier.weight(1f))
     rows.drop(1).forEach { row ->
         Row(
-            Modifier.fillMaxWidth().padding(vertical = 6.dp),
+            Modifier.fillMaxWidth().padding(vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             RankBadge(row.rank, AccentRed)
@@ -696,7 +696,7 @@ private fun ColumnScope.Genres(summary: ReplaySummary, headline: List<HeadlineRu
     Spacer(Modifier.height(22.dp))
     rows.drop(1).forEach { row ->
         Row(
-            Modifier.fillMaxWidth().padding(vertical = 5.dp),
+            Modifier.fillMaxWidth().padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             RankBadge(row.rank, AccentRed)

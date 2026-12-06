@@ -182,7 +182,7 @@ internal fun PortraitControlDeck(
                     modifier = Modifier
                         .fillMaxWidth()
                         .offset(y = 6.dp)
-                        .padding(vertical = 4.dp),
+                        .padding(vertical = 8.dp),
                 )
             }
             val transitionWindow by PlayerSettings.smartTransitionWindow.collectAsStateWithLifecycle()

@@ -718,7 +718,7 @@ private fun PlaylistListRow(
         modifier = Modifier
             .fillMaxWidth()
             .longPressMenuClickable(onClick = onClick, onLongClick = onLongPress)
-            .padding(vertical = 6.dp),
+            .padding(vertical = 9.dp),
     ) {
         AsyncImage(
             model = item.thumbnailUrl,

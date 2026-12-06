@@ -193,7 +193,7 @@ fun LibraryReplayEntry(
             holder = holder,
             memberSince = memberSince,
             onCardClick = onOpenReplay,
-            modifier = Modifier.padding(vertical = 6.dp),
+            modifier = Modifier.padding(vertical = 9.dp),
             contentPadding = PaddingValues(horizontal = PebbleDim.gutter),
         )
     }

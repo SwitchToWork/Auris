@@ -289,7 +289,7 @@ internal fun HomeShelfOrderSheet(homeShelfTitles: List<String>, onDismiss: () ->
                             },
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f).padding(vertical = 6.dp),
+                            modifier = Modifier.weight(1f).padding(vertical = 9.dp),
                         )
                         // The eye: a shelf that is off the page stays in the
                         // list, so it can be put back.

@@ -118,7 +118,7 @@ fun MenuDivider(color: Color, density: MenuDensity = MenuDensity.Menu) {
         modifier = if (density == MenuDensity.Menu) {
             Modifier.padding(horizontal = MenuTokens.DividerInset, vertical = 4.dp)
         } else {
-            Modifier.padding(vertical = 6.dp)
+            Modifier.padding(vertical = 9.dp)
         },
         thickness = MenuTokens.DividerThickness,
         color = color,

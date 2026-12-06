@@ -302,7 +302,7 @@ fun LazyListScope.feedMoreSkeleton() {
 @Composable
 fun ReplayCardRowSkeleton(modifier: Modifier = Modifier) {
     LazyRow(
-        modifier = modifier.padding(vertical = 6.dp),
+        modifier = modifier.padding(vertical = 9.dp),
         contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         userScrollEnabled = false,
