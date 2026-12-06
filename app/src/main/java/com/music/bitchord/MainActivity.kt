@@ -4643,8 +4643,14 @@ internal fun BitChordApp(
                         }
                     },
                     modifier = Modifier.align(Alignment.TopCenter),
-                    // No search field in the bar — see the note on the pebblify
-                    // branch. It is at the foot of the page now, and only one.
+                    // No search field in the bar.
+                    //
+                    // It used to live up here beside the account photo, which put
+                    // the tab's most-used control at the top of the screen — a
+                    // reach on a phone held in one hand. It is at the foot of the
+                    // page now, above the tab bar, and only one field exists: two
+                    // would mean two focus owners and a keyboard that opens into
+                    // whichever was touched last.
                     actions = {
                         // This is intentionally scoped to Listen together: the
                         // round-trip time is meaningful while coordinating a
@@ -5028,6 +5034,11 @@ internal fun BitChordApp(
                             tabs = tabs,
                             selectedIndex = selectedTabIndex,
                             hazeState = hazeState,
+                            // No blur while the player is open or on its way
+                            // down: Haze holds its last capture until it takes
+                            // another, so the pill kept the player's blur for a
+                            // beat after the player had gone.
+                            frosted = playerDock.openFraction() <= 0.001f,
                             onTabSelected = onTabSelected,
                         )
                     }
@@ -6281,7 +6292,7 @@ private fun RootPage(
             onTypeaheadLongPress = pageActions.openSongMenu,
             contentPadding = listPadding,
             topPadding = topBarContentPadding(),
-            // The field is in the top bar; see the bar's accessory.
+            // The field is at the foot of the page now, not in the bar.
             showField = true,
             // The settings page's own two-state selector, so the
             // app has one look for "pick one of these".

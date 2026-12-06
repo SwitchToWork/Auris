@@ -157,6 +157,16 @@ fun FloatingBottomBar(
     selectedIndex: Int,
     onTabSelected: (Int) -> Unit,
     hazeState: HazeState,
+    /**
+     * Whether the pill may blur what is behind it.
+     *
+     * Off while the player is on screen or collapsing. Haze keeps its last
+     * captured layer until it takes a new one, and the player's surface is
+     * leaving the hierarchy underneath — so the pill showed the player's blur
+     * for a beat after the player had gone, then dropped it. The flag is false
+     * only during that transition; the frosted look is unchanged at rest.
+     */
+    frosted: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
     val pillShape = RoundedCornerShape(percent = 50)
@@ -229,7 +239,7 @@ fun FloatingBottomBar(
             // mid-range phone, so `reduceDynamicBlur` still swaps it for the
             // solid pill.
             .then(
-                if (reduceDynamicBlur) {
+                if (reduceDynamicBlur || !frosted) {
                     Modifier.background(container)
                 } else {
                     // Sampled at a third and scaled back up. The bar is a
