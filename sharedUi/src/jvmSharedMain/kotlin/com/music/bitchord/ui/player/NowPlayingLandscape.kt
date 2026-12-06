@@ -374,17 +374,10 @@ internal fun LandscapeNowPlaying(
                             spacing = spacing,
                         )
                     },
-                    volume = if (hideVolumeBar()) {
-                        null
-                    } else {
-                        {
-                            VolumeRow(
-                                value = { volume.level.value },
-                                onValueChange = onVolumeChange,
-                                onValueChangeFinished = onVolumeChangeFinished,
-                            )
-                        }
-                    },
+                    // No volume slider: it duplicated the hardware keys. The
+                    // slot stays in the layout as null so the transport keeps
+                    // its place rather than sliding into the space.
+                    volume = null,
                 )
             },
             lyricsPane = {
