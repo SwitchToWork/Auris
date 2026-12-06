@@ -427,6 +427,22 @@ fun LibraryScreen(
                         item(key = "empty:albums", contentType = LazyContent.MESSAGE) { LibraryEmptySegment() }
                     }
                 }
+
+                LibrarySegment.Favourites -> {
+                    if (favourites.isEmpty()) {
+                        item(key = "favourites:empty", contentType = LazyContent.MESSAGE) {
+                            LibraryEmptySegment()
+                        }
+                    } else {
+                        items(favourites, key = { "favourite:${it.videoId}" }) { song ->
+                            SongRow(
+                                song = song,
+                                onClick = { onFavouriteClick(song) },
+                                onLongPress = { onFavouriteLongPress(song) },
+                            )
+                        }
+                    }
+                }
             }
 
             if (!signedIn) {
@@ -442,19 +458,6 @@ fun LibraryScreen(
                 is UiState.Loading -> if (showsLibrarySkeleton(signedIn, state)) librarySkeleton()
                 is UiState.Error -> item {
                     MessageState(state.message, actionLabel = stringResource(Res.string.retry), onAction = onRetry)
-                }
-                LibrarySegment.Favourites -> {
-                    if (favourites.isEmpty()) {
-                        item(key = "favourites:empty") { LibraryEmptySegment() }
-                    } else {
-                        items(favourites, key = { "favourite:${it.videoId}" }) { song ->
-                            SongRow(
-                                song = song,
-                                onClick = { onFavouriteClick(song) },
-                                onLongPress = { onFavouriteLongPress(song) },
-                            )
-                        }
-                    }
                 }
                 else -> Unit
             }
