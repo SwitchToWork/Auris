@@ -188,11 +188,32 @@ object PebblePalette {
     fun tinted(dark: Boolean, pitchBlack: Boolean, accent: Color): PebblePal {
         val base = sage(dark || pitchBlack, pitchBlack)
         val soft = if (base.dark) lerp(accent, base.bg, 0.72f) else lerp(accent, base.card, 0.80f)
+        // The surfaces lean toward the accent too, a little.
+        //
+        // Tinting only the accent left a blue accent sitting on a sage page: the
+        // controls changed and the room did not, which reads as a bug rather
+        // than as restraint. A few percent of the hue through the card, the
+        // panel and the hairlines is enough to make the page belong to the
+        // accent without turning the app into a different one — the ink stays
+        // Pebble's, and the page is still a page.
+        val mix = if (base.dark) 0.10f else 0.07f
+        val surface = if (base.dark) {
+            lerp(base.card, accent, mix)
+        } else {
+            lerp(base.card, accent, mix * 0.5f)
+        }
         return base.copy(
             accent = accent,
             accentDeep = if (base.dark) lerp(accent, Color.White, 0.22f) else lerp(accent, Color.Black, 0.18f),
             onAccent = readableOn(accent),
             soft = soft,
+            card = surface,
+            panel = lerp(base.panel, surface, 0.55f),
+            chip = lerp(base.chip, surface, 0.55f),
+            seg = lerp(base.seg, surface, 0.55f),
+            hair = lerp(base.hair, accent, mix * 1.4f),
+            bg = lerp(base.bg, accent, if (base.dark) 0.03f else 0.02f),
+            bgTop = lerp(base.bgTop, accent, if (base.dark) 0.04f else 0.03f),
         )
     }
 

@@ -98,7 +98,9 @@ internal fun AppearanceSettings(
                     .padding(start = ROW_INSET, end = ROW_INSET, bottom = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                AccentPreset.entries.forEach { preset ->
+                // Custom has no swatch of its own — it wears the sage hex
+                // until someone types one, which read as a duplicate.
+                AccentPreset.entries.filter { it != AccentPreset.CUSTOM }.forEach { preset ->
                     val selected = preset == accent
                     Box(
                         modifier = Modifier
