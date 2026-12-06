@@ -37,6 +37,7 @@ import com.music.bitchord.ui.components.songListSkeleton
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 
 /**
  * What the account has been listening to, most recent first.
