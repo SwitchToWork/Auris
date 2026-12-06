@@ -56,6 +56,10 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -915,15 +919,41 @@ internal fun TransportRow(
                 )
             }
         } else {
-            TransportGlyph(
-                shape = if (isPlaying) TransportShape.PAUSE else TransportShape.PLAY,
-                contentDescription = stringResource(if (isPlaying) Res.string.pause else Res.string.play),
-                size = playSize,
-                touchSize = playTouch,
-                smoothness = smoothness,
-                onClick = onPlayPause,
-                haptic = if (isPlaying) Haptic.Pause else Haptic.Resume,
-            )
+            // Pebble's transport is a filled puck, not a glyph the size of its
+            // neighbours: one disc of the accent with the shape cut out of it.
+            // It is the button people press most, and on a page tinted from the
+            // sleeve it is the only place the sleeve's colour is allowed to be
+            // a solid — everywhere else it is ink.
+            val puckFill = LocalPlayerAccent.current ?: LocalPlayerInk.current.value
+            val puckInk = if (puckFill.luminance() > 0.45f) Color(0xFF151515) else Color.White
+            val puckHaptics = rememberHaptics()
+            Box(
+                modifier = Modifier
+                    .size(playTouch)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                    ) {
+                        puckHaptics.play(if (isPlaying) Haptic.Pause else Haptic.Resume)
+                        onPlayPause()
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(PLAY_PUCK_SIZE)
+                        .clip(CircleShape)
+                        .background(puckFill),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                        contentDescription = stringResource(if (isPlaying) Res.string.pause else Res.string.play),
+                        tint = puckInk,
+                        modifier = Modifier.size(PLAY_PUCK_GLYPH),
+                    )
+                }
+            }
         }
         TransportGlyph(
             shape = TransportShape.NEXT,
@@ -1398,6 +1428,10 @@ private const val PLAYER_SKIP_HEIGHT_SCALE = 0.80f
  * at the edges the way SpaceAround spreads them.
  */
 internal val TRANSPORT_SPACING = 15.dp
+
+/** Pebble's play puck: a 64dp accent disc with a 28dp glyph cut out of it. */
+private val PLAY_PUCK_SIZE = 64.dp
+private val PLAY_PUCK_GLYPH = 28.dp
 
 private val BOTTOM_ACTION_SIZE = 44.dp
 
