@@ -522,7 +522,11 @@ private fun Headline(parts: List<HeadlineRun>) {
             parts.forEach { run ->
                 withStyle(
                     SpanStyle(
-                        fontWeight = if (run.bold) FontWeight.W800 else FontWeight.W600,
+                        // Pebble's two weights: 700 for the loud run, 500 for
+                        // the quiet one. W800 was a third weight the scale does
+                        // not have, and on a story card it made the number shout
+                        // rather than speak.
+                        fontWeight = if (run.bold) FontWeight.W700 else FontWeight.W500,
                         color = if (run.bold) Color.White else Color.White.copy(alpha = 0.62f),
                     ),
                 ) { append(run.text) }
