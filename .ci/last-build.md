@@ -1,9 +1,9 @@
 # Last build
 
-Run 47 · commit ea1d956 · status **cancelled**
+Run 49 · commit 6097706 · status **cancelled**
 
-No errors in the log.
+Stopped before it finished (status cancelled).
 
-```
-no APKs
-```
+A cancelled run means a newer commit was pushed while this one
+was building — only the newest is built. Nothing is wrong with
+the code; there is simply no APK from this run.
