@@ -74,6 +74,7 @@ import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.ui.components.lightweightLiquidGlass
 import kotlinx.coroutines.isActive
 import kotlin.math.abs
+import com.music.bitchord.ui.pebble.pebble
 
 /**
  * The first-run flow's own palette.
@@ -85,34 +86,47 @@ import kotlin.math.abs
  * thing wearing a colour.
  */
 internal object Onb {
-    val Title = Color.White
-    val Subtitle = Color(0xFFB7B7C0)
-    val Muted = Color(0xFF8A8A94)
-    val Faint = Color(0xFF5E5E68)
-    val Ink = Color(0xFF101014)
 
-    /** Page surface: the solid the glass falls back to when it is off. */
-    val Surface = Color(0xFF17171C)
-    val SurfaceHigh = Color(0xFF202027)
-    val SurfacePressed = Color(0xFF2A2A33)
-    val Hairline = Color.White.copy(alpha = 0.08f)
+    // Pebble's roles, read from the palette rather than hard-coded.
+    //
+    // The flow used to be a neutral dark shell so the artwork behind it was the
+    // only thing wearing a colour. That was a different design language: this
+    // app is a tinted page with flat cards on it, and a first run that looks
+    // like neither the app nor the system reads as a different product
+    // altogether. So the tokens are Pebble's, and the flow wears the same
+    // colours the app will wear a minute later.
+    val Title: Color @Composable get() = pebble.ink
+    val Subtitle: Color @Composable get() = pebble.muted
+    val Muted: Color @Composable get() = pebble.muted
+    val Faint: Color @Composable get() = pebble.hair
 
-    val PillPrimary = Color(0xFFEDEDF2)
-    val PillSecondary = Color(0xFF26262E)
+    /** The ink a primary control's label is drawn in. */
+    val Ink: Color @Composable get() = pebble.ink
+
+    /** Page surface: the slab a card is cut from. */
+    val Surface: Color @Composable get() = pebble.card
+    val SurfaceHigh: Color @Composable get() = pebble.panel
+    val SurfacePressed: Color @Composable get() = pebble.seg
+    val Hairline: Color @Composable get() = pebble.hair
+
+    val PillPrimary: Color @Composable get() = pebble.ink
+    val PillSecondary: Color @Composable get() = pebble.chip
+
+    /** The accent, for the one control per page that moves the flow on. */
+    val Accent: Color @Composable get() = pebble.accent
+    val OnAccent: Color @Composable get() = pebble.onAccent
 
     /**
      * Wider than this and the pages stop growing, centred.
      *
-     * The same guard the settings screens use: a tablet handed a 1000dp line of
-     * 18sp text is not a bigger version of the phone screen, it is a worse one.
+     * A setup page read at 90 characters a line is a wall; the same page at 40
+     * is a sentence. The cap is what makes a tablet show the same flow rather
+     * than a stretched one.
      */
     val MaxContentWidth = 560.dp
-
-    /** Room the sheet's handle needs above the page's own badge. */
     val TopClearance = 58.dp
 }
 
-/** Home's heading tracking; the looser default made these read wider than the text under them. */
 internal val OnbTitleTracking = (-0.04).em
 internal val OnbSubtitleTracking = (-0.035).em
 

@@ -905,6 +905,9 @@ internal fun ProviderMark(provider: HomeProvider, size: androidx.compose.ui.unit
         )
         return
     }
+    // Read outside the draw block: Onb's tokens are composable getters now, and
+    // a Canvas lambda is not composable.
+    val markColor = Onb.Title
     Box(
         modifier = Modifier
             .size(size)
@@ -921,7 +924,7 @@ internal fun ProviderMark(provider: HomeProvider, size: androidx.compose.ui.unit
                 lineTo(w * 0.40f, h * 0.69f)
                 close()
             }
-            drawPath(triangle, Color.White)
+            drawPath(triangle, markColor)
         }
     }
 }
@@ -1110,9 +1113,12 @@ private fun ArtistTile(
                     )
                 }
             } else if (lift > 0f) {
+                // Hoisted: Onb's tokens are composable getters and a Canvas
+                // lambda is not.
+                val ringColor = Onb.PillPrimary
                 Canvas(Modifier.size(84.dp)) {
                     drawCircle(
-                        color = Onb.PillPrimary.copy(alpha = lift),
+                        color = ringColor.copy(alpha = lift),
                         style = Stroke(width = 3f * density),
                     )
                 }

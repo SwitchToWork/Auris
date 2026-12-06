@@ -81,6 +81,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.music.bitchord.ui.pebble.pebble
 
 /**
  * The first-run flow.
@@ -283,7 +284,7 @@ fun SetupWizard(
             Modifier
                 .fillMaxSize()
                 .graphicsLayer { alpha = 0.52f * reveal.value }
-                .background(Color.Black)
+                .background(pebble.bg)
                 .clickable(enabled = false, onClick = {}),
         )
         Box(
@@ -578,7 +579,7 @@ private fun YouTubeSignIn(
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color.Black),
+            .background(pebble.bg),
     ) {
         YtMusicLoginScreen(
             mode = WebSessionMode.SIGN_IN,
@@ -614,7 +615,7 @@ private fun SpotifySignIn(
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color.Black),
+            .background(pebble.bg),
     ) {
         SpotifyLoginScreen(
             onConnected = { token ->
@@ -645,17 +646,17 @@ private fun LoginBar(
             .padding(top = topInset + 8.dp, start = 14.dp, end = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(title, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+        Text(title, color = Onb.Title, fontSize = 15.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.weight(1f))
         if (action != null) {
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(Color.White.copy(alpha = 0.14f))
+                    .background(Onb.SurfaceHigh)
                     .clickable(onClick = onAction)
                     .padding(horizontal = 14.dp, vertical = 8.dp),
             ) {
-                Text(action, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                Text(action, color = Onb.Title, fontSize = 13.sp, fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.width(10.dp))
         }
@@ -663,14 +664,14 @@ private fun LoginBar(
             modifier = Modifier
                 .size(36.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.14f))
+                .background(Onb.SurfaceHigh)
                 .clickable(onClick = onClose),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 PebblifyIcons.Close,
                 contentDescription = "Close",
-                tint = Color.White,
+                tint = Onb.Title,
                 modifier = Modifier.size(18.dp),
             )
         }
