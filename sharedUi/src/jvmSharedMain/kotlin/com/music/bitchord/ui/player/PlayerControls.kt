@@ -927,268 +927,40 @@ internal fun TransportRow(
             // It is the button people press most, and on a page tinted from the
             // sleeve it is the only place the sleeve's colour is allowed to be
             // a solid — everywhere else it is ink.
-            // A sleeve's accent is chosen to be legible *on* the wash, not to be
-            // a solid. On a pale cover it is a near-white pink, and a near-white
-            // disc with a dark glyph reads as a disabled button — which is
-            // exactly what it looked like. Push it down until it is a colour,
-            // then let the glyph colour follow the result.
+            // Apple's own transport glyph, on the disc.
+            //
+            // The disc is a background behind TransportShape.PLAY rather than
+            // a Material triangle inside it: the shape is drawn by the same
+            // optical system as pause, next and previous — the corners are cut
+            // to the same radius and the height is corrected the same way — so
+            // a Material glyph here was the one mark on the deck that came from
+            // a different hand.
             val rawPuck = LocalPlayerAccent.current ?: LocalPlayerInk.current.value
             val puckFill = if (rawPuck.luminance() > 0.42f) {
                 lerp(rawPuck, Color.Black, 0.45f)
             } else {
                 rawPuck
             }
-            val puckInk = if (puckFill.luminance() > 0.45f) Color(0xFF151515) else Color.White
-            val puckHaptics = rememberHaptics()
             Box(
-                modifier = Modifier
-                    .size(playTouch)
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                    ) {
-                        puckHaptics.play(if (isPlaying) Haptic.Pause else Haptic.Resume)
-                        onPlayPause()
-                    },
+                modifier = Modifier.size(playTouch),
                 contentAlignment = Alignment.Center,
             ) {
                 Box(
-                    modifier = Modifier
+                    Modifier
                         .size(PLAY_PUCK_SIZE)
                         .clip(CircleShape)
                         .background(puckFill),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        imageVector = if (isPlaying) PebbleIcons.Pause else PebbleIcons.Play,
-                        contentDescription = stringResource(if (isPlaying) Res.string.pause else Res.string.play),
-                        tint = puckInk,
-                        modifier = Modifier.size(PLAY_PUCK_GLYPH),
-                    )
-                }
+                )
+                TransportGlyph(
+                    shape = if (isPlaying) TransportShape.PAUSE else TransportShape.PLAY,
+                    contentDescription = stringResource(if (isPlaying) Res.string.pause else Res.string.play),
+                    size = playSize,
+                    touchSize = playTouch,
+                    onClick = onPlayPause,
+                    haptic = if (isPlaying) Haptic.Pause else Haptic.Resume,
+                    smoothness = smoothness,
+                )
             }
-        }
-        TransportGlyph(
-            shape = TransportShape.NEXT,
-            contentDescription = stringResource(Res.string.widget_next),
-            size = skipSize,
-            touchSize = PLAYER_SKIP_TOUCH_SIZE,
-            heightScale = PLAYER_SKIP_HEIGHT_SCALE,
-            smoothness = smoothness,
-            onClick = onNext,
-            enabled = nextEnabled,
-            haptic = Haptic.SkipNext,
-        )
-    }
-}
-
-/** The volume bar between its two speaker glyphs. */
-@Composable
-internal fun VolumeRow(
-    /**
-     * Read inside the row, so the level's tween recomposes the row alone rather
-     * than the whole player around it.
-     */
-    value: () -> Float,
-    onValueChange: (Float) -> Unit,
-    onValueChangeFinished: () -> Unit,
-) {
-    val ink = LocalPlayerAccent.current ?: LocalPlayerInk.current.value
-    val alphas = LocalPlayerAlphas.current
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            painter = PlayerIcons.VolumeLow.painter(),
-            contentDescription = null,
-            tint = ink.copy(alpha = alphas.tertiary),
-            modifier = Modifier
-                .size(VOLUME_ICON_SIZE),
-        )
-        Spacer(Modifier.width(10.dp))
-        ThinSlider(
-            value = value(),
-            onValueChange = onValueChange,
-            onValueChangeFinished = onValueChangeFinished,
-            // Thinner than the seek bar, and thinner than it used to be: the
-            // volume row is a courtesy under the transport, and at the seek
-            // bar's weight it read as a second progress bar.
-            idleHeight = VOLUME_IDLE_HEIGHT,
-            activeHeight = VOLUME_ACTIVE_HEIGHT,
-            activeColor = (LocalPlayerSeekbar.current ?: ink).copy(alpha = alphas.primary * VOLUME_BAR_OPACITY),
-            inactiveColor = (LocalPlayerSeekbar.current ?: ink).copy(alpha = alphas.track),
-            markerColor = (LocalPlayerSeekbar.current ?: ink).copy(alpha = alphas.primary * VOLUME_BAR_OPACITY),
-            modifier = Modifier.weight(1f),
-        )
-        Spacer(Modifier.width(10.dp))
-        Icon(
-            painter = PlayerIcons.VolumeHigh.painter(),
-            contentDescription = null,
-            tint = ink.copy(alpha = alphas.tertiary),
-            modifier = Modifier
-                .size(VOLUME_ICON_SIZE),
-        )
-    }
-}
-
-/**
- * The speakers either side of the volume bar.
- *
- * Eleven dp on the reference player's own row, measured against the 1080px
- * screen both players were shot on: the volume row is a courtesy under the
- * transport, not a second set of transport buttons, and at the size of the
- * row's glyphs it read as one.
- */
-private val VOLUME_ICON_SIZE = 12.dp
-
-/** The volume bar at rest, and while a finger is on it. */
-private val VOLUME_IDLE_HEIGHT = 2.dp
-private val VOLUME_ACTIVE_HEIGHT = 3.dp
-
-/**
- * The green a route wears while the music is on it.
- *
- * Not the artwork ink: this is a state of the *device*, true whatever cover is
- * playing, and it has to read as the same green on every one of them.
- */
-internal val CAST_CONNECTED_GREEN = Color(0xFF32D74B)
-
-/**
- * Lyrics, AirPlay, and the queue — the row both layouts end on.
- *
- * Lyrics and queue are the two things that are true of the player in every
- * state, so they are simply always here. The centre glyph is AirPlay normally,
- * and the three playback modes while the queue is up, since that is when they
- * are what you are about to reach for.
- *
- * The queue's own glyph carries the mode, so the row says which of shuffle,
- * repeat and autoplay is on without a second row of controls over the artwork.
- * The centre keeps [outputActive]: a route connected is the one state the
- * AirPlay mark has, and it is green while it holds.
- */
-@Composable
-internal fun PlayerActionRow(
-    lyricsOpen: Boolean,
-    queueOpen: Boolean,
-    shuffleEnabled: Boolean,
-    repeatMode: Int,
-    autoplayEnabled: Boolean,
-    onToggleLyrics: () -> Unit,
-    onToggleQueue: () -> Unit,
-    onToggleShuffle: () -> Unit,
-    onCycleRepeat: () -> Unit,
-    onToggleAutoplay: () -> Unit,
-    onOpenOutput: () -> Unit,
-    /** The sound is on a receiver rather than this device — see [CAST_CONNECTED_GREEN]. */
-    outputActive: Boolean = false,
-) {
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        // Sized for the wider centre control — the three-up capsule — in both
-        // states. Computed for whichever was on screen it would change as they
-        // swap, and the lyrics and queue glyphs would slide with it.
-        val widestRow = BOTTOM_ACTION_SIZE * 2 + pillWidth(3)
-        val edgeInset = ((maxWidth - widestRow) / 4).coerceAtLeast(0.dp)
-        // One badge at a time, and the strongest of them wins: repeat is a
-        // loop the listener asked to be held to, shuffle a reordering of what
-        // comes next, autoplay a guess at what comes after the queue. A row of
-        // badges in a 26dp glyph would be three marks too small to tell apart.
-        val queueIcon = when {
-            repeatMode != RepeatModes.OFF -> PlayerIcons.QueueWithRepeat
-            shuffleEnabled -> PlayerIcons.QueueWithShuffle
-            autoplayEnabled -> PlayerIcons.QueueWithAutoplay
-            else -> PlayerIcons.Queue
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = edgeInset),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            BottomGlyph(
-                icon = PlayerIcons.Lyrics,
-                contentDescription = stringResource(if (lyricsOpen) Res.string.close_lyrics else Res.string.open_lyrics),
-                // Lyrics and the queue are two things to show in one place, so
-                // opening either closes the other; lit to say which is up.
-                onClick = onToggleLyrics,
-                highlighted = lyricsOpen,
-            )
-            AnimatedContent(
-                targetState = queueOpen,
-                transitionSpec = {
-                    (fadeIn(tween(180, delayMillis = 140)) togetherWith fadeOut(tween(140)))
-                        // Unclipped: the capsule's own rounded ends are what
-                        // the eye follows through the width change, and the
-                        // default clip cuts them square while it happens.
-                        .using(SizeTransform(clip = false) { _, _ -> tween(220) })
-                },
-                label = "playerBottomPill",
-            ) { showQueueModes ->
-                if (showQueueModes) {
-                    Pill {
-                        PillSegment(
-                            icon = PlayerIcons.Shuffle,
-                            contentDescription = stringResource(
-                                if (shuffleEnabled) Res.string.shuffle_on else Res.string.shuffle_off,
-                            ),
-                            onClick = onToggleShuffle,
-                            highlighted = shuffleEnabled,
-                            haptic = if (shuffleEnabled) Haptic.ToggleOff else Haptic.ToggleOn,
-                            tapWindowMs = SHUFFLE_TAP_WINDOW_MS,
-                            width = PILL_SEGMENT_WIDTH_TRIPLE,
-                        )
-                        PillDivider()
-                        PillSegment(
-                            icon = if (repeatMode == RepeatModes.ONE) null else PlayerIcons.Repeat,
-                            label = if (repeatMode == RepeatModes.ONE) "1" else null,
-                            contentDescription = when (repeatMode) {
-                                RepeatModes.ONE -> stringResource(Res.string.repeat_one)
-                                RepeatModes.ALL -> stringResource(Res.string.repeat_all)
-                                else -> stringResource(Res.string.repeat_off)
-                            },
-                            onClick = onCycleRepeat,
-                            highlighted = repeatMode != RepeatModes.OFF,
-                            // Three states, so the buzz tracks the edges of the
-                            // cycle: leaving off rises, returning to off falls,
-                            // and the step between the two repeat modes is just
-                            // a selection.
-                            haptic = when (repeatMode) {
-                                RepeatModes.OFF -> Haptic.ToggleOn
-                                RepeatModes.ONE -> Haptic.ToggleOff
-                                else -> Haptic.Select
-                            },
-                            width = PILL_SEGMENT_WIDTH_TRIPLE,
-                        )
-                        PillDivider()
-                        PillSegment(
-                            icon = PlayerIcons.Autoplay,
-                            contentDescription = stringResource(
-                                if (autoplayEnabled) Res.string.autoplay_on else Res.string.autoplay_off,
-                            ),
-                            onClick = onToggleAutoplay,
-                            highlighted = autoplayEnabled,
-                            haptic = if (autoplayEnabled) Haptic.ToggleOff else Haptic.ToggleOn,
-                            tapWindowMs = AUTOPLAY_TAP_WINDOW_MS,
-                            width = PILL_SEGMENT_WIDTH_TRIPLE,
-                        )
-                    }
-                } else {
-                    BottomGlyph(
-                        icon = PlayerIcons.AirPlay,
-                        contentDescription = stringResource(Res.string.audio_output),
-                        onClick = onOpenOutput,
-                        // Green is a route, not a menu: while the sound is on
-                        // this device the mark stays in the row's own ink.
-                        tint = if (outputActive) CAST_CONNECTED_GREEN else null,
-                    )
-                }
-            }
-            BottomGlyph(
-                icon = queueIcon,
-                contentDescription = stringResource(Res.string.up_next),
-                onClick = onToggleQueue,
-                highlighted = queueOpen,
-                haptic = if (queueOpen) Haptic.Tap else Haptic.Expand,
-            )
         }
     }
 }
