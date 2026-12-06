@@ -687,6 +687,17 @@ object AppSettings {
     /** Draw the progress bar as a waveform rather than a capsule. */
     val wavyProgress = MutableStateFlow(false)
 
+    /**
+     * Songs starred on this device, by video id.
+     *
+     * A like needs an account: it is a rating on YouTube Music's side and there
+     * is nobody to write it for. That left a listener with no account unable to
+     * keep anything — so this is the local answer, kept beside the account one
+     * rather than instead of it. Signing in later does not import these; they
+     * stay the device's own.
+     */
+    val localFavourites = MutableStateFlow<Set<String>>(emptySet())
+
     /** The hex a listener typed, used when [accentPreset] is CUSTOM. */
     val customAccent = MutableStateFlow(AccentPreset.SAGE.hex)
 
@@ -1724,6 +1735,7 @@ object AppSettings {
         }.getOrDefault(AccentPreset.SAGE)
         customAccent.value = prefs.getString(KEY_ACCENT_CUSTOM, null) ?: AccentPreset.SAGE.hex
         wavyProgress.value = prefs.getBoolean(KEY_WAVY_PROGRESS, false)
+        localFavourites.value = prefs.getStringSet(KEY_LOCAL_FAVOURITES, emptySet()).orEmpty()
         // Classipod is gone. Anyone who had it selected is moved to the Pebble
         // shell, because its switch no longer exists and a stored value would
         // otherwise strand them in a UI with no way out.
@@ -2392,6 +2404,19 @@ object AppSettings {
     fun setThemeMode(value: ThemeMode) {
         themeMode.value = value
         prefs.edit().putString(KEY_THEME, value.name).apply()
+    }
+
+    /** True when this song is starred on the device. */
+    fun isLocalFavourite(videoId: String): Boolean = videoId in localFavourites.value
+
+    /** Star or unstar a song locally, and return the state it landed in. */
+    fun toggleLocalFavourite(videoId: String): Boolean {
+        val now = localFavourites.value
+        val starred = videoId !in now
+        val next = if (starred) now + videoId else now - videoId
+        localFavourites.value = next
+        prefs.edit().putStringSet(KEY_LOCAL_FAVOURITES, next).apply()
+        return starred
     }
 
     fun setWavyProgress(value: Boolean) {
@@ -3392,6 +3417,7 @@ object AppSettings {
     private const val KEY_THEME = "theme_mode"
     private const val KEY_ACCENT = "accent_preset"
     private const val KEY_WAVY_PROGRESS = "wavy_progress"
+    private const val KEY_LOCAL_FAVOURITES = "local_favourites"
     private const val KEY_ACCENT_CUSTOM = "accent_custom"
     private const val KEY_APP_UI = "app_ui"
     private const val KEY_CLASSIPOD_COLORWAY = "classipod_colorway"

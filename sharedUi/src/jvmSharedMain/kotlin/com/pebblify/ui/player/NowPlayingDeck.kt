@@ -243,13 +243,12 @@ internal fun PortraitControlDeck(
             // the foot of the player, so the rows above it close down into the
             // space instead of leaving the empty band a hidden bar used to sit
             // in — which read as a gap between the transport and the action row.
-            if (!hideVolumeBar) {
-                VolumeRow(
-                    value = { volume.level.value },
-                    onValueChange = onVolumeChange,
-                    onValueChangeFinished = onVolumeChangeFinished,
-                )
-            }
+            // The volume slider is gone.
+            //
+            // It duplicated the hardware keys for everyone and was useless for
+            // anyone on a device whose volume is not the app's to set. The
+            // row is deleted rather than hidden so the deck closes up.
+
 
             // The volume slider already has 13dp below its drawn track.
             // Balance that invisible inset with the caption gap below the icons.

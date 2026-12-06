@@ -1256,7 +1256,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * keeps its rating rather than being given a fake one.
      */
     fun toggleLike(song: Song) {
-        if (!requireSignIn()) return
+        // No account, no rating — so the star keeps the song on this device
+        // instead. It used to return here, which meant a listener without an
+        // account could not keep anything at all.
+        if (!signedIn.value) {
+            AppSettings.toggleLocalFavourite(song.videoId)
+            return
+        }
         if (!RatingTarget.isRowId(song.videoId)) {
             toggleLike(song.videoId)
             return
