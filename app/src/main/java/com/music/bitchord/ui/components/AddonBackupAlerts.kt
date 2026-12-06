@@ -112,7 +112,7 @@ private fun PasswordField(
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(12.dp))
                         .clickable(enabled = enabled, onClick = toggle)
                         .padding(horizontal = 8.dp, vertical = 6.dp),
                 )
@@ -303,7 +303,7 @@ fun AddonImportPreviewAlert(
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(11.dp))
+                    .clip(RoundedCornerShape(12.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 val shown = if (items.size > PREVIEW_ROWS + 1) items.take(PREVIEW_ROWS) else items

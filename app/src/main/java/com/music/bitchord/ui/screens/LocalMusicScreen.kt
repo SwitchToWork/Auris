@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.menu.MenuChoiceRow
 import com.music.bitchord.ui.components.menu.LocalMenuHost
 import com.music.bitchord.ui.components.rememberMenuButtonOrigin
@@ -289,8 +290,8 @@ fun LocalMusicScreen(
                 },
                 modifier = Modifier.padding(
                     top = barHeight + TopBarContentGap,
-                    start = PAGE_GUTTER,
-                    end = PAGE_GUTTER,
+                    start = PebbleDim.gutter,
+                    end = PebbleDim.gutter,
                     bottom = 4.dp,
                 ),
             )
@@ -314,8 +315,8 @@ fun LocalMusicScreen(
                 // directly since its tab row is fixed and only the search field
                 // above it needs to clear the bar.
                 top = barHeight + TopBarContentGap,
-                start = PAGE_GUTTER,
-                end = PAGE_GUTTER,
+                start = PebbleDim.gutter,
+                end = PebbleDim.gutter,
                 bottom = 4.dp,
             ),
         )
@@ -534,8 +535,8 @@ private fun SongsTab(
             state = gridState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                start = PAGE_GUTTER,
-                end = PAGE_GUTTER,
+                start = PebbleDim.gutter,
+                end = PebbleDim.gutter,
                 top = 6.dp,
                 bottom = contentPadding.calculateBottomPadding() + 8.dp,
             ),
@@ -694,8 +695,8 @@ private fun ArtistsTab(
             state = gridState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                start = PAGE_GUTTER,
-                end = PAGE_GUTTER,
+                start = PebbleDim.gutter,
+                end = PebbleDim.gutter,
                 top = 6.dp,
                 bottom = contentPadding.calculateBottomPadding() + 8.dp,
             ),
@@ -763,7 +764,7 @@ private fun ArtistRow(
         modifier = Modifier
             .fillMaxWidth()
             .longPressMenuClickable(onClick = onClick, onLongClick = onLongPress)
-            .padding(horizontal = PAGE_GUTTER, vertical = 10.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // Avatar circle
@@ -980,8 +981,8 @@ private fun AlbumsTab(
             state = gridState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                start = PAGE_GUTTER,
-                end = PAGE_GUTTER,
+                start = PebbleDim.gutter,
+                end = PebbleDim.gutter,
                 top = 6.dp,
                 bottom = contentPadding.calculateBottomPadding() + 8.dp,
             ),
@@ -1141,7 +1142,7 @@ private fun AlbumRow(
             .fillMaxWidth()
             .background(if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f) else Color.Transparent, RoundedCornerShape(10.dp))
             .longPressMenuClickable(onClick = onClick, onLongClick = onLongPress)
-            .padding(horizontal = PAGE_GUTTER, vertical = 10.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         CollectionArtwork(
@@ -1244,7 +1245,7 @@ private fun DrillDownHeader(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 6.dp, end = PAGE_GUTTER, top = 6.dp, bottom = 12.dp),
+            .padding(start = 6.dp, end = PebbleDim.gutter, top = 6.dp, bottom = 12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
@@ -1303,7 +1304,7 @@ private fun DrillDownHeader(
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = PAGE_GUTTER),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = PebbleDim.gutter),
         )
         Text(
             text = buildString {
@@ -1327,7 +1328,7 @@ private fun DrillDownActionRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = PAGE_GUTTER, vertical = 10.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -1407,8 +1408,8 @@ private fun DrillDownSongList(
             state = gridState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                start = PAGE_GUTTER,
-                end = PAGE_GUTTER,
+                start = PebbleDim.gutter,
+                end = PebbleDim.gutter,
                 top = 0.dp,
                 bottom = contentPadding.calculateBottomPadding() + 8.dp,
             ),
@@ -1759,7 +1760,7 @@ private fun LocalTab(
 private fun SectionHeader(
     icon: ImageVector,
     title: String,
-    modifier: Modifier = Modifier.padding(horizontal = PAGE_GUTTER, vertical = 14.dp),
+    modifier: Modifier = Modifier.padding(horizontal = PebbleDim.gutter, vertical = 14.dp),
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),

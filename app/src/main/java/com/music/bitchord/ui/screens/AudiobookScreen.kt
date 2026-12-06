@@ -36,6 +36,7 @@ import com.music.bitchord.data.audiobook.Audiobook
 import com.music.bitchord.data.audiobook.AudiobookChapter
 import com.music.bitchord.data.settings.MediaProgress
 import com.music.bitchord.data.model.UiState
+import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.MediaDownloadButton
 import com.music.bitchord.ui.components.PAGE_GUTTER
@@ -66,7 +67,7 @@ fun AudiobookScreen(
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(horizontal = PAGE_GUTTER, vertical = 8.dp),
+            modifier = Modifier.padding(horizontal = PebbleDim.gutter, vertical = 8.dp),
         ) {
             Box(
                 modifier = Modifier
@@ -158,7 +159,7 @@ private fun ChapterRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(horizontal = PAGE_GUTTER, vertical = 10.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 10.dp),
     ) {
         Box(
             modifier = Modifier

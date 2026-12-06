@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.rememberMenuButtonOrigin
 import com.music.bitchord.ui.components.menuOriginOf
 import androidx.compose.foundation.background
@@ -84,7 +85,7 @@ fun ContinueListeningScreen(
                 value = query,
                 onValueChange = onQueryChange,
                 placeholder = stringResource(R.string.search_continue_listening),
-                modifier = Modifier.padding(horizontal = PAGE_GUTTER, vertical = 8.dp),
+                modifier = Modifier.padding(horizontal = PebbleDim.gutter, vertical = 8.dp),
             )
         }
         if (shown.isEmpty()) {
@@ -95,7 +96,7 @@ fun ContinueListeningScreen(
                     ),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = PAGE_GUTTER, vertical = 24.dp),
+                    modifier = Modifier.padding(horizontal = PebbleDim.gutter, vertical = 24.dp),
                 )
             }
         } else {
@@ -127,7 +128,7 @@ private fun ContinueEpisodeRow(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = PAGE_GUTTER, vertical = 4.dp)
+            .padding(horizontal = PebbleDim.gutter, vertical = 4.dp)
             .clip(RoundedCornerShape(14.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
             .clickable(onClick = onClick)
@@ -139,7 +140,7 @@ private fun ContinueEpisodeRow(
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .size(48.dp)
-                .clip(RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(12.dp))
                 .background(MaterialTheme.colorScheme.surface),
         )
         Spacer(Modifier.width(12.dp))

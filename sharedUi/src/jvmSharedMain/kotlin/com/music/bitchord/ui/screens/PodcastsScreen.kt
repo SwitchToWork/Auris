@@ -30,6 +30,7 @@ import com.music.bitchord.sharedui.resources.retry
 import com.music.bitchord.sharedui.resources.search_podcasts
 import com.music.bitchord.sharedui.resources.search_results
 import com.music.bitchord.sharedui.resources.your_shows
+import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.PillTextField
@@ -108,8 +109,8 @@ fun PodcastsScreen(
                             style = MaterialTheme.typography.displayLarge,
                             color = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier.padding(
-                                start = PAGE_GUTTER,
-                                end = PAGE_GUTTER,
+                                start = PebbleDim.gutter,
+                                end = PebbleDim.gutter,
                                 top = 8.dp,
                                 bottom = 14.dp,
                             ),
@@ -124,7 +125,7 @@ fun PodcastsScreen(
                         onValueChange = onSearchQueryChange,
                         placeholder = stringResource(Res.string.search_podcasts),
                         modifier = Modifier
-                            .padding(horizontal = PAGE_GUTTER)
+                            .padding(horizontal = PebbleDim.gutter)
                             .padding(bottom = 10.dp),
                     )
                 }
@@ -233,7 +234,7 @@ private fun PodcastShowRow(
     Row(
         horizontalArrangement = Arrangement.spacedBy(PODCAST_SPACING),
         modifier = Modifier
-            .padding(horizontal = PAGE_GUTTER)
+            .padding(horizontal = PebbleDim.gutter)
             .padding(bottom = PODCAST_SPACING),
     ) {
         row.forEach { item ->
@@ -253,7 +254,7 @@ private fun PodcastShowRow(
 
 @Composable
 private fun PodcastSkeletonRows(columns: Int) {
-    Column(Modifier.padding(horizontal = PAGE_GUTTER)) {
+    Column(Modifier.padding(horizontal = PebbleDim.gutter)) {
         repeat(4) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(PODCAST_SPACING),

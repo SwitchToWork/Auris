@@ -24,6 +24,7 @@ import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.download.Downloads
 import com.music.bitchord.download.SavedCollection
+import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.ReplayCardRowSkeleton
 import com.music.bitchord.ui.replay.ReplayCardRow
@@ -193,7 +194,7 @@ fun LibraryReplayEntry(
             memberSince = memberSince,
             onCardClick = onOpenReplay,
             modifier = Modifier.padding(vertical = 6.dp),
-            contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
+            contentPadding = PaddingValues(horizontal = PebbleDim.gutter),
         )
     }
 }

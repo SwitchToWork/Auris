@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.TextValueAlert
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -222,7 +223,7 @@ fun FlowScreen(
         if (songs.isNotEmpty()) {
             item(key = "flow:tracks-header") {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = PAGE_GUTTER, vertical = 8.dp),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = PebbleDim.gutter, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
@@ -340,7 +341,7 @@ private fun FlowHero(
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(horizontal = PAGE_GUTTER),
+            modifier = Modifier.padding(horizontal = PebbleDim.gutter),
         ) {
             Text(
                 text = stringResource(R.string.flow),
@@ -373,14 +374,14 @@ private fun FlowHero(
                 color = dim,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(horizontal = PAGE_GUTTER),
+                modifier = Modifier.padding(horizontal = PebbleDim.gutter),
             )
         }
         Spacer(Modifier.height(4.dp))
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
-            modifier = Modifier.padding(horizontal = PAGE_GUTTER),
+            modifier = Modifier.padding(horizontal = PebbleDim.gutter),
         ) {
             AnimatedContent(
                 targetState = when {
@@ -419,7 +420,7 @@ private fun FlowHero(
         }
         Spacer(Modifier.height(14.dp))
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = PAGE_GUTTER),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = PebbleDim.gutter),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -485,7 +486,7 @@ private fun FlowHero(
         }
         if (!isSaved) {
             Spacer(Modifier.height(10.dp))
-            TextButton(onClick = onSave, modifier = Modifier.padding(horizontal = PAGE_GUTTER - 12.dp)) {
+            TextButton(onClick = onSave, modifier = Modifier.padding(horizontal = PebbleDim.gutter - 12.dp)) {
                 Text(
                     stringResource(R.string.flow_save),
                     color = MaterialTheme.colorScheme.primary,
@@ -539,7 +540,7 @@ private fun FlowMoodStrip(
         // header rather than as a section of its own.
         LazyRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
+            contentPadding = PaddingValues(horizontal = PebbleDim.gutter),
         ) {
             items(FlowMood.entries.toList()) { m ->
                 // The chosen mood leans forward a little. A chip that only
@@ -763,7 +764,7 @@ private fun FlowTunerSlider(
 @Composable
 private fun FlowLockedCard(status: FlowStatus) {
     Card(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = PAGE_GUTTER, vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = PebbleDim.gutter, vertical = 8.dp),
     ) {
         Column(
             Modifier.fillMaxWidth().padding(20.dp),
@@ -794,7 +795,7 @@ private fun FlowBans(
     onUnban: (String) -> Unit,
 ) {
     Card(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = PAGE_GUTTER, vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = PebbleDim.gutter, vertical = 8.dp),
     ) {
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {

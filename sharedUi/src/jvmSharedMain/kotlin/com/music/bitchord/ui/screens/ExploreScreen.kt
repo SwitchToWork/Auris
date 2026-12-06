@@ -47,6 +47,7 @@ import com.music.bitchord.data.model.MoodGenre
 import com.music.bitchord.data.model.MoodGenreSection
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.UiState
+import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.PullToRefresh
@@ -90,8 +91,8 @@ fun ExploreScreen(
                             // 14dp under the title, the same gap Library leaves
                             // above its first card (8dp title + 6dp Replay row).
                             modifier = Modifier.padding(
-                                start = PAGE_GUTTER,
-                                end = PAGE_GUTTER,
+                                start = PebbleDim.gutter,
+                                end = PebbleDim.gutter,
                                 top = 8.dp,
                                 bottom = 14.dp,
                             ),
@@ -128,7 +129,7 @@ private fun MoodGenreRow(
     Row(
         horizontalArrangement = Arrangement.spacedBy(MOOD_SPACING),
         modifier = Modifier
-            .padding(horizontal = PAGE_GUTTER)
+            .padding(horizontal = PebbleDim.gutter)
             .padding(bottom = MOOD_SPACING),
     ) {
         row.forEach { item ->
@@ -281,7 +282,7 @@ private fun moodColumns(available: Dp): Int {
 
 @Composable
 private fun ExploreSkeletonRows(columns: Int) {
-    Column(Modifier.padding(horizontal = PAGE_GUTTER)) {
+    Column(Modifier.padding(horizontal = PebbleDim.gutter)) {
         repeat(6) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(MOOD_SPACING),
@@ -318,7 +319,7 @@ fun MoodGenrePlaylistsScreen(
                 color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(horizontal = PAGE_GUTTER, vertical = 8.dp),
+                modifier = Modifier.padding(horizontal = PebbleDim.gutter, vertical = 8.dp),
             )
         }
         when (state) {

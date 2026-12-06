@@ -432,7 +432,7 @@ internal fun FontSheet(onDismiss: () -> Unit) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(12.dp))
                         .clickable {
                             if (value == AppFonts.CHOICE_CUSTOM) {
                                 picker.launch(arrayOf("font/ttf", "font/otf", "application/x-font-ttf"))
@@ -552,7 +552,7 @@ private fun NowPlayingPreview(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(6.dp)
-                .clip(RoundedCornerShape(3.dp))
+                .clip(RoundedCornerShape(12.dp))
                 .background(seekbarColor.copy(alpha = 0.28f))
                 .clickable(onClick = onPickSeekbar),
         ) {

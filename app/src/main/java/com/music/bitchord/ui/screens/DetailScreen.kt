@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.menu.MenuChoiceRow
 import com.music.bitchord.ui.components.menu.MenuRow
 import com.music.bitchord.ui.components.menu.LocalMenuHost
@@ -984,7 +985,7 @@ private fun ReleaseHeader(
                             if (id == null) {
                                 m
                             } else {
-                                m.clip(RoundedCornerShape(6.dp))
+                                m.clip(RoundedCornerShape(12.dp))
                                     .clickable { onArtistClick(id, artist.artist) }
                             }
                         },
@@ -2049,8 +2050,8 @@ private fun CompactSongRow(
                 contentDescription = null,
                 modifier = Modifier
                     .size(48.dp)
-                    .clip(RoundedCornerShape(7.dp))
-                    .thumbnailBorder(RoundedCornerShape(7.dp))
+                    .clip(RoundedCornerShape(12.dp))
+                    .thumbnailBorder(RoundedCornerShape(12.dp))
                     .background(palette.elevated),
             )
             if (isCurrent && isPlaying) SearchPlayingBars(Modifier.align(Alignment.Center))
@@ -2099,7 +2100,7 @@ private fun SuggestedSongRow(
         modifier = Modifier
             .fillMaxWidth()
             .longPressMenuClickable(onClick = onClick, onLongClick = onLongPress)
-            .padding(horizontal = PAGE_GUTTER, vertical = 4.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(52.dp)) {
@@ -2108,8 +2109,8 @@ private fun SuggestedSongRow(
                 contentDescription = null,
                 modifier = Modifier
                     .size(52.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .thumbnailBorder(RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(12.dp))
+                    .thumbnailBorder(RoundedCornerShape(12.dp))
                     .background(palette.elevated),
             )
             if (isCurrent && isPlaying) SearchPlayingBars(Modifier.align(Alignment.Center))
@@ -2306,8 +2307,8 @@ private fun SectionCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(1f)
-                .clip(RoundedCornerShape(10.dp))
-                .thumbnailBorder(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(12.dp))
+                .thumbnailBorder(RoundedCornerShape(12.dp))
                 .background(palette.elevated),
         )
         Spacer(Modifier.height(8.dp))
@@ -2360,7 +2361,7 @@ private fun ArtistShelfGridPage(
                 verticalArrangement = Arrangement.spacedBy(20.dp),
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = PAGE_GUTTER),
+                    .padding(horizontal = PebbleDim.gutter),
             ) {
                 gridItemsIndexed(
                     items,
@@ -2393,8 +2394,8 @@ private fun ShelfSortRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(
-                start = PAGE_GUTTER,
-                end = PAGE_GUTTER,
+                start = PebbleDim.gutter,
+                end = PebbleDim.gutter,
                 top = topBarContentPadding() + 6.dp,
                 bottom = 8.dp,
             ),

@@ -47,6 +47,7 @@ import com.music.bitchord.data.model.MoodGenre
 import com.music.bitchord.data.model.MoodGenreSection
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.UiState
+import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.PullToRefresh
@@ -104,8 +105,8 @@ fun RadioScreen(
                     style = MaterialTheme.typography.displayLarge,
                     color = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.padding(
-                        start = PAGE_GUTTER,
-                        end = PAGE_GUTTER,
+                        start = PebbleDim.gutter,
+                        end = PebbleDim.gutter,
                         top = 8.dp,
                         bottom = 14.dp,
                     ),
@@ -129,7 +130,7 @@ fun RadioScreen(
                 }
                 item(key = "seeds") {
                     ShelfRow(
-                        contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
+                        contentPadding = PaddingValues(horizontal = PebbleDim.gutter),
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
                         items(seeds) { item ->
@@ -183,7 +184,7 @@ private fun RadioFeatureCard(item: ShelfItem?, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = PAGE_GUTTER)
+            .padding(horizontal = PebbleDim.gutter)
             .aspectRatio(1.52f)
             .clip(shape)
             .clickable(onClick = onClick)
@@ -287,7 +288,7 @@ private fun GenresRow(onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = PAGE_GUTTER)
+            .padding(horizontal = PebbleDim.gutter)
             .padding(top = 8.dp, bottom = 4.dp)
             .clip(RoundedCornerShape(14.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant)
@@ -333,7 +334,7 @@ private fun StartStationRow(onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = PAGE_GUTTER)
+            .padding(horizontal = PebbleDim.gutter)
             .padding(top = 18.dp, bottom = 4.dp)
             .clip(RoundedCornerShape(14.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant)
@@ -384,7 +385,7 @@ private fun StationGrid(genres: List<MoodGenre>, onStationClick: (MoodGenre) -> 
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val columns = (maxWidth / 118.dp).toInt().coerceIn(3, 5)
         Column(
-            modifier = Modifier.padding(horizontal = PAGE_GUTTER),
+            modifier = Modifier.padding(horizontal = PebbleDim.gutter),
             verticalArrangement = Arrangement.spacedBy(STATION_SPACING),
         ) {
             genres.chunked(columns).forEach { row ->
@@ -455,7 +456,7 @@ private fun StationTile(genre: MoodGenre, onClick: () -> Unit, modifier: Modifie
 @Composable
 private fun RadioSkeleton() {
     Column(
-        modifier = Modifier.padding(horizontal = PAGE_GUTTER),
+        modifier = Modifier.padding(horizontal = PebbleDim.gutter),
         verticalArrangement = Arrangement.spacedBy(STATION_SPACING),
     ) {
         repeat(4) {

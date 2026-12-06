@@ -29,6 +29,7 @@ import coil3.compose.AsyncImage
 import com.music.bitchord.R
 import com.music.bitchord.data.audiobook.Audiobook
 import com.music.bitchord.data.model.UiState
+import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.SearchField
@@ -60,8 +61,8 @@ fun AudiobooksScreen(
             style = MaterialTheme.typography.displayLarge,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.padding(
-                start = PAGE_GUTTER,
-                end = PAGE_GUTTER,
+                start = PebbleDim.gutter,
+                end = PebbleDim.gutter,
                 top = 8.dp,
                 bottom = 10.dp,
             ),
@@ -70,14 +71,14 @@ fun AudiobooksScreen(
             text = stringResource(R.string.audiobooks_subtitle),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = PAGE_GUTTER),
+            modifier = Modifier.padding(horizontal = PebbleDim.gutter),
         )
         SearchField(
             query = query,
             onQueryChange = onQueryChange,
             onSubmit = onRetry,
             placeholder = stringResource(R.string.audiobooks_search_hint),
-            modifier = Modifier.padding(horizontal = PAGE_GUTTER, vertical = 12.dp),
+            modifier = Modifier.padding(horizontal = PebbleDim.gutter, vertical = 12.dp),
         )
         when (state) {
             UiState.Loading -> MessageState(stringResource(R.string.audiobooks_loading))
@@ -112,12 +113,12 @@ private fun AudiobookRow(book: Audiobook, onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(horizontal = PAGE_GUTTER, vertical = 8.dp),
+            .padding(horizontal = PebbleDim.gutter, vertical = 8.dp),
     ) {
         Box(
             modifier = Modifier
                 .size(72.dp)
-                .clip(RoundedCornerShape(10.dp)),
+                .clip(RoundedCornerShape(12.dp)),
         ) {
             AsyncImage(
                 model = book.coverUrl,

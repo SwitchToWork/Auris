@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.rememberMenuButtonOrigin
 import com.music.bitchord.ui.components.menuOriginOf
 import androidx.compose.foundation.background
@@ -85,7 +86,7 @@ fun ItunesPodcastScreen(
         if (show != null) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(horizontal = PAGE_GUTTER, vertical = 8.dp),
+                modifier = Modifier.padding(horizontal = PebbleDim.gutter, vertical = 8.dp),
             ) {
                 Box(
                     modifier = Modifier
@@ -159,7 +160,7 @@ fun ItunesPodcastScreen(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = PAGE_GUTTER, vertical = 6.dp),
+                                    .padding(horizontal = PebbleDim.gutter, vertical = 6.dp),
                                 horizontalArrangement = Arrangement.End,
                             ) {
                                 TextButton(onClick = onToggleSort) {
@@ -174,7 +175,7 @@ fun ItunesPodcastScreen(
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = PAGE_GUTTER, vertical = 4.dp)
+                                    .padding(horizontal = PebbleDim.gutter, vertical = 4.dp)
                                     .clip(RoundedCornerShape(14.dp))
                                     .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
                                     .clickable { onPlay(sorted, index) }

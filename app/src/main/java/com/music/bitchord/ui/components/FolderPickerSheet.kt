@@ -141,7 +141,7 @@ private fun FolderRow(folder: LocalPlaylist, selected: Boolean, onClick: () -> U
         Box(
             modifier = Modifier
                 .size(44.dp)
-                .clip(RoundedCornerShape(7.dp))
+                .clip(RoundedCornerShape(12.dp))
                 .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center,
         ) {

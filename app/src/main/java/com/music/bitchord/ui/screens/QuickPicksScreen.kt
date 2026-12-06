@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.LazyContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -91,7 +92,7 @@ fun QuickPicksScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = PAGE_GUTTER, vertical = 28.dp),
+                        .padding(horizontal = PebbleDim.gutter, vertical = 28.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
@@ -144,7 +145,7 @@ private fun QuickPicksHeader(
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(horizontal = PAGE_GUTTER),
+            modifier = Modifier.padding(horizontal = PebbleDim.gutter),
         ) {
             Icon(
                 Icons.Rounded.AutoAwesome,
@@ -173,14 +174,14 @@ private fun QuickPicksHeader(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(horizontal = PAGE_GUTTER),
+            modifier = Modifier.padding(horizontal = PebbleDim.gutter),
         )
         if (count > 0) {
             Spacer(Modifier.height(12.dp))
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = PAGE_GUTTER),
+                    .padding(horizontal = PebbleDim.gutter),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
