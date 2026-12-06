@@ -82,6 +82,8 @@ import com.music.bitchord.ui.components.SHELF_CARD_WIDTH
 import com.music.bitchord.ui.components.libraryGrid
 import com.music.bitchord.ui.components.librarySkeleton
 import com.music.bitchord.ui.pebble.PebblifyIcons
+import com.music.bitchord.data.model.Song
+import com.music.bitchord.ui.components.SongRow
 
 /**
  * The signed-in library: the saved collections, as shelves of cards.
@@ -112,7 +114,12 @@ import com.music.bitchord.ui.pebble.PebblifyIcons
  */
 enum class LibrarySegment {
     Playlists,
-    /** Songs starred on this device — see the note on the pebblify branch. */
+    /**
+     * Songs starred on this device.
+     *
+     * First after the playlists because it is the one shelf a listener with no
+     * account can fill on their own — everything else here needs one.
+     */
     Favourites,
     Device,
     Artists,
@@ -144,6 +151,15 @@ fun LibraryScreen(
      * The folders themselves, as cards on the On Device shelf.
      */
     folders: List<ShelfItem> = emptyList(),
+
+    /**
+     * Songs starred on this device.
+     *
+     * Songs rather than a bespoke row model: [SongRow] already knows how to draw
+     * one, and a second shape would need a converter at every call.
+     */
+    favourites: List<Song> = emptyList(),
+    onFavouriteClick: (Song) -> Unit = {},
 
     /**
      * A shelf's "Show all" — every shelf's row here stops at five cards (see
@@ -409,6 +425,18 @@ fun LibraryScreen(
                 is UiState.Loading -> if (showsLibrarySkeleton(signedIn, state)) librarySkeleton()
                 is UiState.Error -> item {
                     MessageState(state.message, actionLabel = stringResource(Res.string.retry), onAction = onRetry)
+                }
+                LibrarySegment.Favourites -> {
+                    if (favourites.isEmpty()) {
+                        item(key = "favourites:empty") { LibraryEmptySegment() }
+                    } else {
+                        items(favourites, key = { "favourite:${it.videoId}" }) { song ->
+                            SongRow(
+                                song = song,
+                                onClick = { onFavouriteClick(song) },
+                            )
+                        }
+                    }
                 }
                 else -> Unit
             }
