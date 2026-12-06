@@ -340,7 +340,7 @@ jobs:
       - name: Check the package, version and signature
         env:
           EXPECTED_FINGERPRINT: "385af3b4b3f5b4357b7bb271fd71b267fad4d536be87e44f2057b0c2de8971ce"
-          EXPECTED_PACKAGE: "com.dev.bitchord"
+          EXPECTED_PACKAGE: "com.dev.pebblify"
         run: |
           set -euo pipefail
           bt="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"

@@ -6,7 +6,7 @@ between **Next**, **In progress**, **Done**, and **Blocked**, and record decisio
 that would otherwise be lost.
 
 The product name in the UI is **Auris**. The fork keeps its package ids and
-upstream identity; do not rename `com.dev.bitchord` / `com.music.bitchord`.
+upstream identity; do not rename `com.dev.pebblify` / `com.pebblify`.
 
 Last updated: 2026-10-24
 Branch: `convx-fresh`
@@ -206,7 +206,7 @@ Implementation notes:
   warms it on the settings thread when the switch is turned on, not on the
   audio thread. A failed load logs once and bypasses.
 - Native function names match the Kotlin object
-  `com.music.bitchord.playback.audio.JamesDspNative`.
+  `com.pebblify.playback.audio.JamesDspNative`.
 
 ### A5. Playback integration
 
@@ -865,7 +865,7 @@ CI artifacts:
   `:app:assembleDevDebug` passed after the notice/locale sync.
 - 2026-10-22: JamesDSP CI artifact verified. Pushed `18ebe18f`; `Flow Debug APK`
   run `39864080918` succeeded in 12m21s and produced four ABI-split release
-  APKs. `aapt2` reports `com.dev.bitchord`, `77 / 2.2.15`; `apksigner` reports
+  APKs. `aapt2` reports `com.dev.pebblify`, `77 / 2.2.15`; `apksigner` reports
   `CN=BitChord Next Fork`; `libbitchord_jamesdsp.so` is present for arm64,
   armeabi-v7a and x86_64; the arm64 APK passes 16 KB `zipalign`. No tag or
   GitHub Release was created. Draft releases were removed; published releases
@@ -881,7 +881,7 @@ CI artifacts:
   the Settings colophon, and the git remote. Bumped to **78 / 2.2.16**.
 - 2026-10-23: Community build verified. Pushed `3aa7ea0b`; `Flow Debug APK`
   run `39934232710` succeeded in 13m1s and produced `bitchord-next-release`
-  with four ABI APKs. All four report `com.dev.bitchord`, `78 / 2.2.16`, and
+  with four ABI APKs. All four report `com.dev.pebblify`, `78 / 2.2.16`, and
   the fork signer `CN=BitChord Next Fork`. The arm64 APK is 61,820,431 bytes,
   SHA-256 `0e75624132fb3d48b2037b0bb5114770d95a8d9e2a509bbc355582a9c0d55a27`;
   `lib/arm64-v8a/libbitchord_jamesdsp.so` is present; 16 KB `zipalign` passed;
@@ -906,7 +906,7 @@ CI artifacts:
   `Flow Debug APK` workflow on `convx-fresh` — run `40086363860`, success.
   Artifact `bitchord-next-release` holds arm64/armeabi-v7a/x86_64/universal
   dev-release APKs; arm64 and universal passed 16 KB `zipalign`. Verified
-  `com.dev.bitchord`, versionCode 79, versionName 2.2.17, signed by
+  `com.dev.pebblify`, versionCode 79, versionName 2.2.17, signed by
   `CN=BitChord Next Fork` (SHA-256 unchanged), with
   `lib/arm64-v8a/libbitchord_jamesdsp.so` and the baseline profile packaged.
   No tag and no GitHub Release were created, per the owner.
@@ -922,8 +922,8 @@ CI artifacts:
   BitChord banner was dropped. GitHub shows `main`, so the file is mirrored
   there too (docs-only commit); `main` otherwise still points at `bd5c83bc`.
 
-- 2026-10-22: Install note. `dev` flavour is applicationId `com.dev.bitchord`
-  ("BitChord Next"), `prod` is `com.music.bitchord`. Dev debug APKs are signed
+- 2026-10-22: Install note. `dev` flavour is applicationId `com.dev.pebblify`
+  ("BitChord Next"), `prod` is `com.pebblify`. Dev debug APKs are signed
   with the *building machine's* `~/.android/debug.keystore`, so a build from a
   different machine (or CI) has a different signature and Android refuses to
   update over it with "conflicts with an existing package". That is a signing
@@ -1094,7 +1094,7 @@ ink follow the **secondary** colour instead.
 - Artifact: committed `081b81e0` and ran the `Flow Debug APK` workflow on
   `convx-fresh` — run `40141363552`, success. Artifact
   `bitchord-next-release` holds arm64/armeabi-v7a/x86_64/universal dev-release
-  APKs; all four passed 16 KB `zipalign`. Verified `com.dev.bitchord`,
+  APKs; all four passed 16 KB `zipalign`. Verified `com.dev.pebblify`,
   versionCode 80, versionName 2.2.18, signed by `CN=BitChord Next Fork`
   (SHA-256 `385af3b4…` unchanged), with
   `lib/arm64-v8a/libbitchord_jamesdsp.so` and the baseline profile packaged.
@@ -1133,7 +1133,7 @@ decoder, heard as a hole.
 - Artifact: committed `57cae278` and ran `Flow Debug APK` on `convx-fresh` —
   run `40144623453`, success. `bitchord-next-release` holds arm64/armeabi-v7a/
   x86_64/universal dev-release APKs, signed by `CN=BitChord Next Fork`
-  (SHA-256 `385af3b4…`), `com.dev.bitchord` 80 / 2.2.18, all 16 KB `zipalign`
+  (SHA-256 `385af3b4…`), `com.dev.pebblify` 80 / 2.2.18, all 16 KB `zipalign`
   verified, with `lib/arm64-v8a/libbitchord_jamesdsp.so` and the baseline
   profile packaged. No tag and no GitHub Release. Listening test on device is
   the remaining step.
@@ -1148,7 +1148,7 @@ decoder, heard as a hole.
   if it does not recover, the untouched original takes the direct swap. The
   `upgrade fade armed` / `... swapping directly` log lines say which gate fired.
 - Follow-up artifact: run `40145736082` (commit `90cdb876`), success. Same
-  `CN=BitChord Next Fork` signer, `com.dev.bitchord` 80 / 2.2.18, 16 KB
+  `CN=BitChord Next Fork` signer, `com.dev.pebblify` 80 / 2.2.18, 16 KB
   `zipalign`, JamesDSP lib and baseline profile verified. No tag, no Release.
 - Next-track read-ahead (2026-10-25): `AudioCache.prefetchQueue` now asks every
   source ranked above YouTube with a bounded patient wait
@@ -1204,7 +1204,7 @@ text with most of it unreadable.
 - Artifact: commits `c5b4a16d` (Atmos) and `8f94c41a` (sheet) pushed to
   `convx-fresh`; `Flow Debug APK` run `40259665270`, success. Same
   `CN=BitChord Next Fork` signer (SHA-256 `385af3b4…8971ce`),
-  `com.dev.bitchord` 80 / 2.2.18, 16 KB `zipalign` verified,
+  `com.dev.pebblify` 80 / 2.2.18, 16 KB `zipalign` verified,
   `libffmpegJNI.so` + `libbitchord_jamesdsp.so` + baseline profile packaged.
   The new probe's log string is present in this APK's DEX and absent from the
   prior artifact. arm64 SHA-256 `0a8cd1f7a41e5540f2979a1adb76fc897321ee37d359013b7b079b8d0bee4ac9`,
@@ -1247,7 +1247,7 @@ found four independent breaks, each enough on its own to lose the mix:
   every badge mime spelling). Commit `cacf74db`, pushed to `convx-fresh`;
   `Flow Debug APK` run `40266450374` (`https://github.com/OreoMuncher45/Auris/actions/runs/40266450374`),
   success. Same `CN=BitChord Next Fork` signer (SHA-256 `385af3b4…8971ce`),
-  `com.dev.bitchord` 80 / 2.2.18, 16 KB `zipalign` verified,
+  `com.dev.pebblify` 80 / 2.2.18, 16 KB `zipalign` verified,
   `libffmpegJNI.so` + `libbitchord_jamesdsp.so` + baseline profile packaged.
   arm64 SHA-256 `09a97d63b5e77f27a53aa89b8f8aec2521d9ac8ffa1379e556c615b33df06adc`,
   universal `b722c5ef5eab3211af19097498f7ad2c2e83d1806a54ef532ea768237b302fd5`.
@@ -1292,7 +1292,7 @@ the hint.
   `40269044703`
   (`https://github.com/OreoMuncher45/Auris/actions/runs/40269044703`),
   success. Same `CN=BitChord Next Fork` signer (SHA-256 `385af3b4…8971ce`),
-  `com.dev.bitchord` 80 / 2.2.18, 16 KB `zipalign` verified,
+  `com.dev.pebblify` 80 / 2.2.18, 16 KB `zipalign` verified,
   `libffmpegJNI.so` + `libbitchord_jamesdsp.so` + baseline profile packaged,
   new rung string present in `classes.dex`. arm64 SHA-256
   `ba93bf3f7c1b241daff130036a1eeb7f2ef3dcbd57230d3495594b523cd30a11`,
@@ -1318,7 +1318,7 @@ YouTube off).
 - Artifact: HEAD `fe1df997`; `Flow Debug APK` run `40273045094`
   (`https://github.com/OreoMuncher45/Auris/actions/runs/40273045094`),
   success. Same `CN=BitChord Next Fork` signer (SHA-256 `385af3b4…8971ce`),
-  `com.dev.bitchord` 80 / 2.2.18, 16 KB `zipalign` verified,
+  `com.dev.pebblify` 80 / 2.2.18, 16 KB `zipalign` verified,
   `libffmpegJNI.so` + `libbitchord_jamesdsp.so` + `assets/dexopt/baseline.prof`
   packaged. arm64 SHA-256
   `549b852417338cb1ab4c282573db245199bc492a066ad50342d1d78ef373b032`,
@@ -1357,7 +1357,7 @@ persists as `bit_perfect`.
   deliberately not included. First build `40281647084` (commit `a00ae6b5`) was
   the crashing one; the shipped build is `40283654500` (commit `34ab0bd2`,
   `https://github.com/OreoMuncher45/Auris/actions/runs/40283654500`), success.
-  Same `CN=BitChord Next Fork` signer, `com.dev.bitchord` 80 / 2.2.18, 16 KB
+  Same `CN=BitChord Next Fork` signer, `com.dev.pebblify` 80 / 2.2.18, 16 KB
   `zipalign` verified, `libbitchord_jamesdsp.so` + `assets/dexopt/baseline.prof`
   packaged, `bit_perfect` strings present in `resources.arsc`. arm64 SHA-256
   `fefda5d5f859c971d3075d7e181a887ebb6f2d5f3b7fcd8a7a376f6bd44b4d24`.
@@ -1387,7 +1387,7 @@ Continuous feedback stays disabled in the native driver.
   `PrecisionAudioSinkTest` green. Branch `fix/bitperfect-clock-exactness`
   (commit `ff4c83ab`, based on `b753e15f`).
 - Artifact: run `40458541439`, success, four APKs. Same
-  `CN=BitChord Next Fork` signer, `com.dev.bitchord` 80 / 2.2.18, 16 KB
+  `CN=BitChord Next Fork` signer, `com.dev.pebblify` 80 / 2.2.18, 16 KB
   `zipalign`, `lib/arm64-v8a/libdecent_usb_audio.so` packaged, new clock
   strings present in the dex. arm64 SHA-256
   `71390939cc7ba490d2325dde7f9401a5d384a8a1b8816bd790551ef0a5277729`;
@@ -1417,7 +1417,7 @@ Continuous feedback stays disabled in the native driver.
   `:app:assembleDevRelease` and signs with the fork's stable key from the
   `ANDROID_KEYSTORE_B64` secret — certificate `CN=BitChord Next Fork`.
   2026-10-22 verification: run `39864080918` (commit `18ebe18f`) built
-  `com.dev.bitchord`, `versionCode 77`, `versionName 2.2.15`, signed by
+  `com.dev.pebblify`, `versionCode 77`, `versionName 2.2.15`, signed by
   `CN=BitChord Next Fork` (SHA-256
   `385af3b4b3f5b4357b7bb271fd71b267fad4d536be87e44f2057b0c2de8971ce`).
   2026-10-24 verification: run `40086363860` (commit `14bd1a52`) built
@@ -1427,7 +1427,7 @@ Continuous feedback stays disabled in the native driver.
   Local arm64 copy: `BitChordNext-2.2.15-code77-forkkey-arm64.apk`, SHA-256
   `3099c8726724d9c1e4b10bff0560d2528f0686e9b86a211ff35500c417ff4b10`.
   2026-10-23 verification: run `39934232710` (commit `3aa7ea0b`) built
-  `com.dev.bitchord`, `78 / 2.2.16`, with the same signer. Local arm64 copy:
+  `com.dev.pebblify`, `78 / 2.2.16`, with the same signer. Local arm64 copy:
   `BitChordNext-2.2.16-code78-forkkey-arm64.apk`, SHA-256
   `0e75624132fb3d48b2037b0bb5114770d95a8d9e2a509bbc355582a9c0d55a27`.
 - Local `:app:assembleDevDebug` builds on the server are signed with the

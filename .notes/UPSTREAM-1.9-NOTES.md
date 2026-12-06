@@ -1,6 +1,6 @@
 # Auris vs upstream BitChord v1.9 — saved sub-agent findings
 
-Work dir: `/home/ubuntu/AurisResearch` (public app, com.music.bitchord, branch `main`).
+Work dir: `/home/ubuntu/AurisResearch` (public app, com.pebblify, branch `main`).
 Upstream clone: `/home/ubuntu/BitChord` (tag `v1.9` = 04f64c9f; `origin/main` = b690dc14).
 Our private add-on build stays in `/home/ubuntu/Auris-backup` (out of scope now).
 

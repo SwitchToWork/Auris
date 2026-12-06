@@ -105,7 +105,7 @@ kotlin {
 }
 
 android {
-    namespace = "com.music.bitchord.sharedui"
+    namespace = "com.pebblify.sharedui"
     compileSdk = 36
     defaultConfig {
         minSdk = 26
@@ -114,7 +114,7 @@ android {
 
 compose.resources {
     publicResClass = true
-    packageOfResClass = "com.music.bitchord.sharedui.resources"
+    packageOfResClass = "com.pebblify.sharedui.resources"
     generateResClass = always
 }
 

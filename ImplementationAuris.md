@@ -1,6 +1,6 @@
 # Auris / BitChord — Implementation Plan
 
-Status: working repo `/home/ubuntu/AurisResearch`, branch `sync/auris-2.3`, origin `https://github.com/OreoMuncher45/Auris.git`. Private artifact only — no GitHub tag, no public release. UI name **Auris**, package IDs `com.dev.bitchord` / `com.music.bitchord`.
+Status: working repo `/home/ubuntu/AurisResearch`, branch `sync/auris-2.3`, origin `https://github.com/OreoMuncher45/Auris.git`. Private artifact only — no GitHub tag, no public release. UI name **Auris**, package IDs `com.dev.pebblify` / `com.pebblify`.
 
 **Cave-man mode is ON.** Answers/tasks stay terse and technical. No filler, no fluff. This plan is written so a fresh bot with ZERO context can pick it up and execute.
 
