@@ -114,52 +114,12 @@ fun TopFadeBlur(
     if (reduceDynamicBlur) return
 
     val height = topBarHeight() + FADE_RUN
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(height)
-            .hazeEffect(
-                    state = hazeState,
-                // Keyed to the colour of the page underneath, not the theme's.
-                //
-                // Both halves of this material are flat colour: the style's
-                // background is painted as an opaque rect under the sampled
-                // content, and its tint is a film over that. The progressive
-                // gradient reaches neither — it ramps only the blur radius and
-                // the tint's alpha — so wherever the blur has least to say,
-                // that flat colour is most of what is left. A blur has nothing
-                // to sample past the top
-                // of its own layer, so the first blur-radius of this strip is
-                // barely covered by blurred content and shows mostly the flat
-                // colour of the material instead. Given the theme's near-black
-                // background, that is a black bar spreading unevenly down into
-                // the artwork: the exact artefact this was added to remove.
-                style = HazeMaterials.ultraThin(pageColor),
-            ) {
-                // Sampled at a third, and upscaled back. This strip is
-                // 1080x501 on a 1080p phone and was the single most expensive
-                // thing drawn on a feed: a full-resolution progressive blur,
-                // re-run every frame of every scroll, measured at ~5ms of GPU
-                // time per frame against a 8.3ms budget at 120Hz. A blur is
-                // low-frequency by definition — a third of the pixels carries
-                // the same result once the ramp has been applied, and it is
-                // the same trade the liquid glass surfaces already make.
-                inputScale = HazeInputScale.Fixed(0.33f)
-                // This is intentionally the progressive Haze effect used by the
-                // original top treatment. The mask-based optimization changes
-                // the visual result on device and loses the soft blur shown in
-                // the header reference. Reduce dynamic blur still exits before
-                // this layer is composed.
-                progressive = HazeProgressive.verticalGradient(
-                    easing = EaseOutCubic,
-                    startIntensity = PEAK,
-                    endIntensity = 0f,
-                )
-                // Uniform across the layer, so it would show as texture over
-                // the untouched foot of the ramp — the edge being hidden.
-                noiseFactor = 0f
-            },
-    )
+    // The blur layer is gone. Its own comment measured it at ~5ms of GPU per
+    // frame against an 8.3ms budget at 120Hz — on every scroll, on every
+    // screen — which is more than half the frame spent fading the top edge.
+    // The scrim below does the job the strip exists for: it gives the title a
+    // floor over bright artwork. A solid gradient costs nothing and cannot
+    // jitter.
 
     val scrim = remember(scrimColor) {
         Brush.verticalGradient(
