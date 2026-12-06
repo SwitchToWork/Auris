@@ -113,6 +113,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
+import com.music.bitchord.ui.pebble.PebbleDim
+import com.music.bitchord.ui.pebble.pebble
 
 /**
  * Where the app is allowed to get audio from.
@@ -255,12 +257,26 @@ fun SourcesScreen(
             .verticalScroll(rememberScrollState())
             .padding(contentPadding),
     ) {
-        Text(
-            text = stringResource(R.string.source),
-            style = PebbleType.title,
-            color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 14.dp),
-        )
+        // Pebble's page head: a quiet line over the page's name.
+        Column(
+            Modifier.padding(
+                start = PebbleDim.gutter,
+                end = PebbleDim.gutter,
+                top = 6.dp,
+                bottom = 14.dp,
+            ),
+        ) {
+            Text(
+                text = "Auris",
+                style = PebbleType.eyebrow,
+                color = pebble.muted,
+            )
+            Text(
+                text = stringResource(R.string.source),
+                style = PebbleType.title,
+                color = pebble.ink,
+            )
+        }
 
         SettingsGroup(
             header = stringResource(R.string.sources_order_header),

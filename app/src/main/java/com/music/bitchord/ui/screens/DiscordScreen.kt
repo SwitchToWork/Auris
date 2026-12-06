@@ -222,12 +222,26 @@ fun DiscordScreen(
             .verticalScroll(rememberScrollState())
             .padding(contentPadding),
     ) {
-        Text(
-            text = stringResource(R.string.discord),
-            style = PebbleType.title,
-            color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 14.dp),
-        )
+        // Pebble's page head: a quiet line over the page's name.
+        Column(
+            Modifier.padding(
+                start = PebbleDim.gutter,
+                end = PebbleDim.gutter,
+                top = 6.dp,
+                bottom = 14.dp,
+            ),
+        ) {
+            Text(
+                text = "Auris",
+                style = PebbleType.eyebrow,
+                color = pebble.muted,
+            )
+            Text(
+                text = stringResource(R.string.discord),
+                style = PebbleType.title,
+                color = pebble.ink,
+            )
+        }
 
         DiscordAccountCard(
             connected = connected,
