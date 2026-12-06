@@ -29,6 +29,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppSettings
 import kotlin.math.roundToInt
+import com.music.bitchord.ui.pebble.PebbleType
 
 /**
  * Apple Music Sing equivalent: a vocal-level slider for the track playing

@@ -36,6 +36,7 @@ import com.music.bitchord.R
 import com.music.bitchord.data.model.Account
 import com.music.bitchord.data.settings.AppSettings
 import kotlin.math.roundToInt
+import com.music.bitchord.ui.pebble.PebbleType
 
 @Composable
 fun AccountAndScrobblingScreen(
