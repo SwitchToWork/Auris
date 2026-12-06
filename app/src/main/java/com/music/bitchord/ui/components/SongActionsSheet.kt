@@ -91,6 +91,7 @@ import kotlin.math.roundToInt
 import com.music.bitchord.download.DownloadState
 import com.music.bitchord.download.Downloads
 import com.music.bitchord.playback.SleepTimer
+import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.thumbnailBorder
 import com.music.bitchord.ui.components.menu.LocalMenuInteractive
 import com.music.bitchord.ui.components.menu.MenuDensity
@@ -799,7 +800,7 @@ private fun SleepTimerPicker(
             Column(Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.sleep_timer),
-                    style = MaterialTheme.typography.titleLarge,
+                    style = PebbleType.sheetTitle,
                     color = ink,
                 )
                 Text(
@@ -1036,7 +1037,7 @@ internal fun SheetTrackHeader(
         Column(Modifier.weight(1f)) {
             ExplicitSongTitle(
                 song = song,
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Text(

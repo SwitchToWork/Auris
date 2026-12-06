@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.components
 
+import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.menuOriginOf
 import com.music.bitchord.ui.components.rememberMenuButtonOrigin
 import androidx.compose.animation.AnimatedContent
@@ -258,7 +259,7 @@ fun FrostedTopBar(
                         ) {
                             Text(
                                 text = title,
-                                style = MaterialTheme.typography.titleMedium,
+                                style = PebbleType.row,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 maxLines = 1,
@@ -268,7 +269,7 @@ fun FrostedTopBar(
                             Spacer(Modifier.width(8.dp))
                             Text(
                                 text = trailing,
-                                style = MaterialTheme.typography.titleMedium,
+                                style = PebbleType.row,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 maxLines = 1,
@@ -280,7 +281,7 @@ fun FrostedTopBar(
                     } else {
                         Text(
                             text = title,
-                            style = MaterialTheme.typography.titleMedium,
+                            style = PebbleType.row,
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,

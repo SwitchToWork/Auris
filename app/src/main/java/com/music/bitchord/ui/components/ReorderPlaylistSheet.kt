@@ -97,7 +97,7 @@ fun ReorderPlaylistSheet(
             Column(Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.reorder_songs),
-                    style = MaterialTheme.typography.titleLarge,
+                    style = PebbleType.sheetTitle,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
                 Text(

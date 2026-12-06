@@ -1020,7 +1020,7 @@ private fun FidelitySummary(assessment: AudioFidelity.Assessment) {
                 )
                 Text(
                     text = assessment.grade,
-                    style = MaterialTheme.typography.titleMedium.copy(
+                    style = PebbleType.row.copy(
                         fontSize = 17.sp,
                         fontWeight = FontWeight.SemiBold,
                     ),

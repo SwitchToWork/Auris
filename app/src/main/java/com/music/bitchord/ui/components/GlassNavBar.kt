@@ -55,6 +55,7 @@ import com.music.bitchord.R
 import com.music.bitchord.data.model.ROW_ART_PX
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
+import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.floatingtabbar.FloatingTabBar
 import com.music.bitchord.ui.components.floatingtabbar.FloatingTabBarDefaults
 import com.music.bitchord.ui.components.floatingtabbar.FloatingTabBarScrollConnection
@@ -382,7 +383,7 @@ internal fun GlassNowPlaying(
                     // It costs nothing in height: the row is stretched to the
                     // tab pill's 45dp either way, and titleMedium's line box
                     // still clears the 32dp artwork beside it.
-                    style = MaterialTheme.typography.titleMedium,
+                    style = PebbleType.row,
                     color = contentColor,
                     // The inline row shares its width with the tab pill and the
                     // Search circle, so most titles will not fit at this size.
@@ -395,7 +396,7 @@ internal fun GlassNowPlaying(
                 Column(Modifier.weight(1f)) {
                     ExplicitSongTitle(
                         song = song,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = PebbleType.row,
                         color = contentColor,
                     )
                     Text(

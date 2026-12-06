@@ -60,6 +60,7 @@ import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.download.DownloadProgress
 import com.music.bitchord.download.DownloadSession
 import com.music.bitchord.download.Downloads
+import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 
@@ -207,7 +208,7 @@ fun DownloadManagerSheet(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
             Column(Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.downloads),
-                    style = MaterialTheme.typography.titleLarge,
+                    style = PebbleType.sheetTitle,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
                 Text(
@@ -339,7 +340,7 @@ private fun DownloadManagerRow(
         Column(Modifier.weight(1f)) {
             ExplicitSongTitle(
                 song = item.song,
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Text(

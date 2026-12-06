@@ -62,6 +62,7 @@ import com.music.bitchord.data.model.ROW_ART_PX
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.UserPlaylist
 import com.music.bitchord.data.model.artworkAt
+import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.thumbnailBorder
 import com.music.bitchord.ui.icons.BitChordIcons
 import java.util.Locale
@@ -249,7 +250,7 @@ private fun SheetCollectionHeader(
         Column(Modifier.weight(1f)) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -363,7 +364,7 @@ private fun NewPlaylistForm(
             Column(Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.new_playlist),
-                    style = MaterialTheme.typography.titleLarge,
+                    style = PebbleType.sheetTitle,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
                 Text(
@@ -503,7 +504,7 @@ private fun PrivacyPill(
         Spacer(Modifier.width(6.dp))
         Text(
             text = label,
-            style = MaterialTheme.typography.titleMedium,
+            style = PebbleType.row,
             color = content,
         )
     }

@@ -849,7 +849,7 @@ fun SignInBanner(
         Column(Modifier.weight(1f)) {
             Text(
                 text = stringResource(Res.string.sign_in_youtube_music),
-                style = MaterialTheme.typography.titleMedium,
+                style = PebbleType.row,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Text(

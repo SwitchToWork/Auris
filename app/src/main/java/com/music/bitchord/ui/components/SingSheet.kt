@@ -60,7 +60,7 @@ fun SingSheet(onDismiss: () -> Unit) {
         Spacer(Modifier.height(8.dp))
         Text(
             text = stringResource(R.string.sing_title),
-            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
+            style = PebbleType.sheetTitle.copy(fontWeight = FontWeight.SemiBold),
         )
         Text(
             text = stringResource(R.string.sing_subtitle),

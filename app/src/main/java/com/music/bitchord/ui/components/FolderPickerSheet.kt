@@ -48,6 +48,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.music.bitchord.R
 import com.music.bitchord.data.spotify.LocalPlaylist
+import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.icons.BitChordIcons
 import java.util.Locale
 
@@ -215,7 +216,7 @@ private fun NewFolderForm(
             }
             Text(
                 text = stringResource(R.string.new_folder),
-                style = MaterialTheme.typography.titleLarge,
+                style = PebbleType.sheetTitle,
                 color = MaterialTheme.colorScheme.onBackground,
             )
         }
