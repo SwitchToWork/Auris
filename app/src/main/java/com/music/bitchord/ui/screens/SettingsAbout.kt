@@ -53,7 +53,7 @@ internal fun AboutAppPage() {
             AboutLine(
                 icon = PebblifyIcons.Library,
                 label = "Built on",
-                value = "Auris 3.3",
+                value = "Pebblify 3.3",
             )
         }
 
