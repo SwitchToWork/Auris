@@ -243,6 +243,35 @@ object PebbleIcons {
         icon("Puzzle", 2f, false, "M9.4,4.2a1.9,1.9 0 1 1 3.8,0V6h2.6a1.6,1.6 0 0 1 1.6,1.6V10h1.6a1.9,1.9 0 1 1 0,3.8h-1.6v2.6a1.6,1.6 0 0 1-1.6,1.6h-2.6v-1.8a1.9,1.9 0 1 0-3.8,0V20H7a1.6,1.6 0 0 1-1.6-1.6v-2.6H3.8a1.9,1.9 0 1 1 0-3.8h1.6V7.6A1.6,1.6 0 0 1 7,6h2.4z")
     }
 
+    // ── Audio and system rows ───────────────────────────────────
+    val Speaker: ImageVector by lazy {
+        icon("Speaker", 2f, false, "M4,9.4h3.4L12,5.6v12.8L7.4,14.6H4z", "M15.6,9.4a3.6,3.6 0 0 1 0,5.2", "M18.2,7a7.2,7.2 0 0 1 0,10")
+    }
+    val Waveform: ImageVector by lazy {
+        icon("Waveform", 2f, false, "M4,10.5v3M8,7v10M12,4.6v14.8M16,8v8M20,10.5v3")
+    }
+    val Gauge: ImageVector by lazy {
+        icon("Gauge", 2f, false, "M3.4,17a9,9 0 1 1 17.2,0", "M12,13.6l3.6-3.6", "M12,13.6h.01")
+    }
+    val Bars: ImageVector by lazy {
+        icon("Bars", 2f, false, "M4,15.4h3V20H4zM9,11.2h3V20H9zM14,7.4h3V20h-3zM19,4h1.4v16H19z")
+    }
+    val RefreshClockwise: ImageVector by lazy {
+        icon("RefreshClockwise", 2f, false, "M20.4,12a8.4,8.4 0 1 1-2.6-6.1", "M20.6,3.6v5h-5")
+    }
+    val Tag: ImageVector by lazy {
+        icon("Tag", 2f, false, "M20.6,12.4l-8.2,8.2a1.6,1.6 0 0 1-2.3,0l-6.3-6.3a1.6,1.6 0 0 1-.5-1.2l.4-6.4a1.6,1.6 0 0 1 1.5-1.5l6.4-.4a1.6,1.6 0 0 1 1.2.5l6.3,6.3a1.6,1.6 0 0 1 0,2.3z", "M8.4,8.4h.01")
+    }
+    val ArrowUpCircle: ImageVector by lazy {
+        icon("ArrowUpCircle", 2f, false, "M21,12a9,9 0 1 1-18,0a9,9 0 1 1 18,0z", "M12,16.4V8M8.6,11.4L12,8l3.4,3.4")
+    }
+    val Circle: ImageVector by lazy {
+        icon("Circle", 2f, false, "M21,12a9,9 0 1 1-18,0a9,9 0 1 1 18,0z")
+    }
+    val SparkleDots: ImageVector by lazy {
+        icon("SparkleDots", 2f, false, "M12,4v4M12,16v4M4,12h4M16,12h4", "M7,7l2.4,2.4M14.6,14.6L17,17M17,7l-2.4,2.4M9.4,14.6L7,17")
+    }
+
     val Sort: ImageVector by lazy { icon("Sort", 2f, false, "M4 7h13M4 12h9M4 17h5", "M18 8v11M15.5 16.5L18 19l2.5-2.5") }
     val Equalizer: ImageVector by lazy { icon("Equalizer", 2f, false, "M6 20V10M12 20V4M18 20v-7") }
 }

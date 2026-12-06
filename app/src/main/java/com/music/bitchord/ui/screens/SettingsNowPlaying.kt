@@ -199,7 +199,7 @@ internal fun NowPlayingSettings(
         val liveBlurTitle = stringResource(R.string.custom_live_blur)
         row(liveBlurTitle, "blur", "artwork", "player", "battery") {
             SettingsRow(
-                icon = Icons.Rounded.BlurOn,
+                icon = PebbleIcons.SparkleDots,
                 title = liveBlurTitle,
                 subtitle = stringResource(R.string.custom_live_blur_help),
                 trailing = {
@@ -214,7 +214,7 @@ internal fun NowPlayingSettings(
         val perfMonitorTitle = stringResource(R.string.perf_monitor)
         row(perfMonitorTitle, "performance", "cpu", "debug", "log") {
             SettingsRow(
-                icon = Icons.Rounded.Speed,
+                icon = PebbleIcons.Gauge,
                 title = perfMonitorTitle,
                 subtitle = stringResource(R.string.perf_monitor_help),
                 trailing = {
@@ -406,7 +406,7 @@ internal fun NowPlayingSettings(
             val lyricsBlurTitle = stringResource(R.string.blur_unfocused_lyrics)
             row(lyricsBlurTitle, "lyrics", "blur") {
                 SettingsRow(
-                    icon = Icons.Rounded.BlurOn,
+                    icon = PebbleIcons.SparkleDots,
                     title = lyricsBlurTitle,
                     subtitle = stringResource(R.string.blur_unfocused_lyrics_subtitle),
                     trailing = {

@@ -39,7 +39,7 @@ internal fun DataSettings(
         val workOutGenresTitle = stringResource(R.string.work_out_genres)
         row(workOutGenresTitle, "genre", "replay") {
             SettingsRow(
-                icon = Icons.Rounded.LocalOffer,
+                icon = PebbleIcons.Tag,
                 title = workOutGenresTitle,
                 subtitle = if (replayGenres) {
                     stringResource(R.string.replay_genres_enabled_subtitle)

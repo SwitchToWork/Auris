@@ -140,7 +140,7 @@ internal fun AudioSettings(
         val onMobileDataTitle = stringResource(R.string.on_mobile_data)
         row(onMobileDataTitle, "cellular", "streaming quality") {
             SettingsRow(
-                icon = Icons.Rounded.SignalCellularAlt,
+                icon = PebbleIcons.Bars,
                 title = onMobileDataTitle,
                 badge = stringResource(R.string.in_use).takeIf { metered == true },
                 value = cellularQuality.localizedLabel(),
@@ -322,7 +322,7 @@ internal fun AudioSettings(
             "lossless",
         ) {
             SettingsRow(
-                icon = Icons.Rounded.Upgrade,
+                icon = PebbleIcons.ArrowUpCircle,
                 title = autoUpgradeLocalTitle,
                 subtitle = stringResource(
                     if (detectedOffline) {
@@ -378,7 +378,7 @@ internal fun AudioSettings(
 /** Which ceiling the open picker is editing. */
 internal enum class QualityTarget(val icon: ImageVector) {
     WIFI(PebbleIcons.Wifi),
-    CELLULAR(Icons.Rounded.SignalCellularAlt),
+    CELLULAR(PebbleIcons.Bars),
 }
 
 @Composable

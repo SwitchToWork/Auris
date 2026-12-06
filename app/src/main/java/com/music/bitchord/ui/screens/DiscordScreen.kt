@@ -384,7 +384,7 @@ fun DiscordScreen(
                     footer = stringResource(R.string.discord_buttons_footer),
                 ) {
                     SettingsRow(
-                        icon = Icons.Rounded.SmartButton,
+                        icon = PebbleIcons.Bolt,
                         title = stringResource(R.string.first_button),
                         subtitle = button1Url.ifBlank { null } ?: button1Text.ifEmpty { DiscordRPC.DEFAULT_BUTTON_1 },
                         trailing = {
@@ -401,7 +401,7 @@ fun DiscordScreen(
                     )
                     RowDivider()
                     SettingsRow(
-                        icon = Icons.Rounded.SmartButton,
+                        icon = PebbleIcons.Bolt,
                         title = stringResource(R.string.second_button),
                         subtitle = button2Url.ifBlank { null } ?: button2Text.ifEmpty { DiscordRPC.DEFAULT_BUTTON_2 },
                         trailing = {

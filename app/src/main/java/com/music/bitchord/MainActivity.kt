@@ -4720,7 +4720,7 @@ internal fun BitChordApp(
                                         // handset outline is mush, and the glyph
                                         // has to read as "newer version" rather
                                         // than as "something about your device".
-                                        Icons.Rounded.Upgrade,
+                                        PebbleIcons.ArrowUpCircle,
                                         contentDescription = stringResource(R.string.update_available, update.version),
                                         tint = MaterialTheme.colorScheme.primary,
                                     )

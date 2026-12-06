@@ -446,7 +446,7 @@ private fun ToneReadout(x: Int, y: Int) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = Icons.Rounded.Waves,
+            imageVector = PebbleIcons.Waveform,
             contentDescription = stringResource(R.string.equalizer_tilt),
             tint = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.size(20.dp),

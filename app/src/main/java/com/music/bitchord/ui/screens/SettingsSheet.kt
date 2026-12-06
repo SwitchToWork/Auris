@@ -298,7 +298,7 @@ fun SettingsScreen(
             SearchableSettingsGroup(search, SettingsCategory.PASS) {
                 row("pass", "auris", "card", "listener", "identity") {
                     SettingsRow(
-                        icon = Icons.Rounded.LocalOffer,
+                        icon = PebbleIcons.Tag,
                         title = stringResource(R.string.auris_pass),
                         subtitle = stringResource(R.string.auris_pass_subtitle),
                         onClick = { onOpenCategory(SettingsCategory.PASS.id) },
@@ -870,7 +870,7 @@ private fun SettingsCategoryIndex(onOpen: (String) -> Unit) {
 /** The glyph shown beside a category on the index. */
 private val SettingsCategory.icon: ImageVector
     get() = when (this) {
-        SettingsCategory.PASS -> Icons.Rounded.LocalOffer
+        SettingsCategory.PASS -> PebbleIcons.Tag
         SettingsCategory.ACCOUNT -> PebbleIcons.Person
         SettingsCategory.AUDIO -> PebbleIcons.Equalizer
         SettingsCategory.PLAYBACK -> PebbleIcons.Play
@@ -879,7 +879,7 @@ private val SettingsCategory.icon: ImageVector
         SettingsCategory.HOME_LIBRARY -> Icons.Rounded.Home
         SettingsCategory.PODCASTS -> Icons.Rounded.Podcasts
         SettingsCategory.APPEARANCE -> PebbleIcons.Palette
-        SettingsCategory.PERFORMANCE -> Icons.Rounded.Speed
+        SettingsCategory.PERFORMANCE -> PebbleIcons.Gauge
         SettingsCategory.STORAGE -> PebbleIcons.Storage
         SettingsCategory.DATA -> PebbleIcons.Equalizer
         SettingsCategory.LANGUAGE -> PebbleIcons.Globe

@@ -464,7 +464,7 @@ internal fun FeelStep(
         )
         Spacer(Modifier.height(9.dp))
         OnbToggle(
-            icon = Icons.Rounded.BlurOn,
+            icon = PebbleIcons.SparkleDots,
             title = "Frosted glass",
             description = "Deeper blur without the lens — the cheaper half of the look.",
             checked = frosted,

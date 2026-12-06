@@ -483,7 +483,7 @@ fun SongActionsSheet(
         if (spatialAudioOn != null && onToggleSpatialAudio != null) {
             val on = spatialAudioOn
             ActionRow(
-                icon = Icons.Rounded.SurroundSound,
+                icon = PebbleIcons.Speaker,
                 label = stringResource(R.string.spatial_audio),
                 value = stringResource(if (on) R.string.on else R.string.off),
                 accent = palette.accent,

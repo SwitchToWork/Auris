@@ -181,7 +181,7 @@ internal fun PlayerColorsSheet(onDismiss: () -> Unit) {
                 onClick = { AppSettings.resetPlayerColors() },
                 modifier = Modifier.padding(top = 8.dp),
             ) {
-                Icon(Icons.Rounded.RestartAlt, contentDescription = null)
+                Icon(PebbleIcons.RefreshClockwise, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.custom_reset_colors))
             }
@@ -341,7 +341,7 @@ internal fun HomeShelfOrderSheet(homeShelfTitles: List<String>, onDismiss: () ->
                 },
                 modifier = Modifier.padding(top = 6.dp),
             ) {
-                Icon(Icons.Rounded.RestartAlt, contentDescription = null)
+                Icon(PebbleIcons.RefreshClockwise, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.custom_reset_order))
             }

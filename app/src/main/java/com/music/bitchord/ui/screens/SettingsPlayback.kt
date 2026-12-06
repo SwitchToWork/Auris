@@ -112,7 +112,7 @@ internal fun PlaybackSettings(
             val crossfadeTitle = stringResource(R.string.crossfade)
             row(crossfadeTitle, "fade", "gapless") {
                 SliderRow(
-                    icon = Icons.Rounded.Waves,
+                    icon = PebbleIcons.Waveform,
                     title = crossfadeTitle,
                     subtitle = stringResource(
                         if (bitPerfect) R.string.transitions_off_bit_perfect else R.string.crossfade_subtitle,
@@ -185,7 +185,7 @@ internal fun PlaybackSettings(
         val spatialAudioTitle = stringResource(R.string.spatial_audio)
         row(spatialAudioTitle, "surround", "3d") {
             SettingsRow(
-                icon = Icons.Rounded.SurroundSound,
+                icon = PebbleIcons.Speaker,
                 title = spatialAudioTitle,
                 // Widening a JOC stream would fight the object-based mix
                 // Dolby has already spatialized, so the service holds this
@@ -212,7 +212,7 @@ internal fun PlaybackSettings(
         val simAtmosTitle = stringResource(R.string.simulated_dolby_atmos)
         row(simAtmosTitle, "atmos", "simulated", "spatial", "widen") {
             SettingsRow(
-                icon = Icons.Rounded.SurroundSound,
+                icon = PebbleIcons.Speaker,
                 title = simAtmosTitle,
                 subtitle = stringResource(R.string.simulated_dolby_atmos_subtitle),
                 trailing = {
@@ -228,7 +228,7 @@ internal fun PlaybackSettings(
             val unsupportedAtmosTitle = stringResource(R.string.unsupported_dolby_atmos)
             row(unsupportedAtmosTitle, "dolby", "atmos", "unsupported", "software", "battery") {
                 SettingsRow(
-                    icon = Icons.Rounded.SurroundSound,
+                    icon = PebbleIcons.Speaker,
                     title = unsupportedAtmosTitle,
                     subtitle = stringResource(R.string.unsupported_dolby_atmos_subtitle),
                     trailing = {
