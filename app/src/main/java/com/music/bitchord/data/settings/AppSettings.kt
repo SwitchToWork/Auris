@@ -1715,11 +1715,11 @@ object AppSettings {
         playbackSpeed.value = prefs.getFloat(KEY_SPEED, 1.0f)
         themeMode.value = runCatching {
             ThemeMode.valueOf(prefs.getString(KEY_THEME, null) ?: "DARK")
+        }.getOrDefault(ThemeMode.DARK)
         accentPreset.value = runCatching {
             AccentPreset.valueOf(prefs.getString(KEY_ACCENT, null) ?: "SAGE")
         }.getOrDefault(AccentPreset.SAGE)
         customAccent.value = prefs.getString(KEY_ACCENT_CUSTOM, null) ?: AccentPreset.SAGE.hex
-        }.getOrDefault(ThemeMode.DARK)
         appUi.value = runCatching {
             AppUi.valueOf(prefs.getString(KEY_APP_UI, null) ?: "BITCHORD")
         }.getOrDefault(AppUi.BITCHORD)

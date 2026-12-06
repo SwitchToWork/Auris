@@ -1,3 +1,7 @@
+
+
+package com.music.bitchord.ui.screens
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -40,11 +44,9 @@ import com.music.bitchord.data.settings.ThemeMode
 import com.music.bitchord.ui.components.isGlassSupported
 import com.music.bitchord.ui.pebble.PebblePalette
 import com.music.bitchord.ui.pebble.PebblifyIcons
+import com.music.bitchord.ui.pebble.pebble
 import com.music.bitchord.ui.theme.AppFonts
 import kotlin.math.roundToInt
-import com.music.bitchord.ui.pebble.pebble
-
-package com.music.bitchord.ui.screens
 
 
 /** The Appearance category: theme, fonts and Liquid Glass. */
