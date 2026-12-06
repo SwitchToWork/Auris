@@ -66,17 +66,3 @@ subprojects {
     }
 }
 
-/**
- * Let every Kotlin task read newer library metadata — see the note on main.
- *
- * Once, on the root, over every KotlinCompile task in every subproject: setting
- * it per module is how four of five got it and the log kept printing e: lines on
- * a build that had succeeded.
- */
-subprojects {
-    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
-        compilerOptions {
-            freeCompilerArgs.add("-Xskip-metadata-version-check")
-        }
-    }
-}
