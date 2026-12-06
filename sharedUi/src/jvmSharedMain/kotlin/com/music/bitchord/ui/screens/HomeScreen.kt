@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.pebble.pebble
@@ -506,7 +507,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.itemsIndexedShelves(
                     isPlaying = isPlaying,
                     // The section's own mark, and the arrow that opens the
                     // whole set rather than one card of it.
-                    headerIcon = Icons.Rounded.AutoAwesome,
+                    headerIcon = PebbleIcons.Spark,
                     onHeaderNavigate = onOpenQuickPicks,
                 )
             } else if (shelf.title.equals(RECENTS_TITLE, ignoreCase = true)) {
@@ -845,7 +846,7 @@ private fun HomeChipRow(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Close,
+                    imageVector = PebbleIcons.Close,
                     contentDescription = stringResource(Res.string.home_chip_all),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(16.dp),
@@ -1793,7 +1794,7 @@ internal fun ShelfCard(
             "local:all" -> ServiceCard(
                 colors = listOf(Color(0xFF134E5E), Color(0xFF71B280)),
                 trackKey = "local:all",
-                icon = Icons.Rounded.LibraryMusic,
+                icon = PebbleIcons.Library,
             )
             "local:cache" -> ServiceCard(
                 colors = listOf(Color(0xFF42275A), Color(0xFF734B6D)),
@@ -1803,12 +1804,12 @@ internal fun ShelfCard(
             "local:webdav" -> ServiceCard(
                 colors = listOf(Color(0xFF3A1C71), Color(0xFFD76D77)),
                 trackKey = "local:webdav",
-                icon = Icons.Rounded.Folder,
+                icon = PebbleIcons.Folder,
             )
             "local:smb" -> ServiceCard(
                 colors = listOf(Color(0xFF0F2027), Color(0xFF2C5364)),
                 trackKey = "local:smb",
-                icon = Icons.Rounded.Storage,
+                icon = PebbleIcons.Storage,
             )
             else -> {
                 Box(

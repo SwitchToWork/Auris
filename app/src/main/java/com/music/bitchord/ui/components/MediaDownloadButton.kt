@@ -54,7 +54,7 @@ fun MediaDownloadButton(
     when (val state = entry) {
         is DownloadState.Queued -> IconButton(onClick = { Downloads.cancel(videoId) }, modifier = modifier) {
             Icon(
-                imageVector = Icons.Rounded.Downloading,
+                imageVector = PebbleIcons.Download,
                 contentDescription = stringResource(R.string.cancel),
                 tint = MaterialTheme.colorScheme.primary,
             )
@@ -71,7 +71,7 @@ fun MediaDownloadButton(
                     )
                 } else {
                     Icon(
-                        imageVector = Icons.Rounded.Downloading,
+                        imageVector = PebbleIcons.Download,
                         contentDescription = stringResource(R.string.download),
                         tint = MaterialTheme.colorScheme.primary,
                     )
@@ -90,7 +90,7 @@ fun MediaDownloadButton(
         null -> if (isSaved) {
             IconButton(onClick = {}, modifier = modifier) {
                 Icon(
-                    imageVector = Icons.Rounded.DownloadDone,
+                    imageVector = PebbleIcons.Download,
                     contentDescription = stringResource(R.string.saved_to_downloads),
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -98,7 +98,7 @@ fun MediaDownloadButton(
         } else {
             IconButton(onClick = onDownload, modifier = modifier) {
                 Icon(
-                    imageVector = Icons.Rounded.Download,
+                    imageVector = PebbleIcons.Download,
                     contentDescription = stringResource(R.string.download),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

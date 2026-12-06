@@ -11,6 +11,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.menu.ConfirmationPresenter
 import com.music.bitchord.ui.components.menu.LocalMenuInteractive
 import com.music.bitchord.ui.components.menu.LocalInDialogHost
@@ -848,7 +849,7 @@ internal fun ChoiceRow(
         Spacer(Modifier.width(10.dp))
         if (checked) {
             Icon(
-                imageVector = Icons.Rounded.Check,
+                imageVector = PebbleIcons.Check,
                 contentDescription = stringResource(R.string.selected),
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(19.dp),

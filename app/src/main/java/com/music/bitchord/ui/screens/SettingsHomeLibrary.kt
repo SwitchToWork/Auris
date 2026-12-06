@@ -52,7 +52,7 @@ internal fun HomeLibrarySettings(
         val importSpotifyTitle = stringResource(R.string.import_spotify)
         row(importSpotifyTitle, "spotify", "import", "playlist") {
             SettingsRow(
-                icon = Icons.Rounded.Download,
+                icon = PebbleIcons.Download,
                 title = importSpotifyTitle,
                 subtitle = stringResource(R.string.import_spotify_subtitle),
                 onClick = onImportSpotifyPlaylist,
@@ -74,7 +74,7 @@ internal fun HomeLibrarySettings(
         val blockAiTitle = stringResource(R.string.block_ai_music)
         row(blockAiTitle, "ai", "block") {
             SettingsRow(
-                icon = Icons.Rounded.AutoAwesome,
+                icon = PebbleIcons.Spark,
                 title = blockAiTitle,
                 subtitle = stringResource(R.string.block_ai_music_subtitle),
                 trailing = {
@@ -127,7 +127,7 @@ internal fun HomeLibrarySettings(
         }
         val librarySortTitle = stringResource(R.string.custom_library_sort)
         row(librarySortTitle, "sort", "library", "order", "a-z") {
-            SettingsRow(icon = Icons.Rounded.Sort, title = librarySortTitle)
+            SettingsRow(icon = PebbleIcons.Sort, title = librarySortTitle)
             SegmentedControl(
                 options = listOf(
                     stringResource(R.string.sort_default),

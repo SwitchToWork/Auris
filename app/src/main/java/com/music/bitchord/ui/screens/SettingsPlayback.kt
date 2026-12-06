@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.ConfirmationAlert
 import com.music.bitchord.util.AppRelaunch
 import androidx.compose.ui.platform.LocalContext
@@ -127,7 +128,7 @@ internal fun PlaybackSettings(
         val automixTitle = stringResource(R.string.automix)
         row(automixTitle, "crossfade", "smart fade", "mix") {
             SettingsRow(
-                icon = Icons.Rounded.AutoAwesome,
+                icon = PebbleIcons.Spark,
                 title = automixTitle,
                 subtitle = if (bitPerfect) {
                     stringResource(R.string.transitions_off_bit_perfect)
@@ -148,7 +149,7 @@ internal fun PlaybackSettings(
         val automixPerformanceTitle = stringResource(R.string.automix_performance)
         row(automixPerformanceTitle, "cpu", "battery") {
             SettingsRow(
-                icon = Icons.Rounded.Tune,
+                icon = PebbleIcons.Sliders,
                 title = automixPerformanceTitle,
                 subtitle = stringResource(R.string.automix_performance_subtitle),
                 value = automixPerformance.localizedLabel(),
@@ -255,7 +256,7 @@ internal fun PlaybackSettings(
         val smartAlignmentTitle = stringResource(R.string.smart_version_alignment)
         row(smartAlignmentTitle, "alignment", "sync", "waveform", "video", "audio", "skit", "intro") {
             SettingsRow(
-                icon = Icons.Rounded.GraphicEq,
+                icon = PebbleIcons.Equalizer,
                 title = smartAlignmentTitle,
                 subtitle = stringResource(R.string.smart_version_alignment_subtitle),
                 trailing = {
@@ -289,7 +290,7 @@ internal fun PlaybackSettings(
         val dontRepeatSongsTitle = stringResource(R.string.dont_repeat_songs)
         row(dontRepeatSongsTitle, "radio", "suggestions") {
             SettingsRow(
-                icon = Icons.Rounded.History,
+                icon = PebbleIcons.Clock,
                 title = dontRepeatSongsTitle,
                 subtitle = stringResource(R.string.dont_repeat_songs_subtitle),
                 trailing = {

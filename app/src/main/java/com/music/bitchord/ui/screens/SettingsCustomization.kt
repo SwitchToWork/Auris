@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.pebble.pebble
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.menu.HostedSheetDialog
@@ -454,7 +455,7 @@ internal fun FontSheet(onDismiss: () -> Unit) {
                     )
                     if (choice == value) {
                         Icon(
-                            Icons.Rounded.Check,
+                            PebbleIcons.Check,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                         )
@@ -521,7 +522,7 @@ private fun NowPlayingPreview(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                Icons.Rounded.PlayArrow,
+                PebbleIcons.Play,
                 contentDescription = null,
                 tint = accentColor,
                 modifier = Modifier

@@ -82,6 +82,7 @@ import com.music.bitchord.data.settings.AudioQuality
 import com.music.bitchord.data.settings.DownloadQuality
 import com.music.bitchord.data.settings.HomeProvider
 import com.music.bitchord.data.YtMusicRepository
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.isGlassAllowed
 import com.music.bitchord.ui.player.MeshGradientBackground
 import com.music.bitchord.ui.player.MeshPalette
@@ -120,7 +121,7 @@ internal fun NameStep(
 ) {
     val tilt = rememberDeviceTilt()
     OnboardingPage(
-        badge = { PageBadge(Icons.Rounded.Person) },
+        badge = { PageBadge(PebbleIcons.Person) },
         title = "What should I call you?",
         subtitle = "It stays on this device — nothing here is uploaded, and nothing needs an account.",
         footer = footer,
@@ -174,7 +175,7 @@ internal fun SoundStep(
     val onSelected = if (editing == 0) onWifiChange else onCellularChange
 
     OnboardingPage(
-        badge = { PageBadge(Icons.Rounded.GraphicEq) },
+        badge = { PageBadge(PebbleIcons.Equalizer) },
         title = "How should it sound?",
         subtitle = "Auris asks the sources for the best copy they hold, up to this ceiling.",
         footer = footer,
@@ -380,7 +381,7 @@ private fun QualityRung(
         ) {
             if (selected) {
                 Icon(
-                    Icons.Rounded.Check,
+                    PebbleIcons.Check,
                     contentDescription = null,
                     tint = Onb.Ink,
                     modifier = Modifier.size(14.dp),
@@ -442,7 +443,7 @@ internal fun FeelStep(
     }
 
     OnboardingPage(
-        badge = { PageBadge(Icons.Rounded.AutoAwesome) },
+        badge = { PageBadge(PebbleIcons.Spark) },
         title = "Make it yours",
         subtitle = "Auris' player is glass over the music — the whole app takes its colour from the cover.",
         footer = footer,
@@ -706,7 +707,7 @@ internal fun NowPlayingPreview(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        Icons.Rounded.Person,
+                        PebbleIcons.Person,
                         contentDescription = null,
                         tint = Onb.Title.copy(alpha = 0.5f),
                         modifier = Modifier.size(20.dp),
@@ -721,7 +722,7 @@ internal fun NowPlayingPreview(
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            imageVector = if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                            imageVector = if (playing) PebbleIcons.Pause else PebbleIcons.Play,
                             contentDescription = null,
                             tint = Onb.Ink,
                             modifier = Modifier.size(28.dp),
@@ -729,7 +730,7 @@ internal fun NowPlayingPreview(
                     }
                     Spacer(Modifier.width(28.dp))
                     Icon(
-                        Icons.Rounded.Download,
+                        PebbleIcons.Download,
                         contentDescription = null,
                         tint = Onb.Title.copy(alpha = 0.5f),
                         modifier = Modifier.size(20.dp),
@@ -770,7 +771,7 @@ internal fun AccountStep(
     footer: @Composable ColumnScope.() -> Unit,
 ) {
     OnboardingPage(
-        badge = { PageBadge(Icons.Rounded.Groups) },
+        badge = { PageBadge(PebbleIcons.Users) },
         title = "Where should the music come from?",
         subtitle = "Sign in for your own library and likes. Everything else works without an account.",
         footer = footer,
@@ -839,7 +840,7 @@ private fun ProviderCard(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        Icons.Rounded.Check,
+                        PebbleIcons.Check,
                         contentDescription = "Connected",
                         tint = Onb.Ink,
                         modifier = Modifier.size(16.dp),
@@ -946,7 +947,7 @@ internal fun ArtistsStep(
     }
 
     OnboardingPage(
-        badge = { PageBadge(Icons.Rounded.AutoAwesome) },
+        badge = { PageBadge(PebbleIcons.Spark) },
         title = "Who do you already love?",
         subtitle = "Pick a few and Auris will build your home around them. Skip it if you would rather not.",
         footer = footer,
@@ -959,7 +960,7 @@ internal fun ArtistsStep(
             imeAction = ImeAction.Search,
             leading = {
                 Icon(
-                    Icons.Rounded.Search,
+                    PebbleIcons.Search,
                     contentDescription = null,
                     tint = Onb.Muted,
                     modifier = Modifier.size(18.dp),
@@ -1073,7 +1074,7 @@ private fun ArtistTile(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        Icons.Rounded.Check,
+                        PebbleIcons.Check,
                         contentDescription = "Picked",
                         tint = Color.White,
                         modifier = Modifier.size(28.dp),

@@ -35,7 +35,7 @@ internal fun AccountSettings(
         // them is named on the row itself.
         row(accountTitle, "scrobbling", "last.fm", "listenbrainz") {
             SettingsRow(
-                icon = Icons.Rounded.Person,
+                icon = PebbleIcons.Person,
                 title = accountTitle,
                 subtitle = account?.email?.takeIf { it.isNotBlank() }
                     ?: stringResource(if (signedIn) R.string.signed_in else R.string.not_signed_in),
@@ -48,7 +48,7 @@ internal fun AccountSettings(
         val listenTogetherTitle = stringResource(R.string.listen_together)
         row(listenTogetherTitle, "jam", "party", "sync", "friends") {
             SettingsRow(
-                icon = Icons.Rounded.Groups,
+                icon = PebbleIcons.Users,
                 title = listenTogetherTitle,
                 subtitle = party.code?.let {
                     stringResource(R.string.listen_together_in_party, it)

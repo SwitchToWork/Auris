@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.components
 
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.menuOriginOf
 import com.music.bitchord.ui.components.rememberMenuButtonOrigin
@@ -528,7 +529,7 @@ fun TopBarAccountButton(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    Icons.Rounded.Person,
+                    PebbleIcons.Person,
                     contentDescription = stringResource(R.string.switch_account),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp),

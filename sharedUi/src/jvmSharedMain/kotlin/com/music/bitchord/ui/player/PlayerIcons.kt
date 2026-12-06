@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.music.bitchord.sharedui.resources.*
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.icons.BitChordIcons
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
@@ -143,7 +144,7 @@ object PlayerIcons {
      * dots on one line at one weight, rather than a hand-built set that reads
      * a fraction heavier against the artwork than the mark it replaced.
      */
-    val More = PlayerIcon.Vector(Icons.Rounded.MoreHoriz)
+    val More = PlayerIcon.Vector(PebbleIcons.More)
 
     // ---- Like ------------------------------------------------------------
 
@@ -201,7 +202,7 @@ object PlayerIcons {
     val Output = PlayerIcon.Vector(Icons.Rounded.Headphones)
 
     /** The party row in the output sheet and the Listen Together menu row. */
-    val Party = PlayerIcon.Vector(Icons.Rounded.Groups)
+    val Party = PlayerIcon.Vector(PebbleIcons.Users)
 
     // ---- Placeholder -----------------------------------------------------
 

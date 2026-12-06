@@ -57,7 +57,7 @@ internal fun DataSettings(
         val exportDataTitle = stringResource(R.string.export_data)
         row(exportDataTitle, "backup") {
             SettingsRow(
-                icon = Icons.Rounded.FileUpload,
+                icon = PebbleIcons.Share,
                 title = exportDataTitle,
                 subtitle = exportStatus ?: stringResource(R.string.export_data_subtitle),
                 onClick = { exportPicker.launch(Backup.suggestedName()) },

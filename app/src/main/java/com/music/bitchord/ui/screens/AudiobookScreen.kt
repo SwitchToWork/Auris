@@ -36,6 +36,7 @@ import com.music.bitchord.data.audiobook.Audiobook
 import com.music.bitchord.data.audiobook.AudiobookChapter
 import com.music.bitchord.data.settings.MediaProgress
 import com.music.bitchord.data.model.UiState
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.pebble.pebble
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.pebble.PebbleDim
@@ -110,7 +111,7 @@ fun AudiobookScreen(
             if (bookChapters.isNotEmpty()) {
                 IconButton(onClick = { onDownloadBook(bookChapters) }) {
                     Icon(
-                        imageVector = Icons.Rounded.Download,
+                        imageVector = PebbleIcons.Download,
                         contentDescription = stringResource(R.string.download_whole_book),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.pebble.PebblePill
 import com.music.bitchord.ui.pebble.PebbleType
@@ -515,7 +516,7 @@ private fun TopResultCard(
                 onClick = onPlay,
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
             ) {
-                Icon(Icons.Rounded.PlayArrow, contentDescription = null)
+                Icon(PebbleIcons.Play, contentDescription = null)
                 Spacer(Modifier.width(6.dp))
                 Text(stringResource(Res.string.play))
             }
@@ -592,7 +593,7 @@ private fun SuggestionRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            Icons.Rounded.Search,
+            PebbleIcons.Search,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(22.dp),
@@ -844,7 +845,7 @@ private fun RecentSearchEntityRow(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                Icons.Rounded.Close,
+                PebbleIcons.Close,
                 contentDescription = stringResource(Res.string.recent_search_remove, entity.title),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(16.dp),

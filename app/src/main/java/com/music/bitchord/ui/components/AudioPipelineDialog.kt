@@ -81,6 +81,7 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.pebble.PebbleType
 
 private val PIPELINE_ICON_TINT = Color.White.copy(alpha = 0.6f)
@@ -450,7 +451,7 @@ fun AudioPipelineDialog(
             PipelineRule()
             PipelineSection(
                 stageIndex = 2,
-                icon = Icons.Rounded.Tune,
+                icon = PebbleIcons.Sliders,
                 title = if (dsdRateHz != null) "DSD to PCM" else stringResource(R.string.pipeline_resampler),
                 columnCoordinates = columnCoordinates,
                 stageActivationProvider = stageActivation,
@@ -512,7 +513,7 @@ fun AudioPipelineDialog(
             PipelineRule()
             PipelineSection(
                 stageIndex = 3,
-                icon = Icons.Rounded.GraphicEq,
+                icon = PebbleIcons.Equalizer,
                 title = stringResource(R.string.pipeline_dsp),
                 columnCoordinates = columnCoordinates,
                 stageActivationProvider = stageActivation,

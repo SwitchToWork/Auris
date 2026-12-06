@@ -3,6 +3,7 @@ package com.music.bitchord
 import com.music.bitchord.ui.player.LocalDrawerHost
 import com.music.bitchord.ui.player.DrawerHostState
 import com.music.bitchord.ui.player.DrawerHostOverlay
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.AppConfirmation
 import com.music.bitchord.ui.components.menu.LocalConfirmation
 import androidx.compose.ui.semantics.stateDescription
@@ -1506,7 +1507,7 @@ internal fun BitChordApp(
             // Quick Picks is not a tab: it is a section of Home, with the
             // arrow at the end of its heading opening the whole set. The
             // navbar was crowded enough already.
-            TAB_PODCASTS to BottomTab(podcastsLabel, Icons.Rounded.GraphicEq),
+            TAB_PODCASTS to BottomTab(podcastsLabel, PebbleIcons.Equalizer),
             TAB_RADIO to BottomTab(radioLabel, Icons.Rounded.Radio),
             TAB_LIBRARY to BottomTab(libraryLabel, BitChordIcons.TabLibrary),
             TAB_SEARCH to BottomTab(searchLabel, BitChordIcons.TabSearch),
@@ -4738,7 +4739,7 @@ internal fun BitChordApp(
                                     },
                                 ) {
                                     Icon(
-                                        Icons.Rounded.History,
+                                        PebbleIcons.Clock,
                                         contentDescription = stringResource(R.string.listening_history),
                                         tint = MaterialTheme.colorScheme.onSurface,
                                     )
@@ -4761,7 +4762,7 @@ internal fun BitChordApp(
                                     modifier = Modifier.menuOriginOf(origin),
                                 ) {
                                     Icon(
-                                        Icons.Rounded.Sort,
+                                        PebbleIcons.Sort,
                                         contentDescription = stringResource(R.string.sort_library),
                                         tint = MaterialTheme.colorScheme.onSurface,
                                     )
@@ -4785,7 +4786,7 @@ internal fun BitChordApp(
                                     modifier = Modifier.menuOriginOf(origin),
                                 ) {
                                     Icon(
-                                        Icons.Rounded.Sort,
+                                        PebbleIcons.Sort,
                                         contentDescription = stringResource(R.string.sort_songs),
                                         tint = MaterialTheme.colorScheme.onSurface,
                                     )
@@ -4810,7 +4811,7 @@ internal fun BitChordApp(
                                     },
                                 ) {
                                     Icon(
-                                        Icons.Rounded.IosShare,
+                                        PebbleIcons.Share,
                                         contentDescription = stringResource(R.string.share),
                                         tint = MaterialTheme.colorScheme.onSurface,
                                     )
@@ -7726,7 +7727,7 @@ private fun WebSessionHost(
             ) {
                 IconButton(onClick = onDismiss) {
                     Icon(
-                        Icons.Rounded.Close,
+                        PebbleIcons.Close,
                         contentDescription = stringResource(R.string.close),
                         tint = MaterialTheme.colorScheme.onBackground,
                     )
@@ -7811,7 +7812,7 @@ private fun DiscordLoginHost(
             ) {
                 IconButton(onClick = onDismiss) {
                     Icon(
-                        Icons.Rounded.Close,
+                        PebbleIcons.Close,
                         contentDescription = stringResource(R.string.close),
                         tint = MaterialTheme.colorScheme.onBackground,
                     )

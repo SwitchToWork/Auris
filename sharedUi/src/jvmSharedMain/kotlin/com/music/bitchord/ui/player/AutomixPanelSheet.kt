@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.menuOriginOf
 import com.music.bitchord.ui.components.rememberMenuButtonOrigin
 import com.music.bitchord.ui.components.MenuButtonOrigin
@@ -600,7 +601,7 @@ private fun AutomixPreviewButton(playing: Boolean, onToggle: () -> Unit) {
             .padding(horizontal = 14.dp, vertical = 9.dp),
     ) {
         Icon(
-            imageVector = if (playing) Icons.Rounded.Stop else Icons.Rounded.PlayArrow,
+            imageVector = if (playing) Icons.Rounded.Stop else PebbleIcons.Play,
             contentDescription = null,
             tint = if (playing) AutomixGreen else AutomixInk,
             modifier = Modifier.size(16.dp),
@@ -677,7 +678,7 @@ private fun AutomixPresetCards(
             ) {
                 if (choice == AutomixPreset.AUTO) {
                     Icon(
-                        imageVector = Icons.Rounded.AutoAwesome,
+                        imageVector = PebbleIcons.Spark,
                         contentDescription = null,
                         tint = if (selected) AutomixSheetInk else AutomixInkSecondary,
                         modifier = Modifier
@@ -882,7 +883,7 @@ private fun AutomixMenu(
                 trailingIcon = if (option.selected) {
                     {
                         Icon(
-                            imageVector = Icons.Rounded.Check,
+                            imageVector = PebbleIcons.Check,
                             contentDescription = null,
                             tint = AutomixGreen,
                             modifier = Modifier.size(16.dp),

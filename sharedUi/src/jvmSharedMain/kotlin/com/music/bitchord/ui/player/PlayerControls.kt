@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.menuOriginOf
 import com.music.bitchord.ui.components.rememberMenuButtonOrigin
 import com.music.bitchord.ui.components.menu.LocalMenuHost
@@ -947,7 +948,7 @@ internal fun TransportRow(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                        imageVector = if (isPlaying) PebbleIcons.Pause else PebbleIcons.Play,
                         contentDescription = stringResource(if (isPlaying) Res.string.pause else Res.string.play),
                         tint = puckInk,
                         modifier = Modifier.size(PLAY_PUCK_GLYPH),

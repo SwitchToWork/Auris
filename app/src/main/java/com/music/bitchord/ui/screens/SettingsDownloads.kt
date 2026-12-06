@@ -51,7 +51,7 @@ internal fun DownloadsSettings(
         val downloadQualityTitle = stringResource(R.string.download_quality)
         row(downloadQualityTitle, "offline", "lossless") {
             SettingsRow(
-                icon = Icons.Rounded.Download,
+                icon = PebbleIcons.Download,
                 title = downloadQualityTitle,
                 subtitle = stringResource(R.string.download_quality_subtitle, downloadQuality.perTrack),
                 value = downloadQuality.localizedLabel(),

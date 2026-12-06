@@ -36,6 +36,7 @@ import com.music.bitchord.R
 import com.music.bitchord.data.model.Account
 import com.music.bitchord.data.settings.AppSettings
 import kotlin.math.roundToInt
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.pebble.PebbleType
 
 @Composable
@@ -184,7 +185,7 @@ fun AccountAndScrobblingScreen(
                 if (listenBrainzEnabled && listenBrainzToken.isNotBlank()) {
                     RowDivider()
                     SettingsRow(
-                        icon = Icons.Rounded.GraphicEq,
+                        icon = PebbleIcons.Equalizer,
                         title = stringResource(R.string.scrobble_primary_artist_only),
                         subtitle = stringResource(R.string.scrobble_primary_artist_only_subtitle),
                         trailing = {
@@ -202,7 +203,7 @@ fun AccountAndScrobblingScreen(
                 }
                 RowDivider()
                 SettingsRow(
-                    icon = Icons.Rounded.History,
+                    icon = PebbleIcons.Clock,
                     title = "Last.fm",
                     subtitle = if (lastfmSessionKey.isNotBlank()) {
                         stringResource(R.string.signed_in_as, lastfmUsername)
@@ -240,7 +241,7 @@ fun AccountAndScrobblingScreen(
                 if (lastfmEnabled && lastfmSessionKey.isNotBlank()) {
                     RowDivider()
                     SettingsRow(
-                        icon = Icons.Rounded.GraphicEq,
+                        icon = PebbleIcons.Equalizer,
                         title = stringResource(R.string.scrobble_tracks),
                         subtitle = stringResource(R.string.scrobble_tracks_subtitle),
                         trailing = {
@@ -257,7 +258,7 @@ fun AccountAndScrobblingScreen(
                     )
                     RowDivider()
                     SettingsRow(
-                        icon = Icons.Rounded.GraphicEq,
+                        icon = PebbleIcons.Equalizer,
                         title = stringResource(R.string.scrobble_primary_artist_only),
                         subtitle = stringResource(R.string.scrobble_primary_artist_only_subtitle),
                         trailing = {
@@ -274,7 +275,7 @@ fun AccountAndScrobblingScreen(
                     )
                     RowDivider()
                     SettingsRow(
-                        icon = Icons.Rounded.GraphicEq,
+                        icon = PebbleIcons.Equalizer,
                         title = stringResource(R.string.now_playing),
                         subtitle = stringResource(R.string.lastfm_now_playing_subtitle),
                         trailing = {
@@ -295,7 +296,7 @@ fun AccountAndScrobblingScreen(
             if (lastfmEnabled && lastfmSessionKey.isNotBlank()) {
                 SettingsGroup(header = stringResource(R.string.scrobble_timing)) {
                     SliderRow(
-                        icon = Icons.Rounded.Tune,
+                        icon = PebbleIcons.Sliders,
                         title = stringResource(R.string.min_song_duration),
                         subtitle = stringResource(R.string.min_song_duration_subtitle),
                         value = "${scrobbleMinDuration}s",
@@ -306,7 +307,7 @@ fun AccountAndScrobblingScreen(
                     )
                     RowDivider()
                     SliderRow(
-                        icon = Icons.Rounded.Tune,
+                        icon = PebbleIcons.Sliders,
                         title = stringResource(R.string.scrobble_delay),
                         subtitle = stringResource(R.string.scrobble_delay_subtitle),
                         value = "${(scrobbleDelayPercent * 100).roundToInt()}%",
@@ -317,7 +318,7 @@ fun AccountAndScrobblingScreen(
                     )
                     RowDivider()
                     SliderRow(
-                        icon = Icons.Rounded.Tune,
+                        icon = PebbleIcons.Sliders,
                         title = stringResource(R.string.max_delay),
                         subtitle = stringResource(R.string.max_delay_subtitle),
                         value = "${scrobbleDelaySeconds}s",
@@ -344,7 +345,7 @@ fun AccountAndScrobblingScreen(
                 )
                 RowDivider()
                 SettingsRow(
-                    icon = Icons.Rounded.History,
+                    icon = PebbleIcons.Clock,
                     title = "Last.fm",
                     subtitle = stringResource(R.string.back_in_future_version),
                     enabled = false,

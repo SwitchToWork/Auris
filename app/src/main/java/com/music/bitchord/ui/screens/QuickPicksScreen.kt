@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.LazyContent
 import androidx.compose.foundation.background
@@ -148,7 +149,7 @@ private fun QuickPicksHeader(
             modifier = Modifier.padding(horizontal = PebbleDim.gutter),
         ) {
             Icon(
-                Icons.Rounded.AutoAwesome,
+                PebbleIcons.Spark,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(26.dp),
@@ -195,7 +196,7 @@ private fun QuickPicksHeader(
                     contentPadding = PaddingValues(horizontal = 26.dp, vertical = 14.dp),
                     modifier = Modifier.weight(1f),
                 ) {
-                    Icon(Icons.Rounded.PlayArrow, null, modifier = Modifier.size(22.dp))
+                    Icon(PebbleIcons.Play, null, modifier = Modifier.size(22.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(
                         stringResource(R.string.quick_picks_play_all),

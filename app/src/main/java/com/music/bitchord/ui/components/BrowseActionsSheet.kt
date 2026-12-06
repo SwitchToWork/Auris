@@ -30,6 +30,7 @@ import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.UserPlaylist
 import com.music.bitchord.download.DownloadState
 import com.music.bitchord.download.Downloads
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.icons.BitChordIcons
 
 /**
@@ -206,7 +207,7 @@ fun BrowseActionsSheet(
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState()),
         ) {
-            onPlay?.let { ActionRow(Icons.Rounded.PlayArrow, stringResource(R.string.play), onClick = it) }
+            onPlay?.let { ActionRow(PebbleIcons.Play, stringResource(R.string.play), onClick = it) }
             onShuffle?.let { ActionRow(BitChordIcons.Shuffle, stringResource(R.string.shuffle), onClick = it) }
             ActionRow(
                 Icons.AutoMirrored.Rounded.PlaylistPlay,
@@ -274,7 +275,7 @@ fun BrowseActionsSheet(
                 )
             }
             onShare?.let {
-                ActionRow(Icons.Rounded.Share, stringResource(R.string.share), onClick = it)
+                ActionRow(PebbleIcons.Share, stringResource(R.string.share), onClick = it)
             }
             onTogglePin?.let {
                 ActionRow(
@@ -304,7 +305,7 @@ fun BrowseActionsSheet(
                         onClick = local.onDelete,
                     )
                 } else {
-                    ActionRow(Icons.Rounded.Delete, stringResource(R.string.delete_folder)) {
+                    ActionRow(PebbleIcons.Trash, stringResource(R.string.delete_folder)) {
                         confirmingLocalDelete = true
                     }
                 }
@@ -321,7 +322,7 @@ fun BrowseActionsSheet(
                         onClick = onDelete,
                     )
                 } else {
-                    ActionRow(Icons.Rounded.Delete, stringResource(R.string.delete_playlist)) { confirmingDelete = true }
+                    ActionRow(PebbleIcons.Trash, stringResource(R.string.delete_playlist)) { confirmingDelete = true }
                 }
             }
             if (onDeleteDownload != null) {
@@ -333,7 +334,7 @@ fun BrowseActionsSheet(
                         onClick = onDeleteDownload,
                     )
                 } else {
-                    ActionRow(Icons.Rounded.Delete, stringResource(R.string.delete_download)) {
+                    ActionRow(PebbleIcons.Trash, stringResource(R.string.delete_download)) {
                         confirmingDeleteDownload = true
                     }
                 }

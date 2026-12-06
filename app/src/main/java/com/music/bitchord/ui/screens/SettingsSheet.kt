@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.pebble.pebble
@@ -688,7 +689,7 @@ internal fun AccountCard(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    Icons.Rounded.Person,
+                    PebbleIcons.Person,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -870,20 +871,20 @@ private fun SettingsCategoryIndex(onOpen: (String) -> Unit) {
 private val SettingsCategory.icon: ImageVector
     get() = when (this) {
         SettingsCategory.PASS -> Icons.Rounded.LocalOffer
-        SettingsCategory.ACCOUNT -> Icons.Rounded.Person
-        SettingsCategory.AUDIO -> Icons.Rounded.GraphicEq
-        SettingsCategory.PLAYBACK -> Icons.Rounded.PlayArrow
-        SettingsCategory.DOWNLOADS -> Icons.Rounded.Download
-        SettingsCategory.NOW_PLAYING -> Icons.Rounded.MusicNote
+        SettingsCategory.ACCOUNT -> PebbleIcons.Person
+        SettingsCategory.AUDIO -> PebbleIcons.Equalizer
+        SettingsCategory.PLAYBACK -> PebbleIcons.Play
+        SettingsCategory.DOWNLOADS -> PebbleIcons.Download
+        SettingsCategory.NOW_PLAYING -> PebbleIcons.MusicNote
         SettingsCategory.HOME_LIBRARY -> Icons.Rounded.Home
         SettingsCategory.PODCASTS -> Icons.Rounded.Podcasts
         SettingsCategory.APPEARANCE -> Icons.Rounded.Palette
         SettingsCategory.PERFORMANCE -> Icons.Rounded.Speed
-        SettingsCategory.STORAGE -> Icons.Rounded.Storage
+        SettingsCategory.STORAGE -> PebbleIcons.Storage
         SettingsCategory.DATA -> Icons.Rounded.BarChart
-        SettingsCategory.LANGUAGE -> Icons.Rounded.Language
-        SettingsCategory.ADVANCED -> Icons.Rounded.Tune
-        SettingsCategory.SUPPORT -> Icons.Rounded.Favorite
+        SettingsCategory.LANGUAGE -> PebbleIcons.Globe
+        SettingsCategory.ADVANCED -> PebbleIcons.Sliders
+        SettingsCategory.SUPPORT -> PebbleIcons.Heart
     }
 
 /**
@@ -1133,7 +1134,7 @@ internal fun Badge(text: String) {
 @Composable
 internal fun Chevron() {
     Icon(
-        Icons.Rounded.ChevronRight,
+        PebbleIcons.Chevron,
         contentDescription = null,
         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
         modifier = Modifier.size(20.dp),

@@ -44,6 +44,7 @@ import com.music.bitchord.playback.AudioOutputStatus
 import com.music.bitchord.playback.AudioRouting
 import com.music.bitchord.playback.audio.VolumeApplication
 import com.music.bitchord.data.settings.BitPerfectPath
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.player.PlayerPlatform
 import java.util.Locale
 
@@ -129,7 +130,7 @@ internal fun AudioSettings(
         val onWifiTitle = stringResource(R.string.on_wifi)
         row(onWifiTitle, "wi-fi", "streaming quality") {
             SettingsRow(
-                icon = Icons.Rounded.Wifi,
+                icon = PebbleIcons.Wifi,
                 title = onWifiTitle,
                 badge = stringResource(R.string.in_use).takeIf { metered == false },
                 value = wifiQuality.localizedLabel(),
@@ -149,7 +150,7 @@ internal fun AudioSettings(
         val outputPrecisionTitle = stringResource(R.string.output_precision)
         row(outputPrecisionTitle, "pcm", "bit depth", "sample rate", "dac") {
             SettingsRow(
-                icon = Icons.Rounded.GraphicEq,
+                icon = PebbleIcons.Equalizer,
                 title = outputPrecisionTitle,
                 subtitle = buildString {
                     append(outputStatus.sink)
@@ -353,7 +354,7 @@ internal fun AudioSettings(
         row(equalizerTitle, "eq", "bass", "treble") {
             BypassedByBitPerfect(bitPerfectReady) {
                 SettingsRow(
-                    icon = Icons.Rounded.Tune,
+                    icon = PebbleIcons.Sliders,
                     title = equalizerTitle,
                     subtitle = stringResource(R.string.equalizer_subtitle),
                     onClick = onEqualizer,
@@ -364,7 +365,7 @@ internal fun AudioSettings(
         row(jamesDspTitle, "jamesdsp", "dsp", "reverb", "bass", "tube") {
             BypassedByBitPerfect(bitPerfectReady) {
                 SettingsRow(
-                    icon = Icons.Rounded.GraphicEq,
+                    icon = PebbleIcons.Equalizer,
                     title = jamesDspTitle,
                     subtitle = stringResource(R.string.jamesdsp_subtitle),
                     onClick = { sheets.showJamesDsp = true },
@@ -376,7 +377,7 @@ internal fun AudioSettings(
 
 /** Which ceiling the open picker is editing. */
 internal enum class QualityTarget(val icon: ImageVector) {
-    WIFI(Icons.Rounded.Wifi),
+    WIFI(PebbleIcons.Wifi),
     CELLULAR(Icons.Rounded.SignalCellularAlt),
 }
 

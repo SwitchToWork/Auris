@@ -222,7 +222,7 @@ fun MenuChoiceRow(
         if (selected) {
             Spacer(Modifier.width(12.dp))
             Icon(
-                imageVector = Icons.Rounded.Check,
+                imageVector = PebbleIcons.Check,
                 contentDescription = selectedDescription,
                 tint = accent,
                 modifier = Modifier.size(MenuTokens.MenuIcon),

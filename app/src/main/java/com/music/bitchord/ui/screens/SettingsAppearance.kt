@@ -23,6 +23,7 @@ import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.AppUi
 import com.music.bitchord.data.settings.ThemeMode
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.isGlassSupported
 import com.music.bitchord.ui.theme.AppFonts
 import kotlin.math.roundToInt
@@ -60,7 +61,7 @@ internal fun AppearanceSettings(
         val appUiTitle = stringResource(R.string.app_ui)
         row(appUiTitle, "interface", "ipod", "classipod") {
             SettingsRow(
-                icon = Icons.Rounded.MusicNote,
+                icon = PebbleIcons.MusicNote,
                 title = appUiTitle,
                 subtitle = stringResource(R.string.app_ui_subtitle),
             )
@@ -104,7 +105,7 @@ internal fun AppearanceSettings(
         val liquidGlassTitle = stringResource(R.string.liquid_glass)
         row(liquidGlassTitle, "glass", "blur") {
             SettingsRow(
-                icon = Icons.Rounded.AutoAwesome,
+                icon = PebbleIcons.Spark,
                 title = liquidGlassTitle,
                 subtitle = stringResource(
                     if (liquidGlassSupported) {
@@ -131,7 +132,7 @@ internal fun AppearanceSettings(
             val liquidGlassIntensityTitle = stringResource(R.string.liquid_glass_intensity)
             row(liquidGlassIntensityTitle, "glass", "intensity", "performance") {
                 SliderRow(
-                    icon = Icons.Rounded.Tune,
+                    icon = PebbleIcons.Sliders,
                     title = liquidGlassIntensityTitle,
                     subtitle = stringResource(R.string.liquid_glass_intensity_subtitle),
                     value = "${(liquidGlassIntensity * 100).roundToInt()}%",
@@ -222,7 +223,7 @@ internal fun AppearanceSettings(
         val scriptFontsTitle = stringResource(R.string.custom_script_fonts)
         row(scriptFontsTitle, "arabic", "urdu", "hebrew", "script") {
             SettingsRow(
-                icon = Icons.Rounded.Language,
+                icon = PebbleIcons.Globe,
                 title = scriptFontsTitle,
                 subtitle = stringResource(R.string.custom_script_fonts_help),
                 trailing = {

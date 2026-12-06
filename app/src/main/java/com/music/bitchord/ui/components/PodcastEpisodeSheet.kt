@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.CompositionLocalProvider
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.menu.MenuDivider
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
@@ -63,21 +64,21 @@ fun PodcastEpisodeSheet(
 
             when (val state = active[episode.videoId]) {
                 is DownloadState.Queued -> ActionRow(
-                    icon = Icons.Rounded.Downloading,
+                    icon = PebbleIcons.Download,
                     label = stringResource(R.string.queued),
                     value = stringResource(R.string.cancel),
                     onClick = { Downloads.cancel(episode.videoId) },
                 )
 
                 is DownloadState.Running -> ActionRow(
-                    icon = Icons.Rounded.Downloading,
+                    icon = PebbleIcons.Download,
                     label = stringResource(R.string.download_notification_title),
                     value = if (state.fraction > 0f) "${(state.fraction * 100).toInt()}%" else null,
                     onClick = { Downloads.cancel(episode.videoId) },
                 )
 
                 is DownloadState.Failed -> ActionRow(
-                    icon = Icons.Rounded.Downloading,
+                    icon = PebbleIcons.Download,
                     label = state.reason,
                     value = stringResource(R.string.retry),
                     tint = MaterialTheme.colorScheme.error,
@@ -86,14 +87,14 @@ fun PodcastEpisodeSheet(
 
                 null -> if (saved[episode.videoId] != null) {
                     ActionRow(
-                        icon = Icons.Rounded.DownloadDone,
+                        icon = PebbleIcons.Download,
                         label = stringResource(R.string.saved_to_downloads),
                         tint = MaterialTheme.colorScheme.primary,
                         onClick = {},
                     )
                 } else {
                     ActionRow(
-                        icon = Icons.Rounded.Download,
+                        icon = PebbleIcons.Download,
                         label = stringResource(R.string.download_episode),
                         onClick = onDownload,
                     )
@@ -103,7 +104,7 @@ fun PodcastEpisodeSheet(
             // The smart one: this episode and the few that came after it, so the
             // next hours of a commute are on the device without a second thought.
             ActionRow(
-                icon = Icons.Rounded.AutoAwesome,
+                icon = PebbleIcons.Spark,
                 label = stringResource(R.string.smart_download),
                 value = stringResource(R.string.smart_download_cover),
                 onClick = onSmartDownload,
@@ -112,7 +113,7 @@ fun PodcastEpisodeSheet(
             MenuDivider(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
 
             ActionRow(
-                icon = if (isLiked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                icon = if (isLiked) PebbleIcons.Heart else PebbleIcons.Heart,
                 label = stringResource(if (isLiked) R.string.unlike_episode else R.string.like_episode),
                 tint = if (isLiked) MaterialTheme.colorScheme.primary else null,
                 onClick = onToggleLike,

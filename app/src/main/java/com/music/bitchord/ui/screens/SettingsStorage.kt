@@ -68,7 +68,7 @@ internal fun StorageSettings(
         val songCacheLimitTitle = stringResource(R.string.song_cache_limit)
         row(songCacheLimitTitle, "cache", "space", "unlimited") {
             SliderRow(
-                icon = Icons.Rounded.Storage,
+                icon = PebbleIcons.Storage,
                 title = songCacheLimitTitle,
                 subtitle = when {
                     cacheUnlimited -> stringResource(R.string.song_cache_unlimited_subtitle)
@@ -147,7 +147,7 @@ internal fun StorageSettings(
         val localMusicFolderTitle = stringResource(R.string.local_music_folder)
         row(localMusicFolderTitle, "folder", "offline", "files") {
             SettingsRow(
-                icon = Icons.Rounded.Folder,
+                icon = PebbleIcons.Folder,
                 title = localMusicFolderTitle,
                 subtitle = remember(localMusicFolderUri) {
                     LocalMediaRepository.selectedFolderLabel(localMusicFolderUri)
@@ -159,7 +159,7 @@ internal fun StorageSettings(
             val useAllAudioFoldersTitle = stringResource(R.string.use_all_audio_folders)
             row(useAllAudioFoldersTitle, "folder") {
                 SettingsRow(
-                    icon = Icons.Rounded.LibraryMusic,
+                    icon = PebbleIcons.Library,
                     title = useAllAudioFoldersTitle,
                     subtitle = stringResource(R.string.use_all_audio_folders_subtitle),
                     onClick = { AppSettings.setLocalMusicFolderUri("") },

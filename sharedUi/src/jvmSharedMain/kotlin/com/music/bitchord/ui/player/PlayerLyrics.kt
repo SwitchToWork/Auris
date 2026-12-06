@@ -117,6 +117,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.playback.PlaybackPosition
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.forText
 import com.music.bitchord.ui.components.isRtlText
 import com.music.bitchord.sharedui.resources.*
@@ -1355,7 +1356,7 @@ internal fun RomanizationToggleButton(
             )
         } else {
             Icon(
-                imageVector = Icons.Rounded.Language,
+                imageVector = PebbleIcons.Globe,
                 contentDescription = stringResource(
                     if (showingRomanization) Res.string.show_original_lyrics
                     else Res.string.romanize_lyrics,
@@ -1402,7 +1403,7 @@ internal fun SingMicButton(
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            imageVector = Icons.Rounded.Mic,
+            imageVector = PebbleIcons.Mic,
             contentDescription = stringResource(Res.string.sing_lyrics_button),
             tint = tint,
             modifier = Modifier.size(19.dp),

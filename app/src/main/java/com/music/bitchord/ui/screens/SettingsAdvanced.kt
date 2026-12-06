@@ -11,6 +11,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppSettings
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.onboarding.OnboardingState
 
 /** The Advanced category. */
@@ -30,7 +31,7 @@ internal fun AdvancedSettings(
         val replayOnboardingTitle = "Replay onboarding"
         row(replayOnboardingTitle, "debug", "onboarding", "setup", "first run") {
             SettingsRow(
-                icon = Icons.Rounded.AutoAwesome,
+                icon = PebbleIcons.Spark,
                 title = replayOnboardingTitle,
                 subtitle = "Show the first-run flow again",
                 onClick = {

@@ -1,6 +1,7 @@
 package com.music.bitchord.ui.player
 
 import com.music.bitchord.sharedui.resources.*
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.ExplicitSongTitle
 
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -797,7 +798,7 @@ private fun InlineQueueRow(
         }
         if (isCurrent) {
             Icon(
-                Icons.Rounded.GraphicEq,
+                PebbleIcons.Equalizer,
                 contentDescription = stringResource(Res.string.now_playing),
                 tint = Color.White,
                 modifier = Modifier.size(18.dp),
@@ -813,7 +814,7 @@ private fun InlineQueueRow(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    Icons.Rounded.Close,
+                    PebbleIcons.Close,
                     contentDescription = stringResource(Res.string.remove_from_queue),
                     tint = Color.White.copy(alpha = 0.55f),
                     modifier = Modifier.size(18.dp),

@@ -1,0 +1,168 @@
+/**
+ * Convx Project (C) 2026
+ * Licensed under GPL-3.0 | See git history for contributors
+ */
+
+package com.music.bitchord.ui.pebble
+
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.unit.dp
+
+/**
+ * Pebble's icons.
+ *
+ * One drawing rule for the whole app: a 24×24 box, outline only, 2px strokes
+ * with round caps and round joins, nothing filled except the two glyphs that
+ * mean "on" (a saved heart, a starred track). Material's rounded set is close
+ * but not the same instrument — its weights vary from glyph to glyph, and at
+ * 22dp in a row beside text that variance is what makes an app look assembled
+ * from parts.
+ *
+ * The first sixteen are Pebble's own, path for path. The rest are the music
+ * glyphs Auris needs, drawn to the same rule rather than borrowed at a
+ * different weight.
+ *
+ * Tint with `Icon(tint = …)`; these carry no colour of their own.
+ */
+object PebbleIcons {
+
+    private fun icon(name: String, w: Float, fill: Boolean, vararg d: String): ImageVector =
+        ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).apply {
+            d.forEach { p ->
+                addPath(
+                    PathParser().parsePathString(p).toNodes(),
+                    fill = if (fill) SolidColor(Color.Black) else null,
+                    stroke = SolidColor(Color.Black),
+                    strokeLineWidth = w,
+                    strokeLineCap = StrokeCap.Round,
+                    strokeLineJoin = StrokeJoin.Round,
+                )
+            }
+        }.build()
+
+    // ── Pebble's own ─────────────────────────────────────────────
+    val Back: ImageVector by lazy { icon("Back", 2.2f, false, "M15 18l-6-6 6-6") }
+    val Forward: ImageVector by lazy { icon("Forward", 2.2f, false, "M9 18l6-6-6-6") }
+    val Chevron: ImageVector by lazy { icon("Chevron", 2.2f, false, "M9 18l6-6-6-6") }
+    val Home: ImageVector by lazy {
+        icon("Home", 2f, false, "M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z", "M9 22V12h6v10")
+    }
+    val Refresh: ImageVector by lazy {
+        icon("Refresh", 2f, false, "M23 4v6h-6", "M20.49 15a9 9 0 1 1-2.12-9.36L23 10")
+    }
+    val Shield: ImageVector by lazy {
+        icon("Shield", 2f, false, "M12 3l7 3v6c0 4.2-2.9 7.9-7 9-4.1-1.1-7-4.8-7-9V6z", "M9 12l2.5 2.5 4-4.5")
+    }
+    val Link: ImageVector by lazy {
+        icon(
+            "Link", 2f, false,
+            "M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1",
+            "M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1",
+        )
+    }
+    val Close: ImageVector by lazy { icon("Close", 2.4f, false, "M18 6L6 18M6 6l12 12") }
+    val Check: ImageVector by lazy { icon("Check", 2.6f, false, "M20 6L9 17l-5-5") }
+    val Grid: ImageVector by lazy {
+        icon(
+            "Grid", 2f, false,
+            "M4.5 3h4A1.5 1.5 0 0 1 10 4.5v4A1.5 1.5 0 0 1 8.5 10h-4A1.5 1.5 0 0 1 3 8.5v-4A1.5 1.5 0 0 1 4.5 3z",
+            "M15.5 3h4A1.5 1.5 0 0 1 21 4.5v4a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 14 8.5v-4A1.5 1.5 0 0 1 15.5 3z",
+            "M4.5 14h4A1.5 1.5 0 0 1 10 15.5v4A1.5 1.5 0 0 1 8.5 21h-4A1.5 1.5 0 0 1 3 19.5v-4A1.5 1.5 0 0 1 4.5 14z",
+            "M15.5 14h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-4A1.5 1.5 0 0 1 15.5 14z",
+        )
+    }
+    val Info: ImageVector by lazy {
+        icon("Info", 2f, false, "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z", "M12 11v5", "M12 8h.01")
+    }
+    val Gear: ImageVector by lazy {
+        icon(
+            "Gear", 2f, false,
+            "M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
+            "M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z",
+        )
+    }
+    private const val STAR = "M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z"
+    val Star: ImageVector by lazy { icon("Star", 2f, false, STAR) }
+    val StarFilled: ImageVector by lazy { icon("StarFilled", 2f, true, STAR) }
+    val More: ImageVector by lazy { icon("More", 3.4f, false, "M12 5.5h.01", "M12 12h.01", "M12 18.5h.01") }
+
+    // ── Transport ────────────────────────────────────────────────
+    val Play: ImageVector by lazy { icon("Play", 2f, false, "M7 4.6l12.4 7.4L7 19.4z") }
+    val Pause: ImageVector by lazy { icon("Pause", 2.2f, false, "M9 5v14", "M15 5v14") }
+    val Next: ImageVector by lazy { icon("Next", 2f, false, "M6 5l10 7-10 7z", "M19 5v14") }
+    val Previous: ImageVector by lazy { icon("Previous", 2f, false, "M18 5L8 12l10 7z", "M5 5v14") }
+    val Shuffle: ImageVector by lazy {
+        icon(
+            "Shuffle", 2f, false,
+            "M3 6h4l10 12h4", "M3 18h4l3-3.6",
+            "M17 6h4M18 3l3 3-3 3M18 15l3 3-3 3",
+        )
+    }
+    val Repeat: ImageVector by lazy {
+        icon(
+            "Repeat", 2f, false,
+            "M4 9V7a2 2 0 0 1 2-2h12M20 15v2a2 2 0 0 1-2 2H6M17 3l3 3-3 3M7 19l-3-3 3-3",
+        )
+    }
+
+    // ── Library and listening ────────────────────────────────────
+    val Search: ImageVector by lazy { icon("Search", 2f, false, "M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14z", "M16.5 16.5L21 21") }
+    val Plus: ImageVector by lazy { icon("Plus", 2.2f, false, "M12 5v14M5 12h14") }
+    val Heart: ImageVector by lazy {
+        icon("Heart", 2f, false, "M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.6 12 20 12 20z")
+    }
+    val HeartFilled: ImageVector by lazy {
+        icon("HeartFilled", 2f, true, "M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.6 12 20 12 20z")
+    }
+    val MusicNote: ImageVector by lazy {
+        icon("MusicNote", 2f, false, "M9 18V6l10-2v12", "M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z", "M19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z")
+    }
+    val Album: ImageVector by lazy { icon("Album", 2f, false, "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z", "M14.6 12a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0z") }
+    val Library: ImageVector by lazy {
+        icon("Library", 2f, false, "M4 4v16M9 4v16", "M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5z")
+    }
+    val Queue: ImageVector by lazy { icon("Queue", 2f, false, "M4 7h11M4 12h11M4 17h7M18 9v9", "M18 9l3-1v9") }
+    val Lyrics: ImageVector by lazy { icon("Lyrics", 2f, false, "M4 6h16M4 11h10M4 16h13M4 21h7") }
+    val Mic: ImageVector by lazy {
+        icon("Mic", 2f, false, "M15 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z", "M9 6v5a3 3 0 0 0 6 0V6", "M5 11a7 7 0 0 0 14 0M12 18v3")
+    }
+    val Download: ImageVector by lazy { icon("Download", 2f, false, "M12 3v12M7 11l5 5 5-5M4 20h16") }
+    val Trash: ImageVector by lazy { icon("Trash", 2f, false, "M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13") }
+    val Clock: ImageVector by lazy { icon("Clock", 2f, false, "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z", "M12 7.5V12l3.2 2") }
+    val Users: ImageVector by lazy {
+        icon("Users", 2f, false, "M12.4 8a3.4 3.4 0 1 1-6.8 0 3.4 3.4 0 0 1 6.8 0z", "M2.5 20a6.5 6.5 0 0 1 13 0", "M17 5.2a3.4 3.4 0 0 1 0 6.6M18 20a6.4 6.4 0 0 0-2-4.6")
+    }
+    val Person: ImageVector by lazy {
+        icon("Person", 2f, false, "M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0z", "M4.5 21a7.5 7.5 0 0 1 15 0")
+    }
+    val Folder: ImageVector by lazy {
+        icon("Folder", 2f, false, "M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z")
+    }
+    val Share: ImageVector by lazy { icon("Share", 2f, false, "M12 16V4M8 8l4-4 4 4M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5") }
+    val Cast: ImageVector by lazy {
+        icon("Cast", 2f, false, "M3 18.5a2.5 2.5 0 0 1 2.5 2.5M3 14a7 7 0 0 1 7 7M3 9.5a11.5 11.5 0 0 1 11.5 11.5M3 5h18v14h-4")
+    }
+    val Globe: ImageVector by lazy {
+        icon("Globe", 2f, false, "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z", "M3 12h18", "M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18")
+    }
+    val Storage: ImageVector by lazy {
+        icon("Storage", 2f, false, "M20 6c0 1.7-3.6 3-8 3S4 7.7 4 6s3.6-3 8-3 8 1.3 8 3z", "M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6", "M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3")
+    }
+    val Sliders: ImageVector by lazy {
+        icon("Sliders", 2f, false, "M4 8h10M18 8h2M4 16h4M12 16h8", "M18 8a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 0 1 4.4 0z", "M12.2 16a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 0 1 4.4 0z")
+    }
+    val Spark: ImageVector by lazy {
+        icon("Spark", 2f, false, "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z")
+    }
+    val Bolt: ImageVector by lazy { icon("Bolt", 2f, false, "M13 3L5 14h6l-1 7 8-11h-6z") }
+    val Wifi: ImageVector by lazy {
+        icon("Wifi", 2f, false, "M4 9a12 12 0 0 1 16 0M7 12.5a8 8 0 0 1 10 0M12 18a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8z")
+    }
+    val Sort: ImageVector by lazy { icon("Sort", 2f, false, "M4 7h13M4 12h9M4 17h5", "M18 8v11M15.5 16.5L18 19l2.5-2.5") }
+    val Equalizer: ImageVector by lazy { icon("Equalizer", 2f, false, "M6 20V10M12 20V4M18 20v-7") }
+}

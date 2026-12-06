@@ -34,6 +34,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.pebble.pebble
 import androidx.compose.runtime.DisposableEffect
@@ -601,7 +602,7 @@ fun MiniPlayer(
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.PlayArrow,
+                            imageVector = PebbleIcons.Play,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier
@@ -614,7 +615,7 @@ fun MiniPlayer(
                                 },
                         )
                         Icon(
-                            imageVector = Icons.Rounded.Pause,
+                            imageVector = PebbleIcons.Pause,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier

@@ -61,6 +61,7 @@ import coil3.compose.AsyncImage
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.playback.QueueSuggestion
 import com.music.bitchord.sharedui.resources.*
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.ExplicitSongTitle
 import com.music.bitchord.ui.components.thumbnailBorder
 import com.music.bitchord.ui.haptics.Haptic
@@ -93,7 +94,7 @@ internal fun QueueSearchBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = Icons.Rounded.Search,
+            imageVector = PebbleIcons.Search,
             contentDescription = null,
             tint = Color.White.copy(alpha = 0.55f),
             modifier = Modifier.size(18.dp),
@@ -445,7 +446,7 @@ private fun SearchInput(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = Icons.Rounded.Search,
+            imageVector = PebbleIcons.Search,
             contentDescription = null,
             tint = Color.White.copy(alpha = 0.5f),
             modifier = Modifier.size(18.dp),
@@ -486,7 +487,7 @@ private fun SearchInput(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Close,
+                    imageVector = PebbleIcons.Close,
                     contentDescription = stringResource(Res.string.clear),
                     tint = Color.White.copy(alpha = 0.55f),
                     modifier = Modifier.size(16.dp),
@@ -502,7 +503,7 @@ private fun SearchInput(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = Icons.Rounded.Close,
+                imageVector = PebbleIcons.Close,
                 contentDescription = stringResource(Res.string.queue_search_back),
                 tint = Color.White.copy(alpha = 0.8f),
                 modifier = Modifier.size(18.dp),

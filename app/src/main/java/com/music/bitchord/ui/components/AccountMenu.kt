@@ -43,6 +43,7 @@ import com.music.bitchord.R
 import com.music.bitchord.auth.GoogleAccountSession
 import com.music.bitchord.auth.YouTubeProfile
 import com.music.bitchord.data.settings.AppSettings
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.menu.LocalMenuInteractive
 import com.music.bitchord.ui.components.menu.MenuDivider
 import com.music.bitchord.ui.components.menu.MenuHeader
@@ -105,7 +106,7 @@ fun AccountMenu(
             }
         }
         MenuDivider(ink.copy(alpha = 0.08f))
-        MenuRow(Icons.Rounded.Add, stringResource(R.string.add_account), ink = ink, onClick = onAddAccount)
+        MenuRow(PebbleIcons.Plus, stringResource(R.string.add_account), ink = ink, onClick = onAddAccount)
         MenuRow(
             Icons.Rounded.ManageAccounts,
             stringResource(R.string.manage_accounts),
@@ -116,14 +117,14 @@ fun AccountMenu(
         // switch itself is the first card in Settings.
         val homeProvider by AppSettings.homeProvider.collectAsStateWithLifecycle()
         MenuRow(
-            Icons.Rounded.Album,
+            PebbleIcons.Album,
             stringResource(R.string.music_catalogue),
             ink = ink,
             value = homeProvider.localizedLabel(),
             valueColor = muted,
             onClick = onMusicCatalogue,
         )
-        MenuRow(Icons.Rounded.Settings, stringResource(R.string.settings), ink = ink, onClick = onOpenSettings)
+        MenuRow(PebbleIcons.Gear, stringResource(R.string.settings), ink = ink, onClick = onOpenSettings)
     }
 }
 
@@ -160,7 +161,7 @@ private fun ProfileRow(
         if (profile.avatar != null) {
             AsyncImage(profile.avatar, null, Modifier.size(PROFILE_PHOTO).clip(CircleShape))
         } else {
-            Icon(Icons.Rounded.Person, null, Modifier.size(PROFILE_PHOTO), tint = muted)
+            Icon(PebbleIcons.Person, null, Modifier.size(PROFILE_PHOTO), tint = muted)
         }
         Spacer(Modifier.width(MenuTokens.IconGap - 6.dp))
         Column(Modifier.weight(1f)) {
@@ -182,7 +183,7 @@ private fun ProfileRow(
         }
         if (selected && !managing) {
             Icon(
-                Icons.Rounded.Check,
+                PebbleIcons.Check,
                 stringResource(R.string.selected_account),
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(MenuTokens.MenuIcon),

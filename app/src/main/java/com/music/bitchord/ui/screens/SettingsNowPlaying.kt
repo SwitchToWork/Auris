@@ -41,6 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.lyrics.translationLanguageName
 import com.music.bitchord.data.settings.AppSettings
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.player.fullBleedArtworkAvailable
 import java.io.IOException
 import java.util.Locale
@@ -94,7 +95,7 @@ internal fun NowPlayingSettings(
         val textGlowTitle = stringResource(R.string.custom_text_glow)
         row(textGlowTitle, "glow", "shadow", "text") {
             SettingsRow(
-                icon = Icons.Rounded.AutoAwesome,
+                icon = PebbleIcons.Spark,
                 title = textGlowTitle,
                 subtitle = stringResource(R.string.custom_text_glow_help),
                 trailing = {
@@ -124,7 +125,7 @@ internal fun NowPlayingSettings(
         val nextTrackStatusTitle = stringResource(R.string.custom_next_track_status)
         row(nextTrackStatusTitle, "next track", "indicator", "status") {
             SettingsRow(
-                icon = Icons.Rounded.PlayArrow,
+                icon = PebbleIcons.Play,
                 title = nextTrackStatusTitle,
                 subtitle = stringResource(R.string.custom_next_track_status_help),
                 trailing = {
@@ -139,7 +140,7 @@ internal fun NowPlayingSettings(
         val upgradeBadgeTitle = stringResource(R.string.custom_upgrade_badge)
         row(upgradeBadgeTitle, "upgrade", "badge", "indicator") {
             SettingsRow(
-                icon = Icons.Rounded.AutoAwesome,
+                icon = PebbleIcons.Spark,
                 title = upgradeBadgeTitle,
                 subtitle = stringResource(R.string.custom_upgrade_badge_help),
                 trailing = {
@@ -154,7 +155,7 @@ internal fun NowPlayingSettings(
         val losslessBadgeTitle = stringResource(R.string.custom_lossless_badge)
         row(losslessBadgeTitle, "lossless", "badge", "indicator") {
             SettingsRow(
-                icon = Icons.Rounded.GraphicEq,
+                icon = PebbleIcons.Equalizer,
                 title = losslessBadgeTitle,
                 subtitle = stringResource(R.string.custom_lossless_badge_help),
                 trailing = {
@@ -169,7 +170,7 @@ internal fun NowPlayingSettings(
         val hiresBadgeTitle = stringResource(R.string.custom_hires_badge)
         row(hiresBadgeTitle, "hires", "hi-res", "badge", "indicator") {
             SettingsRow(
-                icon = Icons.Rounded.GraphicEq,
+                icon = PebbleIcons.Equalizer,
                 title = hiresBadgeTitle,
                 subtitle = stringResource(R.string.custom_hires_badge_help),
                 trailing = {
@@ -184,7 +185,7 @@ internal fun NowPlayingSettings(
         val transportSmoothnessTitle = stringResource(R.string.custom_transport_smoothness)
         row(transportSmoothnessTitle, "smoothness", "animation", "controls") {
             SliderRow(
-                icon = Icons.Rounded.Tune,
+                icon = PebbleIcons.Sliders,
                 title = transportSmoothnessTitle,
                 subtitle = stringResource(R.string.custom_transport_smoothness_help),
                 value = "${(transportSmoothness * 100).roundToInt()}%",
@@ -419,7 +420,7 @@ internal fun NowPlayingSettings(
             val lyricsSourcesTitle = stringResource(R.string.lyrics_sources)
             row(lyricsSourcesTitle, "lyrics", "lrclib", "musixmatch") {
                 SettingsRow(
-                    icon = Icons.Rounded.Language,
+                    icon = PebbleIcons.Globe,
                     title = lyricsSourcesTitle,
                     subtitle = remember(lyricsSources) {
                         lyricsSources

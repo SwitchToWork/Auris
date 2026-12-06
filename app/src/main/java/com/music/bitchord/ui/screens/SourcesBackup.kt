@@ -20,6 +20,7 @@ import com.music.bitchord.R
 import com.music.bitchord.data.sources.backup.AddonBackup
 import com.music.bitchord.data.sources.backup.AddonBackupFailure
 import com.music.bitchord.data.sources.backup.AddonPreviewItem
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.AddonBackupNoticeAlert
 import com.music.bitchord.ui.components.AddonExportAlert
 import com.music.bitchord.ui.components.AddonImportPreviewAlert
@@ -140,7 +141,7 @@ internal fun AddonBackupGroup() {
         footer = stringResource(R.string.addon_backup_footer),
     ) {
         SettingsRow(
-            icon = Icons.Rounded.FileUpload,
+            icon = PebbleIcons.Share,
             title = stringResource(R.string.export_addons),
             subtitle = exportStatus ?: stringResource(R.string.export_addons_subtitle),
             onClick = {

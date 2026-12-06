@@ -5,6 +5,7 @@ import androidx.compose.material.icons.rounded.Language
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.music.bitchord.R
+import com.music.bitchord.ui.pebble.PebbleIcons
 import com.music.bitchord.ui.components.languageDisplayNameRes
 import java.util.Locale
 
@@ -20,7 +21,7 @@ internal fun LanguageSettings(
             val selectedLanguage = rememberAppLocale()?.language
                 ?: Locale.getDefault().language
             SettingsRow(
-                icon = Icons.Rounded.Language,
+                icon = PebbleIcons.Globe,
                 title = appLanguageTitle,
                 subtitle = stringResource(languageDisplayNameRes(selectedLanguage)),
                 onClick = onAppLanguage,
