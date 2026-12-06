@@ -102,6 +102,7 @@ import com.music.bitchord.ui.components.ROW_DIVIDER_INSET
 import com.music.bitchord.ui.components.SongRow
 import com.music.bitchord.ui.components.songListSkeleton
 import com.music.bitchord.ui.pebble.PebbleType
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 /**
  * Flow, per the approved proposal: dark gradient hero, left-aligned title
@@ -435,14 +436,19 @@ private fun FlowHero(
             )
             Button(
                 onClick = onPlay,
+                // Pebble's primary button: a 52dp pill filled with the accent,
+                // not Material's default rounded rectangle. Flow's start is the
+                // one thing on this page to press, so it is the one filled thing.
+                shape = RoundedCornerShape(50),
                 colors = androidx.compose.material3.ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary,
                 ),
-                contentPadding = PaddingValues(horizontal = 28.dp, vertical = 14.dp),
+                contentPadding = PaddingValues(horizontal = 28.dp, vertical = 0.dp),
                 interactionSource = press,
                 modifier = Modifier
                     .weight(1f)
+                    .height(52.dp)
                     .graphicsLayer {
                         scaleX = scale
                         scaleY = scale
@@ -457,7 +463,7 @@ private fun FlowHero(
                 )
             }
             FlowGlassCircle(
-                icon = Icons.Rounded.Shuffle,
+                icon = PebbleIcons.Shuffle,
                 description = stringResource(R.string.shuffle),
                 onClick = onShuffle,
             )
