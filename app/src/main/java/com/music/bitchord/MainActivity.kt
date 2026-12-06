@@ -1510,11 +1510,11 @@ internal fun BitChordApp(
     // nobody asked for is a tab that takes a third of the bar.
     val tabDefs = remember(homeLabel, libraryLabel, searchLabel) {
         listOf(
-            TAB_HOME to BottomTab(homeLabel, BitChordIcons.Home),
+            TAB_HOME to BottomTab(homeLabel, PebbleIcons.HomeFilled),
             // Quick Picks is not a tab: it is a section of Home, with the
             // arrow at the end of its heading opening the whole set.
-            TAB_LIBRARY to BottomTab(libraryLabel, BitChordIcons.TabLibrary),
-            TAB_SEARCH to BottomTab(searchLabel, BitChordIcons.TabSearch),
+            TAB_LIBRARY to BottomTab(libraryLabel, PebbleIcons.LibraryFilled),
+            TAB_SEARCH to BottomTab(searchLabel, PebbleIcons.SearchFilled),
         )
     }
     val visibleTabDefs = tabDefs

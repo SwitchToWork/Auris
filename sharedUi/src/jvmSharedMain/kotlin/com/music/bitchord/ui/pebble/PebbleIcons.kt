@@ -163,6 +163,27 @@ object PebbleIcons {
     val Wifi: ImageVector by lazy {
         icon("Wifi", 2f, false, "M4 9a12 12 0 0 1 16 0M7 12.5a8 8 0 0 1 10 0M12 18a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8z")
     }
+    // ── Filled, for the bar ──────────────────────────────────────
+    //
+    // Apple Music's tab bar is filled glyphs; an outline bar reads as a toolbar.
+    // These are drawn, not taken: the same shapes as the outline set with the
+    // path closed and filled, so a filled tab and an outline row still belong to
+    // one hand.
+    val HomeFilled: ImageVector by lazy {
+        icon("HomeFilled", 0f, true, "M3 9.6 12 3l9 6.6V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z")
+    }
+    val LibraryFilled: ImageVector by lazy {
+        icon(
+            "LibraryFilled", 0f, true,
+            "M4 4.5A1.5 1.5 0 0 1 5.5 3h.8A1.7 1.7 0 0 1 8 4.7V20H5.5A1.5 1.5 0 0 1 4 18.5z",
+            "M9.6 3.6a1.4 1.4 0 0 1 1.6-1l.6.1a1.5 1.5 0 0 1 1.2 1.7L11.4 20H9.6z",
+            "M14.4 4.4a1.4 1.4 0 0 1 1.6-1l1.6.4a1.5 1.5 0 0 1 1.1 1.8l-2 13.6-3.2-.7z",
+        )
+    }
+    val SearchFilled: ImageVector by lazy {
+        icon("SearchFilled", 2.6f, false, "M10.5 17.5a7 7 0 1 1 0-14 7 7 0 0 1 0 14z", "M15.8 15.8L21 21")
+    }
+
     val Sort: ImageVector by lazy { icon("Sort", 2f, false, "M4 7h13M4 12h9M4 17h5", "M18 8v11M15.5 16.5L18 19l2.5-2.5") }
     val Equalizer: ImageVector by lazy { icon("Equalizer", 2f, false, "M6 20V10M12 20V4M18 20v-7") }
 }
