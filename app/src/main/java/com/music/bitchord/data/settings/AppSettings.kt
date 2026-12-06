@@ -684,6 +684,9 @@ object AppSettings {
     /** Which accent tint the app wears. See [AccentPreset]. */
     val accentPreset = MutableStateFlow(AccentPreset.SAGE)
 
+    /** Draw the progress bar as a waveform rather than a capsule. */
+    val wavyProgress = MutableStateFlow(false)
+
     /** The hex a listener typed, used when [accentPreset] is CUSTOM. */
     val customAccent = MutableStateFlow(AccentPreset.SAGE.hex)
 
@@ -1720,6 +1723,7 @@ object AppSettings {
             AccentPreset.valueOf(prefs.getString(KEY_ACCENT, null) ?: "SAGE")
         }.getOrDefault(AccentPreset.SAGE)
         customAccent.value = prefs.getString(KEY_ACCENT_CUSTOM, null) ?: AccentPreset.SAGE.hex
+        wavyProgress.value = prefs.getBoolean(KEY_WAVY_PROGRESS, false)
         // Classipod is gone. Anyone who had it selected is moved to the Pebble
         // shell, because its switch no longer exists and a stored value would
         // otherwise strand them in a UI with no way out.
@@ -2388,6 +2392,11 @@ object AppSettings {
     fun setThemeMode(value: ThemeMode) {
         themeMode.value = value
         prefs.edit().putString(KEY_THEME, value.name).apply()
+    }
+
+    fun setWavyProgress(value: Boolean) {
+        wavyProgress.value = value
+        prefs.edit().putBoolean(KEY_WAVY_PROGRESS, value).apply()
     }
 
     fun setAccentPreset(value: AccentPreset) {
@@ -3382,6 +3391,7 @@ object AppSettings {
     private const val KEY_SPEED = "playback_speed"
     private const val KEY_THEME = "theme_mode"
     private const val KEY_ACCENT = "accent_preset"
+    private const val KEY_WAVY_PROGRESS = "wavy_progress"
     private const val KEY_ACCENT_CUSTOM = "accent_custom"
     private const val KEY_APP_UI = "app_ui"
     private const val KEY_CLASSIPOD_COLORWAY = "classipod_colorway"

@@ -84,6 +84,22 @@ internal fun NowPlayingSettings(
     val transportSmoothness by AppSettings.transportSmoothness.collectAsStateWithLifecycle()
     val saveScope = rememberCoroutineScope()
     SearchableSettingsGroup(search, SettingsCategory.NOW_PLAYING) {
+        val wavyProgress by AppSettings.wavyProgress.collectAsStateWithLifecycle()
+        row("waveform", "progress", "scrubber", "wave") {
+            SettingsRow(
+                icon = PebblifyIcons.Waveform,
+                title = "Waveform progress",
+                subtitle = "Draw the playing bar as a wave instead of a capsule",
+                trailing = {
+                    SettingsSwitch(
+                        checked = wavyProgress,
+                        onCheckedChange = AppSettings::setWavyProgress,
+                    )
+                },
+                onClick = { AppSettings.setWavyProgress(!wavyProgress) },
+            )
+        }
+
         val nowPlayingColorsTitle = stringResource(R.string.custom_now_playing)
         row(nowPlayingColorsTitle, "colour", "color", "buttons", "seekbar", "text", "lyrics", "artwork") {
             SettingsRow(

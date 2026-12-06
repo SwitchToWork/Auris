@@ -51,6 +51,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.PI
 import kotlin.math.cos
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import kotlin.math.sin
+import com.music.bitchord.data.settings.AppSettings
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 /** How much taller the Automix window's slice grows while its panel is open. */
 private const val WINDOW_INFLATE = 1.7f
@@ -280,7 +287,8 @@ fun ThinSlider(
             },
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(
+        val wavyProgress by AppSettings.wavyProgress.collectAsStateWithLifecycle()
+    Canvas(
             Modifier
                 .fillMaxWidth()
                 // Taller than the track so the window's slice has somewhere to
@@ -337,15 +345,35 @@ fun ThinSlider(
             val filled = size.width * fraction * fillFactor
             if (filled > 0f) {
                 val alpha = if (dragging) activeColor.alpha else mixPulse?.alpha(activeColor.alpha) ?: activeColor.alpha
-                drawRoundRect(
-                    color = activeColor.copy(alpha = alpha),
-                    topLeft = Offset(0f, barTop),
-                    size = Size(
-                        filled.coerceAtLeast(barHeight * fillFactor).coerceAtMost(size.width),
-                        barHeight,
-                    ),
-                    cornerRadius = radius,
-                )
+                val width = filled.coerceAtLeast(barHeight * fillFactor).coerceAtMost(size.width)
+                if (wavyProgress) {
+                    // A waveform instead of a capsule: the same fill, drawn as a
+                    // sine along its length. Static, not animated — a phase that
+                    // moves means a path rebuilt on every frame of playback,
+                    // which is the one thing this bar must not do.
+                    val midY = barTop + barHeight / 2f
+                    val amp = barHeight * 0.85f
+                    val wave = Path().apply {
+                        moveTo(0f, midY)
+                        var x = 0f
+                        while (x <= width) {
+                            lineTo(x, midY + amp * sin(x / (barHeight * 3.4f) * 6.2832f))
+                            x += 1.5f
+                        }
+                    }
+                    drawPath(
+                        path = wave,
+                        color = activeColor.copy(alpha = alpha),
+                        style = Stroke(width = barHeight, cap = StrokeCap.Round, join = StrokeJoin.Round),
+                    )
+                } else {
+                    drawRoundRect(
+                        color = activeColor.copy(alpha = alpha),
+                        topLeft = Offset(0f, barTop),
+                        size = Size(width, barHeight),
+                        cornerRadius = radius,
+                    )
+                }
             }
         }
         // Composed only while switching or mixing. The infinite animation therefore costs no
