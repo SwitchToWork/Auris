@@ -188,17 +188,34 @@ object PebblePalette {
     fun tinted(dark: Boolean, pitchBlack: Boolean, accent: Color): PebblePal {
         val base = sage(dark || pitchBlack, pitchBlack)
         val soft = if (base.dark) lerp(accent, base.bg, 0.72f) else lerp(accent, base.card, 0.80f)
-        // The accent, and nothing else.
+        // The accent, and a hint of it through the room.
         //
-        // A palette is not a theme: the page, the cards and the ink stay
-        // Pebble's, and only the accent moves. Tinting the surfaces as well was
-        // a mistake — it turned every card olive in dark, which is a bug
-        // dressed as a feature.
+        // Two things were asked for here and they pull against each other: the
+        // page should take the colour you picked, and it should not turn green.
+        // Only the amount separates them.
+        //
+        // At 18% every card in dark went olive — the surfaces stopped being
+        // Pebble's. At 0% the controls change and the room does not, which reads
+        // as broken. Six is the value that does both: a blue accent makes a blue
+        // room, and sage still looks like the app's own page.
+        val mix = if (base.dark) 0.06f else 0.05f
+        val surface = if (base.dark) {
+            lerp(base.card, accent, mix)
+        } else {
+            lerp(base.card, accent, mix * 0.5f)
+        }
         return base.copy(
             accent = accent,
             accentDeep = if (base.dark) lerp(accent, Color.White, 0.22f) else lerp(accent, Color.Black, 0.18f),
             onAccent = readableOn(accent),
             soft = soft,
+            card = surface,
+            panel = lerp(base.panel, surface, 0.55f),
+            chip = lerp(base.chip, surface, 0.55f),
+            seg = lerp(base.seg, surface, 0.55f),
+            hair = lerp(base.hair, accent, mix * 1.4f),
+            bg = lerp(base.bg, accent, 0.02f),
+            bgTop = lerp(base.bgTop, accent, 0.03f),
         )
     }
 
