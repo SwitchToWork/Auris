@@ -1427,16 +1427,22 @@ private const val PLAYER_SKIP_HEIGHT_SCALE = 0.80f
  * 15dp of gap lands the skips either side of the play button rather than out
  * at the edges the way SpaceAround spreads them.
  */
-internal val TRANSPORT_SPACING = 15.dp
+/**
+ * The gap between the three transport buttons.
+ *
+ * 18, not Apple's 15: the puck is a filled disc now, and a disc needs more air
+ * around it than a glyph did or the row reads as one lump.
+ */
+internal val TRANSPORT_SPACING = 18.dp
 
 /** Pebble's play puck: a 64dp accent disc with a 28dp glyph cut out of it. */
 private val PLAY_PUCK_SIZE = 64.dp
 private val PLAY_PUCK_GLYPH = 28.dp
 
-private val BOTTOM_ACTION_SIZE = 44.dp
+private val BOTTOM_ACTION_SIZE = 40.dp
 
 /** What the lyrics and queue glyphs are drawn at inside [BOTTOM_ACTION_SIZE]. */
-private val BOTTOM_ICON_SIZE = 29.dp
+private val BOTTOM_ICON_SIZE = 22.dp
 
 /**
  * The lit lyrics/queue tile, measured off Apple Music's as BitChord has it:
