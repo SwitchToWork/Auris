@@ -86,7 +86,15 @@ jobs:
       - name: Point the build at the SDK
         run: echo "sdk.dir=$ANDROID_HOME" > local.properties
 
-      # No test task in front of this. :app:assembleDevDebug compiles every
+      # The benchmark build type, not debug.
+      #
+      # It is the release runtime — R8, shrinking, non-debuggable — signed with
+      # the debug key so it installs beside everything else under
+      # com.dev.bitchord.benchmark. A debug APK is interpreted, unminified and
+      # carries the debug runtime: measuring smoothness on one measures the
+      # compiler, not the app.
+      #
+      # No test task in front of this. :app:assembleDevBenchmark compiles every
       # module the app is made of, so a build that does not compile never
       # produces an APK — which is the gate that matters for a design build.
       # Run :app:testDevDebugUnitTest locally before pushing anything that
@@ -94,7 +102,7 @@ jobs:
       - name: Build the debug APK
         run: |
           set -o pipefail
-          ./gradlew :app:assembleDevDebug --stacktrace --no-daemon 2>&1 | tee build.log
+          ./gradlew :app:assembleDevBenchmark --stacktrace --no-daemon 2>&1 | tee build.log
 
       # A failed first build is the expected outcome for code that has never
       # been through a compiler. Printing the errors into the run summary means
@@ -125,7 +133,7 @@ jobs:
               echo "Built. No errors."
               echo ""
               echo '```'
-              ls -1 app/build/outputs/apk/dev/debug/*.apk 2>/dev/null || echo "no APKs"
+              ls -1 app/build/outputs/apk/dev/benchmark/*.apk 2>/dev/null || echo "no APKs"
               echo '```'
             else
               echo "Stopped before it finished (status ${{ job.status }})."
