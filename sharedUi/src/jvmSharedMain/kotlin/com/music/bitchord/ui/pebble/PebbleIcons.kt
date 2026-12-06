@@ -46,9 +46,9 @@ object PebbleIcons {
         }.build()
 
     // ── Pebble's own ─────────────────────────────────────────────
-    val Back: ImageVector by lazy { icon("Back", 2.2f, false, "M15 18l-6-6 6-6") }
-    val Forward: ImageVector by lazy { icon("Forward", 2.2f, false, "M9 18l6-6-6-6") }
-    val Chevron: ImageVector by lazy { icon("Chevron", 2.2f, false, "M9 18l6-6-6-6") }
+    val Back: ImageVector by lazy { icon("Back", 2f, false, "M15 18l-6-6 6-6") }
+    val Forward: ImageVector by lazy { icon("Forward", 2f, false, "M9 18l6-6-6-6") }
+    val Chevron: ImageVector by lazy { icon("Chevron", 2f, false, "M9 18l6-6-6-6") }
     val Home: ImageVector by lazy {
         icon("Home", 2f, false, "M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z", "M9 22V12h6v10")
     }
@@ -65,8 +65,8 @@ object PebbleIcons {
             "M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1",
         )
     }
-    val Close: ImageVector by lazy { icon("Close", 2.4f, false, "M18 6L6 18M6 6l12 12") }
-    val Check: ImageVector by lazy { icon("Check", 2.6f, false, "M20 6L9 17l-5-5") }
+    val Close: ImageVector by lazy { icon("Close", 2f, false, "M18 6L6 18M6 6l12 12") }
+    val Check: ImageVector by lazy { icon("Check", 2f, false, "M20 6L9 17l-5-5") }
     val Grid: ImageVector by lazy {
         icon(
             "Grid", 2f, false,
@@ -132,7 +132,7 @@ object PebbleIcons {
 
     // ── Library and listening ────────────────────────────────────
     val Search: ImageVector by lazy { icon("Search", 2f, false, "M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14z", "M16.5 16.5L21 21") }
-    val Plus: ImageVector by lazy { icon("Plus", 2.2f, false, "M12 5v14M5 12h14") }
+    val Plus: ImageVector by lazy { icon("Plus", 2f, false, "M12 5v14M5 12h14") }
     val Heart: ImageVector by lazy {
         icon("Heart", 2f, false, "M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.6 12 20 12 20z")
     }
@@ -213,7 +213,7 @@ object PebbleIcons {
         )
     }
     val SearchFilled: ImageVector by lazy {
-        icon("SearchFilled", 2.6f, false, "M10.5 17.5a7 7 0 1 1 0-14 7 7 0 0 1 0 14z", "M15.8 15.8L21 21")
+        icon("SearchFilled", 2f, false, "M10.5 17.5a7 7 0 1 1 0-14 7 7 0 0 1 0 14z", "M15.8 15.8L21 21")
     }
 
     val Sort: ImageVector by lazy { icon("Sort", 2f, false, "M4 7h13M4 12h9M4 17h5", "M18 8v11M15.5 16.5L18 19l2.5-2.5") }
