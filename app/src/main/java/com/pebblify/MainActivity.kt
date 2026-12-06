@@ -3220,6 +3220,9 @@ internal fun BitChordApp(
             // Without this the star toggles and stores, and then draws hollow —
             // the tap works and nothing says so, which is worse than not
             // offering it.
+            // Account and device, merged where it is read. Signing in adds the
+            // account's stars to the ones kept here; signing out stops fetching
+            // them but does not take them off the screen mid-song.
             likeStatus = likeStatuses[song.videoId]
                 ?: if (song.videoId in localFavourites) LikeStatus.LIKE else LikeStatus.INDIFFERENT,
             onToggleLike = { viewModel.toggleLike(song) },
@@ -3806,7 +3809,13 @@ internal fun BitChordApp(
                 song = song,
                 presentation = presentation,
                 signedIn = signedInState.value,
-                likeStatus = likeStatusesState.value[song.videoId] ?: LikeStatus.INDIFFERENT,
+                // Merged the same way as the portrait player.
+                likeStatus = likeStatusesState.value[song.videoId]
+                    ?: if (song.videoId in AppSettings.localFavourites.value) {
+                        LikeStatus.LIKE
+                    } else {
+                        LikeStatus.INDIFFERENT
+                    },
                 onPlayNext = { playNext(song); sheets.songMenu.song = null },
                 onAddToQueue = { addToQueue(song); sheets.songMenu.song = null },
                 onStartRadio = { startRadio(song); sheets.songMenu.song = null },
