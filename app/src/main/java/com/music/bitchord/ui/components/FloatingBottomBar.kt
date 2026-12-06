@@ -59,6 +59,8 @@ import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import dev.chrisbanes.haze.HazeInputScale
+import dev.chrisbanes.haze.hazeEffect
 
 data class BottomTab(
     val label: String,
@@ -230,10 +232,19 @@ fun FloatingBottomBar(
                 if (reduceDynamicBlur) {
                     Modifier.background(container)
                 } else {
-                    Modifier.optimizedHazeEffect(
+                    // Sampled at a third and scaled back up. The bar is a
+                    // 60dp pill over a moving list; a full-resolution blur of
+                    // the band beneath it is the most expensive thing on the
+                    // screen, and a blur is low-frequency by definition — a
+                    // third of the pixels carries the same look. This is the
+                    // same trade the top fade made before it.
+                    Modifier.hazeEffect(
                         state = hazeState,
                         style = HazeMaterials.regular(container),
-                    )
+                    ) {
+                        inputScale = HazeInputScale.Fixed(0.33f)
+                        noiseFactor = 0f
+                    }
                 },
             )
             .border(GLASS_EDGE_WIDTH, GLASS_EDGE_COLOR, pillShape)

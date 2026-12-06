@@ -358,7 +358,7 @@ fun ThinSlider(
                         var x = 0f
                         while (x <= width) {
                             lineTo(x, midY + amp * sin(x / (barHeight * 3.4f) * 6.2832f))
-                            x += 1.5f
+                            x += 3f
                         }
                     }
                     drawPath(
