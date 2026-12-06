@@ -215,6 +215,35 @@ fun BitChordTheme(
             ScriptFontFamilies()
         }
     }
+    // Built once per change, not per recomposition.
+    //
+    // tinted() lerps half a dozen colours and sage() builds a whole palette;
+    // both were being rebuilt on every recomposition of the theme, which is
+    // every frame something above it changes. That is a jank source with no
+    // visible symptom except the frame budget.
+    val pebblePal = remember(darkTheme, pitchBlack, accent) {
+        if (accent == null) {
+            PebblePalette.sage(darkTheme || pitchBlack, pitchBlack)
+        } else {
+            PebblePalette.tinted(darkTheme || pitchBlack, pitchBlack, accent)
+        }
+    }
+    val scheme = remember(darkTheme, pitchBlack, accent) {
+        val base = if (pitchBlack) PitchColors else if (darkTheme) DarkColors else LightColors
+        if (accent == null) {
+            base
+        } else {
+            base.copy(
+                primary = accent,
+                onPrimary = pebblePal.onAccent,
+                primaryContainer = pebblePal.soft,
+                onPrimaryContainer = pebblePal.accentDeep,
+                secondary = accent,
+                onSecondary = pebblePal.onAccent,
+                tertiary = accent,
+            )
+        }
+    }
     CompositionLocalProvider(LocalScriptFontFamilies provides scriptFamilies) {
         MaterialTheme(
             // The accent has to reach the Material scheme as well as Pebble's
@@ -222,33 +251,14 @@ fun BitChordTheme(
             // colorScheme.primary — tinting only the Pebble palette left them
             // sage while the page said otherwise, which is why choosing an
             // accent appeared to do nothing.
-            colorScheme = accent?.let { tint ->
-                val base = if (pitchBlack) PitchColors else if (darkTheme) DarkColors else LightColors
-                val pal = PebblePalette.tinted(darkTheme || pitchBlack, pitchBlack, tint)
-                base.copy(
-                    primary = tint,
-                    onPrimary = pal.onAccent,
-                    primaryContainer = pal.soft,
-                    onPrimaryContainer = pal.accentDeep,
-                    secondary = tint,
-                    onSecondary = pal.onAccent,
-                    tertiary = tint,
-                )
-            } ?: if (pitchBlack) PitchColors else if (darkTheme) DarkColors else LightColors,
+            colorScheme = scheme,
             typography = BitChordTypography.withFamily(family),
         ) {
             // Pebble's roles, on top of the Material scheme. Every surface that is
             // not about a song — Settings, an empty library, a first run — wears
             // the sage palette; a page with a sleeve replaces it with the
             // sleeve's own (see ProvidePebblePal in the screens).
-            ProvidePebblePal(
-                if (accent == null) {
-                    PebblePalette.sage(darkTheme || pitchBlack, pitchBlack)
-                } else {
-                    PebblePalette.tinted(darkTheme || pitchBlack, pitchBlack, accent)
-                },
-                content,
-            )
+            ProvidePebblePal(pebblePal, content)
         }
     }
 }

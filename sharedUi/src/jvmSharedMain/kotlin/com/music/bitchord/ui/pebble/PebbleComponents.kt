@@ -99,10 +99,15 @@ fun PebblePage(
     content: @Composable () -> Unit,
 ) {
     val pal = pebble
+    // One brush per palette, not one per frame: a gradient is an allocation, and
+    // this page recomposes whenever anything on it does.
+    val wash = remember(pal.bgTop, pal.bg) {
+        Brush.verticalGradient(listOf(pal.bgTop, pal.bg, pal.bg))
+    }
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(pal.bgTop, pal.bg, pal.bg))),
+            .background(wash),
     ) { content() }
 }
 

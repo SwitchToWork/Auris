@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlin.math.max
 import kotlin.math.min
+import androidx.compose.runtime.remember
 
 /**
  * Pebble's charts.
@@ -229,7 +230,9 @@ fun PebbleLine(
         area.close()
         drawPath(
             path = area,
-            brush = Brush.verticalGradient(listOf(color.copy(alpha = 0.22f), color.copy(alpha = 0.02f))),
+            brush = remember(color) {
+                Brush.verticalGradient(listOf(color.copy(alpha = 0.22f), color.copy(alpha = 0.02f)))
+            },
         )
         drawPath(path = line, color = color, style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round))
         if (marker) {

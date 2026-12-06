@@ -540,9 +540,14 @@ class MainActivity : AppCompatActivity() {
             }
             val accentPreset by AppSettings.accentPreset.collectAsStateWithLifecycle()
             val customAccent by AppSettings.customAccent.collectAsStateWithLifecycle()
-            val accentColor = com.music.bitchord.ui.pebble.PebblePalette.hex(
-                if (accentPreset == AccentPreset.CUSTOM) customAccent else accentPreset.hex,
-            )
+            // Parsed once per choice. hex() builds a Color from a string and was
+            // running on every recomposition of the root, which is every frame
+            // the app is doing anything at all.
+            val accentColor = remember(accentPreset, customAccent) {
+                com.music.bitchord.ui.pebble.PebblePalette.hex(
+                    if (accentPreset == AccentPreset.CUSTOM) customAccent else accentPreset.hex,
+                )
+            }
             BitChordTheme(
                 darkTheme = darkTheme,
                 pitchBlack = theme == ThemeMode.PITCH_BLACK,
