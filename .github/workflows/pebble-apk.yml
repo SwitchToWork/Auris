@@ -127,7 +127,9 @@ jobs:
       - name: Build the debug APK
         run: |
           set -o pipefail
+          start=$(date +%s)
           ./gradlew :app:assembleDevRelease --stacktrace 2>&1 | tee build.log
+          echo "BUILD_SECONDS=$(( $(date +%s) - start ))" >> "$GITHUB_ENV"
 
       # A failed first build is the expected outcome for code that has never
       # been through a compiler. Printing the errors into the run summary means
@@ -141,6 +143,10 @@ jobs:
             echo "# Last build"
             echo ""
             echo "Run $GITHUB_RUN_NUMBER · commit ${GITHUB_SHA:0:7} · status **${{ job.status }}**"
+            if [ -n "$BUILD_SECONDS" ]; then
+              echo ""
+              echo "Gradle took $(( BUILD_SECONDS / 60 ))m $(( BUILD_SECONDS % 60 ))s."
+            fi
             echo ""
             if grep -qE "^e: |error:|FAILURE:" build.log 2>/dev/null; then
               echo "## Errors"
