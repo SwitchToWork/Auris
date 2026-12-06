@@ -6366,6 +6366,7 @@ private fun RootPage(
             // belongs to the device and works signed out.
             onNewFolder = { sheets.creatingFolder = true },
             folders = inputs.folderItems,
+            localPlaylists = inputs.localPlaylistItems,
             // Songs starred on this device, mapped into the shape the list
             // draws. The store keeps what it needs to render one; this is only
             // the conversion across the module boundary, since sharedUi cannot
@@ -6412,9 +6413,10 @@ private fun RootPage(
             links = libraryLinks(),
             // Each list remembered against what it is built from, so an
             // unchanged Library is handed the same instances and can skip.
-            deviceItems = libraryDeviceItems(inputs.downloadedReleasesState.value).let { downloaded ->
-                remember(downloaded, inputs.localPlaylistItems) { downloaded + inputs.localPlaylistItems }
-            },
+            // Downloads only. The device's own playlists moved to the Playlists
+            // shelf, where a collection belongs; keeping them here as well would
+            // list the same thing twice.
+            deviceItems = libraryDeviceItems(inputs.downloadedReleasesState.value),
             podcastShelves = remember(podcastsEnabled, podcastLikedShelf, podcastLaterShelf) {
                 if (podcastsEnabled) {
                     listOfNotNull(podcastLikedShelf, podcastLaterShelf)
