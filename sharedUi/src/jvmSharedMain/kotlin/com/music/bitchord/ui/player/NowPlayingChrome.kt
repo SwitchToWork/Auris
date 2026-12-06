@@ -168,7 +168,9 @@ internal fun PlayerTopStrip(
                     // is judged against the cover's top band, which is right for
                     // type and wrong for a control — a chevron the colour of the
                     // sleeve is a chevron that disappears on a pale cover.
-                    .shadow(2.dp, CircleShape)
+                    // Flat. A shadow here was the only soft edge in a design of
+                    // flat cards, and on a dark sleeve it showed as a pale halo
+                    // bleeding off the corner rather than as depth.
                     .clip(CircleShape)
                     .background(PlayerPebbleDisc)
                     .clickable(
