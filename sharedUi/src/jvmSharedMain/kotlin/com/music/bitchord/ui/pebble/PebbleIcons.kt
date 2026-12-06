@@ -48,7 +48,9 @@ object PebbleIcons {
     // ── Pebble's own ─────────────────────────────────────────────
     val Back: ImageVector by lazy { icon("Back", 2f, false, "M15 18l-6-6 6-6") }
     val Forward: ImageVector by lazy { icon("Forward", 2f, false, "M9 18l6-6-6-6") }
-    val Chevron: ImageVector by lazy { icon("Chevron", 2f, false, "M9 18l6-6-6-6") }
+    val Chevron: ImageVector by lazy {
+        icon("Chevron", 0f, true, "M14.6,5.4 16.6,7.4 12,12 16.6,16.6 14.6,18.6 8,12z")
+    }
     val Home: ImageVector by lazy {
         icon("Home", 2f, false, "M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z", "M9 22V12h6v10")
     }
@@ -65,8 +67,12 @@ object PebbleIcons {
             "M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1",
         )
     }
-    val Close: ImageVector by lazy { icon("Close", 2f, false, "M18 6L6 18M6 6l12 12") }
-    val Check: ImageVector by lazy { icon("Check", 2f, false, "M20 6L9 17l-5-5") }
+    val Close: ImageVector by lazy {
+        icon("Close", 0f, true, "M6.2,4.2 12,10 17.8,4.2 19.8,6.2 14,12 19.8,17.8 17.8,19.8 12,14 6.2,19.8 4.2,17.8 10,12 4.2,6.2z")
+    }
+    val Check: ImageVector by lazy {
+        icon("Check", 0f, true, "M9.4,16.4 4.6,11.6 6.4,9.8 9.4,12.8 17.6,4.6 19.4,6.4z")
+    }
     val Grid: ImageVector by lazy {
         icon(
             "Grid", 2f, false,
@@ -87,7 +93,9 @@ object PebbleIcons {
         )
     }
     private const val STAR = "M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z"
-    val Star: ImageVector by lazy { icon("Star", 2f, false, STAR) }
+    val Star: ImageVector by lazy {
+        icon("Star", 0f, true, "M12,2.6l2.9,5.9 6.5,0.9-4.7,4.6 1.1,6.5-5.8-3-5.8,3 1.1-6.5-4.7-4.6 6.5-0.9z")
+    }
     val StarFilled: ImageVector by lazy { icon("StarFilled", 2f, true, STAR) }
     val More: ImageVector by lazy { icon("More", 3.4f, false, "M12 5.5h.01", "M12 12h.01", "M12 18.5h.01") }
 
@@ -131,10 +139,14 @@ object PebbleIcons {
     }
 
     // ── Library and listening ────────────────────────────────────
-    val Search: ImageVector by lazy { icon("Search", 2f, false, "M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14z", "M16.5 16.5L21 21") }
-    val Plus: ImageVector by lazy { icon("Plus", 2f, false, "M12 5v14M5 12h14") }
+    val Search: ImageVector by lazy {
+        icon("Search", 0f, true, "M10.4,3.4a7,7 0 1 1 0,14a7,7 0 0 1 0-14zM10.4,5.6a4.8,4.8 0 1 0 0,9.6a4.8,4.8 0 0 0 0-9.6z", "M15.6,17.4l4.2,4.2 1.6-1.6-4.2-4.2z")
+    }
+    val Plus: ImageVector by lazy {
+        icon("Plus", 0f, true, "M10.6,4.6h2.8a0.9,0.9 0 0 1 0.9,0.9v5.1h5.1a0.9,0.9 0 0 1 0.9,0.9v2.8a0.9,0.9 0 0 1-0.9,0.9h-5.1v5.1a0.9,0.9 0 0 1-0.9,0.9h-2.8a0.9,0.9 0 0 1-0.9-0.9v-5.1H4.6a0.9,0.9 0 0 1-0.9-0.9v-2.8a0.9,0.9 0 0 1 0.9-0.9h5.1V5.5a0.9,0.9 0 0 1 0.9-0.9z")
+    }
     val Heart: ImageVector by lazy {
-        icon("Heart", 2f, false, "M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.6 12 20 12 20z")
+        icon("Heart", 0f, true, "M12,20.4S3.6,15.2 3.6,9.9A4.4,4.4 0 0 1 12,7.6a4.4,4.4 0 0 1 8.4,2.3c0,5.3-8.4,10.5-8.4,10.5z")
     }
     val HeartFilled: ImageVector by lazy {
         icon("HeartFilled", 2f, true, "M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.6 12 20 12 20z")
@@ -153,22 +165,24 @@ object PebbleIcons {
     val Library: ImageVector by lazy {
         icon("Library", 2f, false, "M4 4v16M9 4v16", "M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5z")
     }
-    val Queue: ImageVector by lazy { icon("Queue", 2f, false, "M4 7h11M4 12h11M4 17h7M18 9v9", "M18 9l3-1v9") }
-    val Lyrics: ImageVector by lazy { icon("Lyrics", 2f, false, "M4 6h16M4 11h10M4 16h13M4 21h7") }
+    val Queue: ImageVector by lazy {
+        icon("Queue", 0f, true, "M3.6,5.4h16.8v2.4H3.6z", "M3.6,10.8h16.8v2.4H3.6z", "M3.6,16.2h10.8v2.4H3.6z", "M17.4,13.4l4,2.6-4,2.6z")
+    }
+    val Lyrics: ImageVector by lazy {
+        icon("Lyrics", 0f, true, "M3.6,5.4h16.8v2.4H3.6z", "M3.6,10.8h12.6v2.4H3.6z", "M3.6,16.2h15v2.4h-15z")
+    }
     val Mic: ImageVector by lazy {
-        icon("Mic", 2f, false, "M15 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z", "M9 6v5a3 3 0 0 0 6 0V6", "M5 11a7 7 0 0 0 14 0M12 18v3")
+        icon("Mic", 0f, true, "M12,2.8a3.2,3.2 0 0 1 3.2,3.2v5.6a3.2,3.2 0 0 1-6.4,0V6a3.2,3.2 0 0 1 3.2-3.2z", "M5.6,11.4h1.9a4.5,4.5 0 0 0 9,0h1.9a6.4,6.4 0 0 1-5.4,6.3v3.1h-2v-3.1a6.4,6.4 0 0 1-5.4-6.3z")
     }
-    val Download: ImageVector by lazy { icon("Download", 2f, false, "M12 3v12M7 11l5 5 5-5M4 20h16") }
+    val Download: ImageVector by lazy {
+        icon("Download", 0f, true, "M10.6,3.4h2.8v8.4h3.4L12,17.6 7.2,11.8h3.4z", "M4.4,18.2h15.2a0.9,0.9 0 0 1 0.9,0.9v0.6a0.9,0.9 0 0 1-0.9,0.9H4.4a0.9,0.9 0 0 1-0.9-0.9v-0.6a0.9,0.9 0 0 1 0.9-0.9z")
+    }
     val Trash: ImageVector by lazy {
-        // A lid line, a body and two slats — a bin, not a sweep.
-        icon(
-            "Trash", 2f, false,
-            "M4.4,7h15.2", "M9.4,7V4.6h5.2V7",
-            "M6.6,7l.9,12.4a1.6,1.6 0 0 0 1.6,1.5h5.8a1.6,1.6 0 0 0 1.6-1.5L17.4,7",
-            "M10.2,10.6v7M13.8,10.6v7",
-        )
+        icon("Trash", 0f, true, "M9.4,3.4h5.2v2.2H9.4z", "M4.4,6.4h15.2v2.2H4.4z", "M6.6,9.4h10.8l-0.9,10.1a1.9,1.9 0 0 1-1.9,1.7H9.4a1.9,1.9 0 0 1-1.9-1.7z")
     }
-    val Clock: ImageVector by lazy { icon("Clock", 2f, false, "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z", "M12 7.5V12l3.2 2") }
+    val Clock: ImageVector by lazy {
+        icon("Clock", 0f, true, "M12,2.6a9.4,9.4 0 1 1 0,18.8a9.4,9.4 0 0 1 0-18.8zM12,4.8a7.2,7.2 0 1 0 0,14.4a7.2,7.2 0 0 0 0-14.4z", "M11,6.6h2v6.1l4.2,2.5-1,1.7-5.2-3.1z")
+    }
     val Users: ImageVector by lazy {
         icon("Users", 2f, false, "M12.4 8a3.4 3.4 0 1 1-6.8 0 3.4 3.4 0 0 1 6.8 0z", "M2.5 20a6.5 6.5 0 0 1 13 0", "M17 5.2a3.4 3.4 0 0 1 0 6.6M18 20a6.4 6.4 0 0 0-2-4.6")
     }
@@ -181,7 +195,7 @@ object PebbleIcons {
         )
     }
     val Folder: ImageVector by lazy {
-        icon("Folder", 2f, false, "M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z")
+        icon("Folder", 0f, true, "M3.4,6.4a2.2,2.2 0 0 1 2.2-2.2h3.6l2.2,2.6h7.2a2.2,2.2 0 0 1 2.2,2.2v9.2a2.2,2.2 0 0 1-2.2,2.2H5.6a2.2,2.2 0 0 1-2.2-2.2z")
     }
     val Share: ImageVector by lazy { icon("Share", 2f, false, "M12 16V4M8 8l4-4 4 4M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5") }
     val Cast: ImageVector by lazy {
