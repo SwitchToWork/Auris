@@ -218,16 +218,24 @@ fun FloatingBottomBar(
             .padding(bottom = 2.dp)
             .fillMaxWidth()
             .clip(pillShape)
-            // Solid, not blurred.
+            // Frosted, as it was.
             //
-            // The bar used to run Haze here — a backdrop blur that samples
-            // whatever is behind it. That is the most expensive effect Compose
-            // has: every frame the list scrolls, the bar re-blurs the whole band
-            // under it. It was also the wrong material: Pebble is flat cards on
-            // a tinted page, and a frosted pill was the last glass in the app.
-            //
-            // A solid pill costs nothing to draw and cannot jitter.
-            .background(container)
+            // Haze samples whatever is behind the bar, which costs a blur of the
+            // band under it on every frame the list moves. That is the price of
+            // the material, and it is worth paying where the look is the point —
+            // but it is the one effect in the app that can eat a frame on a
+            // mid-range phone, so `reduceDynamicBlur` still swaps it for the
+            // solid pill.
+            .then(
+                if (reduceDynamicBlur) {
+                    Modifier.background(container)
+                } else {
+                    Modifier.optimizedHazeEffect(
+                        state = hazeState,
+                        style = HazeMaterials.regular(container),
+                    )
+                },
+            )
             .border(GLASS_EDGE_WIDTH, GLASS_EDGE_COLOR, pillShape)
             .padding(horizontal = PILL_INSET, vertical = PILL_INSET),
     ) {
