@@ -1159,6 +1159,9 @@ internal fun BitChordApp(
     }
     val likeStatusesState = viewModel.likeStatuses.collectAsStateWithLifecycle()
     val likeStatuses by likeStatusesState
+    // Stars kept on this device, for a listener with no account. Collected here
+    // so a tap redraws the star instead of only writing to preferences.
+    val localFavourites by AppSettings.localFavourites.collectAsStateWithLifecycle()
 
     // Settings has no tab of its own — it sits on top of whatever page was
     // open. A page pushed over it (from the player, a link, Spotify's page)
@@ -3212,7 +3215,13 @@ internal fun BitChordApp(
             shuffleEnabled = shuffleEnabled,
             autoplayEnabled = autoplayEnabled,
             signedIn = signedIn,
-            likeStatus = likeStatuses[song.videoId] ?: LikeStatus.INDIFFERENT,
+            // A local star counts as liked.
+            //
+            // Without this the star toggles and stores, and then draws hollow —
+            // the tap works and nothing says so, which is worse than not
+            // offering it.
+            likeStatus = likeStatuses[song.videoId]
+                ?: if (song.videoId in localFavourites) LikeStatus.LIKE else LikeStatus.INDIFFERENT,
             onToggleLike = { viewModel.toggleLike(song) },
             // The service owns both the queue and the Shuffle state. Keeping
             // the toggle on that side prevents the UI from changing the icon
