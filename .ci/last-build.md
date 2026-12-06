@@ -1,9 +1,9 @@
 # Last build
 
-Run 51 · commit cf0cd71 · status **cancelled**
+Run 53 · commit c75a7b3 · status **success**
 
-Stopped before it finished (status cancelled).
+Built. No errors.
 
-A cancelled run means a newer commit was pushed while this one
-was building — only the newest is built. Nothing is wrong with
-the code; there is simply no APK from this run.
+```
+app/build/outputs/apk/dev/debug/app-dev-armeabi-v7a-debug.apk
+```
