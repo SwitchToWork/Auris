@@ -95,6 +95,15 @@ import com.music.bitchord.ui.haptics.rememberHaptics
 import java.util.Locale
 
 @Composable
+/**
+ * The extra the field needs to sit level with the other tabs.
+ *
+ * The difference between where the home feed's first element sits and where
+ * this field sat, measured off a recording: 12.2% of the screen height against
+ * 8.8%.
+ */
+private val SEARCH_HEAD_LIFT = 28.dp
+
 fun SearchScreen(
     query: String,
     onQueryChange: (String) -> Unit,
@@ -211,7 +220,15 @@ fun SearchScreen(
         // The FrostedTopBar is visible on this tab (showing "Search"), so we
         // clear it fully — status bar inset + bar height + breathing gap — so
         // the search field sits cleanly below the bar instead of overlapping it.
-        Column(modifier = Modifier.padding(top = topPadding)) {
+        // The field lands where the other tabs' page title lands.
+        //
+        // Level with the other tabs' page head.
+        //
+        // Measured from a screen recording rather than guessed: on the home
+        // feed the first element lands at 12.2% of the screen height and here
+        // it landed at 8.8% — about 29dp higher — so switching tabs dragged the
+        // field up and back.
+        Column(modifier = Modifier.padding(top = topPadding + SEARCH_HEAD_LIFT)) {
             if (showField) {
                 SearchField(
                     query = query,
