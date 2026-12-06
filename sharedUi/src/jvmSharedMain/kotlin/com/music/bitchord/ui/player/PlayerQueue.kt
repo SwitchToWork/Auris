@@ -736,12 +736,15 @@ private fun InlineQueueRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
-            .background(if (lifted) Color.White.copy(alpha = 0.06f) else Color.Transparent)
+            // Pebble's tile corner and a row's worth of vertical air. The lifted
+            // copy keeps the same shape, so the row does not change silhouette
+            // while it is being dragged.
+            .clip(RoundedCornerShape(14.dp))
+            .background(if (lifted) Color.White.copy(alpha = 0.07f) else Color.Transparent)
             // Disabled rather than ignored: a tap that ripples and then does
             // nothing reads as the app having missed it.
             .clickable(enabled = !locked, onClick = onClick)
-            .padding(vertical = 6.dp),
+            .padding(vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (draggable) {
@@ -772,9 +775,9 @@ private fun InlineQueueRow(
             model = rememberRemoteArtworkUrl(song),
             contentDescription = null,
             modifier = Modifier
-                .size(44.dp)
-                .clip(RoundedCornerShape(6.dp))
-                .thumbnailBorder(RoundedCornerShape(6.dp))
+                .size(46.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .thumbnailBorder(RoundedCornerShape(12.dp))
                 .background(Color.White.copy(alpha = 0.08f)),
         )
         Spacer(Modifier.width(12.dp))
@@ -786,8 +789,8 @@ private fun InlineQueueRow(
             )
             Text(
                 text = song.artist,
-                style = MaterialTheme.typography.bodyMedium,
-                color = Color.White.copy(alpha = 0.55f),
+                style = MaterialTheme.typography.bodySmall,
+                color = Color.White.copy(alpha = 0.58f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
