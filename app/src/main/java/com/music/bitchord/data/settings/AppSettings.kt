@@ -1720,9 +1720,10 @@ object AppSettings {
             AccentPreset.valueOf(prefs.getString(KEY_ACCENT, null) ?: "SAGE")
         }.getOrDefault(AccentPreset.SAGE)
         customAccent.value = prefs.getString(KEY_ACCENT_CUSTOM, null) ?: AccentPreset.SAGE.hex
-        appUi.value = runCatching {
-            AppUi.valueOf(prefs.getString(KEY_APP_UI, null) ?: "BITCHORD")
-        }.getOrDefault(AppUi.BITCHORD)
+        // Classipod is gone. Anyone who had it selected is moved to the Pebble
+        // shell, because its switch no longer exists and a stored value would
+        // otherwise strand them in a UI with no way out.
+        appUi.value = AppUi.BITCHORD
         classipodColorway.value = prefs.getString(KEY_CLASSIPOD_COLORWAY, "Silver").orEmpty()
             .ifBlank { "Silver" }
         classipodClicks.value = prefs.getBoolean(KEY_CLASSIPOD_CLICKS, true)

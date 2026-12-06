@@ -217,7 +217,24 @@ fun BitChordTheme(
     }
     CompositionLocalProvider(LocalScriptFontFamilies provides scriptFamilies) {
         MaterialTheme(
-            colorScheme = if (pitchBlack) PitchColors else if (darkTheme) DarkColors else LightColors,
+            // The accent has to reach the Material scheme as well as Pebble's
+            // roles. Every switch, slider, button and selected pill reads
+            // colorScheme.primary — tinting only the Pebble palette left them
+            // sage while the page said otherwise, which is why choosing an
+            // accent appeared to do nothing.
+            colorScheme = accent?.let { tint ->
+                val base = if (pitchBlack) PitchColors else if (darkTheme) DarkColors else LightColors
+                val pal = PebblePalette.tinted(darkTheme || pitchBlack, pitchBlack, tint)
+                base.copy(
+                    primary = tint,
+                    onPrimary = pal.onAccent,
+                    primaryContainer = pal.soft,
+                    onPrimaryContainer = pal.accentDeep,
+                    secondary = tint,
+                    onSecondary = pal.onAccent,
+                    tertiary = tint,
+                )
+            } ?: if (pitchBlack) PitchColors else if (darkTheme) DarkColors else LightColors,
             typography = BitChordTypography.withFamily(family),
         ) {
             // Pebble's roles, on top of the Material scheme. Every surface that is

@@ -41,7 +41,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.settings.AccentPreset
 import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.data.settings.AppUi
 import com.music.bitchord.data.settings.ThemeMode
 import com.music.bitchord.ui.components.isGlassSupported
 import com.music.bitchord.ui.pebble.PebblePalette
@@ -65,7 +64,6 @@ internal fun AppearanceSettings(
     val foldingNavBar by AppSettings.foldingNavBar.collectAsStateWithLifecycle()
     val liquidGlassSupported = isGlassSupported()
     val theme by AppSettings.themeMode.collectAsStateWithLifecycle()
-    val appUi by AppSettings.appUi.collectAsStateWithLifecycle()
     val appFont by AppSettings.appFont.collectAsStateWithLifecycle()
     val scriptFonts by AppSettings.scriptFonts.collectAsStateWithLifecycle()
     SearchableSettingsGroup(search, SettingsCategory.APPEARANCE) {
@@ -140,20 +138,9 @@ internal fun AppearanceSettings(
                 )
             }
         }
-        val appUiTitle = stringResource(R.string.app_ui)
-        row(appUiTitle, "interface", "ipod", "classipod") {
-            SettingsRow(
-                icon = PebblifyIcons.MusicNote,
-                title = appUiTitle,
-                subtitle = stringResource(R.string.app_ui_subtitle),
-            )
-            SegmentedControl(
-                options = AppUi.entries.map { it.label },
-                selectedIndex = AppUi.entries.indexOf(appUi),
-                onSelect = { AppSettings.setAppUi(AppUi.entries[it]) },
-                modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET, bottom = 14.dp),
-            )
-        }
+        // The Classipod shell is gone. Its switch was the only way in, and a
+        // second interface living in the same app meant every design decision
+        // had to be made twice.
         val reduceAnimationTitle = stringResource(R.string.reduce_animation)
         row(reduceAnimationTitle, "motion") {
             SettingsRow(
