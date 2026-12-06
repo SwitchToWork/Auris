@@ -5034,6 +5034,11 @@ internal fun BitChordApp(
                             tabs = tabs,
                             selectedIndex = selectedTabIndex,
                             hazeState = hazeState,
+                            // No blur while the player is open or on its way
+                            // down: Haze holds its last capture until it takes
+                            // another, so the pill kept the player's blur for a
+                            // beat after the player had gone.
+                            frosted = playerDock.openFraction() <= 0.001f,
                             onTabSelected = onTabSelected,
                         )
                     }
