@@ -89,7 +89,18 @@ jobs:
         with:
           java-version: "21"
           distribution: "temurin"
-          cache: gradle
+
+      # Gradle's own action, not setup-java's `cache: gradle`.
+      #
+      # That cache only holds downloaded dependencies — the jars and poms. It
+      # does not hold compiled classes, so every run recompiled all ~1,100 Kotlin
+      # files and re-ran R8 from zero. This action caches the build cache as
+      # well, which is where the compiled outputs live, so a run that changes two
+      # files stops rebuilding the other twenty modules.
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
 
       - name: Make the wrapper executable
         run: chmod +x gradlew
@@ -116,7 +127,7 @@ jobs:
       - name: Build the debug APK
         run: |
           set -o pipefail
-          ./gradlew :app:assembleDevRelease --stacktrace --no-daemon 2>&1 | tee build.log
+          ./gradlew :app:assembleDevRelease --stacktrace 2>&1 | tee build.log
 
       # A failed first build is the expected outcome for code that has never
       # been through a compiler. Printing the errors into the run summary means
