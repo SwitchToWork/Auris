@@ -50,9 +50,13 @@ permissions:
 
 # A second push to the same branch cancels the first build: the newer commit is
 # the one worth looking at, and a queue of stale APKs helps nobody.
+# A second push does NOT cancel the first run. It used to, and that is exactly
+# how a failure disappeared: the run that had the error was killed by the next
+# push before it could write the report, so the only evidence left in the repo
+# was an older failure. Runs queue instead.
 concurrency:
   group: pebble-apk-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   apk:
@@ -93,46 +97,48 @@ jobs:
       # been through a compiler. Printing the errors into the run summary means
       # the fix is one screenshot away instead of a scroll through 20,000 lines
       # of Gradle output.
-      - name: Report what broke
-        if: failure()
+      - name: Record the outcome
+        if: always()
         run: |
           mkdir -p .ci
           {
-            echo "# Build failure"
+            echo "# Last build"
             echo ""
-            echo "Run $GITHUB_RUN_NUMBER, commit ${GITHUB_SHA:0:7}, $(date -u +%FT%TZ)"
+            echo "Run $GITHUB_RUN_NUMBER · commit ${GITHUB_SHA:0:7} · status **${{ job.status }}**"
             echo ""
-            echo "## Kotlin and Java errors"
-            echo ""
-            echo '```'
-            grep -E "^e: |^w: .*(pebble|Pebble)|error:|Unresolved reference|Type mismatch|None of the following|Cannot access|Expecting" build.log \
-              | head -120 || echo "none found"
-            echo '```'
-            echo ""
-            echo "## Gradle said"
-            echo ""
-            echo '```'
-            sed -n '/\* What went wrong/,/\* Try:/p' build.log | head -60 || true
-            echo '```'
-            echo ""
-            echo "## Failing task"
-            echo ""
-            echo '```'
-            grep -E "^> Task .*FAILED|FAILURE: Build failed|Could not resolve|Could not find" build.log | head -20 || true
-            echo '```'
-          } > .ci/last-failure.md
-          cat .ci/last-failure.md >> "$GITHUB_STEP_SUMMARY"
+            if grep -qE "^e: |error:|FAILURE:" build.log 2>/dev/null; then
+              echo "## Errors"
+              echo ""
+              echo '```'
+              grep -E "^e: |error:|Unresolved reference|Type mismatch|None of the following|Cannot access|Expecting" build.log | head -120
+              echo '```'
+              echo ""
+              echo "## Gradle said"
+              echo ""
+              echo '```'
+              sed -n '/\* What went wrong/,/\* Try:/p' build.log | head -60
+              echo '```'
+            else
+              echo "No errors in the log."
+              echo ""
+              echo '```'
+              ls -1 app/build/outputs/apk/dev/debug/*.apk 2>/dev/null || echo "no APKs"
+              echo '```'
+            fi
+          } > .ci/last-build.md
+          cat .ci/last-build.md >> "$GITHUB_STEP_SUMMARY"
 
           # Committed back on purpose. The GitHub App that drives this repo has
-          # Contents: write but no Actions: read, so the only way a failure can
-          # be read from outside the runner is for the runner to leave it in the
+          # Contents: write but no Actions: read, so the only way a run can be
+          # read from outside the runner is for the runner to leave it in the
           # tree. GITHUB_TOKEN pushes do not trigger workflows, so this cannot
           # loop.
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f .ci/last-failure.md
-          git commit -m "ci: record the last build failure [skip ci]" || true
-          git push || echo "could not push the failure note"
+          git add -f .ci/last-build.md
+          git commit -m "ci: record the last build [${{ job.status }}] [skip ci]" || true
+          git pull --rebase --autostash -q || true
+          git push || echo "could not push the build note"
 
       - name: Keep the log
         if: always()

@@ -23,6 +23,21 @@ val localProps = Properties().apply {
     val file = rootProject.file("local.properties")
     if (file.exists()) file.inputStream().use { load(it) }
 }
+/**
+ * Which ABIs the APK carries, from `pebbleAbis` in gradle.properties.
+ *
+ * One while the Pebble redesign is being tested on a phone: three unused ABIs
+ * triple the native build, and the emulator's x86_64 is what made the first
+ * test build refuse to install with INSTALL_FAILED_NO_MATCHING_ABIS. Back to
+ * all of them with `pebbleAbis=armeabi-v7a,arm64-v8a,x86_64` — the universal
+ * APK comes back on its own as soon as there is more than one.
+ */
+val pebbleAbis: List<String> = providers.gradleProperty("pebbleAbis")
+    .getOrElse("armeabi-v7a")
+    .split(",")
+    .map { it.trim() }
+    .filter { it.isNotEmpty() }
+
 val lastfmApiKey: String = (
     localProps.getProperty("LASTFM_API_KEY")
         ?: System.getenv("LASTFM_API_KEY")
@@ -101,18 +116,6 @@ android {
         )
     }
 
-    // Which ABIs go into the APK, as a property so it can be changed without
-    // touching this file: `pebbleAbis` in gradle.properties. One ABI while the
-    // redesign is being tested on a phone — three unused ABIs triple the native
-    // build and the download, and the emulator's x86_64 is what made the first
-    // test build refuse to install with INSTALL_FAILED_NO_MATCHING_ABIS.
-    //
-    // Back to all four: set pebbleAbis=armeabi-v7a,arm64-v8a,x86_64. The
-    // universal APK comes back on its own as soon as there is more than one.
-    val pebbleAbis: List<String> = (project.findProperty("pebbleAbis") as String? ?: "armeabi-v7a")
-        .split(",")
-        .map { it.trim() }
-        .filter { it.isNotEmpty() }
     splits {
         abi {
             isEnable = true
