@@ -1843,7 +1843,7 @@ internal fun Modifier.opensPage(browseId: String?, onOpen: (String) -> Unit): Mo
  * title row above it answer a finger the same way, rather than one drawing a
  * rounded ripple and the other a square one.
  */
-private val LinkPressShape = RoundedCornerShape(6.dp)
+private val LinkPressShape = RoundedCornerShape(12.dp)
 
 /** How fast the title/artist marquee crawls — unhurried, not a ticker. */
 private const val MARQUEE_DP_PER_SEC = 26f
@@ -2131,7 +2131,7 @@ internal fun ExplicitBadge(color: Color) {
         style = MaterialTheme.typography.labelSmall,
         color = color,
         modifier = Modifier
-            .border(1.dp, color.copy(alpha = 0.72f), RoundedCornerShape(2.dp))
+            .border(1.dp, color.copy(alpha = 0.72f), RoundedCornerShape(12.dp))
             .padding(horizontal = 3.dp),
     )
 }

@@ -49,8 +49,8 @@ import com.music.bitchord.ui.player.PlayerSettings
 /** How long one highlight sweep takes to cross a placeholder. */
 private const val SHIMMER_PERIOD_MS = 1400
 
-private val BlockShape = RoundedCornerShape(6.dp)
-private val LineShape = RoundedCornerShape(4.dp)
+private val BlockShape = RoundedCornerShape(12.dp)
+private val LineShape = RoundedCornerShape(12.dp)
 
 // Ragged widths, so a run of rows reads as text rather than as a barcode.
 private val TitleWidths = listOf(0.68f, 0.46f, 0.58f, 0.74f, 0.52f)
@@ -138,7 +138,7 @@ fun SongRowSkeleton(index: Int = 0, circular: Boolean = false, modifier: Modifie
             .padding(horizontal = PAGE_GUTTER, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        ShimmerBox(Modifier.size(52.dp), if (circular) CircleShape else RoundedCornerShape(8.dp))
+        ShimmerBox(Modifier.size(52.dp), if (circular) CircleShape else RoundedCornerShape(12.dp))
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             SkeletonLine(fraction = TitleWidths[index % TitleWidths.size], height = 14.dp)
@@ -398,7 +398,7 @@ private fun CompactSongRowSkeleton(index: Int) {
         modifier = Modifier.fillMaxWidth().padding(vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        ShimmerBox(Modifier.size(48.dp), RoundedCornerShape(7.dp))
+        ShimmerBox(Modifier.size(48.dp), RoundedCornerShape(12.dp))
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             SkeletonLine(fraction = TitleWidths[index % TitleWidths.size], height = 14.dp)

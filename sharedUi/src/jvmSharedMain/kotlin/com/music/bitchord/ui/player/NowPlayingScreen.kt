@@ -984,7 +984,7 @@ private var lastHeroSettled = false
 private const val DOCK_FADE_LEAD = 0.15f
 
 /** The placeholder tile's corners — one shape, not a new one every frame it moves. */
-internal val TileShape = RoundedCornerShape(8.dp)
+internal val TileShape = RoundedCornerShape(12.dp)
 
 /**
  * [content], for as long as [shown] says so.

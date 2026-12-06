@@ -871,7 +871,7 @@ private fun HomeChipRow(
                         HomePill(
                             label = sub.label,
                             selected = sub.id == selected,
-                            shape = if (index == subs.lastIndex) HomeJoinedEnd else RoundedCornerShape(4.dp),
+                            shape = if (index == subs.lastIndex) HomeJoinedEnd else RoundedCornerShape(12.dp),
                         ) { onSelect?.invoke(sub.id) }
                     }
                 }

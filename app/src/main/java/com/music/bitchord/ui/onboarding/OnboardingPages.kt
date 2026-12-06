@@ -547,14 +547,14 @@ private fun GlassStrength(value: Float, onChange: (Float) -> Unit) {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(6.dp)
-                .clip(RoundedCornerShape(3.dp))
+                .clip(RoundedCornerShape(12.dp))
                 .background(Onb.Hairline),
         )
         Box(
             modifier = Modifier
                 .fillMaxWidth(clamped)
                 .height(6.dp)
-                .clip(RoundedCornerShape(3.dp))
+                .clip(RoundedCornerShape(12.dp))
                 .background(Onb.PillPrimary.copy(alpha = 0.9f)),
         )
         Box(
@@ -689,14 +689,14 @@ internal fun NowPlayingPreview(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(4.dp)
-                        .clip(RoundedCornerShape(2.dp))
+                        .clip(RoundedCornerShape(12.dp))
                         .background(Onb.Title.copy(alpha = 0.18f)),
                 ) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth(0.34f)
                             .height(4.dp)
-                            .clip(RoundedCornerShape(2.dp))
+                            .clip(RoundedCornerShape(12.dp))
                             .background(Onb.Title.copy(alpha = 0.85f)),
                     )
                 }

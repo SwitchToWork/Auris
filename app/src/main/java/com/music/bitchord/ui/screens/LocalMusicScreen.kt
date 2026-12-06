@@ -1141,7 +1141,7 @@ private fun AlbumRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f) else Color.Transparent, RoundedCornerShape(10.dp))
+            .background(if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f) else Color.Transparent, RoundedCornerShape(12.dp))
             .longPressMenuClickable(onClick = onClick, onLongClick = onLongPress)
             .padding(horizontal = PebbleDim.gutter, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -1205,7 +1205,7 @@ private fun AlbumRow(
  */
 @Composable
 private fun CollectionArtwork(url: String?, playlist: Boolean, size: Dp) {
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(12.dp)
     Box(
         modifier = Modifier
             .size(size)
@@ -1549,7 +1549,7 @@ private fun LocalSearchField(
         modifier = modifier
             .fillMaxWidth()
             .height(44.dp)
-            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(11.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(12.dp))
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -1676,7 +1676,7 @@ private fun DownloadSelectionBar(
         modifier = modifier
             .fillMaxWidth()
             .height(44.dp)
-            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(11.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(12.dp))
             .padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

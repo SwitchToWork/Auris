@@ -260,8 +260,8 @@ internal fun LandscapePlayerLayout(
                     .offset(y = 8.dp)
                     .width(38.dp)
                     .height(5.dp)
-                    .shadow(2.dp, RoundedCornerShape(3.dp), clip = false)
-                    .clip(RoundedCornerShape(3.dp))
+                    .shadow(2.dp, RoundedCornerShape(12.dp), clip = false)
+                    .clip(RoundedCornerShape(12.dp))
                     .background(Color.White.copy(alpha = 0.70f)),
             )
         }

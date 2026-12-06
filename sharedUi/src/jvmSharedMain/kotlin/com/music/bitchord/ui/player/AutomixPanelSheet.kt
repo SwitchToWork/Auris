@@ -454,7 +454,7 @@ private fun AutomixTag(text: String, color: Color) {
         maxLines = 1,
         modifier = Modifier
             .padding(start = 10.dp)
-            .clip(RoundedCornerShape(7.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(color.copy(alpha = 0.13f))
             .padding(horizontal = 8.dp, vertical = 4.dp),
     )
@@ -1182,7 +1182,7 @@ private fun AutomixFactsCard(
                         style = MaterialTheme.typography.labelSmall,
                         color = AutomixInkSecondary,
                         modifier = Modifier
-                            .clip(RoundedCornerShape(7.dp))
+                            .clip(RoundedCornerShape(12.dp))
                             .background(Color.White.copy(alpha = 0.06f))
                             .padding(horizontal = 8.dp, vertical = 4.dp),
                     )
@@ -1230,14 +1230,14 @@ private fun AutomixTrackFacts(
                     .fillMaxWidth()
                     .padding(top = 6.dp)
                     .height(3.dp)
-                    .clip(RoundedCornerShape(2.dp))
+                    .clip(RoundedCornerShape(12.dp))
                     .background(Color.White.copy(alpha = 0.08f)),
             ) {
                 Box(
                     Modifier
                         .fillMaxWidth(fraction)
                         .height(3.dp)
-                        .clip(RoundedCornerShape(2.dp))
+                        .clip(RoundedCornerShape(12.dp))
                         .background(AutomixBlue),
                 )
             }
@@ -1272,7 +1272,7 @@ private fun AutomixTrackFacts(
                         color = AutomixViolet,
                         modifier = Modifier
                             .padding(start = 6.dp)
-                            .clip(RoundedCornerShape(5.dp))
+                            .clip(RoundedCornerShape(12.dp))
                             .background(AutomixViolet.copy(alpha = 0.14f))
                             .padding(horizontal = 5.dp, vertical = 2.dp),
                     )

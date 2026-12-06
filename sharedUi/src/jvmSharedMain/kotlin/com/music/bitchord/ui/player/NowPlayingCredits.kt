@@ -182,7 +182,7 @@ internal fun PortraitCredits(
                                 .border(
                                     width = 1.dp,
                                     color = ink.copy(alpha = 0.45f),
-                                    shape = RoundedCornerShape(6.dp),
+                                    shape = RoundedCornerShape(12.dp),
                                 )
                                 .padding(horizontal = 7.dp, vertical = 2.dp),
                         ) {

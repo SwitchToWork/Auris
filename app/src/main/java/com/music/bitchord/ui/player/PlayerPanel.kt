@@ -443,7 +443,7 @@ private fun BoxScope.PanelEdge(
 }
 
 /** The window-sized glass is clipped by the panel, so it needs no corners of its own. */
-private val WINDOW_GLASS_SHAPE = RoundedCornerShape(0.dp)
+private val WINDOW_GLASS_SHAPE = RoundedCornerShape(12.dp)
 
 /** The container's place this frame: size and position come from the dock. */
 private fun Modifier.panelBounds(dock: PlayerDock): Modifier = layout { measurable, constraints ->

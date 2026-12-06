@@ -610,7 +610,7 @@ private fun RichPresencePreview(
         Spacer(Modifier.height(12.dp))
 
         Row(verticalAlignment = Alignment.Top) {
-            val artShape = RoundedCornerShape(6.dp)
+            val artShape = RoundedCornerShape(12.dp)
             if (song?.thumbnailUrl != null) {
                 AsyncImage(
                     model = song.artworkAt(CARD_ART_PX),

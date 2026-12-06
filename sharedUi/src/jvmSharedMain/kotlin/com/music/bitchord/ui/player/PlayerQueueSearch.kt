@@ -87,7 +87,7 @@ internal fun QueueSearchBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(11.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(Color.White.copy(alpha = 0.08f))
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 11.dp),
@@ -316,7 +316,7 @@ internal fun PlayerQueueSearchBox(
                                 color = if (chosen) Color.White else Color.White.copy(alpha = 0.55f),
                                 maxLines = 1,
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(9.dp))
+                                    .clip(RoundedCornerShape(12.dp))
                                     .background(
                                         if (chosen) Color.White.copy(alpha = 0.14f) else Color.Transparent,
                                     )
@@ -440,7 +440,7 @@ private fun SearchInput(
     Row(
         modifier = modifier
             .height(44.dp)
-            .clip(RoundedCornerShape(11.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(SearchFieldFill)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -531,7 +531,7 @@ private fun QueueSearchRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onAddToQueue)
             .padding(horizontal = 6.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -541,8 +541,8 @@ private fun QueueSearchRow(
             contentDescription = null,
             modifier = Modifier
                 .size(40.dp)
-                .clip(RoundedCornerShape(6.dp))
-                .thumbnailBorder(RoundedCornerShape(6.dp))
+                .clip(RoundedCornerShape(12.dp))
+                .thumbnailBorder(RoundedCornerShape(12.dp))
                 .background(Color.White.copy(alpha = 0.08f)),
         )
         Spacer(Modifier.width(10.dp))

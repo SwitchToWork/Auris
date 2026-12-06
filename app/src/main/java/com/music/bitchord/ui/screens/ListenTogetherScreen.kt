@@ -798,7 +798,7 @@ private fun CodeCell(
                     .size(width = 2.dp, height = 22.dp)
                     .background(
                         MaterialTheme.colorScheme.primary.copy(alpha = alpha),
-                        RoundedCornerShape(1.dp),
+                        RoundedCornerShape(12.dp),
                     ),
             )
         }
