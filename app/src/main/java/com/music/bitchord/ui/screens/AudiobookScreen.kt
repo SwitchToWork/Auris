@@ -36,6 +36,8 @@ import com.music.bitchord.data.audiobook.Audiobook
 import com.music.bitchord.data.audiobook.AudiobookChapter
 import com.music.bitchord.data.settings.MediaProgress
 import com.music.bitchord.data.model.UiState
+import com.music.bitchord.ui.pebble.pebble
+import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.MediaDownloadButton
@@ -94,8 +96,8 @@ fun AudiobookScreen(
                 if (book.author.isNotBlank()) {
                     Text(
                         text = book.author,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = PebbleType.caption,
+                        color = pebble.muted,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )

@@ -677,12 +677,12 @@ internal fun AccountCard(
                 model = account.thumbnailUrl,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.size(52.dp).clip(CircleShape).thumbnailBorder(CircleShape),
+                modifier = Modifier.size(48.dp).clip(CircleShape).thumbnailBorder(CircleShape),
             )
         } else {
             Box(
                 modifier = Modifier
-                    .size(52.dp)
+                    .size(48.dp)
                     .clip(CircleShape)
                     .background(MaterialTheme.colorScheme.outline),
                 contentAlignment = Alignment.Center,
@@ -1192,8 +1192,8 @@ internal fun SliderRow(
                 if (subtitle != null) {
                     Text(
                         text = subtitle,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = PebbleType.caption,
+                        color = pebble.muted,
                     )
                 }
             }

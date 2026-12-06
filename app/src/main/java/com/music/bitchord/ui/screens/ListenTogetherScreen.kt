@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.pebble.pebble
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.ConfirmationAlert
 import com.music.bitchord.ui.components.menu.HostedSheet
@@ -529,8 +530,8 @@ fun ListenTogetherScreen(
                         text = customServer.ifBlank {
                             stringResource(R.string.listen_together_using_default)
                         },
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = PebbleType.caption,
+                        color = pebble.muted,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

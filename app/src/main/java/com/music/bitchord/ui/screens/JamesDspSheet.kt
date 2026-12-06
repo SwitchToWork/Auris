@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.pebble.pebble
+import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.menu.HostedSheet
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -84,8 +86,8 @@ fun JamesDspSheet(onDismiss: () -> Unit) {
                     )
                     Text(
                         text = stringResource(R.string.jamesdsp_subtitle),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = PebbleType.caption,
+                        color = pebble.muted,
                     )
                 }
                 Switch(

@@ -64,6 +64,7 @@ import com.music.bitchord.data.model.CARD_ART_PX
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.data.settings.AppSettings
+import com.music.bitchord.ui.pebble.pebble
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.AlertAction
@@ -460,18 +461,18 @@ private fun DiscordAccountCard(
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(52.dp)) {
+        Box(Modifier.size(48.dp)) {
             if (avatar.isNotEmpty()) {
                 AsyncImage(
                     model = avatar,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(52.dp).clip(CircleShape).thumbnailBorder(CircleShape),
+                    modifier = Modifier.size(48.dp).clip(CircleShape).thumbnailBorder(CircleShape),
                 )
             } else {
                 Box(
                     modifier = Modifier
-                        .size(52.dp)
+                        .size(48.dp)
                         .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.outline),
                     contentAlignment = Alignment.Center,
