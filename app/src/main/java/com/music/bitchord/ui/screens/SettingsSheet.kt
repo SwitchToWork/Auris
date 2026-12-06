@@ -368,11 +368,6 @@ fun SettingsScreen(
                 onImportSpotifyPlaylist = onImportSpotifyPlaylist,
             )
         }
-        if (shows(SettingsCategory.PODCASTS)) {
-            PodcastsSettings(
-                search = search,
-            )
-        }
         if (shows(SettingsCategory.APPEARANCE)) {
             AppearanceSettings(
                 search = search,
@@ -412,11 +407,6 @@ fun SettingsScreen(
         }
         if (shows(SettingsCategory.ADVANCED)) {
             AdvancedSettings(
-                search = search,
-            )
-        }
-        if (shows(SettingsCategory.SUPPORT)) {
-            SupportSettings(
                 search = search,
             )
         }
@@ -881,14 +871,12 @@ private val SettingsCategory.icon: ImageVector
         SettingsCategory.DOWNLOADS -> PebblifyIcons.Download
         SettingsCategory.NOW_PLAYING -> PebblifyIcons.MusicNote
         SettingsCategory.HOME_LIBRARY -> PebblifyIcons.HomeFilled
-        SettingsCategory.PODCASTS -> PebblifyIcons.Podcast
         SettingsCategory.APPEARANCE -> PebblifyIcons.Palette
         SettingsCategory.PERFORMANCE -> PebblifyIcons.Gauge
         SettingsCategory.STORAGE -> PebblifyIcons.Storage
         SettingsCategory.DATA -> PebblifyIcons.Equalizer
         SettingsCategory.LANGUAGE -> PebblifyIcons.Globe
         SettingsCategory.ADVANCED -> PebblifyIcons.Sliders
-        SettingsCategory.SUPPORT -> PebblifyIcons.Heart
         SettingsCategory.ABOUT -> PebblifyIcons.Info
     }
 

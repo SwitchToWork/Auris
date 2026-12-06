@@ -24,6 +24,8 @@ import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.pebble.pebble
+import android.os.Build
+import androidx.compose.ui.platform.LocalContext
 
 /**
  * Who made this, and what they changed.
@@ -35,17 +37,47 @@ import com.music.bitchord.ui.pebble.pebble
  */
 @Composable
 internal fun AboutAppPage() {
+    val context = LocalContext.current
     Column(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
-        // ── The app ───────────────────────────────────────────────
+        // ── This build ────────────────────────────────────────────
+        //
+        // Written for someone reporting a bug: version, build type, what it runs
+        // on and which commit it came from. That is the list a maintainer asks
+        // for, and asking a listener to find it is how reports arrive without
+        // it.
         SettingsGroup(header = "This build") {
             AboutLine(
                 icon = PebblifyIcons.Album,
-                label = "Pebblify",
+                label = "Version",
                 value = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
             )
             RowDivider()
             AboutLine(
-                icon = PebblifyIcons.Spark,
+                icon = PebblifyIcons.Build,
+                label = "Build type",
+                value = BuildConfig.BUILD_TYPE,
+            )
+            RowDivider()
+            AboutLine(
+                icon = PebblifyIcons.Gear,
+                label = "Package",
+                value = context.packageName,
+            )
+            RowDivider()
+            AboutLine(
+                icon = PebblifyIcons.Phone,
+                label = "Android",
+                value = "${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
+            )
+            RowDivider()
+            AboutLine(
+                icon = PebblifyIcons.Display,
+                label = "Device",
+                value = "${Build.MANUFACTURER.replaceFirstChar { it.uppercase() }} ${Build.MODEL}",
+            )
+            RowDivider()
+            AboutLine(
+                icon = PebblifyIcons.Layers,
                 label = "Design language",
                 value = "Pebble",
             )
