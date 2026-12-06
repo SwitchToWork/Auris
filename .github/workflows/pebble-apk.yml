@@ -176,7 +176,7 @@ jobs:
             echo "| \`…-armeabi-v7a.apk\` | older 32-bit phones |"
             echo "| \`…-x86_64.apk\` | emulators only |"
             echo ""
-            echo "If you see \`INSTALL_FAILED_NO_MATCHING_ABIS\`, you have the wrong one: use universal."
+            echo "Testing builds carry one ABI (\`pebbleAbis\` in gradle.properties). If a phone refuses with \`INSTALL_FAILED_NO_MATCHING_ABIS\`, set it to \`arm64-v8a\` and push."
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the APK

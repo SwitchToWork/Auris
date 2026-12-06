@@ -101,12 +101,24 @@ android {
         )
     }
 
+    // Which ABIs go into the APK, as a property so it can be changed without
+    // touching this file: `pebbleAbis` in gradle.properties. One ABI while the
+    // redesign is being tested on a phone — three unused ABIs triple the native
+    // build and the download, and the emulator's x86_64 is what made the first
+    // test build refuse to install with INSTALL_FAILED_NO_MATCHING_ABIS.
+    //
+    // Back to all four: set pebbleAbis=armeabi-v7a,arm64-v8a,x86_64. The
+    // universal APK comes back on its own as soon as there is more than one.
+    val pebbleAbis: List<String> = (project.findProperty("pebbleAbis") as String? ?: "armeabi-v7a")
+        .split(",")
+        .map { it.trim() }
+        .filter { it.isNotEmpty() }
     splits {
         abi {
             isEnable = true
             reset()
-            include("armeabi-v7a", "arm64-v8a", "x86_64")
-            isUniversalApk = true
+            include(*pebbleAbis.toTypedArray())
+            isUniversalApk = pebbleAbis.size > 1
         }
     }
 
