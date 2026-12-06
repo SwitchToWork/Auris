@@ -13,6 +13,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.stats.Backup
+import com.music.bitchord.ui.pebble.PebbleIcons
 
 /** The Data category: Replay, and the backup's export and import. */
 @Composable

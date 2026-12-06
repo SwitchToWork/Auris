@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.music.bitchord.ui.pebble.PebbleIcons
 
 /** Which surface a [MenuRow] sits on: the compact anchored menu, or a sheet's roomier list. */
 enum class MenuDensity { Menu, Sheet }
