@@ -1,6 +1,6 @@
 # Last build
 
-Run 146 · commit 4f9dc8a · status **failure**
+Run 147 · commit b2719a4 · status **success**
 
 ## Errors
 
@@ -58,21 +58,9 @@ e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/k
 e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
 e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib-jdk7.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
 e: file:///home/runner/work/Auris/Auris/sharedUi/build/tmp/kotlin-classes/release/META-INF/sharedUi_release.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/MainActivity.kt:546:31 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/MainActivity.kt:547:54 Unresolved reference 'hex'.
-e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/data/settings/AppSettings.kt:2426:9 Return type mismatch: expected 'Set<String>', actual 'Set<Any>'.
-e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/data/settings/AppSettings.kt:2430:44 Type inference failed. The value of the type parameter 'T' must be mentioned in input types (argument types, receiver type, or expected type). Try to specify it explicitly.
-e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/ui/onboarding/OnboardingPages.kt:512:63 Unresolved reference 'hex'.
-e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/ui/screens/SettingsAppearance.kt:110:47 Unresolved reference 'hex'.
 ```
 
 ## Gradle said
 
 ```
-* What went wrong:
-Execution failed for task ':app:compileDevReleaseKotlin'.
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Compilation error. See log for more details
-
-* Try:
 ```
