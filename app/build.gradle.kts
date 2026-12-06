@@ -340,6 +340,16 @@ kotlin {
         // instead, so the widest call is 253 words and fits. The flag costs a
         // little indirection and buys back the crash.
         freeCompilerArgs.add("-Xlambdas=class")
+        // Read metadata newer than this compiler.
+        //
+        // innertubex 0.7.0 and ktor 3.5.2 are built with Kotlin 2.4 and 2.3
+        // metadata; this project compiles with 2.3.20 and refuses anything above
+        // 2.1 by default. The check is a guard against API skew, not a hard
+        // incompatibility — these are libraries the app already runs — so it is
+        // switched off rather than holding the whole toolchain back. If one of
+        // them ever genuinely needs a newer language feature, this will surface
+        // as a real compile error at the call site instead.
+        freeCompilerArgs.add("-Xskip-metadata-version-check")
     }
 }
 
