@@ -60,7 +60,7 @@ import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.download.DownloadProgress
 import com.music.bitchord.download.DownloadSession
 import com.music.bitchord.download.Downloads
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
@@ -145,12 +145,12 @@ fun TopBarDownloadButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
                 }
                 Icon(
                     imageVector = when {
-                        failed -> PebbleIcons.Alert
+                        failed -> PebblifyIcons.Alert
                         // A bare arrow inside the ring, not the tray-and-arrow: the
                         // ring is already saying "downloading", and a second glyph
                         // that says it too is detail nobody can resolve at 15dp.
-                        session.busy -> PebbleIcons.ArrowDown
-                        else -> PebbleIcons.Download
+                        session.busy -> PebblifyIcons.ArrowDown
+                        else -> PebblifyIcons.Download
                     },
                     contentDescription = when {
                         session.busy -> stringResource(
@@ -324,9 +324,9 @@ private fun DownloadManagerRow(
                 ) {
                     Icon(
                         imageVector = if (failed != null) {
-                            PebbleIcons.Alert
+                            PebblifyIcons.Alert
                         } else {
-                            PebbleIcons.Download
+                            PebblifyIcons.Download
                         },
                         contentDescription = null,
                         tint = if (failed != null) {
@@ -395,8 +395,8 @@ private fun DownloadManagerRow(
         // track can be stopped, a failed one can be asked for again, and a
         // finished one needs nothing at all.
         when {
-            failed != null -> RowAction(PebbleIcons.Refresh, stringResource(R.string.retry), onRetry)
-            !progress.settled -> RowAction(PebbleIcons.Close, stringResource(R.string.cancel), onCancel)
+            failed != null -> RowAction(PebblifyIcons.Refresh, stringResource(R.string.retry), onRetry)
+            !progress.settled -> RowAction(PebblifyIcons.Close, stringResource(R.string.cancel), onCancel)
             else -> Spacer(Modifier.width(36.dp))
         }
     }

@@ -10,7 +10,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.music.bitchord.sharedui.resources.*
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.icons.BitChordIcons
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
@@ -96,13 +96,13 @@ object PlayerIcons {
     // ---- Volume ----------------------------------------------------------
 
     /** The speaker at the low end of the volume row. */
-    val VolumeLow = PlayerIcon.Vector(PebbleIcons.VolumeLow)
+    val VolumeLow = PlayerIcon.Vector(PebblifyIcons.VolumeLow)
 
     /** The speaker at the high end of the volume row. See [VolumeLow]. */
-    val VolumeHigh = PlayerIcon.Vector(PebbleIcons.VolumeHigh)
+    val VolumeHigh = PlayerIcon.Vector(PebblifyIcons.VolumeHigh)
 
     /** The volume row's speaker at zero, and the output sheet's. See [VolumeLow]. */
-    val VolumeMuted = PlayerIcon.Vector(PebbleIcons.VolumeOff)
+    val VolumeMuted = PlayerIcon.Vector(PebblifyIcons.VolumeOff)
 
     // ---- Queue, lyrics, ellipsis -----------------------------------------
 
@@ -144,7 +144,7 @@ object PlayerIcons {
      * dots on one line at one weight, rather than a hand-built set that reads
      * a fraction heavier against the artwork than the mark it replaced.
      */
-    val More = PlayerIcon.Vector(PebbleIcons.More)
+    val More = PlayerIcon.Vector(PebblifyIcons.More)
 
     // ---- Like ------------------------------------------------------------
 
@@ -155,10 +155,10 @@ object PlayerIcons {
      * one tinted twice: the player draws every glyph white on album artwork,
      * and a colour change is the one signal the backdrop can swallow.
      */
-    val Liked = PlayerIcon.Vector(PebbleIcons.StarFilled)
+    val Liked = PlayerIcon.Vector(PebblifyIcons.StarFilled)
 
     /** The star, not liked — the same sharp outline. */
-    val LikedOff = PlayerIcon.Vector(PebbleIcons.Star)
+    val LikedOff = PlayerIcon.Vector(PebblifyIcons.Star)
 
     // ---- The credits row's second button ---------------------------------
 
@@ -169,7 +169,7 @@ object PlayerIcons {
      * Convx ships no undo glyph, so this stays on Material — see [Shuffle] for
      * why a role without a swap target is a [PlayerIcon.Vector].
      */
-    val Revert = PlayerIcon.Vector(PebbleIcons.Undo)
+    val Revert = PlayerIcon.Vector(PebblifyIcons.Undo)
 
     // ---- Output ----------------------------------------------------------
 
@@ -186,10 +186,10 @@ object PlayerIcons {
     // ---- Playback modes --------------------------------------------------
 
     /** Shuffle, in the three-up capsule. */
-    val Shuffle = PlayerIcon.Vector(PebbleIcons.Shuffle)
+    val Shuffle = PlayerIcon.Vector(PebblifyIcons.Shuffle)
 
     /** Repeat all / off, in the three-up capsule. */
-    val Repeat = PlayerIcon.Vector(PebbleIcons.Repeat)
+    val Repeat = PlayerIcon.Vector(PebblifyIcons.Repeat)
 
     /** Autoplay's lemniscate, in the three-up capsule. */
     val Autoplay = PlayerIcon.Vector(BitChordIcons.PlayerAutoplay)
@@ -199,10 +199,10 @@ object PlayerIcons {
      *
      * The player's output control is now AirPlay — see [AirPlay].
      */
-    val Output = PlayerIcon.Vector(PebbleIcons.Headphones)
+    val Output = PlayerIcon.Vector(PebblifyIcons.Headphones)
 
     /** The party row in the output sheet and the Listen Together menu row. */
-    val Party = PlayerIcon.Vector(PebbleIcons.Users)
+    val Party = PlayerIcon.Vector(PebblifyIcons.Users)
 
     // ---- Placeholder -----------------------------------------------------
 
@@ -213,7 +213,7 @@ object PlayerIcons {
      * the artwork's own box in both layouts, and leaving it out of the map is
      * how a second icon pool quietly grows back.
      */
-    val NoArtwork = PlayerIcon.Vector(PebbleIcons.MusicNote)
+    val NoArtwork = PlayerIcon.Vector(PebblifyIcons.MusicNote)
 
     // ---- Roles whose only call site is frozen ----------------------------
 

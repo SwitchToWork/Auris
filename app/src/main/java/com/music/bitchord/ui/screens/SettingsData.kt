@@ -13,7 +13,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.stats.Backup
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 
 /** The Data category: Replay, and the backup's export and import. */
 @Composable
@@ -30,7 +30,7 @@ internal fun DataSettings(
         val replayTitle = stringResource(R.string.replay)
         row(replayTitle, "stats", "history", "wrapped") {
             SettingsRow(
-                icon = PebbleIcons.Equalizer,
+                icon = PebblifyIcons.Equalizer,
                 title = replayTitle,
                 subtitle = stringResource(R.string.replay_subtitle),
                 onClick = onOpenReplay,
@@ -39,7 +39,7 @@ internal fun DataSettings(
         val workOutGenresTitle = stringResource(R.string.work_out_genres)
         row(workOutGenresTitle, "genre", "replay") {
             SettingsRow(
-                icon = PebbleIcons.Tag,
+                icon = PebblifyIcons.Tag,
                 title = workOutGenresTitle,
                 subtitle = if (replayGenres) {
                     stringResource(R.string.replay_genres_enabled_subtitle)
@@ -58,7 +58,7 @@ internal fun DataSettings(
         val exportDataTitle = stringResource(R.string.export_data)
         row(exportDataTitle, "backup") {
             SettingsRow(
-                icon = PebbleIcons.Share,
+                icon = PebblifyIcons.Share,
                 title = exportDataTitle,
                 subtitle = exportStatus ?: stringResource(R.string.export_data_subtitle),
                 onClick = { exportPicker.launch(Backup.suggestedName()) },
@@ -67,7 +67,7 @@ internal fun DataSettings(
         val importDataTitle = stringResource(R.string.import_data)
         row(importDataTitle, "backup", "restore") {
             SettingsRow(
-                icon = PebbleIcons.Download,
+                icon = PebblifyIcons.Download,
                 title = importDataTitle,
                 subtitle = importStatus ?: stringResource(R.string.import_data_subtitle),
                 onClick = { sheets.confirmImport = true },

@@ -31,7 +31,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.DownloadQuality
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 
 /** The Downloads category. */
 @Composable
@@ -52,7 +52,7 @@ internal fun DownloadsSettings(
         val downloadQualityTitle = stringResource(R.string.download_quality)
         row(downloadQualityTitle, "offline", "lossless") {
             SettingsRow(
-                icon = PebbleIcons.Download,
+                icon = PebblifyIcons.Download,
                 title = downloadQualityTitle,
                 subtitle = stringResource(R.string.download_quality_subtitle, downloadQuality.perTrack),
                 value = downloadQuality.localizedLabel(),
@@ -85,7 +85,7 @@ internal fun DownloadsSettings(
         val concurrentDownloadsTitle = stringResource(R.string.concurrent_downloads)
         row(concurrentDownloadsTitle, "one", "six", divided = false) {
             SliderRow(
-                icon = PebbleIcons.Layers,
+                icon = PebblifyIcons.Layers,
                 title = concurrentDownloadsTitle,
                 subtitle = stringResource(R.string.concurrent_downloads_subtitle),
                 value = concurrentDownloads.toString(),

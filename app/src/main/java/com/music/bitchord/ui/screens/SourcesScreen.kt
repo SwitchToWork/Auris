@@ -49,7 +49,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.sp
 import com.music.bitchord.data.sources.addon.AddonClient
 import com.music.bitchord.data.sources.addon.AddonSetting
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.EditorField
 import kotlinx.coroutines.withContext
@@ -473,7 +473,7 @@ fun SourcesScreen(
         // so it takes no part in the ranking and gets its own group. The
         // editor is raised to the activity like every other alert.
         RemoteLibrarySection(
-            icon = PebbleIcons.Cloud,
+            icon = PebblifyIcons.Cloud,
             title = stringResource(R.string.webdav),
             description = stringResource(R.string.webdav_description),
             subtitle = if (webdavUrl.isBlank()) {
@@ -498,7 +498,7 @@ fun SourcesScreen(
         // for the same reason: it holds the listener's own files instead of
         // answering for YouTube's, so it takes no part in the ranking above.
         RemoteLibrarySection(
-            icon = PebbleIcons.Storage,
+            icon = PebblifyIcons.Storage,
             title = stringResource(R.string.smb),
             description = stringResource(R.string.smb_description),
             subtitle = if (smbHost.isBlank() || smbShare.isBlank()) {
@@ -530,7 +530,7 @@ fun SourcesScreen(
             footer = stringResource(R.string.upgrade_length_slack_footer),
         ) {
             SliderRow(
-                icon = PebbleIcons.Sliders,
+                icon = PebblifyIcons.Sliders,
                 title = stringResource(R.string.upgrade_length_slack),
                 subtitle = stringResource(R.string.upgrade_length_slack_subtitle),
                 value = stringResource(R.string.seconds_short, upgradeLengthSlackSeconds),
@@ -581,7 +581,7 @@ private fun RemoteLibrarySection(
         if (configured) {
             RowDivider()
             SettingsRow(
-                icon = PebbleIcons.Dns,
+                icon = PebblifyIcons.Dns,
                 title = if (testing) {
                     stringResource(R.string.testing)
                 } else {
@@ -610,7 +610,7 @@ private fun RemoteLibrarySection(
             )
             RowDivider()
             SettingsRow(
-                icon = PebbleIcons.Trash,
+                icon = PebblifyIcons.Trash,
                 title = disconnectTitle,
                 onClick = {
                     onDisconnect()
@@ -703,7 +703,7 @@ private fun ReorderableAddons(
             ) {
                 row(index + 1, config) {
                     Icon(
-                        imageVector = PebbleIcons.DragHandle,
+                        imageVector = PebblifyIcons.DragHandle,
                         contentDescription = stringResource(R.string.drag_to_reorder),
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f),
                         modifier = Modifier
@@ -815,7 +815,7 @@ private fun AddSourceRow(onClick: () -> Unit, title: String? = null) {
         // the plus reads as belonging to the same column the list is indexed by.
         Spacer(Modifier.width(24.dp))
         Icon(
-            imageVector = PebbleIcons.Plus,
+            imageVector = PebblifyIcons.Plus,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(ICON_SIZE),
@@ -896,7 +896,7 @@ private fun BluetoothCodecPermissionRow() {
     ) {
         Spacer(Modifier.width(24.dp))
         Icon(
-            imageVector = PebbleIcons.Bluetooth,
+            imageVector = PebblifyIcons.Bluetooth,
             contentDescription = null,
             tint = if (denied) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(ICON_SIZE),
@@ -993,11 +993,11 @@ private fun SourceRow(
         Spacer(Modifier.width(6.dp))
         Icon(
             imageVector = when (config.kind) {
-                SourceKind.ADDON -> PebbleIcons.Puzzle
-                SourceKind.CUSTOM_MODULE -> PebbleIcons.Puzzle
-                SourceKind.MODULE -> PebbleIcons.Puzzle
-                SourceKind.JIOSAAVN -> PebbleIcons.Equalizer // or some other icon
-                SourceKind.YOUTUBE -> PebbleIcons.PlayCircle
+                SourceKind.ADDON -> PebblifyIcons.Puzzle
+                SourceKind.CUSTOM_MODULE -> PebblifyIcons.Puzzle
+                SourceKind.MODULE -> PebblifyIcons.Puzzle
+                SourceKind.JIOSAAVN -> PebblifyIcons.Equalizer // or some other icon
+                SourceKind.YOUTUBE -> PebblifyIcons.PlayCircle
             },
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onBackground,

@@ -24,7 +24,7 @@ import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.download.Downloads
 import com.music.bitchord.download.SavedCollection
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.ReplayCardRowSkeleton
@@ -86,13 +86,13 @@ fun libraryLinks(): List<LibraryLink> {
     ) {
         listOfNotNull(
             link(
-                PebbleIcons.Download,
+                PebblifyIcons.Download,
                 downloadsLabel,
                 downloadedSongsLabel,
                 "local:downloads",
             ),
             link(
-                PebbleIcons.Folder,
+                PebblifyIcons.Folder,
                 localMusicLabel,
                 audioFilesOnDeviceLabel,
                 "local:all",
@@ -100,7 +100,7 @@ fun libraryLinks(): List<LibraryLink> {
             // Public-domain books, read aloud. A library of long things that are
             // not songs — the one shelf a music library is otherwise missing.
             link(
-                PebbleIcons.MenuBook,
+                PebblifyIcons.MenuBook,
                 audiobooksLabel,
                 audiobooksSubtitleLabel,
                 AUDIOBOOKS_BROWSE_ID,
@@ -108,20 +108,20 @@ fun libraryLinks(): List<LibraryLink> {
             // Opt-in from Settings → Storage: what the song cache is holding from
             // YouTube and JioSaavn. See [com.music.bitchord.playback.AudioCache.cachedSongs].
             link(
-                PebbleIcons.Storage,
+                PebblifyIcons.Storage,
                 cachedSongsLabel,
                 cachedSongsSubtitleLabel,
                 CACHE_FOLDER_BROWSE_ID,
             ).takeIf { showCacheFolder },
             // Only once set up in Sources; unconfigured, they'd just be dead ends.
             link(
-                PebbleIcons.Cloud,
+                PebblifyIcons.Cloud,
                 webdavLabel,
                 webdavSubtitleLabel,
                 com.music.bitchord.data.webdav.WebDavConfig.BROWSE_ID,
             ).takeIf { webdavConfigured.isNotBlank() },
             link(
-                PebbleIcons.Lan,
+                PebblifyIcons.Lan,
                 smbLabel,
                 smbSubtitleLabel,
                 com.music.bitchord.data.smb.SmbConfig.BROWSE_ID,
@@ -129,7 +129,7 @@ fun libraryLinks(): List<LibraryLink> {
             // Only while signed in to Spotify in Settings → Accounts; it opens that
             // account's playlists rather than a browse page.
             link(
-                PebbleIcons.Cloud,
+                PebblifyIcons.Cloud,
                 spotifyLabel,
                 spotifyLibrarySubtitleLabel,
                 SPOTIFY_BROWSE_ID,

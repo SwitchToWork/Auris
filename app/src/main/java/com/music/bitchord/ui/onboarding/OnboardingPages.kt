@@ -82,7 +82,7 @@ import com.music.bitchord.data.settings.AudioQuality
 import com.music.bitchord.data.settings.DownloadQuality
 import com.music.bitchord.data.settings.HomeProvider
 import com.music.bitchord.data.YtMusicRepository
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.components.isGlassAllowed
 import com.music.bitchord.ui.player.MeshGradientBackground
 import com.music.bitchord.ui.player.MeshPalette
@@ -121,7 +121,7 @@ internal fun NameStep(
 ) {
     val tilt = rememberDeviceTilt()
     OnboardingPage(
-        badge = { PageBadge(PebbleIcons.Person) },
+        badge = { PageBadge(PebblifyIcons.Person) },
         title = "What should I call you?",
         subtitle = "It stays on this device — nothing here is uploaded, and nothing needs an account.",
         footer = footer,
@@ -175,7 +175,7 @@ internal fun SoundStep(
     val onSelected = if (editing == 0) onWifiChange else onCellularChange
 
     OnboardingPage(
-        badge = { PageBadge(PebbleIcons.Equalizer) },
+        badge = { PageBadge(PebblifyIcons.Equalizer) },
         title = "How should it sound?",
         subtitle = "Pebblify asks the sources for the best copy they hold, up to this ceiling.",
         footer = footer,
@@ -298,7 +298,7 @@ internal fun SoundStep(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        PebbleIcons.Puzzle,
+                        PebblifyIcons.Puzzle,
                         contentDescription = null,
                         tint = Onb.Title,
                         modifier = Modifier.size(20.dp),
@@ -320,7 +320,7 @@ internal fun SoundStep(
                     )
                 }
                 Icon(
-                    PebbleIcons.HighQuality,
+                    PebblifyIcons.HighQuality,
                     contentDescription = null,
                     tint = Onb.Faint,
                     modifier = Modifier.size(18.dp),
@@ -381,7 +381,7 @@ private fun QualityRung(
         ) {
             if (selected) {
                 Icon(
-                    PebbleIcons.Check,
+                    PebblifyIcons.Check,
                     contentDescription = null,
                     tint = Onb.Ink,
                     modifier = Modifier.size(14.dp),
@@ -443,7 +443,7 @@ internal fun FeelStep(
     }
 
     OnboardingPage(
-        badge = { PageBadge(PebbleIcons.Spark) },
+        badge = { PageBadge(PebblifyIcons.Spark) },
         title = "Make it yours",
         subtitle = "Pebblify' player is glass over the music — the whole app takes its colour from the cover.",
         footer = footer,
@@ -451,7 +451,7 @@ internal fun FeelStep(
         NowPlayingPreview(song = song, palette = palette, glass = liquidGlass, frosted = frosted)
         Spacer(Modifier.height(14.dp))
         OnbToggle(
-            icon = PebbleIcons.Animation,
+            icon = PebblifyIcons.Animation,
             title = "Liquid glass",
             description = if (glassAvailable) {
                 "Real refraction: the bar bends what is behind it, at a cost of a few frames."
@@ -464,7 +464,7 @@ internal fun FeelStep(
         )
         Spacer(Modifier.height(9.dp))
         OnbToggle(
-            icon = PebbleIcons.SparkleDots,
+            icon = PebblifyIcons.SparkleDots,
             title = "Frosted glass",
             description = "Deeper blur without the lens — the cheaper half of the look.",
             checked = frosted,
@@ -501,7 +501,7 @@ internal fun FeelStep(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        PebbleIcons.CheckCircle,
+                        PebblifyIcons.CheckCircle,
                         contentDescription = null,
                         tint = Onb.Muted,
                         modifier = Modifier.size(18.dp),
@@ -707,7 +707,7 @@ internal fun NowPlayingPreview(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        PebbleIcons.Person,
+                        PebblifyIcons.Person,
                         contentDescription = null,
                         tint = Onb.Title.copy(alpha = 0.5f),
                         modifier = Modifier.size(20.dp),
@@ -722,7 +722,7 @@ internal fun NowPlayingPreview(
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            imageVector = if (playing) PebbleIcons.Pause else PebbleIcons.Play,
+                            imageVector = if (playing) PebblifyIcons.Pause else PebblifyIcons.Play,
                             contentDescription = null,
                             tint = Onb.Ink,
                             modifier = Modifier.size(28.dp),
@@ -730,7 +730,7 @@ internal fun NowPlayingPreview(
                     }
                     Spacer(Modifier.width(28.dp))
                     Icon(
-                        PebbleIcons.Download,
+                        PebblifyIcons.Download,
                         contentDescription = null,
                         tint = Onb.Title.copy(alpha = 0.5f),
                         modifier = Modifier.size(20.dp),
@@ -771,7 +771,7 @@ internal fun AccountStep(
     footer: @Composable ColumnScope.() -> Unit,
 ) {
     OnboardingPage(
-        badge = { PageBadge(PebbleIcons.Users) },
+        badge = { PageBadge(PebblifyIcons.Users) },
         title = "Where should the music come from?",
         subtitle = "Sign in for your own library and likes. Everything else works without an account.",
         footer = footer,
@@ -840,7 +840,7 @@ private fun ProviderCard(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        PebbleIcons.Check,
+                        PebblifyIcons.Check,
                         contentDescription = "Connected",
                         tint = Onb.Ink,
                         modifier = Modifier.size(16.dp),
@@ -947,7 +947,7 @@ internal fun ArtistsStep(
     }
 
     OnboardingPage(
-        badge = { PageBadge(PebbleIcons.Spark) },
+        badge = { PageBadge(PebblifyIcons.Spark) },
         title = "Who do you already love?",
         subtitle = "Pick a few and Pebblify will build your home around them. Skip it if you would rather not.",
         footer = footer,
@@ -960,7 +960,7 @@ internal fun ArtistsStep(
             imeAction = ImeAction.Search,
             leading = {
                 Icon(
-                    PebbleIcons.Search,
+                    PebblifyIcons.Search,
                     contentDescription = null,
                     tint = Onb.Muted,
                     modifier = Modifier.size(18.dp),
@@ -1074,7 +1074,7 @@ private fun ArtistTile(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        PebbleIcons.Check,
+                        PebblifyIcons.Check,
                         contentDescription = "Picked",
                         tint = Color.White,
                         modifier = Modifier.size(28.dp),
@@ -1123,7 +1123,7 @@ internal fun DoneStep(
     footer: @Composable ColumnScope.() -> Unit,
 ) {
     OnboardingPage(
-        badge = { PageBadge(PebbleIcons.CheckCircle) },
+        badge = { PageBadge(PebblifyIcons.CheckCircle) },
         title = if (name.isBlank()) "You're all set" else "You're all set, ${name.trim()}",
         subtitle = "Everything here can be changed later — nothing is locked in.",
         footer = footer,

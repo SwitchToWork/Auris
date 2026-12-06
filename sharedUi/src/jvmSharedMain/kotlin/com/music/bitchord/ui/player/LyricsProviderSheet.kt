@@ -38,7 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.sharedui.resources.*
 import com.music.bitchord.data.lyrics.LyricsSource
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.LyricsProviderState
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
@@ -153,19 +153,19 @@ private fun LyricsProviderRow(
                     modifier = Modifier.size(20.dp),
                 )
                 current || state == LyricsProviderState.FOUND -> Icon(
-                    imageVector = PebbleIcons.Check,
+                    imageVector = PebblifyIcons.Check,
                     contentDescription = null,
                     tint = Color.White.copy(alpha = if (current) 1f else 0.75f),
                     modifier = Modifier.size(21.dp),
                 )
                 state == LyricsProviderState.NOT_FOUND -> Icon(
-                    imageVector = PebbleIcons.Close,
+                    imageVector = PebblifyIcons.Close,
                     contentDescription = null,
                     tint = Color.White.copy(alpha = 0.4f),
                     modifier = Modifier.size(20.dp),
                 )
                 else -> Icon(
-                    imageVector = PebbleIcons.Search,
+                    imageVector = PebblifyIcons.Search,
                     contentDescription = null,
                     tint = Color.White.copy(alpha = 0.7f),
                     modifier = Modifier.size(20.dp),

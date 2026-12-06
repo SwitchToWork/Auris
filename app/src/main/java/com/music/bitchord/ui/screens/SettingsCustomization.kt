@@ -1,6 +1,6 @@
 package com.music.bitchord.ui.screens
 
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.pebble
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.menu.HostedSheetDialog
@@ -181,7 +181,7 @@ internal fun PlayerColorsSheet(onDismiss: () -> Unit) {
                 onClick = { AppSettings.resetPlayerColors() },
                 modifier = Modifier.padding(top = 8.dp),
             ) {
-                Icon(PebbleIcons.RefreshClockwise, contentDescription = null)
+                Icon(PebblifyIcons.RefreshClockwise, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.custom_reset_colors))
             }
@@ -302,9 +302,9 @@ internal fun HomeShelfOrderSheet(homeShelfTitles: List<String>, onDismiss: () ->
                         ) {
                             Icon(
                                 imageVector = if (isHidden) {
-                                    PebbleIcons.Hidden
+                                    PebblifyIcons.Hidden
                                 } else {
-                                    PebbleIcons.Eye
+                                    PebblifyIcons.Eye
                                 },
                                 contentDescription = stringResource(
                                     if (isHidden) R.string.custom_show_shelf else R.string.custom_hide_shelf,
@@ -320,13 +320,13 @@ internal fun HomeShelfOrderSheet(homeShelfTitles: List<String>, onDismiss: () ->
                             enabled = index > 0,
                             onClick = { AppSettings.setHomeShelfOrder(current.moved(index, index - 1)) },
                         ) {
-                            Icon(PebbleIcons.ArrowUp, contentDescription = null)
+                            Icon(PebblifyIcons.ArrowUp, contentDescription = null)
                         }
                         IconButton(
                             enabled = index < current.lastIndex,
                             onClick = { AppSettings.setHomeShelfOrder(current.moved(index, index + 1)) },
                         ) {
-                            Icon(PebbleIcons.ArrowDown, contentDescription = null)
+                            Icon(PebblifyIcons.ArrowDown, contentDescription = null)
                         }
                     }
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
@@ -341,7 +341,7 @@ internal fun HomeShelfOrderSheet(homeShelfTitles: List<String>, onDismiss: () ->
                 },
                 modifier = Modifier.padding(top = 6.dp),
             ) {
-                Icon(PebbleIcons.RefreshClockwise, contentDescription = null)
+                Icon(PebblifyIcons.RefreshClockwise, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.custom_reset_order))
             }
@@ -457,7 +457,7 @@ internal fun FontSheet(onDismiss: () -> Unit) {
                     )
                     if (choice == value) {
                         Icon(
-                            PebbleIcons.Check,
+                            PebblifyIcons.Check,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                         )
@@ -524,7 +524,7 @@ private fun NowPlayingPreview(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                PebbleIcons.Play,
+                PebblifyIcons.Play,
                 contentDescription = null,
                 tint = accentColor,
                 modifier = Modifier
@@ -589,7 +589,7 @@ private fun ColorSettingRow(label: String, value: Int?, onPick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = PebbleIcons.Palette,
+            imageVector = PebblifyIcons.Palette,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )

@@ -26,7 +26,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 
 /** Which surface a [MenuRow] sits on: the compact anchored menu, or a sheet's roomier list. */
 enum class MenuDensity { Menu, Sheet }
@@ -223,7 +223,7 @@ fun MenuChoiceRow(
         if (selected) {
             Spacer(Modifier.width(12.dp))
             Icon(
-                imageVector = PebbleIcons.Check,
+                imageVector = PebblifyIcons.Check,
                 contentDescription = selectedDescription,
                 tint = accent,
                 modifier = Modifier.size(MenuTokens.MenuIcon),

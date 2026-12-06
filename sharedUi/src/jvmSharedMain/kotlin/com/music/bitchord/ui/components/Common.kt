@@ -1,6 +1,6 @@
 package com.music.bitchord.ui.components
 
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.pebble.PebblePill
 import com.music.bitchord.ui.pebble.PebbleType
@@ -459,7 +459,7 @@ private fun QueueSwipeBackground(swipeState: SwipeToDismissBoxState) {
 private fun QueueSwipeLabel(playNext: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(
-            if (playNext) PebbleIcons.Playlist else PebbleIcons.PlaylistAdd,
+            if (playNext) PebblifyIcons.Playlist else PebblifyIcons.PlaylistAdd,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(20.dp),
@@ -533,7 +533,7 @@ private fun SongRowContent(
                     SearchPlayingBars()
                 } else if (isCurrent) {
                     Icon(
-                        imageVector = if (isPlaying) PebbleIcons.Equalizer else PebbleIcons.Play,
+                        imageVector = if (isPlaying) PebblifyIcons.Equalizer else PebblifyIcons.Play,
                         contentDescription = stringResource(Res.string.now_playing),
                         tint = activeTint,
                         modifier = Modifier.size(22.dp),
@@ -588,7 +588,7 @@ private fun SongRowContent(
         if (selected) {
             Spacer(Modifier.width(8.dp))
             Icon(
-                PebbleIcons.CheckCircle,
+                PebblifyIcons.CheckCircle,
                 contentDescription = stringResource(Res.string.selected),
                 tint = activeTint,
                 modifier = Modifier.size(20.dp),
@@ -597,7 +597,7 @@ private fun SongRowContent(
         if (isCurrent && trackNumber == null && !(searchPlayingStyle && isPlaying)) {
             Spacer(Modifier.width(8.dp))
             Icon(
-                imageVector = if (isPlaying) PebbleIcons.Equalizer else PebbleIcons.Play,
+                imageVector = if (isPlaying) PebblifyIcons.Equalizer else PebblifyIcons.Play,
                 contentDescription = stringResource(Res.string.now_playing),
                 tint = activeTint,
                 modifier = Modifier.size(20.dp),
@@ -655,7 +655,7 @@ fun RowMoreButton(
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            PebbleIcons.More,
+            PebblifyIcons.More,
             contentDescription = stringResource(Res.string.more),
             tint = tint,
             modifier = Modifier.size(iconSize),
@@ -791,7 +791,7 @@ fun DownloadedBadge(
     }
     Spacer(Modifier.width(8.dp))
     Icon(
-        PebbleIcons.Download,
+        PebblifyIcons.Download,
         contentDescription = stringResource(Res.string.downloaded),
         tint = tint,
         modifier = modifier.size(16.dp),
@@ -870,7 +870,7 @@ fun SignInBanner(
             Spacer(Modifier.width(4.dp))
             IconButton(onClick = { showWarning = true }) {
                 Icon(
-                    imageVector = PebbleIcons.Close,
+                    imageVector = PebblifyIcons.Close,
                     contentDescription = stringResource(Res.string.dismiss),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

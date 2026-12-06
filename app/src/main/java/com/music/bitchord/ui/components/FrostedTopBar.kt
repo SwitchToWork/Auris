@@ -1,6 +1,6 @@
 package com.music.bitchord.ui.components
 
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.menuOriginOf
 import com.music.bitchord.ui.components.rememberMenuButtonOrigin
@@ -313,7 +313,7 @@ fun FrostedTopBar(
                         modifier = Modifier.align(Alignment.CenterStart).padding(start = 4.dp),
                     ) {
                         Icon(
-                            PebbleIcons.Back,
+                            PebblifyIcons.Back,
                             contentDescription = stringResource(R.string.back),
                             tint = MaterialTheme.colorScheme.onSurface,
                         )
@@ -374,7 +374,7 @@ private fun ArtworkPageBackButton(
             .then(artworkPageSurface(shape = shape, hazeState = hazeState)),
     ) {
         Icon(
-            PebbleIcons.Back,
+            PebblifyIcons.Back,
             contentDescription = stringResource(R.string.back),
             tint = contentColor,
         )
@@ -529,7 +529,7 @@ fun TopBarAccountButton(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    PebbleIcons.Person,
+                    PebblifyIcons.Person,
                     contentDescription = stringResource(R.string.switch_account),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp),

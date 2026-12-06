@@ -70,7 +70,7 @@ import com.music.bitchord.data.sources.SourceKind
 import com.music.bitchord.data.sources.SourceRegistry
 import com.music.bitchord.data.sources.mornye.SflxCatalog
 import com.music.bitchord.ui.MainViewModel
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.components.SflxInstallDialog
 import com.music.bitchord.ui.player.MeshGradientBackground
 import com.music.bitchord.ui.player.rememberArtworkColors
@@ -509,7 +509,7 @@ private fun SheetRail(
             ) {
                 if (step > 0) {
                     Icon(
-                        PebbleIcons.Back,
+                        PebblifyIcons.Back,
                         contentDescription = "Back",
                         tint = Onb.Title,
                         modifier = Modifier.size(18.dp),
@@ -548,7 +548,7 @@ private fun SheetRail(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    PebbleIcons.Close,
+                    PebblifyIcons.Close,
                     contentDescription = "Skip setup",
                     tint = Onb.Muted,
                     modifier = Modifier.size(18.dp),
@@ -668,7 +668,7 @@ private fun LoginBar(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                PebbleIcons.Close,
+                PebblifyIcons.Close,
                 contentDescription = "Close",
                 tint = Color.White,
                 modifier = Modifier.size(18.dp),

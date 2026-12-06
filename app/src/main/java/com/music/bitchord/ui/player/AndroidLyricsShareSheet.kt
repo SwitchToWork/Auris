@@ -38,7 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.music.bitchord.R
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import com.music.bitchord.ui.replay.ShareAction
@@ -138,7 +138,7 @@ internal fun AndroidLyricsShareSheet(
 
             ShareAction(
                 label = stringResource(if (story) R.string.lyrics_share_story_revert else R.string.lyrics_share_story),
-                icon = if (story) PebbleIcons.Undo else PebbleIcons.Phone,
+                icon = if (story) PebblifyIcons.Undo else PebblifyIcons.Phone,
                 accent = false,
                 enabled = image != null,
                 modifier = Modifier.fillMaxWidth(),
@@ -163,7 +163,7 @@ internal fun AndroidLyricsShareSheet(
             ) {
                 ShareAction(
                     label = stringResource(R.string.save),
-                    icon = PebbleIcons.Download,
+                    icon = PebblifyIcons.Download,
                     accent = false,
                     enabled = image != null,
                     modifier = Modifier.weight(1f),
@@ -189,7 +189,7 @@ internal fun AndroidLyricsShareSheet(
                 )
                 ShareAction(
                     label = stringResource(R.string.share),
-                    icon = PebbleIcons.Share,
+                    icon = PebblifyIcons.Share,
                     accent = true,
                     enabled = image != null,
                     modifier = Modifier.weight(1f),

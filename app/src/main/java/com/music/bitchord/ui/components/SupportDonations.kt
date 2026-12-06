@@ -23,7 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.music.bitchord.R
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 
 /**
  * Donation rails for keeping BitChord Next alive. Same addresses as the
@@ -86,7 +86,7 @@ fun DonationRow(rail: SupportDonations.Rail) {
         Spacer(Modifier.width(4.dp))
         IconButton(onClick = { SupportDonations.copyAddress(context, rail.address) }) {
             Icon(
-                PebbleIcons.ContentCopy,
+                PebblifyIcons.ContentCopy,
                 contentDescription = stringResource(R.string.copy_address),
             )
         }

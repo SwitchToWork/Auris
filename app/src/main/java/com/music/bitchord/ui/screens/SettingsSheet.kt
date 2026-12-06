@@ -1,6 +1,6 @@
 package com.music.bitchord.ui.screens
 
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.pebble.pebble
@@ -302,7 +302,7 @@ fun SettingsScreen(
             SearchableSettingsGroup(search, SettingsCategory.PASS) {
                 row("pass", "auris", "card", "listener", "identity") {
                     SettingsRow(
-                        icon = PebbleIcons.Tag,
+                        icon = PebblifyIcons.Tag,
                         title = stringResource(R.string.auris_pass),
                         subtitle = stringResource(R.string.auris_pass_subtitle),
                         onClick = { onOpenCategory(SettingsCategory.PASS.id) },
@@ -693,7 +693,7 @@ internal fun AccountCard(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    PebbleIcons.Person,
+                    PebblifyIcons.Person,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -874,22 +874,22 @@ private fun SettingsCategoryIndex(onOpen: (String) -> Unit) {
 /** The glyph shown beside a category on the index. */
 private val SettingsCategory.icon: ImageVector
     get() = when (this) {
-        SettingsCategory.PASS -> PebbleIcons.Tag
-        SettingsCategory.ACCOUNT -> PebbleIcons.Person
-        SettingsCategory.AUDIO -> PebbleIcons.Equalizer
-        SettingsCategory.PLAYBACK -> PebbleIcons.Play
-        SettingsCategory.DOWNLOADS -> PebbleIcons.Download
-        SettingsCategory.NOW_PLAYING -> PebbleIcons.MusicNote
-        SettingsCategory.HOME_LIBRARY -> PebbleIcons.HomeFilled
-        SettingsCategory.PODCASTS -> PebbleIcons.Podcast
-        SettingsCategory.APPEARANCE -> PebbleIcons.Palette
-        SettingsCategory.PERFORMANCE -> PebbleIcons.Gauge
-        SettingsCategory.STORAGE -> PebbleIcons.Storage
-        SettingsCategory.DATA -> PebbleIcons.Equalizer
-        SettingsCategory.LANGUAGE -> PebbleIcons.Globe
-        SettingsCategory.ADVANCED -> PebbleIcons.Sliders
-        SettingsCategory.SUPPORT -> PebbleIcons.Heart
-        SettingsCategory.ABOUT -> PebbleIcons.Info
+        SettingsCategory.PASS -> PebblifyIcons.Tag
+        SettingsCategory.ACCOUNT -> PebblifyIcons.Person
+        SettingsCategory.AUDIO -> PebblifyIcons.Equalizer
+        SettingsCategory.PLAYBACK -> PebblifyIcons.Play
+        SettingsCategory.DOWNLOADS -> PebblifyIcons.Download
+        SettingsCategory.NOW_PLAYING -> PebblifyIcons.MusicNote
+        SettingsCategory.HOME_LIBRARY -> PebblifyIcons.HomeFilled
+        SettingsCategory.PODCASTS -> PebblifyIcons.Podcast
+        SettingsCategory.APPEARANCE -> PebblifyIcons.Palette
+        SettingsCategory.PERFORMANCE -> PebblifyIcons.Gauge
+        SettingsCategory.STORAGE -> PebblifyIcons.Storage
+        SettingsCategory.DATA -> PebblifyIcons.Equalizer
+        SettingsCategory.LANGUAGE -> PebblifyIcons.Globe
+        SettingsCategory.ADVANCED -> PebblifyIcons.Sliders
+        SettingsCategory.SUPPORT -> PebblifyIcons.Heart
+        SettingsCategory.ABOUT -> PebblifyIcons.Info
     }
 
 /**
@@ -1139,7 +1139,7 @@ internal fun Badge(text: String) {
 @Composable
 internal fun Chevron() {
     Icon(
-        PebbleIcons.Chevron,
+        PebblifyIcons.Chevron,
         contentDescription = null,
         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
         modifier = Modifier.size(20.dp),

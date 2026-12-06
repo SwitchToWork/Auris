@@ -1,6 +1,6 @@
 package com.music.bitchord.ui.screens
 
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.TextValueAlert
 import androidx.compose.animation.AnimatedContent
@@ -237,7 +237,7 @@ fun FlowScreen(
                         modifier = Modifier.weight(1f),
                     )
                     TextButton(onClick = onNewMix) {
-                        Icon(PebbleIcons.Refresh, null, modifier = Modifier.size(16.dp))
+                        Icon(PebblifyIcons.Refresh, null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(4.dp))
                         Text(stringResource(R.string.flow_new_mix))
                     }
@@ -354,7 +354,7 @@ private fun FlowHero(
             )
             Spacer(Modifier.width(8.dp))
             Icon(
-                PebbleIcons.AllInclusive, null, tint = dim,
+                PebblifyIcons.AllInclusive, null, tint = dim,
                 modifier = Modifier.size(30.dp),
             )
         }
@@ -453,7 +453,7 @@ private fun FlowHero(
                         scaleY = scale
                     },
             ) {
-                Icon(PebbleIcons.Play, null, modifier = Modifier.size(22.dp))
+                Icon(PebblifyIcons.Play, null, modifier = Modifier.size(22.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(
                     stringResource(R.string.play),
@@ -462,19 +462,19 @@ private fun FlowHero(
                 )
             }
             FlowGlassCircle(
-                icon = PebbleIcons.Shuffle,
+                icon = PebblifyIcons.Shuffle,
                 description = stringResource(R.string.shuffle),
                 onClick = onShuffle,
             )
             FlowGlassCircle(
-                icon = if (currentLiked) PebbleIcons.Heart else PebbleIcons.Heart,
+                icon = if (currentLiked) PebblifyIcons.Heart else PebblifyIcons.Heart,
                 description = stringResource(R.string.like),
                 onClick = onToggleLike,
                 filled = currentLiked,
             )
             Box(contentAlignment = Alignment.TopEnd) {
                 FlowGlassCircle(
-                    icon = PebbleIcons.Sliders,
+                    icon = PebblifyIcons.Sliders,
                     description = stringResource(R.string.flow_tuner),
                     onClick = onTune,
                     selected = tunerOpen,
@@ -601,7 +601,7 @@ private fun FlowTunerGroup(
         topSpacing = 8.dp,
     ) {
         FlowTunerSlider(
-            icon = PebbleIcons.Explore,
+            icon = PebblifyIcons.Explore,
             title = stringResource(R.string.flow_discovery),
             startLabel = stringResource(R.string.flow_personal),
             endLabel = stringResource(R.string.flow_adventurous),
@@ -611,7 +611,7 @@ private fun FlowTunerGroup(
         )
         RowDivider()
         FlowTunerSlider(
-            icon = PebbleIcons.Clock,
+            icon = PebblifyIcons.Clock,
             title = stringResource(R.string.flow_memory),
             startLabel = stringResource(R.string.flow_alltime),
             endLabel = stringResource(R.string.flow_recent),
@@ -621,7 +621,7 @@ private fun FlowTunerGroup(
         )
         RowDivider()
         SettingsRow(
-            icon = PebbleIcons.Heart,
+            icon = PebblifyIcons.Heart,
             title = stringResource(R.string.flow_similar_liked),
             subtitle = stringResource(R.string.flow_similar_liked_subtitle),
             trailing = {
@@ -779,7 +779,7 @@ private fun FlowLockedCard(status: FlowStatus) {
             Modifier.fillMaxWidth().padding(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Icon(PebbleIcons.AllInclusive, null, modifier = Modifier.size(28.dp))
+            Icon(PebblifyIcons.AllInclusive, null, modifier = Modifier.size(28.dp))
             Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.flow_locked_title),
@@ -808,7 +808,7 @@ private fun FlowBans(
     ) {
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(PebbleIcons.Block, null, modifier = Modifier.size(18.dp))
+                Icon(PebblifyIcons.Block, null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(
                     stringResource(R.string.flow_banned),

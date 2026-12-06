@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.CompositionLocalProvider
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.components.menu.MenuDivider
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
@@ -64,21 +64,21 @@ fun PodcastEpisodeSheet(
 
             when (val state = active[episode.videoId]) {
                 is DownloadState.Queued -> ActionRow(
-                    icon = PebbleIcons.Download,
+                    icon = PebblifyIcons.Download,
                     label = stringResource(R.string.queued),
                     value = stringResource(R.string.cancel),
                     onClick = { Downloads.cancel(episode.videoId) },
                 )
 
                 is DownloadState.Running -> ActionRow(
-                    icon = PebbleIcons.Download,
+                    icon = PebblifyIcons.Download,
                     label = stringResource(R.string.download_notification_title),
                     value = if (state.fraction > 0f) "${(state.fraction * 100).toInt()}%" else null,
                     onClick = { Downloads.cancel(episode.videoId) },
                 )
 
                 is DownloadState.Failed -> ActionRow(
-                    icon = PebbleIcons.Download,
+                    icon = PebblifyIcons.Download,
                     label = state.reason,
                     value = stringResource(R.string.retry),
                     tint = MaterialTheme.colorScheme.error,
@@ -87,14 +87,14 @@ fun PodcastEpisodeSheet(
 
                 null -> if (saved[episode.videoId] != null) {
                     ActionRow(
-                        icon = PebbleIcons.Download,
+                        icon = PebblifyIcons.Download,
                         label = stringResource(R.string.saved_to_downloads),
                         tint = MaterialTheme.colorScheme.primary,
                         onClick = {},
                     )
                 } else {
                     ActionRow(
-                        icon = PebbleIcons.Download,
+                        icon = PebblifyIcons.Download,
                         label = stringResource(R.string.download_episode),
                         onClick = onDownload,
                     )
@@ -104,7 +104,7 @@ fun PodcastEpisodeSheet(
             // The smart one: this episode and the few that came after it, so the
             // next hours of a commute are on the device without a second thought.
             ActionRow(
-                icon = PebbleIcons.Spark,
+                icon = PebblifyIcons.Spark,
                 label = stringResource(R.string.smart_download),
                 value = stringResource(R.string.smart_download_cover),
                 onClick = onSmartDownload,
@@ -113,14 +113,14 @@ fun PodcastEpisodeSheet(
             MenuDivider(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
 
             ActionRow(
-                icon = if (isLiked) PebbleIcons.Heart else PebbleIcons.Heart,
+                icon = if (isLiked) PebblifyIcons.Heart else PebblifyIcons.Heart,
                 label = stringResource(if (isLiked) R.string.unlike_episode else R.string.like_episode),
                 tint = if (isLiked) MaterialTheme.colorScheme.primary else null,
                 onClick = onToggleLike,
             )
 
             ActionRow(
-                icon = if (isLater) PebbleIcons.BookmarkRemove else PebbleIcons.BookmarkAdd,
+                icon = if (isLater) PebblifyIcons.BookmarkRemove else PebblifyIcons.BookmarkAdd,
                 label = stringResource(
                     if (isLater) R.string.remove_from_episodes_for_later else R.string.add_to_episodes_for_later,
                 ),
@@ -132,7 +132,7 @@ fun PodcastEpisodeSheet(
             // on the shelf cannot be taken off it.
             if (isInContinueListening) {
                 ActionRow(
-                    icon = PebbleIcons.Clock,
+                    icon = PebblifyIcons.Clock,
                     label = stringResource(R.string.remove_from_continue_listening),
                     onClick = onRemoveFromContinueListening,
                 )

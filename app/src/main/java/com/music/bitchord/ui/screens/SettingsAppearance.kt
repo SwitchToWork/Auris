@@ -23,7 +23,7 @@ import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.AppUi
 import com.music.bitchord.data.settings.ThemeMode
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.components.isGlassSupported
 import com.music.bitchord.ui.theme.AppFonts
 import kotlin.math.roundToInt
@@ -50,7 +50,7 @@ internal fun AppearanceSettings(
     SearchableSettingsGroup(search, SettingsCategory.APPEARANCE) {
         val themeTitle = stringResource(R.string.theme)
         row(themeTitle, "dark mode", "light mode") {
-            SettingsRow(icon = PebbleIcons.Theme, title = themeTitle)
+            SettingsRow(icon = PebblifyIcons.Theme, title = themeTitle)
             SegmentedControl(
                 options = ThemeMode.entries.map { it.localizedLabel() },
                 selectedIndex = ThemeMode.entries.indexOf(theme),
@@ -61,7 +61,7 @@ internal fun AppearanceSettings(
         val appUiTitle = stringResource(R.string.app_ui)
         row(appUiTitle, "interface", "ipod", "classipod") {
             SettingsRow(
-                icon = PebbleIcons.MusicNote,
+                icon = PebblifyIcons.MusicNote,
                 title = appUiTitle,
                 subtitle = stringResource(R.string.app_ui_subtitle),
             )
@@ -75,7 +75,7 @@ internal fun AppearanceSettings(
         val reduceAnimationTitle = stringResource(R.string.reduce_animation)
         row(reduceAnimationTitle, "motion") {
             SettingsRow(
-                icon = PebbleIcons.MotionOff,
+                icon = PebblifyIcons.MotionOff,
                 title = reduceAnimationTitle,
                 subtitle = stringResource(R.string.reduce_animation_subtitle),
                 trailing = {
@@ -90,7 +90,7 @@ internal fun AppearanceSettings(
         val reduceDynamicBlurTitle = stringResource(R.string.reduce_dynamic_blur)
         row(reduceDynamicBlurTitle, "blur", "performance") {
             SettingsRow(
-                icon = PebbleIcons.BlurOff,
+                icon = PebblifyIcons.BlurOff,
                 title = reduceDynamicBlurTitle,
                 subtitle = stringResource(R.string.reduce_dynamic_blur_subtitle),
                 trailing = {
@@ -109,7 +109,7 @@ internal fun AppearanceSettings(
         val hideStatusBarTitle = stringResource(R.string.hide_status_bar_in_player)
         row(hideStatusBarTitle, "status", "bar", "clock", "immersive", "fullscreen", "player") {
             SettingsRow(
-                icon = PebbleIcons.Expand,
+                icon = PebblifyIcons.Expand,
                 title = hideStatusBarTitle,
                 subtitle = stringResource(R.string.hide_status_bar_in_player_subtitle),
                 trailing = {
@@ -131,7 +131,7 @@ internal fun AppearanceSettings(
         }
         row(fontsTitle, "typeface", "face", "font") {
             SettingsRow(
-                icon = PebbleIcons.TextField,
+                icon = PebblifyIcons.TextField,
                 title = fontsTitle,
                 value = fontValue,
                 onClick = { sheets.showFontSheet = true },
@@ -140,7 +140,7 @@ internal fun AppearanceSettings(
         val scriptFontsTitle = stringResource(R.string.custom_script_fonts)
         row(scriptFontsTitle, "arabic", "urdu", "hebrew", "script") {
             SettingsRow(
-                icon = PebbleIcons.Globe,
+                icon = PebblifyIcons.Globe,
                 title = scriptFontsTitle,
                 subtitle = stringResource(R.string.custom_script_fonts_help),
                 trailing = {

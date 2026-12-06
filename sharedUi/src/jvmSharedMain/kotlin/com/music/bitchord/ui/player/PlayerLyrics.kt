@@ -117,7 +117,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.playback.PlaybackPosition
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.components.forText
 import com.music.bitchord.ui.components.isRtlText
 import com.music.bitchord.sharedui.resources.*
@@ -1305,7 +1305,7 @@ internal fun TranslationToggleButton(
             )
         } else {
             Icon(
-                imageVector = PebbleIcons.Globe,
+                imageVector = PebblifyIcons.Globe,
                 contentDescription = stringResource(
                     if (showingTranslation) Res.string.show_original_lyrics
                     else Res.string.translate_lyrics,
@@ -1357,7 +1357,7 @@ internal fun RomanizationToggleButton(
             )
         } else {
             Icon(
-                imageVector = PebbleIcons.Globe,
+                imageVector = PebblifyIcons.Globe,
                 contentDescription = stringResource(
                     if (showingRomanization) Res.string.show_original_lyrics
                     else Res.string.romanize_lyrics,
@@ -1404,7 +1404,7 @@ internal fun SingMicButton(
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            imageVector = PebbleIcons.Mic,
+            imageVector = PebblifyIcons.Mic,
             contentDescription = stringResource(Res.string.sing_lyrics_button),
             tint = tint,
             modifier = Modifier.size(19.dp),
@@ -2654,7 +2654,7 @@ private fun CurrentLyricLine(
                 .padding(vertical = 8.dp),
         ) {
             Icon(
-                imageVector = PebbleIcons.MusicNote,
+                imageVector = PebblifyIcons.MusicNote,
                 contentDescription = null,
                 tint = ink,
                 modifier = Modifier.size(16.dp),
@@ -2670,7 +2670,7 @@ private fun CurrentLyricLine(
             )
             Spacer(Modifier.width(6.dp))
             Icon(
-                imageVector = PebbleIcons.Chevron,
+                imageVector = PebblifyIcons.Chevron,
                 contentDescription = null,
                 tint = ink.copy(alpha = 0.5f),
                 modifier = Modifier.size(14.dp),
@@ -2720,7 +2720,7 @@ private fun CurrentLyricLine(
     ) {
         if (instrumental) {
             Icon(
-                imageVector = PebbleIcons.MusicNote,
+                imageVector = PebblifyIcons.MusicNote,
                 contentDescription = null,
                 tint = ink,
                 modifier = Modifier.size(16.dp),
@@ -2779,7 +2779,7 @@ private fun CurrentLyricLine(
         Spacer(Modifier.width(6.dp))
         // Disclosure hint: this strip opens the full lyrics screen.
         Icon(
-            imageVector = PebbleIcons.Chevron,
+            imageVector = PebblifyIcons.Chevron,
             contentDescription = null,
             tint = ink.copy(alpha = 0.5f),
             modifier = Modifier.size(14.dp),

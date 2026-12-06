@@ -29,7 +29,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppSettings
 import kotlin.math.roundToInt
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleType
 import androidx.compose.foundation.shape.RoundedCornerShape
 
@@ -55,7 +55,7 @@ fun SingSheet(onDismiss: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(
-            imageVector = if (level > 0.001f) PebbleIcons.Mic else PebbleIcons.MicOff,
+            imageVector = if (level > 0.001f) PebblifyIcons.Mic else PebblifyIcons.MicOff,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(40.dp),

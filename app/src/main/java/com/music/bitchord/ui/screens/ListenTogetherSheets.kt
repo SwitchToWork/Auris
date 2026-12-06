@@ -52,7 +52,7 @@ import coil3.compose.AsyncImage
 import com.music.bitchord.R
 import com.music.bitchord.data.listentogether.ListenTogether
 import com.music.bitchord.data.listentogether.PartyPreview
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.components.PillTextField
 import com.music.bitchord.ui.components.QrCode
 import com.music.bitchord.ui.pebble.PebbleType
@@ -174,7 +174,7 @@ internal fun GlowingAvatar(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    PebbleIcons.Person,
+                    PebblifyIcons.Person,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(size * 0.45f),
@@ -414,7 +414,7 @@ private fun PartySheetAvatar(url: String?, size: Dp = 40.dp) {
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                PebbleIcons.Person,
+                PebblifyIcons.Person,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(size * 0.5f),
@@ -581,7 +581,7 @@ internal fun JoinConfirmSheet(
             Spacer(Modifier.height(8.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    PebbleIcons.Person,
+                    PebblifyIcons.Person,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(16.dp),
@@ -680,7 +680,7 @@ internal fun InviteSheet(
             shape = RoundedCornerShape(percent = 50),
             modifier = Modifier.fillMaxWidth().height(52.dp),
         ) {
-            Icon(PebbleIcons.Link, contentDescription = null, modifier = Modifier.size(20.dp))
+            Icon(PebblifyIcons.Link, contentDescription = null, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
             Text(
                 text = stringResource(R.string.listen_together_share_link),

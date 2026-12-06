@@ -19,7 +19,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.LibrarySort
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 
 /** The Home & library category. */
 @Composable
@@ -38,7 +38,7 @@ internal fun HomeLibrarySettings(
         val homeFlowVisibleTitle = stringResource(R.string.show_flow_on_home)
         row(homeFlowVisibleTitle, "flow", "home", "hide") {
             SettingsRow(
-                icon = PebbleIcons.HomeFilled,
+                icon = PebblifyIcons.HomeFilled,
                 title = homeFlowVisibleTitle,
                 subtitle = stringResource(R.string.show_flow_on_home_subtitle),
                 trailing = {
@@ -53,7 +53,7 @@ internal fun HomeLibrarySettings(
         val importSpotifyTitle = stringResource(R.string.import_spotify)
         row(importSpotifyTitle, "spotify", "import", "playlist") {
             SettingsRow(
-                icon = PebbleIcons.Download,
+                icon = PebblifyIcons.Download,
                 title = importSpotifyTitle,
                 subtitle = stringResource(R.string.import_spotify_subtitle),
                 onClick = onImportSpotifyPlaylist,
@@ -62,7 +62,7 @@ internal fun HomeLibrarySettings(
         val blockedArtistsTitle = stringResource(R.string.blocked_artists)
         row(blockedArtistsTitle, "block", "hide", "artist") {
             SettingsRow(
-                icon = PebbleIcons.Hidden,
+                icon = PebblifyIcons.Hidden,
                 title = blockedArtistsTitle,
                 subtitle = if (blockedArtists.isEmpty()) {
                     stringResource(R.string.blocked_artists_subtitle)
@@ -75,7 +75,7 @@ internal fun HomeLibrarySettings(
         val blockAiTitle = stringResource(R.string.block_ai_music)
         row(blockAiTitle, "ai", "block") {
             SettingsRow(
-                icon = PebbleIcons.Spark,
+                icon = PebblifyIcons.Spark,
                 title = blockAiTitle,
                 subtitle = stringResource(R.string.block_ai_music_subtitle),
                 trailing = {
@@ -90,7 +90,7 @@ internal fun HomeLibrarySettings(
         val homeReplayVisibleTitle = stringResource(R.string.show_replay_on_home)
         row(homeReplayVisibleTitle, "replay", "home", "hide", "card") {
             SettingsRow(
-                icon = PebbleIcons.Replay,
+                icon = PebblifyIcons.Replay,
                 title = homeReplayVisibleTitle,
                 subtitle = stringResource(R.string.show_replay_on_home_subtitle),
                 trailing = {
@@ -105,7 +105,7 @@ internal fun HomeLibrarySettings(
         val shelfOrderTitle = stringResource(R.string.settings_home_order)
         row(shelfOrderTitle, "shelf", "shelves", "order", "reorder", "arrange", "home") {
             SettingsRow(
-                icon = PebbleIcons.List,
+                icon = PebblifyIcons.List,
                 title = shelfOrderTitle,
                 subtitle = stringResource(R.string.custom_home_help),
                 onClick = { sheets.showShelfOrder = true },
@@ -114,7 +114,7 @@ internal fun HomeLibrarySettings(
         val showReplayTitle = stringResource(R.string.custom_show_replay)
         row(showReplayTitle, "replay", "library", "stats") {
             SettingsRow(
-                icon = PebbleIcons.Equalizer,
+                icon = PebblifyIcons.Equalizer,
                 title = showReplayTitle,
                 subtitle = stringResource(R.string.custom_show_replay_subtitle),
                 trailing = {
@@ -128,7 +128,7 @@ internal fun HomeLibrarySettings(
         }
         val librarySortTitle = stringResource(R.string.custom_library_sort)
         row(librarySortTitle, "sort", "library", "order", "a-z") {
-            SettingsRow(icon = PebbleIcons.Sort, title = librarySortTitle)
+            SettingsRow(icon = PebblifyIcons.Sort, title = librarySortTitle)
             SegmentedControl(
                 options = listOf(
                     stringResource(R.string.sort_default),

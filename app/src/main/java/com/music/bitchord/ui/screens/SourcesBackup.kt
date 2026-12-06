@@ -20,7 +20,7 @@ import com.music.bitchord.R
 import com.music.bitchord.data.sources.backup.AddonBackup
 import com.music.bitchord.data.sources.backup.AddonBackupFailure
 import com.music.bitchord.data.sources.backup.AddonPreviewItem
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.components.AddonBackupNoticeAlert
 import com.music.bitchord.ui.components.AddonExportAlert
 import com.music.bitchord.ui.components.AddonImportPreviewAlert
@@ -141,7 +141,7 @@ internal fun AddonBackupGroup() {
         footer = stringResource(R.string.addon_backup_footer),
     ) {
         SettingsRow(
-            icon = PebbleIcons.Share,
+            icon = PebblifyIcons.Share,
             title = stringResource(R.string.export_addons),
             subtitle = exportStatus ?: stringResource(R.string.export_addons_subtitle),
             onClick = {
@@ -156,7 +156,7 @@ internal fun AddonBackupGroup() {
         )
         RowDivider()
         SettingsRow(
-            icon = PebbleIcons.Download,
+            icon = PebblifyIcons.Download,
             title = stringResource(R.string.import_addons),
             subtitle = importStatus ?: stringResource(R.string.import_addons_subtitle),
             // Any type: Drive and most other providers don't know `.aurisaddons`

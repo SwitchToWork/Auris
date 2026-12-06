@@ -121,3 +121,13 @@ combined into a GPLv3 work. This engine is included in early-access test
 artifacts while that gate is resolved; see OVERHAUL_PLAN.md Workstream A1.
 Do not treat the integration as cleared for a public release.
 See app/src/main/cpp/jamesdsp/NOTICE.md for scope and update notes.
+
+-------------------------------------------------------------------------------
+Material Symbols Rounded
+-------------------------------------------------------------------------------
+The icons in ui/pebble/PebblifyIcons.kt are Material Symbols Rounded at fill
+weight, taken from github.com/google/material-design-icons.
+
+Copyright Google LLC
+Licensed under the Apache License, Version 2.0
+http://www.apache.org/licenses/LICENSE-2.0

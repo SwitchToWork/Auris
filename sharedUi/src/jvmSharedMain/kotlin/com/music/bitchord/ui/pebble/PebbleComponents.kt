@@ -497,7 +497,7 @@ fun PebbleNavRow(
         }
         if (chevron) {
             Spacer(Modifier.width(6.dp))
-            Icon(PebbleIcons.Chevron, null, tint = pal.muted, modifier = Modifier.size(20.dp))
+            Icon(PebblifyIcons.Chevron, null, tint = pal.muted, modifier = Modifier.size(20.dp))
         }
     }
 }
@@ -590,7 +590,7 @@ fun PebblePlayButton(
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            imageVector = if (playing) PebbleIcons.Pause else PebbleIcons.Play,
+            imageVector = if (playing) PebblifyIcons.Pause else PebblifyIcons.Play,
             contentDescription = if (playing) "Pause" else "Play",
             tint = pal.onAccent,
             modifier = Modifier.size(size * 0.42f),
@@ -629,7 +629,7 @@ fun PebbleSearchField(
             leading()
             Spacer(Modifier.width(10.dp))
         } else {
-            Icon(PebbleIcons.Search, null, tint = pal.muted, modifier = Modifier.size(20.dp))
+            Icon(PebblifyIcons.Search, null, tint = pal.muted, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(10.dp))
         }
         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
@@ -657,7 +657,7 @@ fun PebbleSearchField(
                     .clickable { onClear?.invoke(); if (onClear == null) onValueChange("") },
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(PebbleIcons.Close, "Clear", tint = pal.ink, modifier = Modifier.size(15.dp))
+                Icon(PebblifyIcons.Close, "Clear", tint = pal.ink, modifier = Modifier.size(15.dp))
             }
         }
     }
@@ -684,7 +684,7 @@ fun PebbleArt(
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            PebbleIcons.MusicNote,
+            PebblifyIcons.MusicNote,
             null,
             tint = pal.muted.copy(alpha = 0.5f),
             modifier = Modifier.fillMaxSize(0.32f),
@@ -830,7 +830,7 @@ fun PebbleSongRow(
             trailing()
         } else if (current && playing) {
             Spacer(Modifier.width(8.dp))
-            Icon(PebbleIcons.MusicNote, null, tint = pal.accent, modifier = Modifier.size(18.dp))
+            Icon(PebblifyIcons.MusicNote, null, tint = pal.accent, modifier = Modifier.size(18.dp))
         }
     }
 }
@@ -962,7 +962,7 @@ fun PebbleSheetHeader(
                 }
             }
             if (onClose != null) {
-                PebbleRoundButton(PebbleIcons.Close, "Close", onClose, size = 38.dp, iconSize = 18.dp)
+                PebbleRoundButton(PebblifyIcons.Close, "Close", onClose, size = 38.dp, iconSize = 18.dp)
             }
         }
     }

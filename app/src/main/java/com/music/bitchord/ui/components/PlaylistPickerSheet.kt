@@ -62,7 +62,7 @@ import com.music.bitchord.data.model.ROW_ART_PX
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.UserPlaylist
 import com.music.bitchord.data.model.artworkAt
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.thumbnailBorder
 import com.music.bitchord.ui.icons.BitChordIcons
@@ -141,7 +141,7 @@ fun PlaylistPickerSheet(
         )
 
         ActionRow(
-            icon = PebbleIcons.Plus,
+            icon = PebblifyIcons.Plus,
             label = stringResource(R.string.new_playlist),
             onClick = { creating = true },
         )
@@ -307,7 +307,7 @@ private fun PlaylistRow(playlist: UserPlaylist, selected: Boolean, onClick: () -
         }
         Spacer(Modifier.width(12.dp))
         Icon(
-            imageVector = if (selected) PebbleIcons.CheckCircle else PebbleIcons.Circle,
+            imageVector = if (selected) PebblifyIcons.CheckCircle else PebblifyIcons.Circle,
             contentDescription = null,
             tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(24.dp),
@@ -357,7 +357,7 @@ private fun NewPlaylistForm(
             onBack?.let {
                 IconButton(onClick = it) {
                     Icon(
-                        PebbleIcons.Back,
+                        PebblifyIcons.Back,
                         contentDescription = stringResource(R.string.back),
                         tint = MaterialTheme.colorScheme.onBackground,
                     )
@@ -418,7 +418,7 @@ private fun NewPlaylistForm(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        PebbleIcons.Close,
+                        PebblifyIcons.Close,
                         contentDescription = stringResource(R.string.clear_name),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp),
@@ -466,9 +466,9 @@ private fun NewPlaylistForm(
  */
 private val PlaylistPrivacy.icon: ImageVector
     get() = when (this) {
-        PlaylistPrivacy.PRIVATE -> PebbleIcons.Lock
-        PlaylistPrivacy.UNLISTED -> PebbleIcons.Link
-        PlaylistPrivacy.PUBLIC -> PebbleIcons.Globe
+        PlaylistPrivacy.PRIVATE -> PebblifyIcons.Lock
+        PlaylistPrivacy.UNLISTED -> PebblifyIcons.Link
+        PlaylistPrivacy.PUBLIC -> PebblifyIcons.Globe
     }
 
 /** The search filters' pill, carrying an icon ahead of its label. */

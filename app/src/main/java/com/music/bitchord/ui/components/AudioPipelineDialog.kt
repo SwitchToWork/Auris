@@ -81,7 +81,7 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleType
 
 private val PIPELINE_ICON_TINT = Color.White.copy(alpha = 0.6f)
@@ -378,7 +378,7 @@ fun AudioPipelineDialog(
             PipelineRule()
             PipelineSection(
                 stageIndex = 0,
-                icon = PebbleIcons.List,
+                icon = PebblifyIcons.List,
                 title = stringResource(R.string.pipeline_track_info),
                 columnCoordinates = columnCoordinates,
                 stageActivationProvider = stageActivation,
@@ -403,7 +403,7 @@ fun AudioPipelineDialog(
             PipelineRule()
             PipelineSection(
                 stageIndex = 1,
-                icon = PebbleIcons.Memory,
+                icon = PebblifyIcons.Memory,
                 title = stringResource(R.string.pipeline_decoder),
                 columnCoordinates = columnCoordinates,
                 stageActivationProvider = stageActivation,
@@ -451,7 +451,7 @@ fun AudioPipelineDialog(
             PipelineRule()
             PipelineSection(
                 stageIndex = 2,
-                icon = PebbleIcons.Sliders,
+                icon = PebblifyIcons.Sliders,
                 title = if (dsdRateHz != null) "DSD to PCM" else stringResource(R.string.pipeline_resampler),
                 columnCoordinates = columnCoordinates,
                 stageActivationProvider = stageActivation,
@@ -513,7 +513,7 @@ fun AudioPipelineDialog(
             PipelineRule()
             PipelineSection(
                 stageIndex = 3,
-                icon = PebbleIcons.Equalizer,
+                icon = PebblifyIcons.Equalizer,
                 title = stringResource(R.string.pipeline_dsp),
                 columnCoordinates = columnCoordinates,
                 stageActivationProvider = stageActivation,
@@ -573,7 +573,7 @@ fun AudioPipelineDialog(
             PipelineRule()
             PipelineSection(
                 stageIndex = 4,
-                icon = PebbleIcons.VolumeHigh,
+                icon = PebblifyIcons.VolumeHigh,
                 title = stringResource(R.string.pipeline_output_device),
                 columnCoordinates = columnCoordinates,
                 stageActivationProvider = stageActivation,

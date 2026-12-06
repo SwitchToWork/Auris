@@ -41,7 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.lyrics.translationLanguageName
 import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.player.fullBleedArtworkAvailable
 import java.io.IOException
 import java.util.Locale
@@ -87,7 +87,7 @@ internal fun NowPlayingSettings(
         val nowPlayingColorsTitle = stringResource(R.string.custom_now_playing)
         row(nowPlayingColorsTitle, "colour", "color", "buttons", "seekbar", "text", "lyrics", "artwork") {
             SettingsRow(
-                icon = PebbleIcons.Palette,
+                icon = PebblifyIcons.Palette,
                 title = nowPlayingColorsTitle,
                 subtitle = stringResource(R.string.custom_now_playing_help),
                 onClick = { sheets.showPlayerColors = true },
@@ -96,7 +96,7 @@ internal fun NowPlayingSettings(
         val textGlowTitle = stringResource(R.string.custom_text_glow)
         row(textGlowTitle, "glow", "shadow", "text") {
             SettingsRow(
-                icon = PebbleIcons.Spark,
+                icon = PebblifyIcons.Spark,
                 title = textGlowTitle,
                 subtitle = stringResource(R.string.custom_text_glow_help),
                 trailing = {
@@ -111,7 +111,7 @@ internal fun NowPlayingSettings(
         val nowPlayingLyricsTitle = stringResource(R.string.custom_now_playing_lyrics)
         row(nowPlayingLyricsTitle, "lyrics", "line", "clean") {
             SettingsRow(
-                icon = PebbleIcons.Lyrics,
+                icon = PebblifyIcons.Lyrics,
                 title = nowPlayingLyricsTitle,
                 subtitle = stringResource(R.string.custom_now_playing_lyrics_help),
                 trailing = {
@@ -126,7 +126,7 @@ internal fun NowPlayingSettings(
         val nextTrackStatusTitle = stringResource(R.string.custom_next_track_status)
         row(nextTrackStatusTitle, "next track", "indicator", "status") {
             SettingsRow(
-                icon = PebbleIcons.Play,
+                icon = PebblifyIcons.Play,
                 title = nextTrackStatusTitle,
                 subtitle = stringResource(R.string.custom_next_track_status_help),
                 trailing = {
@@ -141,7 +141,7 @@ internal fun NowPlayingSettings(
         val upgradeBadgeTitle = stringResource(R.string.custom_upgrade_badge)
         row(upgradeBadgeTitle, "upgrade", "badge", "indicator") {
             SettingsRow(
-                icon = PebbleIcons.Spark,
+                icon = PebblifyIcons.Spark,
                 title = upgradeBadgeTitle,
                 subtitle = stringResource(R.string.custom_upgrade_badge_help),
                 trailing = {
@@ -156,7 +156,7 @@ internal fun NowPlayingSettings(
         val losslessBadgeTitle = stringResource(R.string.custom_lossless_badge)
         row(losslessBadgeTitle, "lossless", "badge", "indicator") {
             SettingsRow(
-                icon = PebbleIcons.Equalizer,
+                icon = PebblifyIcons.Equalizer,
                 title = losslessBadgeTitle,
                 subtitle = stringResource(R.string.custom_lossless_badge_help),
                 trailing = {
@@ -171,7 +171,7 @@ internal fun NowPlayingSettings(
         val hiresBadgeTitle = stringResource(R.string.custom_hires_badge)
         row(hiresBadgeTitle, "hires", "hi-res", "badge", "indicator") {
             SettingsRow(
-                icon = PebbleIcons.Equalizer,
+                icon = PebblifyIcons.Equalizer,
                 title = hiresBadgeTitle,
                 subtitle = stringResource(R.string.custom_hires_badge_help),
                 trailing = {
@@ -186,7 +186,7 @@ internal fun NowPlayingSettings(
         val transportSmoothnessTitle = stringResource(R.string.custom_transport_smoothness)
         row(transportSmoothnessTitle, "smoothness", "animation", "controls") {
             SliderRow(
-                icon = PebbleIcons.Sliders,
+                icon = PebblifyIcons.Sliders,
                 title = transportSmoothnessTitle,
                 subtitle = stringResource(R.string.custom_transport_smoothness_help),
                 value = "${(transportSmoothness * 100).roundToInt()}%",
@@ -199,7 +199,7 @@ internal fun NowPlayingSettings(
         val liveBlurTitle = stringResource(R.string.custom_live_blur)
         row(liveBlurTitle, "blur", "artwork", "player", "battery") {
             SettingsRow(
-                icon = PebbleIcons.SparkleDots,
+                icon = PebblifyIcons.SparkleDots,
                 title = liveBlurTitle,
                 subtitle = stringResource(R.string.custom_live_blur_help),
                 trailing = {
@@ -214,7 +214,7 @@ internal fun NowPlayingSettings(
         val perfMonitorTitle = stringResource(R.string.perf_monitor)
         row(perfMonitorTitle, "performance", "cpu", "debug", "log") {
             SettingsRow(
-                icon = PebbleIcons.Gauge,
+                icon = PebblifyIcons.Gauge,
                 title = perfMonitorTitle,
                 subtitle = stringResource(R.string.perf_monitor_help),
                 trailing = {
@@ -237,7 +237,7 @@ internal fun NowPlayingSettings(
                 "save",
             ) {
                 SettingsRow(
-                    icon = PebbleIcons.Download,
+                    icon = PebblifyIcons.Download,
                     title = stringResource(R.string.perf_save_log),
                     subtitle = stringResource(
                         R.string.perf_save_log_help,
@@ -280,7 +280,7 @@ internal fun NowPlayingSettings(
             val fullScreenCoverArtTitle = stringResource(R.string.full_screen_cover_art)
             row(fullScreenCoverArtTitle, "artwork", "player") {
                 SettingsRow(
-                    icon = PebbleIcons.Expand,
+                    icon = PebblifyIcons.Expand,
                     title = fullScreenCoverArtTitle,
                     subtitle = stringResource(R.string.full_screen_cover_art_subtitle),
                     trailing = {
@@ -302,7 +302,7 @@ internal fun NowPlayingSettings(
         val zoomOutAlbumArtTitle = stringResource(R.string.zoom_out_album_art)
         row(zoomOutAlbumArtTitle, "artwork", "player", "zoom") {
             SettingsRow(
-                icon = PebbleIcons.ZoomOut,
+                icon = PebblifyIcons.ZoomOut,
                 title = zoomOutAlbumArtTitle,
                 subtitle = stringResource(R.string.zoom_out_album_art_subtitle),
                 trailing = {
@@ -317,7 +317,7 @@ internal fun NowPlayingSettings(
         val legacyMeshGradientTitle = stringResource(R.string.legacy_mesh_gradient)
         row(legacyMeshGradientTitle, "background", "player") {
             SettingsRow(
-                icon = PebbleIcons.Gradient,
+                icon = PebblifyIcons.Gradient,
                 title = legacyMeshGradientTitle,
                 subtitle = stringResource(R.string.legacy_mesh_gradient_subtitle),
                 trailing = {
@@ -335,7 +335,7 @@ internal fun NowPlayingSettings(
         // the switch that brings the Spotify row back rather than nothing.
         row(animatedCoverArtTitle, "canvas", "video", "spotify") {
             SettingsRow(
-                icon = PebbleIcons.Animation,
+                icon = PebblifyIcons.Animation,
                 title = animatedCoverArtTitle,
                 subtitle = stringResource(R.string.animated_cover_art_subtitle),
                 trailing = {
@@ -387,7 +387,7 @@ internal fun NowPlayingSettings(
         // translation rows are only here while this is on.
         row(syncedLyricsTitle, "lyrics", "translation", "lrclib", "musixmatch") {
             SettingsRow(
-                icon = PebbleIcons.Lyrics,
+                icon = PebblifyIcons.Lyrics,
                 title = syncedLyricsTitle,
                 subtitle = stringResource(R.string.synced_lyrics_subtitle),
                 trailing = {
@@ -406,7 +406,7 @@ internal fun NowPlayingSettings(
             val lyricsBlurTitle = stringResource(R.string.blur_unfocused_lyrics)
             row(lyricsBlurTitle, "lyrics", "blur") {
                 SettingsRow(
-                    icon = PebbleIcons.SparkleDots,
+                    icon = PebblifyIcons.SparkleDots,
                     title = lyricsBlurTitle,
                     subtitle = stringResource(R.string.blur_unfocused_lyrics_subtitle),
                     trailing = {
@@ -421,7 +421,7 @@ internal fun NowPlayingSettings(
             val lyricsSourcesTitle = stringResource(R.string.lyrics_sources)
             row(lyricsSourcesTitle, "lyrics", "lrclib", "musixmatch") {
                 SettingsRow(
-                    icon = PebbleIcons.Globe,
+                    icon = PebblifyIcons.Globe,
                     title = lyricsSourcesTitle,
                     subtitle = remember(lyricsSources) {
                         lyricsSources
@@ -435,7 +435,7 @@ internal fun NowPlayingSettings(
             val translationLanguageTitle = stringResource(R.string.translation_language)
             row(translationLanguageTitle, "lyrics", "translate") {
                 SettingsRow(
-                    icon = PebbleIcons.Globe,
+                    icon = PebblifyIcons.Globe,
                     title = translationLanguageTitle,
                     subtitle = if (translationLanguage.isBlank()) {
                         stringResource(R.string.translation_language_subtitle)
@@ -453,7 +453,7 @@ internal fun NowPlayingSettings(
         val hideVolumeBarTitle = stringResource(R.string.hide_volume_bar)
         row(hideVolumeBarTitle, "volume", "player") {
             SettingsRow(
-                icon = PebbleIcons.VolumeOff,
+                icon = PebblifyIcons.VolumeOff,
                 title = hideVolumeBarTitle,
                 subtitle = stringResource(R.string.hide_volume_bar_subtitle),
                 trailing = {
@@ -468,7 +468,7 @@ internal fun NowPlayingSettings(
         val hideSongStatusTitle = stringResource(R.string.hide_song_status)
         row(hideSongStatusTitle, "player", "playing from", "played by") {
             SettingsRow(
-                icon = PebbleIcons.Hidden,
+                icon = PebblifyIcons.Hidden,
                 title = hideSongStatusTitle,
                 subtitle = stringResource(R.string.hide_song_status_subtitle),
                 trailing = {

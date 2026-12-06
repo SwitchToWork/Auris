@@ -64,7 +64,7 @@ import com.music.bitchord.data.model.CARD_ART_PX
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.pebble
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.pebble.PebbleType
@@ -258,7 +258,7 @@ fun DiscordScreen(
                 footer = stringResource(R.string.discord_sign_in_footer),
             ) {
                 SettingsRow(
-                    icon = PebbleIcons.Key,
+                    icon = PebblifyIcons.Key,
                     title = stringResource(R.string.enter_token_instead),
                     subtitle = stringResource(R.string.enter_token_instead_subtitle),
                     onClick = { onOpenDialog(DiscordDialog.TOKEN) },
@@ -297,7 +297,7 @@ fun DiscordScreen(
             )
             RowDivider()
             SettingsRow(
-                icon = PebbleIcons.Tag,
+                icon = PebblifyIcons.Tag,
                 title = stringResource(R.string.lead_with_song),
                 subtitle = stringResource(R.string.lead_with_song_subtitle),
                 enabled = connected && rpcEnabled,
@@ -316,7 +316,7 @@ fun DiscordScreen(
             )
             RowDivider()
             SettingsRow(
-                icon = PebbleIcons.Equalizer,
+                icon = PebblifyIcons.Equalizer,
                 title = stringResource(R.string.discord_show_audio_quality),
                 subtitle = stringResource(R.string.discord_show_audio_quality_subtitle),
                 enabled = connected && rpcEnabled,
@@ -335,7 +335,7 @@ fun DiscordScreen(
             )
             RowDivider()
             SettingsRow(
-                icon = PebbleIcons.Sliders,
+                icon = PebblifyIcons.Sliders,
                 title = stringResource(R.string.customize_card),
                 subtitle = stringResource(R.string.customize_card_subtitle),
                 enabled = connected && rpcEnabled,
@@ -358,21 +358,21 @@ fun DiscordScreen(
             Column(Modifier.fillMaxWidth()) {
                 SettingsGroup(header = stringResource(R.string.presence)) {
                     SettingsRow(
-                        icon = PebbleIcons.RadioChecked,
+                        icon = PebblifyIcons.RadioChecked,
                         title = stringResource(R.string.status),
                         value = statusOf(status).localizedLabel(),
                         onClick = { onOpenDialog(DiscordDialog.STATUS) },
                     )
                     RowDivider()
                     SettingsRow(
-                        icon = PebbleIcons.Sliders,
+                        icon = PebblifyIcons.Sliders,
                         title = stringResource(R.string.activity),
                         value = kindOf(activityType).localizedLabel(),
                         onClick = { onOpenDialog(DiscordDialog.ACTIVITY_TYPE) },
                     )
                     RowDivider()
                     SettingsRow(
-                        icon = PebbleIcons.Tag,
+                        icon = PebblifyIcons.Tag,
                         title = stringResource(R.string.name),
                         subtitle = activityName.ifEmpty { appName() },
                         onClick = { onOpenDialog(DiscordDialog.ACTIVITY_NAME) },
@@ -384,7 +384,7 @@ fun DiscordScreen(
                     footer = stringResource(R.string.discord_buttons_footer),
                 ) {
                     SettingsRow(
-                        icon = PebbleIcons.Bolt,
+                        icon = PebblifyIcons.Bolt,
                         title = stringResource(R.string.first_button),
                         subtitle = button1Url.ifBlank { null } ?: button1Text.ifEmpty { DiscordRPC.DEFAULT_BUTTON_1 },
                         trailing = {
@@ -401,7 +401,7 @@ fun DiscordScreen(
                     )
                     RowDivider()
                     SettingsRow(
-                        icon = PebbleIcons.Bolt,
+                        icon = PebblifyIcons.Bolt,
                         title = stringResource(R.string.second_button),
                         subtitle = button2Url.ifBlank { null } ?: button2Text.ifEmpty { DiscordRPC.DEFAULT_BUTTON_2 },
                         trailing = {

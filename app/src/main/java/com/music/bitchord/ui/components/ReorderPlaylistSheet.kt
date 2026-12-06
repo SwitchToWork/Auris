@@ -54,7 +54,7 @@ import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.UiState
 import com.music.bitchord.data.model.UserPlaylist
 import com.music.bitchord.data.model.artworkAt
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleType
 
 /**
@@ -91,7 +91,7 @@ fun ReorderPlaylistSheet(
         ) {
             IconButton(onClick = onClose) {
                 Icon(
-                    PebbleIcons.Close,
+                    PebblifyIcons.Close,
                     contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
                 )
@@ -308,7 +308,7 @@ private fun ReorderRow(
             )
         }
         Icon(
-            imageVector = PebbleIcons.DragHandle,
+            imageVector = PebblifyIcons.DragHandle,
             contentDescription = stringResource(R.string.drag_to_reorder),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier

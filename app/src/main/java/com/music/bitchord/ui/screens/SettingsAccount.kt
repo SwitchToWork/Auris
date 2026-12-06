@@ -14,7 +14,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.listentogether.ListenTogether
 import com.music.bitchord.data.model.Account
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 
 /**
  * The Account category: the account and scrobbling screen, Listen Together,
@@ -36,7 +36,7 @@ internal fun AccountSettings(
         // them is named on the row itself.
         row(accountTitle, "scrobbling", "last.fm", "listenbrainz") {
             SettingsRow(
-                icon = PebbleIcons.Person,
+                icon = PebblifyIcons.Person,
                 title = accountTitle,
                 subtitle = account?.email?.takeIf { it.isNotBlank() }
                     ?: stringResource(if (signedIn) R.string.signed_in else R.string.not_signed_in),
@@ -49,7 +49,7 @@ internal fun AccountSettings(
         val listenTogetherTitle = stringResource(R.string.listen_together)
         row(listenTogetherTitle, "jam", "party", "sync", "friends") {
             SettingsRow(
-                icon = PebbleIcons.Users,
+                icon = PebblifyIcons.Users,
                 title = listenTogetherTitle,
                 subtitle = party.code?.let {
                     stringResource(R.string.listen_together_in_party, it)
@@ -76,7 +76,7 @@ internal fun AccountSettings(
         val redditTitle = stringResource(R.string.community_reddit)
         row(redditTitle, "community", "subreddit", "forum") {
             SettingsRow(
-                icon = PebbleIcons.Forum,
+                icon = PebblifyIcons.Forum,
                 // Reddit's orange, as the old community card drew it.
                 iconTint = Color(0xFFFF4500),
                 title = redditTitle,

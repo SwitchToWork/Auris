@@ -8,7 +8,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 
 /** The Podcasts category. */
 @Composable
@@ -20,7 +20,7 @@ internal fun PodcastsSettings(
         val podcastsTitle = stringResource(R.string.podcasts)
         row(podcastsTitle, "podcast", "episodes", "episodes for later", "continue listening", "hide", "off") {
             SettingsRow(
-                icon = PebbleIcons.Podcast,
+                icon = PebblifyIcons.Podcast,
                 title = podcastsTitle,
                 subtitle = stringResource(R.string.podcasts_enabled_subtitle),
                 trailing = {

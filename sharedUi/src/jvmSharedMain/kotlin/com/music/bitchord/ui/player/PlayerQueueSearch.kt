@@ -61,7 +61,7 @@ import coil3.compose.AsyncImage
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.playback.QueueSuggestion
 import com.music.bitchord.sharedui.resources.*
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.components.ExplicitSongTitle
 import com.music.bitchord.ui.components.thumbnailBorder
 import com.music.bitchord.ui.haptics.Haptic
@@ -96,7 +96,7 @@ internal fun QueueSearchBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = PebbleIcons.Search,
+            imageVector = PebblifyIcons.Search,
             contentDescription = null,
             tint = Color.White.copy(alpha = 0.55f),
             modifier = Modifier.size(18.dp),
@@ -448,7 +448,7 @@ private fun SearchInput(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = PebbleIcons.Search,
+            imageVector = PebblifyIcons.Search,
             contentDescription = null,
             tint = Color.White.copy(alpha = 0.5f),
             modifier = Modifier.size(18.dp),
@@ -489,7 +489,7 @@ private fun SearchInput(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = PebbleIcons.Close,
+                    imageVector = PebblifyIcons.Close,
                     contentDescription = stringResource(Res.string.clear),
                     tint = Color.White.copy(alpha = 0.55f),
                     modifier = Modifier.size(16.dp),
@@ -505,7 +505,7 @@ private fun SearchInput(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = PebbleIcons.Close,
+                imageVector = PebblifyIcons.Close,
                 contentDescription = stringResource(Res.string.queue_search_back),
                 tint = Color.White.copy(alpha = 0.8f),
                 modifier = Modifier.size(18.dp),
@@ -576,12 +576,12 @@ private fun QueueSearchRow(
         }
         Spacer(Modifier.width(4.dp))
         SearchActionButton(
-            icon = PebbleIcons.PlaylistAdd,
+            icon = PebblifyIcons.PlaylistAdd,
             description = stringResource(Res.string.add_to_queue),
             onClick = onAddToQueue,
         )
         SearchActionButton(
-            icon = PebbleIcons.Playlist,
+            icon = PebblifyIcons.Playlist,
             description = stringResource(Res.string.play_next),
             onClick = onPlayNext,
         )

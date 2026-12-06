@@ -21,7 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.music.bitchord.BuildConfig
 import com.music.bitchord.ui.pebble.PebbleDim
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.pebble.pebble
 
@@ -39,19 +39,19 @@ internal fun AboutAppPage() {
         // ── The app ───────────────────────────────────────────────
         SettingsGroup(header = "This build") {
             AboutLine(
-                icon = PebbleIcons.Album,
+                icon = PebblifyIcons.Album,
                 label = "Pebblify",
                 value = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
             )
             RowDivider()
             AboutLine(
-                icon = PebbleIcons.Spark,
+                icon = PebblifyIcons.Spark,
                 label = "Design language",
                 value = "Pebble",
             )
             RowDivider()
             AboutLine(
-                icon = PebbleIcons.Library,
+                icon = PebblifyIcons.Library,
                 label = "Built on",
                 value = "Auris 3.3",
             )
@@ -60,13 +60,13 @@ internal fun AboutAppPage() {
         // ── Who made it ───────────────────────────────────────────
         SettingsGroup(header = "Developer") {
             AboutLine(
-                icon = PebbleIcons.Person,
+                icon = PebblifyIcons.Person,
                 label = "pebble",
                 value = "Design and build",
             )
             RowDivider()
             AboutLine(
-                icon = PebbleIcons.Globe,
+                icon = PebblifyIcons.Globe,
                 label = "Source",
                 value = "github.com/SwitchToWork/Auris",
             )
@@ -97,7 +97,7 @@ internal fun AboutAppPage() {
         // ── The licence ───────────────────────────────────────────
         SettingsGroup(header = "Licence") {
             AboutLine(
-                icon = PebbleIcons.Shield,
+                icon = PebblifyIcons.Shield,
                 label = "GPL-3.0",
                 value = "As the project it is built on",
             )

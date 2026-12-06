@@ -3,7 +3,7 @@ package com.music.bitchord
 import com.music.bitchord.ui.player.LocalDrawerHost
 import com.music.bitchord.ui.player.DrawerHostState
 import com.music.bitchord.ui.player.DrawerHostOverlay
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.components.AppConfirmation
 import com.music.bitchord.ui.components.menu.LocalConfirmation
 import androidx.compose.ui.semantics.stateDescription
@@ -1510,11 +1510,11 @@ internal fun BitChordApp(
     // nobody asked for is a tab that takes a third of the bar.
     val tabDefs = remember(homeLabel, libraryLabel, searchLabel) {
         listOf(
-            TAB_HOME to BottomTab(homeLabel, PebbleIcons.HomeFilled),
+            TAB_HOME to BottomTab(homeLabel, PebblifyIcons.HomeFilled),
             // Quick Picks is not a tab: it is a section of Home, with the
             // arrow at the end of its heading opening the whole set.
-            TAB_LIBRARY to BottomTab(libraryLabel, PebbleIcons.LibraryFilled),
-            TAB_SEARCH to BottomTab(searchLabel, PebbleIcons.SearchFilled),
+            TAB_LIBRARY to BottomTab(libraryLabel, PebblifyIcons.LibraryFilled),
+            TAB_SEARCH to BottomTab(searchLabel, PebblifyIcons.SearchFilled),
         )
     }
     val visibleTabDefs = tabDefs
@@ -4659,7 +4659,7 @@ internal fun BitChordApp(
                                 when (val state = partyServerStatus) {
                                     is ServerConnectionState.CustomFallback -> {
                                         Icon(
-                                            PebbleIcons.CloudOff,
+                                            PebblifyIcons.CloudOff,
                                             contentDescription = stringResource(R.string.listen_together_top_bar_fallback, stringResource(R.string.listen_together_ping, state.latencyMs)),
                                             tint = MaterialTheme.colorScheme.error,
                                             modifier = Modifier.size(14.dp),
@@ -4720,7 +4720,7 @@ internal fun BitChordApp(
                                         // handset outline is mush, and the glyph
                                         // has to read as "newer version" rather
                                         // than as "something about your device".
-                                        PebbleIcons.ArrowUpCircle,
+                                        PebblifyIcons.ArrowUpCircle,
                                         contentDescription = stringResource(R.string.update_available, update.version),
                                         tint = MaterialTheme.colorScheme.primary,
                                     )
@@ -4741,7 +4741,7 @@ internal fun BitChordApp(
                                     },
                                 ) {
                                     Icon(
-                                        PebbleIcons.Clock,
+                                        PebblifyIcons.Clock,
                                         contentDescription = stringResource(R.string.listening_history),
                                         tint = MaterialTheme.colorScheme.onSurface,
                                     )
@@ -4764,7 +4764,7 @@ internal fun BitChordApp(
                                     modifier = Modifier.menuOriginOf(origin),
                                 ) {
                                     Icon(
-                                        PebbleIcons.Sort,
+                                        PebblifyIcons.Sort,
                                         contentDescription = stringResource(R.string.sort_library),
                                         tint = MaterialTheme.colorScheme.onSurface,
                                     )
@@ -4788,7 +4788,7 @@ internal fun BitChordApp(
                                     modifier = Modifier.menuOriginOf(origin),
                                 ) {
                                     Icon(
-                                        PebbleIcons.Sort,
+                                        PebblifyIcons.Sort,
                                         contentDescription = stringResource(R.string.sort_songs),
                                         tint = MaterialTheme.colorScheme.onSurface,
                                     )
@@ -4813,7 +4813,7 @@ internal fun BitChordApp(
                                     },
                                 ) {
                                     Icon(
-                                        PebbleIcons.Share,
+                                        PebblifyIcons.Share,
                                         contentDescription = stringResource(R.string.share),
                                         tint = MaterialTheme.colorScheme.onSurface,
                                     )
@@ -7729,7 +7729,7 @@ private fun WebSessionHost(
             ) {
                 IconButton(onClick = onDismiss) {
                     Icon(
-                        PebbleIcons.Close,
+                        PebblifyIcons.Close,
                         contentDescription = stringResource(R.string.close),
                         tint = MaterialTheme.colorScheme.onBackground,
                     )
@@ -7814,7 +7814,7 @@ private fun DiscordLoginHost(
             ) {
                 IconButton(onClick = onDismiss) {
                     Icon(
-                        PebbleIcons.Close,
+                        PebblifyIcons.Close,
                         contentDescription = stringResource(R.string.close),
                         tint = MaterialTheme.colorScheme.onBackground,
                     )
@@ -8500,7 +8500,7 @@ internal fun SongSortMenu(browseId: String, onChosen: () -> Unit) {
         )
         if (dateActive) {
             Icon(
-                PebbleIcons.ArrowUp,
+                PebblifyIcons.ArrowUp,
                 contentDescription = null,
                 tint = accent,
                 modifier = Modifier

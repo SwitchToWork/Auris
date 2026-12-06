@@ -5,7 +5,7 @@ import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.music.bitchord.R
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.components.DonationRow
 import com.music.bitchord.ui.components.SupportDonations
 
@@ -17,7 +17,7 @@ internal fun SupportSettings(
     SearchableSettingsGroup(search, SettingsCategory.SUPPORT) {
         row("donate", "donation", "crypto", "support", "tip", "money") {
             SettingsRow(
-                icon = PebbleIcons.Heart,
+                icon = PebblifyIcons.Heart,
                 title = stringResource(R.string.support),
                 subtitle = stringResource(R.string.support_donate_subtitle),
                 onClick = null,

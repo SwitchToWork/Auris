@@ -11,7 +11,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.onboarding.OnboardingState
 
 /** The Advanced category. */
@@ -31,7 +31,7 @@ internal fun AdvancedSettings(
         val replayOnboardingTitle = "Replay onboarding"
         row(replayOnboardingTitle, "debug", "onboarding", "setup", "first run") {
             SettingsRow(
-                icon = PebbleIcons.Spark,
+                icon = PebblifyIcons.Spark,
                 title = replayOnboardingTitle,
                 subtitle = "Show the first-run flow again",
                 onClick = {
@@ -43,7 +43,7 @@ internal fun AdvancedSettings(
         val showNerdStatsTitle = stringResource(R.string.show_nerd_stats)
         row(showNerdStatsTitle, "debug", "bitrate", "codec") {
             SettingsRow(
-                icon = PebbleIcons.Equalizer,
+                icon = PebblifyIcons.Equalizer,
                 title = showNerdStatsTitle,
                 subtitle = stringResource(R.string.show_nerd_stats_subtitle),
                 trailing = {

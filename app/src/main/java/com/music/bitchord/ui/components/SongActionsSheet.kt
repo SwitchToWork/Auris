@@ -91,7 +91,7 @@ import kotlin.math.roundToInt
 import com.music.bitchord.download.DownloadState
 import com.music.bitchord.download.Downloads
 import com.music.bitchord.playback.SleepTimer
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.thumbnailBorder
 import com.music.bitchord.ui.components.menu.LocalMenuInteractive
@@ -299,9 +299,9 @@ fun SongActionsSheet(
             (onRollbackToOriginal ?: onUpgradeQuality)?.let {
                 ActionRow(
                     icon = if (onRollbackToOriginal != null) {
-                        PebbleIcons.Undo
+                        PebblifyIcons.Undo
                     } else {
-                        PebbleIcons.HighQuality
+                        PebblifyIcons.HighQuality
                     },
                     label = stringResource(
                         if (onRollbackToOriginal != null) {
@@ -320,7 +320,7 @@ fun SongActionsSheet(
             // into it, but still ahead of the divider both share.
             onToggleAudioVersion?.let {
                 ActionRow(
-                    icon = if (isAudioVersion) PebbleIcons.Videocam else PebbleIcons.MusicNote,
+                    icon = if (isAudioVersion) PebblifyIcons.Videocam else PebblifyIcons.MusicNote,
                     label = stringResource(
                         if (isAudioVersion) R.string.convert_to_video else R.string.convert_to_audio,
                     ),
@@ -333,28 +333,28 @@ fun SongActionsSheet(
 
         if (signedIn && !isOffline) {
             ActionRow(
-                icon = if (liked) PebbleIcons.Heart else PebbleIcons.Heart,
+                icon = if (liked) PebblifyIcons.Heart else PebblifyIcons.Heart,
                 label = if (liked) stringResource(R.string.remove_from_liked) else stringResource(R.string.like),
                 tint = if (liked) palette.accent else null,
                 accent = palette.accent,
                 onClick = onToggleLike,
             )
             ActionRow(
-                icon = if (disliked) PebbleIcons.ThumbDown else PebbleIcons.ThumbDown,
+                icon = if (disliked) PebblifyIcons.ThumbDown else PebblifyIcons.ThumbDown,
                 label = if (disliked) stringResource(R.string.undo_dislike) else stringResource(R.string.dislike),
                 tint = if (disliked) palette.accent else null,
                 accent = palette.accent,
                 onClick = onToggleDislike,
             )
             ActionRow(
-                icon = PebbleIcons.PlaylistAdd,
+                icon = PebblifyIcons.PlaylistAdd,
                 label = stringResource(R.string.add_to_playlist),
                 accent = palette.accent,
                 onClick = onAddToPlaylist,
             )
             onRemoveFromPlaylist?.let {
                 ActionRow(
-                    icon = PebbleIcons.PlaylistRemove,
+                    icon = PebblifyIcons.PlaylistRemove,
                     label = stringResource(R.string.remove_from_playlist),
                     accent = palette.accent,
                     onClick = it,
@@ -369,7 +369,7 @@ fun SongActionsSheet(
         // account to have a playlist on.
         onAddToFolder?.let {
             ActionRow(
-                icon = PebbleIcons.Plus,
+                icon = PebblifyIcons.Plus,
                 label = stringResource(R.string.add_to_folder),
                 accent = palette.accent,
                 onClick = it,
@@ -377,7 +377,7 @@ fun SongActionsSheet(
         }
         onRemoveFromFolder?.let {
             ActionRow(
-                icon = PebbleIcons.PlaylistRemove,
+                icon = PebblifyIcons.PlaylistRemove,
                 label = stringResource(R.string.remove_from_folder),
                 accent = palette.accent,
                 onClick = it,
@@ -386,7 +386,7 @@ fun SongActionsSheet(
 
         onRemoveFromHistory?.let {
             ActionRow(
-                icon = PebbleIcons.Clock,
+                icon = PebblifyIcons.Clock,
                 label = stringResource(R.string.remove_from_history),
                 accent = palette.accent,
                 onClick = it,
@@ -395,7 +395,7 @@ fun SongActionsSheet(
         DownloadRow(song, palette, isOffline, onDownload)
         onRemoveFromCache?.let {
             ActionRow(
-                icon = PebbleIcons.Trash,
+                icon = PebblifyIcons.Trash,
                 label = stringResource(R.string.remove_from_cache),
                 accent = palette.accent,
                 onClick = it,
@@ -403,46 +403,46 @@ fun SongActionsSheet(
         }
         WebDavUploadRow(song, palette, isOffline, onUploadToWebDav)
         ActionRow(
-            icon = PebbleIcons.Radio,
+            icon = PebblifyIcons.Radio,
             label = stringResource(R.string.start_radio),
             accent = palette.accent,
             onClick = onStartRadio,
         )
         ActionRow(
-            icon = PebbleIcons.Playlist,
+            icon = PebblifyIcons.Playlist,
             label = stringResource(R.string.play_next),
             accent = palette.accent,
             onClick = onPlayNext,
         )
         ActionRow(
-            icon = PebbleIcons.Queue,
+            icon = PebblifyIcons.Queue,
             label = stringResource(R.string.add_to_queue),
             accent = palette.accent,
             onClick = onAddToQueue,
         )
         when (val id = song.albumId) {
             null -> if (resolvingLinks) {
-                LoadingActionRow(PebbleIcons.Album, stringResource(R.string.open_album), palette)
+                LoadingActionRow(PebblifyIcons.Album, stringResource(R.string.open_album), palette)
             }
             else -> ActionRow(
-                PebbleIcons.Album,
+                PebblifyIcons.Album,
                 stringResource(R.string.open_album),
                 accent = palette.accent,
             ) { onOpenAlbum(id) }
         }
         when (val id = song.artistId) {
             null -> if (resolvingLinks) {
-                LoadingActionRow(PebbleIcons.Person, stringResource(R.string.open_artist), palette)
+                LoadingActionRow(PebblifyIcons.Person, stringResource(R.string.open_artist), palette)
             }
             else -> ActionRow(
-                PebbleIcons.Person,
+                PebblifyIcons.Person,
                 stringResource(R.string.open_artist),
                 accent = palette.accent,
             ) { onOpenArtist(id) }
         }
         if (showSleepTimer) {
             ActionRow(
-                icon = PebbleIcons.Bedtime,
+                icon = PebblifyIcons.Bedtime,
                 label = stringResource(R.string.sleep_timer),
                 value = sleepTimerStatus(),
                 accent = palette.accent,
@@ -454,7 +454,7 @@ fun SongActionsSheet(
         // streamed songs do.
         onLyricsOffset?.let {
             ActionRow(
-                icon = PebbleIcons.Sliders,
+                icon = PebblifyIcons.Sliders,
                 label = stringResource(R.string.lyrics_offset),
                 accent = palette.accent,
                 onClick = it,
@@ -465,7 +465,7 @@ fun SongActionsSheet(
         // a library entry, and all four are player-only for that reason.
         onOpenSing?.let {
             ActionRow(
-                icon = PebbleIcons.Mic,
+                icon = PebblifyIcons.Mic,
                 label = stringResource(R.string.sing),
                 value = singStatus(),
                 accent = palette.accent,
@@ -474,7 +474,7 @@ fun SongActionsSheet(
         }
         onOpenReplay?.let {
             ActionRow(
-                icon = PebbleIcons.Clock,
+                icon = PebblifyIcons.Clock,
                 label = stringResource(R.string.your_replay),
                 accent = palette.accent,
                 onClick = it,
@@ -483,7 +483,7 @@ fun SongActionsSheet(
         if (spatialAudioOn != null && onToggleSpatialAudio != null) {
             val on = spatialAudioOn
             ActionRow(
-                icon = PebbleIcons.Speaker,
+                icon = PebblifyIcons.Speaker,
                 label = stringResource(R.string.spatial_audio),
                 value = stringResource(if (on) R.string.on else R.string.off),
                 accent = palette.accent,
@@ -492,7 +492,7 @@ fun SongActionsSheet(
         }
         onOpenListenTogether?.let {
             ActionRow(
-                icon = PebbleIcons.Users,
+                icon = PebblifyIcons.Users,
                 label = stringResource(R.string.listen_together),
                 value = listenTogetherMembers?.toString(),
                 accent = palette.accent,
@@ -505,7 +505,7 @@ fun SongActionsSheet(
         // it is about the track playing right now.
         onOpenAutomix?.let {
             ActionRow(
-                icon = PebbleIcons.Equalizer,
+                icon = PebblifyIcons.Equalizer,
                 label = stringResource(R.string.automix_analysis_menu),
                 accent = palette.accent,
                 onClick = it,
@@ -513,7 +513,7 @@ fun SongActionsSheet(
         }
         if (!isOffline) {
             onShare?.let {
-                ActionRow(PebbleIcons.Share, stringResource(R.string.share), accent = palette.accent, onClick = it)
+                ActionRow(PebblifyIcons.Share, stringResource(R.string.share), accent = palette.accent, onClick = it)
             }
         }
         // Beside share: the row's own art is a thumbnail, so this fetches
@@ -521,14 +521,14 @@ fun SongActionsSheet(
         // when there is no art to save.
         if (song.thumbnailUrl != null) {
             onSaveArtwork?.let {
-                ActionRow(PebbleIcons.Image, stringResource(R.string.save_cover_art), accent = palette.accent, onClick = it)
+                ActionRow(PebblifyIcons.Image, stringResource(R.string.save_cover_art), accent = palette.accent, onClick = it)
             }
         }
         // Last, and only from the player: it is about the track playing right
         // now rather than about the song as a thing in a library, and it is
         // the one row here nobody reaches for by accident.
         onCopyLog?.let {
-            ActionRow(PebbleIcons.BugReport, stringResource(R.string.copy_log), accent = palette.accent, onClick = it)
+            ActionRow(PebblifyIcons.BugReport, stringResource(R.string.copy_log), accent = palette.accent, onClick = it)
         }
     }
 
@@ -656,14 +656,14 @@ private fun DownloadRow(song: Song, palette: ArtworkPalette, isOffline: Boolean,
     val interactive = LocalMenuInteractive.current
     when (state) {
         is DownloadState.Queued -> ActionRow(
-            icon = PebbleIcons.Download,
+            icon = PebblifyIcons.Download,
             label = stringResource(R.string.queued),
             value = stringResource(R.string.cancel),
             accent = palette.accent,
         ) { Downloads.cancel(song.videoId) }
 
         is DownloadState.Running -> ActionRow(
-            icon = PebbleIcons.Download,
+            icon = PebblifyIcons.Download,
             label = stringResource(R.string.download_notification_title),
             // Indeterminate until the first response names a length; a
             // stuck "0%" reads as broken where a bare label reads as starting.
@@ -673,7 +673,7 @@ private fun DownloadRow(song: Song, palette: ArtworkPalette, isOffline: Boolean,
         ) { Downloads.cancel(song.videoId) }
 
         is DownloadState.Failed -> ActionRow(
-            icon = PebbleIcons.Alert,
+            icon = PebblifyIcons.Alert,
             label = state.reason,
             value = stringResource(R.string.retry),
             // Not the artwork's colour: a failure has to stay legible as a
@@ -691,7 +691,7 @@ private fun DownloadRow(song: Song, palette: ArtworkPalette, isOffline: Boolean,
 
         null -> if (file != null) {
             ActionRow(
-                icon = PebbleIcons.Download,
+                icon = PebblifyIcons.Download,
                 label = stringResource(R.string.saved_to_downloads),
                 value = stringResource(R.string.delete),
                 tint = palette.accent,
@@ -699,7 +699,7 @@ private fun DownloadRow(song: Song, palette: ArtworkPalette, isOffline: Boolean,
             ) { scope.launch { Downloads.delete(context, song.videoId) } }
         } else if (!isOffline) {
             ActionRow(
-                icon = PebbleIcons.Download,
+                icon = PebblifyIcons.Download,
                 label = stringResource(R.string.download),
                 accent = palette.accent,
                 onClick = onDownload,
@@ -746,7 +746,7 @@ private fun WebDavUploadRow(
     val active by WebDavUploads.active.collectAsStateWithLifecycle()
     when (val state = active[song.videoId]) {
         is WebDavUploads.TrackState.Running -> ActionRow(
-            icon = PebbleIcons.Share,
+            icon = PebblifyIcons.Share,
             label = stringResource(R.string.upload_to_webdav),
             value = "${(state.fraction * 100).toInt()}%",
             tint = palette.accent,
@@ -755,7 +755,7 @@ private fun WebDavUploadRow(
             onClick = {},
         )
         is WebDavUploads.TrackState.Failed -> ActionRow(
-            icon = PebbleIcons.Share,
+            icon = PebblifyIcons.Share,
             label = state.reason,
             value = stringResource(R.string.try_again),
             tint = MaterialTheme.colorScheme.error,
@@ -763,7 +763,7 @@ private fun WebDavUploadRow(
             onClick = onUpload,
         )
         else -> ActionRow(
-            icon = PebbleIcons.Share,
+            icon = PebblifyIcons.Share,
             label = stringResource(R.string.upload_to_webdav),
             accent = palette.accent,
             onClick = onUpload,
@@ -793,7 +793,7 @@ private fun SleepTimerPicker(
         ) {
             IconButton(onClick = onBack, enabled = LocalMenuInteractive.current) {
                 Icon(
-                    PebbleIcons.Back,
+                    PebblifyIcons.Back,
                     contentDescription = stringResource(R.string.back),
                     tint = ink,
                 )
@@ -842,7 +842,7 @@ private fun SleepTimerPicker(
             }
         }
         if (chosen != null || afterTrack) {
-            ActionRow(PebbleIcons.Close, stringResource(R.string.turn_off_timer), accent = palette.accent) {
+            ActionRow(PebblifyIcons.Close, stringResource(R.string.turn_off_timer), accent = palette.accent) {
                 SleepTimer.cancel()
                 onBack()
             }
@@ -874,7 +874,7 @@ private fun SleepOption(
         )
         if (selected) {
             Icon(
-                PebbleIcons.Check,
+                PebblifyIcons.Check,
                 contentDescription = stringResource(R.string.running),
                 tint = accent,
                 modifier = Modifier.size(22.dp),

@@ -1,6 +1,6 @@
 package com.music.bitchord.ui.screens
 
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.pebble.pebble
@@ -507,7 +507,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.itemsIndexedShelves(
                     isPlaying = isPlaying,
                     // The section's own mark, and the arrow that opens the
                     // whole set rather than one card of it.
-                    headerIcon = PebbleIcons.Spark,
+                    headerIcon = PebblifyIcons.Spark,
                     onHeaderNavigate = onOpenQuickPicks,
                 )
             } else if (shelf.title.equals(RECENTS_TITLE, ignoreCase = true)) {
@@ -660,9 +660,9 @@ private fun RecentSectionHeader(
         ) {
             Icon(
                 imageVector = if (viewType == LibraryViewType.LIST) {
-                    PebbleIcons.Grid
+                    PebblifyIcons.Grid
                 } else {
-                    PebbleIcons.List
+                    PebblifyIcons.List
                 },
                 contentDescription = stringResource(
                     if (viewType == LibraryViewType.LIST) {
@@ -846,7 +846,7 @@ private fun HomeChipRow(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = PebbleIcons.Close,
+                    imageVector = PebblifyIcons.Close,
                     contentDescription = stringResource(Res.string.home_chip_all),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(16.dp),
@@ -1195,7 +1195,7 @@ internal fun SectionHeader(
             )
         } else if (onNavigate != null) {
             Icon(
-                imageVector = PebbleIcons.Chevron,
+                imageVector = PebblifyIcons.Chevron,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                 modifier = Modifier
@@ -1740,7 +1740,7 @@ internal fun ShelfCard(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        imageVector = PebbleIcons.MusicNote,
+                        imageVector = PebblifyIcons.MusicNote,
                         contentDescription = null,
                         tint = Color.White.copy(alpha = 0.92f),
                         modifier = Modifier.size(40.dp),
@@ -1784,7 +1784,7 @@ internal fun ShelfCard(
                         animated = false,
                     )
                     Icon(
-                        imageVector = PebbleIcons.Download,
+                        imageVector = PebblifyIcons.Download,
                         contentDescription = null,
                         tint = Color.White,
                         modifier = Modifier.size(40.dp),
@@ -1794,22 +1794,22 @@ internal fun ShelfCard(
             "local:all" -> ServiceCard(
                 colors = listOf(Color(0xFF134E5E), Color(0xFF71B280)),
                 trackKey = "local:all",
-                icon = PebbleIcons.Library,
+                icon = PebblifyIcons.Library,
             )
             "local:cache" -> ServiceCard(
                 colors = listOf(Color(0xFF42275A), Color(0xFF734B6D)),
                 trackKey = "local:cache",
-                icon = PebbleIcons.Refresh,
+                icon = PebblifyIcons.Refresh,
             )
             "local:webdav" -> ServiceCard(
                 colors = listOf(Color(0xFF3A1C71), Color(0xFFD76D77)),
                 trackKey = "local:webdav",
-                icon = PebbleIcons.Folder,
+                icon = PebblifyIcons.Folder,
             )
             "local:smb" -> ServiceCard(
                 colors = listOf(Color(0xFF0F2027), Color(0xFF2C5364)),
                 trackKey = "local:smb",
-                icon = PebbleIcons.Storage,
+                icon = PebblifyIcons.Storage,
             )
             else -> {
                 Box(
@@ -1840,7 +1840,7 @@ internal fun ShelfCard(
         ) {
             if (isPinned) {
                 Icon(
-                    imageVector = PebbleIcons.Pin,
+                    imageVector = PebblifyIcons.Pin,
                     contentDescription = stringResource(Res.string.pinned),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(14.dp),

@@ -1,7 +1,7 @@
 package com.music.bitchord.ui.screens
 
 import androidx.compose.runtime.LaunchedEffect
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.components.MenuOrigin
 import com.music.bitchord.ui.components.menu.LocalMenuHost
 import androidx.compose.foundation.layout.Column
@@ -63,7 +63,7 @@ internal fun MusicCatalogueSettings(
             // which names both services, to be cut short at large font sizes.
             val subtitle = stringResource(R.string.music_catalogue_row_subtitle)
             SettingsRow(
-                icon = PebbleIcons.Album,
+                icon = PebblifyIcons.Album,
                 title = title,
                 subtitleContent = {
                     Column {

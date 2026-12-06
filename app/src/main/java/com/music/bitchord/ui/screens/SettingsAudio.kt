@@ -44,7 +44,7 @@ import com.music.bitchord.playback.AudioOutputStatus
 import com.music.bitchord.playback.AudioRouting
 import com.music.bitchord.playback.audio.VolumeApplication
 import com.music.bitchord.data.settings.BitPerfectPath
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.player.PlayerPlatform
 import java.util.Locale
 
@@ -91,7 +91,7 @@ internal fun AudioSettings(
         val sourceSubtitle = stringResource(R.string.sources_subtitle)
         row(sourceTitle, sourceSubtitle, "addon", "lossless") {
             SettingsRow(
-                icon = PebbleIcons.Puzzle,
+                icon = PebblifyIcons.Puzzle,
                 title = sourceTitle,
                 subtitle = sourceSubtitle,
                 onClick = onSources,
@@ -111,7 +111,7 @@ internal fun AudioSettings(
         val detectedOffline by AppSettings.effectiveOffline.collectAsStateWithLifecycle()
         row(offlineTitle, offlineSubtitle, "downloads", "no internet", "local files") {
             SettingsRow(
-                icon = PebbleIcons.CloudOff,
+                icon = PebblifyIcons.CloudOff,
                 title = offlineTitle,
                 subtitle = offlineSubtitle,
                 badge = when {
@@ -130,7 +130,7 @@ internal fun AudioSettings(
         val onWifiTitle = stringResource(R.string.on_wifi)
         row(onWifiTitle, "wi-fi", "streaming quality") {
             SettingsRow(
-                icon = PebbleIcons.Wifi,
+                icon = PebblifyIcons.Wifi,
                 title = onWifiTitle,
                 badge = stringResource(R.string.in_use).takeIf { metered == false },
                 value = wifiQuality.localizedLabel(),
@@ -140,7 +140,7 @@ internal fun AudioSettings(
         val onMobileDataTitle = stringResource(R.string.on_mobile_data)
         row(onMobileDataTitle, "cellular", "streaming quality") {
             SettingsRow(
-                icon = PebbleIcons.Bars,
+                icon = PebblifyIcons.Bars,
                 title = onMobileDataTitle,
                 badge = stringResource(R.string.in_use).takeIf { metered == true },
                 value = cellularQuality.localizedLabel(),
@@ -150,7 +150,7 @@ internal fun AudioSettings(
         val outputPrecisionTitle = stringResource(R.string.output_precision)
         row(outputPrecisionTitle, "pcm", "bit depth", "sample rate", "dac") {
             SettingsRow(
-                icon = PebbleIcons.Equalizer,
+                icon = PebblifyIcons.Equalizer,
                 title = outputPrecisionTitle,
                 subtitle = buildString {
                     append(outputStatus.sink)
@@ -246,7 +246,7 @@ internal fun AudioSettings(
         row(loudnessTitle, "loudness", "volume", "normalize", "replaygain", "lufs") {
             BypassedByBitPerfect(bitPerfectReady) {
                 SettingsRow(
-                    icon = PebbleIcons.VolumeHigh,
+                    icon = PebblifyIcons.VolumeHigh,
                     title = loudnessTitle,
                     subtitle = stringResource(R.string.loudness_normalization_subtitle),
                     trailing = {
@@ -276,7 +276,7 @@ internal fun AudioSettings(
         row(seamlessUpgradeTitle, "lossless", "flac", "quality", "upgrade", "crossfade", "gapless") {
             BypassedByBitPerfect(bitPerfectReady) {
                 SettingsRow(
-                    icon = PebbleIcons.Swap,
+                    icon = PebblifyIcons.Swap,
                     title = seamlessUpgradeTitle,
                     subtitle = stringResource(R.string.seamless_quality_upgrades_subtitle),
                     trailing = {
@@ -322,7 +322,7 @@ internal fun AudioSettings(
             "lossless",
         ) {
             SettingsRow(
-                icon = PebbleIcons.ArrowUpCircle,
+                icon = PebblifyIcons.ArrowUpCircle,
                 title = autoUpgradeLocalTitle,
                 subtitle = stringResource(
                     if (detectedOffline) {
@@ -354,7 +354,7 @@ internal fun AudioSettings(
         row(equalizerTitle, "eq", "bass", "treble") {
             BypassedByBitPerfect(bitPerfectReady) {
                 SettingsRow(
-                    icon = PebbleIcons.Sliders,
+                    icon = PebblifyIcons.Sliders,
                     title = equalizerTitle,
                     subtitle = stringResource(R.string.equalizer_subtitle),
                     onClick = onEqualizer,
@@ -365,7 +365,7 @@ internal fun AudioSettings(
         row(jamesDspTitle, "jamesdsp", "dsp", "reverb", "bass", "tube") {
             BypassedByBitPerfect(bitPerfectReady) {
                 SettingsRow(
-                    icon = PebbleIcons.Equalizer,
+                    icon = PebblifyIcons.Equalizer,
                     title = jamesDspTitle,
                     subtitle = stringResource(R.string.jamesdsp_subtitle),
                     onClick = { sheets.showJamesDsp = true },
@@ -377,8 +377,8 @@ internal fun AudioSettings(
 
 /** Which ceiling the open picker is editing. */
 internal enum class QualityTarget(val icon: ImageVector) {
-    WIFI(PebbleIcons.Wifi),
-    CELLULAR(PebbleIcons.Bars),
+    WIFI(PebblifyIcons.Wifi),
+    CELLULAR(PebblifyIcons.Bars),
 }
 
 @Composable

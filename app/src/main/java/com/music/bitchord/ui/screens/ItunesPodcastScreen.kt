@@ -1,6 +1,6 @@
 package com.music.bitchord.ui.screens
 
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.rememberMenuButtonOrigin
 import com.music.bitchord.ui.components.menuOriginOf
@@ -124,7 +124,7 @@ fun ItunesPodcastScreen(
                 }
                 IconButton(onClick = onToggleLikeShow) {
                     Icon(
-                        imageVector = if (isLikedShow) PebbleIcons.HeartFilled else PebbleIcons.Heart,
+                        imageVector = if (isLikedShow) PebblifyIcons.HeartFilled else PebblifyIcons.Heart,
                         contentDescription = null,
                         tint = if (isLikedShow) MaterialTheme.colorScheme.primary
                                else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -137,7 +137,7 @@ fun ItunesPodcastScreen(
                 if (feed.isNotEmpty()) {
                     IconButton(onClick = onSmartDownload) {
                         Icon(
-                            imageVector = PebbleIcons.Spark,
+                            imageVector = PebblifyIcons.Spark,
                             contentDescription = stringResource(R.string.smart_download),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -245,7 +245,7 @@ fun ItunesPodcastScreen(
                                     modifier = Modifier.menuOriginOf(origin),
                                 ) {
                                     Icon(
-                                        imageVector = PebbleIcons.More,
+                                        imageVector = PebblifyIcons.More,
                                         contentDescription = stringResource(R.string.episode_options),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )

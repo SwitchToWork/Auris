@@ -30,7 +30,7 @@ import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.UserPlaylist
 import com.music.bitchord.download.DownloadState
 import com.music.bitchord.download.Downloads
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.icons.BitChordIcons
 
 /**
@@ -207,15 +207,15 @@ fun BrowseActionsSheet(
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState()),
         ) {
-            onPlay?.let { ActionRow(PebbleIcons.Play, stringResource(R.string.play), onClick = it) }
-            onShuffle?.let { ActionRow(PebbleIcons.Shuffle, stringResource(R.string.shuffle), onClick = it) }
+            onPlay?.let { ActionRow(PebblifyIcons.Play, stringResource(R.string.play), onClick = it) }
+            onShuffle?.let { ActionRow(PebblifyIcons.Shuffle, stringResource(R.string.shuffle), onClick = it) }
             ActionRow(
-                PebbleIcons.Playlist,
+                PebblifyIcons.Playlist,
                 stringResource(R.string.play_next),
                 onClick = onPlayNext,
             )
             ActionRow(
-                PebbleIcons.Queue,
+                PebblifyIcons.Queue,
                 stringResource(R.string.add_to_queue),
                 onClick = onAddToQueue,
             )
@@ -247,9 +247,9 @@ fun BrowseActionsSheet(
                 val downloaded = !waiting && ids.isNotEmpty() && ids.all { it in saved }
                 ActionRow(
                     icon = when {
-                        waiting -> PebbleIcons.Clock
-                        downloaded -> PebbleIcons.Check
-                        else -> PebbleIcons.Download
+                        waiting -> PebblifyIcons.Clock
+                        downloaded -> PebblifyIcons.Check
+                        else -> PebblifyIcons.Download
                     },
                     label = stringResource(R.string.download_all),
                     value = when {
@@ -262,30 +262,30 @@ fun BrowseActionsSheet(
             }
             onAddToPlaylist?.let {
                 ActionRow(
-                    PebbleIcons.PlaylistAdd,
+                    PebblifyIcons.PlaylistAdd,
                     stringResource(R.string.add_to_playlist),
                     onClick = it,
                 )
             }
             onOpen?.let {
                 ActionRow(
-                    PebbleIcons.Chevron,
+                    PebblifyIcons.Chevron,
                     target.type.localizedOpenLabel(),
                     onClick = it,
                 )
             }
             onShare?.let {
-                ActionRow(PebbleIcons.Share, stringResource(R.string.share), onClick = it)
+                ActionRow(PebblifyIcons.Share, stringResource(R.string.share), onClick = it)
             }
             onTogglePin?.let {
                 ActionRow(
-                    PebbleIcons.Pin,
+                    PebblifyIcons.Pin,
                     stringResource(if (isPinned) R.string.unpin else R.string.pin),
                     onClick = it,
                 )
             }
             if (onRename != null && playlist != null) {
-                ActionRow(PebbleIcons.Edit, stringResource(R.string.rename)) {
+                ActionRow(PebblifyIcons.Edit, stringResource(R.string.rename)) {
                     onAskForName(renamePlaylistHeading, playlist.title, onRename)
                 }
             }
@@ -294,47 +294,47 @@ fun BrowseActionsSheet(
             // the one collection here whose loss cannot be undone by tapping
             // the same row again.
             localCollection?.let { local ->
-                ActionRow(PebbleIcons.Edit, stringResource(R.string.rename_folder)) {
+                ActionRow(PebblifyIcons.Edit, stringResource(R.string.rename_folder)) {
                     onAskForName(renameFolderHeading, local.title, local.onRename)
                 }
                 if (confirmingLocalDelete) {
                     ActionRow(
-                        icon = PebbleIcons.Trash,
+                        icon = PebblifyIcons.Trash,
                         label = stringResource(R.string.delete_folder_confirmation, target.title),
                         tint = MaterialTheme.colorScheme.error,
                         onClick = local.onDelete,
                     )
                 } else {
-                    ActionRow(PebbleIcons.Trash, stringResource(R.string.delete_folder)) {
+                    ActionRow(PebblifyIcons.Trash, stringResource(R.string.delete_folder)) {
                         confirmingLocalDelete = true
                     }
                 }
             }
             onReorder?.let {
-                ActionRow(PebbleIcons.SwapVert, stringResource(R.string.reorder_songs), onClick = it)
+                ActionRow(PebblifyIcons.SwapVert, stringResource(R.string.reorder_songs), onClick = it)
             }
             if (onDelete != null) {
                 if (confirmingDelete) {
                     ActionRow(
-                        icon = PebbleIcons.Trash,
+                        icon = PebblifyIcons.Trash,
                         label = stringResource(R.string.delete_playlist_confirmation, target.title),
                         tint = MaterialTheme.colorScheme.error,
                         onClick = onDelete,
                     )
                 } else {
-                    ActionRow(PebbleIcons.Trash, stringResource(R.string.delete_playlist)) { confirmingDelete = true }
+                    ActionRow(PebblifyIcons.Trash, stringResource(R.string.delete_playlist)) { confirmingDelete = true }
                 }
             }
             if (onDeleteDownload != null) {
                 if (confirmingDeleteDownload) {
                     ActionRow(
-                        icon = PebbleIcons.Trash,
+                        icon = PebblifyIcons.Trash,
                         label = stringResource(R.string.delete_download_confirmation, target.title),
                         tint = MaterialTheme.colorScheme.error,
                         onClick = onDeleteDownload,
                     )
                 } else {
-                    ActionRow(PebbleIcons.Trash, stringResource(R.string.delete_download)) {
+                    ActionRow(PebblifyIcons.Trash, stringResource(R.string.delete_download)) {
                         confirmingDeleteDownload = true
                     }
                 }

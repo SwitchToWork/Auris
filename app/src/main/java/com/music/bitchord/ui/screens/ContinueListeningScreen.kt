@@ -1,6 +1,6 @@
 package com.music.bitchord.ui.screens
 
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.rememberMenuButtonOrigin
 import com.music.bitchord.ui.components.menuOriginOf
@@ -177,7 +177,7 @@ private fun ContinueEpisodeRow(
         }
         IconButton(onClick = onRemove) {
             Icon(
-                imageVector = PebbleIcons.Close,
+                imageVector = PebblifyIcons.Close,
                 contentDescription = stringResource(R.string.remove_from_continue_listening),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -191,7 +191,7 @@ private fun ContinueEpisodeRow(
             modifier = Modifier.menuOriginOf(origin),
         ) {
             Icon(
-                imageVector = PebbleIcons.More,
+                imageVector = PebblifyIcons.More,
                 contentDescription = stringResource(R.string.episode_options),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -48,7 +48,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.music.bitchord.R
 import com.music.bitchord.data.spotify.LocalPlaylist
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.icons.BitChordIcons
 import java.util.Locale
@@ -87,7 +87,7 @@ fun FolderPickerSheet(
     Column(modifier.fillMaxWidth()) {
         SheetHeading(stringResource(R.string.add_to_folder).uppercase(Locale.getDefault()))
         ActionRow(
-            icon = PebbleIcons.Plus,
+            icon = PebblifyIcons.Plus,
             label = stringResource(R.string.new_folder),
             onClick = { creating = true },
         )
@@ -149,7 +149,7 @@ private fun FolderRow(folder: LocalPlaylist, selected: Boolean, onClick: () -> U
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = PebbleIcons.Plus,
+                imageVector = PebblifyIcons.Plus,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(20.dp),
@@ -174,7 +174,7 @@ private fun FolderRow(folder: LocalPlaylist, selected: Boolean, onClick: () -> U
         }
         Spacer(Modifier.width(12.dp))
         Icon(
-            imageVector = if (selected) PebbleIcons.CheckCircle else PebbleIcons.Circle,
+            imageVector = if (selected) PebblifyIcons.CheckCircle else PebblifyIcons.Circle,
             contentDescription = null,
             tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(24.dp),
@@ -210,7 +210,7 @@ private fun NewFolderForm(
             onBack?.let {
                 IconButton(onClick = it) {
                     Icon(
-                        PebbleIcons.Back,
+                        PebblifyIcons.Back,
                         contentDescription = stringResource(R.string.back),
                         tint = MaterialTheme.colorScheme.onBackground,
                     )
@@ -263,7 +263,7 @@ private fun NewFolderForm(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        PebbleIcons.Close,
+                        PebblifyIcons.Close,
                         contentDescription = stringResource(R.string.clear_name),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp),

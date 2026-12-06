@@ -1,6 +1,6 @@
 package com.music.bitchord.ui.screens
 
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.pebble
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.ConfirmationAlert
@@ -468,7 +468,7 @@ fun ListenTogetherScreen(
         if (!signedIn) {
             SettingsGroup(footer = stringResource(R.string.listen_together_sign_in_footer)) {
                 SettingsRow(
-                    icon = PebbleIcons.Login,
+                    icon = PebblifyIcons.Login,
                     title = stringResource(R.string.sign_in),
                     subtitle = stringResource(R.string.not_signed_in),
                     onClick = onSignIn,
@@ -539,7 +539,7 @@ fun ListenTogetherScreen(
             footer = stringResource(R.string.listen_together_custom_server_footer),
         ) {
             SettingsRow(
-                icon = PebbleIcons.Dns,
+                icon = PebblifyIcons.Dns,
                 title = stringResource(R.string.listen_together_custom_server),
                 subtitleContent = {
                     Text(
@@ -590,9 +590,9 @@ private fun ServerHealthRow(
     SettingsGroup {
         SettingsRow(
             icon = when (status.health) {
-                ListenTogether.Health.ONLINE -> PebbleIcons.Cloud
-                ListenTogether.Health.OFFLINE -> PebbleIcons.CloudOff
-                else -> PebbleIcons.Cloud
+                ListenTogether.Health.ONLINE -> PebblifyIcons.Cloud
+                ListenTogether.Health.OFFLINE -> PebblifyIcons.CloudOff
+                else -> PebblifyIcons.Cloud
             },
             title = stringResource(R.string.listen_together_server),
             subtitle = when (status.health) {
@@ -633,17 +633,17 @@ private fun ServerConnectionLine(connection: ServerConnectionState) {
             stringResource(R.string.listen_together_server_checking),
         )
         is ServerConnectionState.CustomOnline -> Triple(
-            PebbleIcons.Cloud,
+            PebblifyIcons.Cloud,
             MaterialTheme.colorScheme.primary,
             stringResource(R.string.listen_together_status_custom_online, connection.latencyMs),
         )
         is ServerConnectionState.CustomFallback -> Triple(
-            PebbleIcons.CloudOff,
+            PebblifyIcons.CloudOff,
             MaterialTheme.colorScheme.error,
             stringResource(R.string.listen_together_status_custom_fallback, connection.latencyMs),
         )
         ServerConnectionState.Offline -> Triple(
-            PebbleIcons.CloudOff,
+            PebblifyIcons.CloudOff,
             MaterialTheme.colorScheme.error,
             stringResource(R.string.listen_together_status_all_offline),
         )
@@ -849,13 +849,13 @@ private fun InAParty(
         )
         RowDivider()
         SettingsRow(
-            icon = PebbleIcons.ContentCopy,
+            icon = PebblifyIcons.ContentCopy,
             title = stringResource(R.string.copy_code),
             onClick = onCopy,
         )
         RowDivider()
         SettingsRow(
-            icon = PebbleIcons.Share,
+            icon = PebblifyIcons.Share,
             title = stringResource(R.string.share),
             onClick = onShare,
         )
@@ -890,7 +890,7 @@ private fun InAParty(
             }
             RowDivider()
             SettingsRow(
-                icon = PebbleIcons.Lock,
+                icon = PebblifyIcons.Lock,
                 title = stringResource(R.string.listen_together_host_only),
                 subtitle = stringResource(R.string.listen_together_host_only_subtitle),
                 trailing = {
@@ -915,7 +915,7 @@ private fun InAParty(
 
     SettingsGroup {
         SettingsRow(
-            icon = PebbleIcons.Logout,
+            icon = PebblifyIcons.Logout,
             title = stringResource(R.string.listen_together_leave),
             subtitle = stringResource(R.string.listen_together_leave_subtitle),
             onClick = onLeave,
@@ -956,7 +956,7 @@ private fun NowPlayingInTheParty(state: ListenTogether.State) {
 
     SettingsGroup(header = stringResource(R.string.listen_together_now_playing)) {
         SettingsRow(
-            icon = PebbleIcons.MusicNote,
+            icon = PebblifyIcons.MusicNote,
             title = track?.title?.takeIf { it.isNotBlank() } ?: nothingPlaying,
             subtitle = if (track == null) {
                 connection
@@ -1007,7 +1007,7 @@ private fun PartyAvatar(url: String?, size: Dp = ICON_SIZE) {
         )
     } else {
         Icon(
-            PebbleIcons.Person,
+            PebblifyIcons.Person,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.size(size),

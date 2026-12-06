@@ -1,6 +1,6 @@
 package com.music.bitchord.ui.player
 
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.components.menuOriginOf
 import com.music.bitchord.ui.components.rememberMenuButtonOrigin
 import com.music.bitchord.ui.components.MenuButtonOrigin
@@ -553,7 +553,7 @@ private fun AutomixBarsChip(
                 color = AutomixInk,
             )
             Icon(
-                imageVector = PebbleIcons.Chevron,
+                imageVector = PebblifyIcons.Chevron,
                 contentDescription = null,
                 tint = AutomixInkTertiary,
                 modifier = Modifier
@@ -603,7 +603,7 @@ private fun AutomixPreviewButton(playing: Boolean, onToggle: () -> Unit) {
             .padding(horizontal = PebbleDim.gutter, vertical = 9.dp),
     ) {
         Icon(
-            imageVector = if (playing) PebbleIcons.Stop else PebbleIcons.Play,
+            imageVector = if (playing) PebblifyIcons.Stop else PebblifyIcons.Play,
             contentDescription = null,
             tint = if (playing) AutomixGreen else AutomixInk,
             modifier = Modifier.size(16.dp),
@@ -680,7 +680,7 @@ private fun AutomixPresetCards(
             ) {
                 if (choice == AutomixPreset.AUTO) {
                     Icon(
-                        imageVector = PebbleIcons.Spark,
+                        imageVector = PebblifyIcons.Spark,
                         contentDescription = null,
                         tint = if (selected) AutomixSheetInk else AutomixInkSecondary,
                         modifier = Modifier
@@ -765,7 +765,7 @@ private fun AutomixSettingRow(
                     modifier = Modifier.widthIn(max = 200.dp),
                 )
                 Icon(
-                    imageVector = PebbleIcons.Chevron,
+                    imageVector = PebblifyIcons.Chevron,
                     contentDescription = null,
                     tint = AutomixInkFaint,
                     modifier = Modifier
@@ -885,7 +885,7 @@ private fun AutomixMenu(
                 trailingIcon = if (option.selected) {
                     {
                         Icon(
-                            imageVector = PebbleIcons.Check,
+                            imageVector = PebblifyIcons.Check,
                             contentDescription = null,
                             tint = AutomixGreen,
                             modifier = Modifier.size(16.dp),

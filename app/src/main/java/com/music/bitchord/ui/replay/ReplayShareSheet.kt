@@ -1,6 +1,6 @@
 package com.music.bitchord.ui.replay
 
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.components.menu.LocalMenuInteractive
 import androidx.compose.runtime.rememberUpdatedState
 import com.music.bitchord.R
@@ -177,7 +177,7 @@ fun ReplayShareSheet(
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             ShareAction(
                 label = if (saved) stringResource(R.string.saved) else stringResource(R.string.save),
-                icon = PebbleIcons.Download,
+                icon = PebblifyIcons.Download,
                 accent = false,
                 enabled = ready && !saved,
                 modifier = Modifier.weight(1f),
@@ -187,7 +187,7 @@ fun ReplayShareSheet(
             }
             ShareAction(
                 label = stringResource(R.string.share),
-                icon = PebbleIcons.Share,
+                icon = PebblifyIcons.Share,
                 accent = true,
                 enabled = ready,
                 modifier = Modifier.weight(1f),
@@ -252,7 +252,7 @@ internal fun ShareAction(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    imageVector = if (isSaved) PebbleIcons.Check else icon,
+                    imageVector = if (isSaved) PebblifyIcons.Check else icon,
                     contentDescription = null,
                     tint = foreground,
                     modifier = Modifier.size(19.dp),

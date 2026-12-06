@@ -1,6 +1,6 @@
 package com.music.bitchord.ui.screens
 
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.pebble
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.pebble.PebbleDim
@@ -1071,7 +1071,7 @@ private fun ReleaseHeader(
                         CircleIconButton(
                             // A tick, not a filled-in plus: the pair reads as
                             // "not yet / done", which is what the state is.
-                            icon = if (library.saved) PebbleIcons.Check else PebbleIcons.Plus,
+                            icon = if (library.saved) PebblifyIcons.Check else PebblifyIcons.Plus,
                             contentDescription = if (library.saved) {
                                 stringResource(R.string.remove_from_library)
                             } else {
@@ -1084,7 +1084,7 @@ private fun ReleaseHeader(
                         )
                     }
                     CircleIconButton(
-                        icon = PebbleIcons.Shuffle,
+                        icon = PebblifyIcons.Shuffle,
                         contentDescription = stringResource(R.string.shuffle),
                         palette = palette,
                         onClick = onShuffle,
@@ -1097,7 +1097,7 @@ private fun ReleaseHeader(
                     // reading the page, so it is the one that earns a button and
                     // the download moved to the overflow beside it.
                     CircleIconButton(
-                        icon = if (searching) PebbleIcons.Close else PebbleIcons.Search,
+                        icon = if (searching) PebblifyIcons.Close else PebblifyIcons.Search,
                         contentDescription = stringResource(
                             if (searching) R.string.close_search else R.string.search_this_list,
                         ),
@@ -1108,7 +1108,7 @@ private fun ReleaseHeader(
                     onMore?.let { more ->
                         val origin = rememberMenuButtonOrigin()
                         CircleIconButton(
-                            icon = PebbleIcons.More,
+                            icon = PebblifyIcons.More,
                             contentDescription = stringResource(R.string.more),
                             palette = palette,
                             onClick = {
@@ -1210,7 +1210,7 @@ private fun DetailSearchField(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = PebbleIcons.Search,
+            imageVector = PebblifyIcons.Search,
             contentDescription = null,
             tint = palette.onBackgroundVariant,
             modifier = Modifier.size(18.dp),
@@ -1248,7 +1248,7 @@ private fun DetailSearchField(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = PebbleIcons.Close,
+                imageVector = PebblifyIcons.Close,
                 contentDescription = stringResource(
                     if (query.isEmpty()) R.string.close_search else R.string.clear_search,
                 ),
@@ -1579,7 +1579,7 @@ private fun ActionRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         CircleIconButton(
-            icon = PebbleIcons.Shuffle,
+            icon = PebblifyIcons.Shuffle,
             contentDescription = stringResource(R.string.shuffle),
             palette = palette,
             onClick = onShuffle,
@@ -1599,7 +1599,7 @@ private fun ActionRow(
 
         if (subscription != null) {
             CircleIconButton(
-                icon = if (subscription.subscribed) PebbleIcons.Star else PebbleIcons.Star,
+                icon = if (subscription.subscribed) PebblifyIcons.Star else PebblifyIcons.Star,
                 contentDescription = stringResource(
                     if (subscription.subscribed) R.string.unsubscribe else R.string.subscribe,
                 ),
@@ -1693,7 +1693,7 @@ private fun PlayPill(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = PebbleIcons.Play,
+            imageVector = PebblifyIcons.Play,
             contentDescription = if (iconOnly) stringResource(R.string.play) else null,
             tint = contentColor,
             modifier = Modifier.size(if (iconOnly) size * iconScale else 18.dp),
@@ -1779,14 +1779,14 @@ private fun ArtistStatsRow(
         // screen without either wrapping into two.
         subscriberCountText?.let {
             StatChip(
-                icon = PebbleIcons.Person,
+                icon = PebblifyIcons.Person,
                 text = stringResource(R.string.subscribers, it.substringBefore(' ')),
                 palette = palette,
             )
         }
         monthlyListenerCount?.let {
             StatChip(
-                icon = PebbleIcons.Equalizer,
+                icon = PebblifyIcons.Equalizer,
                 text = stringResource(R.string.monthly_listeners, it.substringBefore(' ')),
                 palette = palette,
             )
@@ -1818,14 +1818,14 @@ internal fun ArtistMetaRow(
         ) {
             if (isAiArtist) {
                 StatChip(
-                    icon = PebbleIcons.Spark,
+                    icon = PebblifyIcons.Spark,
                     text = stringResource(R.string.ai_generated),
                     palette = palette,
                 )
             }
             spotifyStats?.let { stats ->
                 StatChip(
-                    icon = PebbleIcons.Equalizer,
+                    icon = PebblifyIcons.Equalizer,
                     text = stringResource(
                         R.string.spotify_monthly_listeners,
                         compactCount(stats.monthlyListeners),
@@ -1834,7 +1834,7 @@ internal fun ArtistMetaRow(
                 )
                 stats.followers?.let { followers ->
                     StatChip(
-                        icon = PebbleIcons.Person,
+                        icon = PebblifyIcons.Person,
                         text = stringResource(
                             R.string.spotify_followers,
                             compactCount(followers),
@@ -1858,7 +1858,7 @@ internal fun ArtistMetaRow(
                 .menuOriginOf(origin),
         ) {
             Icon(
-                imageVector = PebbleIcons.More,
+                imageVector = PebblifyIcons.More,
                 contentDescription = stringResource(R.string.more),
                 tint = palette.onBackgroundVariant,
             )
@@ -1896,7 +1896,7 @@ internal fun ColumnScope.ArtistOverflowRows(
         }
     }
     MenuRow(
-        icon = PebbleIcons.Spark,
+        icon = PebblifyIcons.Spark,
         label = stringResource(if (artistIsAi) R.string.remove_ai_mark else R.string.mark_as_ai),
         ink = ink,
     ) {
@@ -1904,7 +1904,7 @@ internal fun ColumnScope.ArtistOverflowRows(
         onToggleAiArtist()
     }
     onHideArtist?.let { hide ->
-        MenuRow(icon = PebbleIcons.Hidden, label = stringResource(R.string.hide_artist), ink = ink) {
+        MenuRow(icon = PebblifyIcons.Hidden, label = stringResource(R.string.hide_artist), ink = ink) {
             close()
             hide()
         }
@@ -2178,7 +2178,7 @@ private fun SuggestedSongRow(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                PebbleIcons.Plus,
+                PebblifyIcons.Plus,
                 contentDescription = stringResource(R.string.add_to_playlist),
                 tint = palette.accent,
                 modifier = Modifier.size(20.dp),
@@ -2303,7 +2303,7 @@ private fun TopReleaseCard(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = if (saved) PebbleIcons.Check else PebbleIcons.Plus,
+                    imageVector = if (saved) PebblifyIcons.Check else PebblifyIcons.Plus,
                     contentDescription = stringResource(
                         if (saved) R.string.remove_from_library else R.string.add_to_library,
                     ),
@@ -2469,7 +2469,7 @@ private fun ShelfSortRow(
             )
             Spacer(Modifier.width(6.dp))
             Icon(
-                imageVector = PebbleIcons.Sort,
+                imageVector = PebblifyIcons.Sort,
                 contentDescription = stringResource(R.string.sort_music),
                 tint = palette.onBackgroundVariant,
                 modifier = Modifier.size(16.dp),

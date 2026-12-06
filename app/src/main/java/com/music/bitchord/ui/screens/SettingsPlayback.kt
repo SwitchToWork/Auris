@@ -1,6 +1,6 @@
 package com.music.bitchord.ui.screens
 
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.components.ConfirmationAlert
 import com.music.bitchord.util.AppRelaunch
 import androidx.compose.ui.platform.LocalContext
@@ -93,7 +93,7 @@ internal fun PlaybackSettings(
         val preferMusicOnlyTitle = stringResource(R.string.prefer_music_only)
         row(preferMusicOnlyTitle, "video", "audio", "music video") {
             SettingsRow(
-                icon = PebbleIcons.Display,
+                icon = PebblifyIcons.Display,
                 title = preferMusicOnlyTitle,
                 subtitle = stringResource(R.string.prefer_music_only_subtitle),
                 trailing = {
@@ -112,7 +112,7 @@ internal fun PlaybackSettings(
             val crossfadeTitle = stringResource(R.string.crossfade)
             row(crossfadeTitle, "fade", "gapless") {
                 SliderRow(
-                    icon = PebbleIcons.Waveform,
+                    icon = PebblifyIcons.Waveform,
                     title = crossfadeTitle,
                     subtitle = stringResource(
                         if (bitPerfect) R.string.transitions_off_bit_perfect else R.string.crossfade_subtitle,
@@ -128,7 +128,7 @@ internal fun PlaybackSettings(
         val automixTitle = stringResource(R.string.automix)
         row(automixTitle, "crossfade", "smart fade", "mix") {
             SettingsRow(
-                icon = PebbleIcons.Spark,
+                icon = PebblifyIcons.Spark,
                 title = automixTitle,
                 subtitle = if (bitPerfect) {
                     stringResource(R.string.transitions_off_bit_perfect)
@@ -149,7 +149,7 @@ internal fun PlaybackSettings(
         val automixPerformanceTitle = stringResource(R.string.automix_performance)
         row(automixPerformanceTitle, "cpu", "battery") {
             SettingsRow(
-                icon = PebbleIcons.Sliders,
+                icon = PebblifyIcons.Sliders,
                 title = automixPerformanceTitle,
                 subtitle = stringResource(R.string.automix_performance_subtitle),
                 value = automixPerformance.localizedLabel(),
@@ -159,7 +159,7 @@ internal fun PlaybackSettings(
         val skipSilenceTitle = stringResource(R.string.skip_silence)
         row(skipSilenceTitle, "silence") {
             SettingsRow(
-                icon = PebbleIcons.VolumeOff,
+                icon = PebblifyIcons.VolumeOff,
                 title = skipSilenceTitle,
                 // Silence skipping is Media3's own processor, and
                 // `DefaultAudioSink.configure` appends that processor list
@@ -185,7 +185,7 @@ internal fun PlaybackSettings(
         val spatialAudioTitle = stringResource(R.string.spatial_audio)
         row(spatialAudioTitle, "surround", "3d") {
             SettingsRow(
-                icon = PebbleIcons.Speaker,
+                icon = PebblifyIcons.Speaker,
                 title = spatialAudioTitle,
                 // Widening a JOC stream would fight the object-based mix
                 // Dolby has already spatialized, so the service holds this
@@ -212,7 +212,7 @@ internal fun PlaybackSettings(
         val simAtmosTitle = stringResource(R.string.simulated_dolby_atmos)
         row(simAtmosTitle, "atmos", "simulated", "spatial", "widen") {
             SettingsRow(
-                icon = PebbleIcons.Speaker,
+                icon = PebblifyIcons.Speaker,
                 title = simAtmosTitle,
                 subtitle = stringResource(R.string.simulated_dolby_atmos_subtitle),
                 trailing = {
@@ -228,7 +228,7 @@ internal fun PlaybackSettings(
             val unsupportedAtmosTitle = stringResource(R.string.unsupported_dolby_atmos)
             row(unsupportedAtmosTitle, "dolby", "atmos", "unsupported", "software", "battery") {
                 SettingsRow(
-                    icon = PebbleIcons.Speaker,
+                    icon = PebblifyIcons.Speaker,
                     title = unsupportedAtmosTitle,
                     subtitle = stringResource(R.string.unsupported_dolby_atmos_subtitle),
                     trailing = {
@@ -256,7 +256,7 @@ internal fun PlaybackSettings(
         val smartAlignmentTitle = stringResource(R.string.smart_version_alignment)
         row(smartAlignmentTitle, "alignment", "sync", "waveform", "video", "audio", "skit", "intro") {
             SettingsRow(
-                icon = PebbleIcons.Equalizer,
+                icon = PebblifyIcons.Equalizer,
                 title = smartAlignmentTitle,
                 subtitle = stringResource(R.string.smart_version_alignment_subtitle),
                 trailing = {
@@ -271,7 +271,7 @@ internal fun PlaybackSettings(
         val playNextOnSwipeTitle = stringResource(R.string.play_next_on_swipe)
         row(playNextOnSwipeTitle, "swipe", "queue") {
             SettingsRow(
-                icon = PebbleIcons.Playlist,
+                icon = PebblifyIcons.Playlist,
                 title = playNextOnSwipeTitle,
                 subtitle = if (swipeToPlayNext) {
                     stringResource(R.string.swipe_plays_next)
@@ -290,7 +290,7 @@ internal fun PlaybackSettings(
         val dontRepeatSongsTitle = stringResource(R.string.dont_repeat_songs)
         row(dontRepeatSongsTitle, "radio", "suggestions") {
             SettingsRow(
-                icon = PebbleIcons.Clock,
+                icon = PebblifyIcons.Clock,
                 title = dontRepeatSongsTitle,
                 subtitle = stringResource(R.string.dont_repeat_songs_subtitle),
                 trailing = {
@@ -305,7 +305,7 @@ internal fun PlaybackSettings(
         val stopMusicOnCloseTitle = stringResource(R.string.stop_music_on_close)
         row(stopMusicOnCloseTitle, "notification", "background") {
             SettingsRow(
-                icon = PebbleIcons.MusicOff,
+                icon = PebblifyIcons.MusicOff,
                 title = stopMusicOnCloseTitle,
                 subtitle = stringResource(R.string.stop_music_on_close_subtitle),
                 trailing = {

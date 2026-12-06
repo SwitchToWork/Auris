@@ -29,7 +29,7 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 
 /** The Storage category: the song cache and the local music folder. */
 @Composable
@@ -54,7 +54,7 @@ internal fun StorageSettings(
         val showCacheFolderTitle = stringResource(R.string.show_cache_folder)
         row(showCacheFolderTitle, "cache", "cached songs", "library", "folder") {
             SettingsRow(
-                icon = PebbleIcons.Refresh,
+                icon = PebblifyIcons.Refresh,
                 title = showCacheFolderTitle,
                 subtitle = stringResource(R.string.show_cache_folder_subtitle),
                 trailing = {
@@ -69,7 +69,7 @@ internal fun StorageSettings(
         val songCacheLimitTitle = stringResource(R.string.song_cache_limit)
         row(songCacheLimitTitle, "cache", "space", "unlimited") {
             SliderRow(
-                icon = PebbleIcons.Storage,
+                icon = PebblifyIcons.Storage,
                 title = songCacheLimitTitle,
                 subtitle = when {
                     cacheUnlimited -> stringResource(R.string.song_cache_unlimited_subtitle)
@@ -90,7 +90,7 @@ internal fun StorageSettings(
         val clearSongCacheTitle = stringResource(R.string.clear_song_cache)
         row(clearSongCacheTitle, "cache", "free space") {
             SettingsRow(
-                icon = PebbleIcons.Trash,
+                icon = PebblifyIcons.Trash,
                 title = clearSongCacheTitle,
                 subtitle = stringResource(R.string.clear_song_cache_subtitle),
                 onClick = { sheets.confirmClearSongCache = true },
@@ -99,7 +99,7 @@ internal fun StorageSettings(
         val clearImageCacheTitle = stringResource(R.string.clear_image_cache)
         row(clearImageCacheTitle, "cache", "artwork", "free space") {
             SettingsRow(
-                icon = PebbleIcons.Trash,
+                icon = PebblifyIcons.Trash,
                 title = clearImageCacheTitle,
                 subtitle = stringResource(R.string.clear_image_cache_subtitle),
                 onClick = {
@@ -148,7 +148,7 @@ internal fun StorageSettings(
         val localMusicFolderTitle = stringResource(R.string.local_music_folder)
         row(localMusicFolderTitle, "folder", "offline", "files") {
             SettingsRow(
-                icon = PebbleIcons.Folder,
+                icon = PebblifyIcons.Folder,
                 title = localMusicFolderTitle,
                 subtitle = remember(localMusicFolderUri) {
                     LocalMediaRepository.selectedFolderLabel(localMusicFolderUri)
@@ -160,7 +160,7 @@ internal fun StorageSettings(
             val useAllAudioFoldersTitle = stringResource(R.string.use_all_audio_folders)
             row(useAllAudioFoldersTitle, "folder") {
                 SettingsRow(
-                    icon = PebbleIcons.Library,
+                    icon = PebblifyIcons.Library,
                     title = useAllAudioFoldersTitle,
                     subtitle = stringResource(R.string.use_all_audio_folders_subtitle),
                     onClick = { AppSettings.setLocalMusicFolderUri("") },
@@ -170,7 +170,7 @@ internal fun StorageSettings(
         val filterNonMusicAudioTitle = stringResource(R.string.filter_non_music_audio)
         row(filterNonMusicAudioTitle, "podcast", "recording") {
             SettingsRow(
-                icon = PebbleIcons.Filter,
+                icon = PebblifyIcons.Filter,
                 title = filterNonMusicAudioTitle,
                 subtitle = stringResource(R.string.filter_non_music_audio_subtitle),
                 trailing = {

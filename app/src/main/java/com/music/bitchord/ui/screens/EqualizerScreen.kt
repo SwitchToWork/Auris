@@ -2,7 +2,7 @@ package com.music.bitchord.ui.screens
 
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.LaunchedEffect
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.components.MenuOrigin
 import com.music.bitchord.ui.components.menu.LocalMenuHost
 import android.content.Context
@@ -127,7 +127,7 @@ fun EqualizerScreen(
             topSpacing = 8.dp,
         ) {
             SettingsRow(
-                icon = PebbleIcons.Sliders,
+                icon = PebblifyIcons.Sliders,
                 title = stringResource(R.string.equalizer),
                 trailing = {
                     Switch(
@@ -206,7 +206,7 @@ fun EqualizerScreen(
                 EqualizerMode.MANUAL -> {
                     SettingsGroup {
                         SettingsRow(
-                            icon = PebbleIcons.Equalizer,
+                            icon = PebblifyIcons.Equalizer,
                             title = stringResource(R.string.equalizer_preset),
                             value = preset.localizedLabel(),
                             onClick = { pickingPreset = true },
@@ -260,7 +260,7 @@ fun EqualizerScreen(
             if (!outputStatus.dspAvailable) {
                 SettingsGroup(footer = stringResource(R.string.equalizer_bitstream_footer)) {
                     SettingsRow(
-                        icon = PebbleIcons.Alert,
+                        icon = PebblifyIcons.Alert,
                         title = stringResource(R.string.equalizer_bitstream_title),
                         subtitle = stringResource(R.string.equalizer_bitstream_subtitle),
                     )
@@ -274,7 +274,7 @@ fun EqualizerScreen(
         // somebody else's equaliser would be claiming ground we do not hold.
         SettingsGroup(footer = stringResource(R.string.system_equalizer_footer)) {
             SettingsRow(
-                icon = PebbleIcons.Equalizer,
+                icon = PebblifyIcons.Equalizer,
                 title = stringResource(R.string.system_equalizer),
                 subtitle = stringResource(R.string.system_equalizer_subtitle),
                 onClick = { openEqualizer(context, sessionId) },
@@ -446,7 +446,7 @@ private fun ToneReadout(x: Int, y: Int) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = PebbleIcons.Waveform,
+            imageVector = PebblifyIcons.Waveform,
             contentDescription = stringResource(R.string.equalizer_tilt),
             tint = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.size(20.dp),
@@ -459,7 +459,7 @@ private fun ToneReadout(x: Int, y: Int) {
         )
         Spacer(Modifier.width(22.dp))
         Icon(
-            imageVector = PebbleIcons.Equalizer,
+            imageVector = PebblifyIcons.Equalizer,
             contentDescription = stringResource(R.string.equalizer_contour),
             tint = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.size(20.dp),
@@ -505,7 +505,7 @@ private fun ChoiceRow(
         )
         if (selected) {
             Icon(
-                imageVector = PebbleIcons.Check,
+                imageVector = PebblifyIcons.Check,
                 contentDescription = stringResource(R.string.selected),
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(22.dp),

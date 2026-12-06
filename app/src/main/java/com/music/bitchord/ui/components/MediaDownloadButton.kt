@@ -23,7 +23,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.download.DownloadState
 import com.music.bitchord.download.Downloads
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 
 /**
  * The download button on a podcast episode and an audiobook chapter.
@@ -55,7 +55,7 @@ fun MediaDownloadButton(
     when (val state = entry) {
         is DownloadState.Queued -> IconButton(onClick = { Downloads.cancel(videoId) }, modifier = modifier) {
             Icon(
-                imageVector = PebbleIcons.Download,
+                imageVector = PebblifyIcons.Download,
                 contentDescription = stringResource(R.string.cancel),
                 tint = MaterialTheme.colorScheme.primary,
             )
@@ -72,7 +72,7 @@ fun MediaDownloadButton(
                     )
                 } else {
                     Icon(
-                        imageVector = PebbleIcons.Download,
+                        imageVector = PebblifyIcons.Download,
                         contentDescription = stringResource(R.string.download),
                         tint = MaterialTheme.colorScheme.primary,
                     )
@@ -82,7 +82,7 @@ fun MediaDownloadButton(
 
         is DownloadState.Failed -> IconButton(onClick = onDownload, modifier = modifier) {
             Icon(
-                imageVector = PebbleIcons.Alert,
+                imageVector = PebblifyIcons.Alert,
                 contentDescription = stringResource(R.string.retry),
                 tint = MaterialTheme.colorScheme.error,
             )
@@ -91,7 +91,7 @@ fun MediaDownloadButton(
         null -> if (isSaved) {
             IconButton(onClick = {}, modifier = modifier) {
                 Icon(
-                    imageVector = PebbleIcons.Download,
+                    imageVector = PebblifyIcons.Download,
                     contentDescription = stringResource(R.string.saved_to_downloads),
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -99,7 +99,7 @@ fun MediaDownloadButton(
         } else {
             IconButton(onClick = onDownload, modifier = modifier) {
                 Icon(
-                    imageVector = PebbleIcons.Download,
+                    imageVector = PebblifyIcons.Download,
                     contentDescription = stringResource(R.string.download),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

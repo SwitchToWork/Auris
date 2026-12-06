@@ -1,6 +1,6 @@
 package com.music.bitchord.ui.screens
 
-import com.music.bitchord.ui.pebble.PebbleIcons
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.components.menu.MenuChoiceRow
 import com.music.bitchord.ui.components.menu.LocalMenuHost
@@ -336,7 +336,7 @@ fun LocalMusicScreen(
             },
         ) {
             LocalTab(
-                icon = PebbleIcons.MusicNote,
+                icon = PebblifyIcons.MusicNote,
                 label = stringResource(R.string.songs),
                 selected = selectedTab == LOCAL_TAB_SONGS,
                 onClick = {
@@ -345,7 +345,7 @@ fun LocalMusicScreen(
                 },
             )
             LocalTab(
-                icon = PebbleIcons.Person,
+                icon = PebblifyIcons.Person,
                 label = stringResource(R.string.artists),
                 selected = selectedTab == LOCAL_TAB_ARTISTS,
                 onClick = {
@@ -354,7 +354,7 @@ fun LocalMusicScreen(
                 },
             )
             LocalTab(
-                icon = PebbleIcons.Album,
+                icon = PebblifyIcons.Album,
                 label = stringResource(R.string.albums),
                 selected = selectedTab == LOCAL_TAB_ALBUMS,
                 onClick = {
@@ -547,7 +547,7 @@ private fun SongsTab(
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 SectionHeader(
-                    icon = PebbleIcons.Library,
+                    icon = PebblifyIcons.Library,
                     title = pluralStringResource(R.plurals.song_count_plural, songs.size, songs.size),
                     modifier = Modifier.padding(horizontal = 0.dp, vertical = 10.dp),
                 )
@@ -577,7 +577,7 @@ private fun SongsTab(
         ) {
             item {
                 SectionHeader(
-                    icon = PebbleIcons.Library,
+                    icon = PebblifyIcons.Library,
                     title = pluralStringResource(R.plurals.song_count_plural, songs.size, songs.size),
                 )
             }
@@ -640,7 +640,7 @@ private fun SongGridCard(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = PebbleIcons.MusicNote,
+                imageVector = PebblifyIcons.MusicNote,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(36.dp),
@@ -657,7 +657,7 @@ private fun SongGridCard(
                 SearchPlayingBars(Modifier.align(Alignment.Center))
             } else if (isCurrent) {
                 Icon(
-                    PebbleIcons.Equalizer,
+                    PebblifyIcons.Equalizer,
                     contentDescription = stringResource(R.string.now_playing),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(28.dp),
@@ -707,7 +707,7 @@ private fun ArtistsTab(
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 SectionHeader(
-                    icon = PebbleIcons.Person,
+                    icon = PebblifyIcons.Person,
                     title = pluralStringResource(R.plurals.artist_count, artists.size, artists.size),
                     modifier = Modifier.padding(horizontal = 0.dp, vertical = 10.dp),
                 )
@@ -731,7 +731,7 @@ private fun ArtistsTab(
         ) {
             item {
                 SectionHeader(
-                    icon = PebbleIcons.Person,
+                    icon = PebblifyIcons.Person,
                     title = pluralStringResource(R.plurals.artist_count, artists.size, artists.size),
                 )
             }
@@ -778,7 +778,7 @@ private fun ArtistRow(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = PebbleIcons.Person,
+                imageVector = PebblifyIcons.Person,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                 modifier = Modifier.size(26.dp),
@@ -811,7 +811,7 @@ private fun ArtistRow(
             )
         }
         Icon(
-            imageVector = PebbleIcons.Play,
+            imageVector = PebblifyIcons.Play,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(20.dp),
@@ -845,7 +845,7 @@ private fun ArtistGridCard(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = PebbleIcons.Person,
+                imageVector = PebblifyIcons.Person,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                 modifier = Modifier.size(44.dp),
@@ -993,7 +993,7 @@ private fun AlbumsTab(
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 SectionHeader(
-                    icon = PebbleIcons.Album,
+                    icon = PebblifyIcons.Album,
                     title = pluralStringResource(R.plurals.album_count, albums.size, albums.size),
                     modifier = Modifier.padding(horizontal = 0.dp, vertical = 10.dp),
                 )
@@ -1023,7 +1023,7 @@ private fun AlbumsTab(
         ) {
             item {
                 SectionHeader(
-                    icon = PebbleIcons.Album,
+                    icon = PebblifyIcons.Album,
                     title = pluralStringResource(R.plurals.album_count, albums.size, albums.size),
                 )
             }
@@ -1078,7 +1078,7 @@ private fun AlbumGridCard(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = if (entry.playlist) PebbleIcons.Queue else PebbleIcons.Album,
+                imageVector = if (entry.playlist) PebblifyIcons.Queue else PebblifyIcons.Album,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.size(36.dp),
@@ -1187,7 +1187,7 @@ private fun AlbumRow(
             )
         }
         Icon(
-            imageVector = if (selected) PebbleIcons.CheckCircle else PebbleIcons.Play,
+            imageVector = if (selected) PebblifyIcons.CheckCircle else PebblifyIcons.Play,
             contentDescription = if (selected) stringResource(R.string.selected) else null,
             tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(20.dp),
@@ -1215,7 +1215,7 @@ private fun CollectionArtwork(url: String?, playlist: Boolean, size: Dp) {
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            imageVector = if (playlist) PebbleIcons.Queue else PebbleIcons.Album,
+            imageVector = if (playlist) PebblifyIcons.Queue else PebblifyIcons.Album,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSecondaryContainer,
             modifier = Modifier.size(size * 0.54f),
@@ -1254,7 +1254,7 @@ private fun DrillDownHeader(
                 modifier = Modifier.size(44.dp).clip(CircleShape).clickable(onClick = onBack),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(PebbleIcons.Back, stringResource(R.string.back), tint = MaterialTheme.colorScheme.onBackground)
+                Icon(PebblifyIcons.Back, stringResource(R.string.back), tint = MaterialTheme.colorScheme.onBackground)
             }
             Spacer(Modifier.weight(1f))
             onMore?.let { more ->
@@ -1274,7 +1274,7 @@ private fun DrillDownHeader(
                         },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(PebbleIcons.More, stringResource(R.string.more), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(PebblifyIcons.More, stringResource(R.string.more), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
@@ -1284,7 +1284,7 @@ private fun DrillDownHeader(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = if (artworkUrl == null) PebbleIcons.Person else PebbleIcons.Album,
+                imageVector = if (artworkUrl == null) PebblifyIcons.Person else PebblifyIcons.Album,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.size(64.dp),
@@ -1344,7 +1344,7 @@ private fun DrillDownActionRow(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                PebbleIcons.Shuffle,
+                PebblifyIcons.Shuffle,
                 contentDescription = stringResource(R.string.shuffle),
                 tint = if (isSystemInDarkTheme()) Color.White else Color.Black,
                 modifier = Modifier.size(18.dp),
@@ -1362,7 +1362,7 @@ private fun DrillDownActionRow(
             horizontalArrangement = Arrangement.Center,
         ) {
             Icon(
-                PebbleIcons.Play,
+                PebblifyIcons.Play,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.size(18.dp),
@@ -1555,7 +1555,7 @@ private fun LocalSearchField(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            PebbleIcons.Search,
+            PebblifyIcons.Search,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(20.dp),
@@ -1589,7 +1589,7 @@ private fun LocalSearchField(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    PebbleIcons.Close,
+                    PebblifyIcons.Close,
                     contentDescription = stringResource(R.string.clear_search),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(16.dp),
@@ -1608,7 +1608,7 @@ private fun LocalSearchField(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = if (viewType == LibraryViewType.GRID) PebbleIcons.List else PebbleIcons.Grid,
+                imageVector = if (viewType == LibraryViewType.GRID) PebblifyIcons.List else PebblifyIcons.Grid,
                 contentDescription = stringResource(
                     if (viewType == LibraryViewType.GRID) R.string.switch_to_list_view else R.string.switch_to_grid_view,
                 ),
@@ -1644,7 +1644,7 @@ private fun LocalSearchField(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                PebbleIcons.Sort,
+                PebblifyIcons.Sort,
                 contentDescription = stringResource(R.string.sort_music),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(19.dp),
@@ -1683,7 +1683,7 @@ private fun DownloadSelectionBar(
     ) {
         IconButton(onClick = onSelectAll, enabled = !allSelected) {
             Icon(
-                PebbleIcons.Check,
+                PebblifyIcons.Check,
                 contentDescription = stringResource(R.string.select_all),
                 tint = if (isSystemInDarkTheme()) Color.White else MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(20.dp),
@@ -1698,7 +1698,7 @@ private fun DownloadSelectionBar(
         onUpload?.let { upload ->
             TextButton(onClick = upload, enabled = count > 0) {
                 Icon(
-                    PebbleIcons.Share,
+                    PebblifyIcons.Share,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(18.dp),
@@ -1712,7 +1712,7 @@ private fun DownloadSelectionBar(
         }
         TextButton(onClick = onDelete, enabled = count > 0) {
             Icon(
-                PebbleIcons.Trash,
+                PebblifyIcons.Trash,
                 contentDescription = null,
                 tint = Color(0xFFFF453A),
                 modifier = Modifier.size(18.dp),
