@@ -60,6 +60,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -925,7 +926,17 @@ internal fun TransportRow(
             // It is the button people press most, and on a page tinted from the
             // sleeve it is the only place the sleeve's colour is allowed to be
             // a solid — everywhere else it is ink.
-            val puckFill = LocalPlayerAccent.current ?: LocalPlayerInk.current.value
+            // A sleeve's accent is chosen to be legible *on* the wash, not to be
+            // a solid. On a pale cover it is a near-white pink, and a near-white
+            // disc with a dark glyph reads as a disabled button — which is
+            // exactly what it looked like. Push it down until it is a colour,
+            // then let the glyph colour follow the result.
+            val rawPuck = LocalPlayerAccent.current ?: LocalPlayerInk.current.value
+            val puckFill = if (rawPuck.luminance() > 0.42f) {
+                lerp(rawPuck, Color.Black, 0.45f)
+            } else {
+                rawPuck
+            }
             val puckInk = if (puckFill.luminance() > 0.45f) Color(0xFF151515) else Color.White
             val puckHaptics = rememberHaptics()
             Box(
