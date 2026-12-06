@@ -42,6 +42,7 @@ import org.jetbrains.compose.resources.stringResource
 import com.music.bitchord.ui.player.MeshGradientBackground
 import com.music.bitchord.ui.player.rememberArtworkColors
 import java.util.Locale
+import com.music.bitchord.ui.pebble.PebblifyIcons
 
 /**
  * One headline number, as a card you could keep in a wallet.
@@ -137,7 +138,7 @@ fun ReplayCreditCard(
             // for themselves wherever they're shown.
             Box(Modifier.fillMaxWidth()) {
                 Icon(
-                    painter = painterResource(Res.drawable.ic_note),
+                    imageVector = PebblifyIcons.MusicNote,
                     contentDescription = null,
                     tint = Color.White,
                     modifier = Modifier

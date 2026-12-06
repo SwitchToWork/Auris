@@ -1038,7 +1038,7 @@ private fun ReplayTileArt() {
             .padding(5.dp),
     ) {
         Icon(
-            painter = painterResource(Res.drawable.ic_note),
+            imageVector = PebblifyIcons.MusicNote,
             contentDescription = null,
             tint = Color.White.copy(alpha = 0.9f),
             modifier = Modifier
@@ -1655,7 +1655,7 @@ private fun ReplayPickCard(onClick: () -> Unit) {
                 .padding(14.dp),
         ) {
             Icon(
-                painter = painterResource(Res.drawable.ic_note),
+                imageVector = PebblifyIcons.MusicNote,
                 contentDescription = null,
                 tint = Color.White.copy(alpha = 0.9f),
                 modifier = Modifier

@@ -661,12 +661,10 @@ fun MiniPlayer(
 @Composable
 internal fun MiniPlayerNextGlyph(tint: Color) {
     Icon(
-        painter = painterResource(SharedRes.drawable.ic_player_next),
+        imageVector = PebblifyIcons.Next,
         contentDescription = stringResource(R.string.widget_next),
         tint = tint,
-        modifier = Modifier
-            .size(NEXT_GLYPH_SIZE)
-            .graphicsLayer { scaleY = 0.85f },
+        modifier = Modifier.size(NEXT_GLYPH_SIZE),
     )
 }
 
