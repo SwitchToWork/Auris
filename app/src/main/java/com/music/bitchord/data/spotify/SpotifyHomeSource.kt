@@ -202,7 +202,7 @@ internal object SpotifyHomeSource {
                     append("It lifts in about ${limited} second")
                     append(if (limited == 1) "." else "s.")
                     if (!signedIn) {
-                        append(" Signing in lets Auris read your library, which Spotify does not limit.")
+                        append(" Signing in lets Pebblify read your library, which Spotify does not limit.")
                     }
                     append("\n\n")
                 }

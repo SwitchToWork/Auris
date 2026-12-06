@@ -108,7 +108,7 @@ data class SourceConfig(
         get() {
             // Only the rows this build seeded wear the Auris names. A link the
             // listener pasted that happens to speak the same protocol is that
-            // listener's source, not ours: calling it "Auris Addon" claimed an
+            // listener's source, not ours: calling it "Pebblify Addon" claimed an
             // addon this app does not run and made a user's own server
             // indistinguishable from the bundled one.
             val named = label.trim()

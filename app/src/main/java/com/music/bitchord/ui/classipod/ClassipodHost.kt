@@ -271,7 +271,7 @@ fun ClassipodHost(
         if (playlists.isEmpty()) {
             return ClassipodPage.Menu(
                 song.title,
-                listOf(MenuItem("No playlists yet", "Create one in Auris")),
+                listOf(MenuItem("No playlists yet", "Create one in Pebblify")),
             )
         }
         return ClassipodPage.Menu(
@@ -408,7 +408,7 @@ fun ClassipodHost(
     fun interfacePage(): ClassipodPage.Menu = ClassipodPage.Menu(
         "Interface",
         listOf(
-            MenuItem("Theme: Auris") { AppSettings.setAppUi(AppUi.BITCHORD) },
+            MenuItem("Theme: Pebblify") { AppSettings.setAppUi(AppUi.BITCHORD) },
             MenuItem(
                 "Faceplate",
                 AppSettings.classipodColorway.value,
@@ -443,7 +443,7 @@ fun ClassipodHost(
     fun aboutPage(): ClassipodPage.Menu = ClassipodPage.Menu(
         "About",
         listOf(
-            MenuItem("Auris", "v" + BuildConfig.VERSION_NAME),
+            MenuItem("Pebblify", "v" + BuildConfig.VERSION_NAME),
             MenuItem("Tracks", allKnown.size.toString()),
             MenuItem("Liked", likedAll.size.toString()),
         ),

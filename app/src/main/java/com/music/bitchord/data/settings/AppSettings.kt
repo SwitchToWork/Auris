@@ -177,7 +177,7 @@ enum class ThemeMode(val label: String) {
  * ways, from either shell's settings.
  */
 enum class AppUi(val label: String) {
-    BITCHORD("Auris"), CLASSIPOD("Classipod")
+    BITCHORD("Pebblify"), CLASSIPOD("Classipod")
 }
 
 /**

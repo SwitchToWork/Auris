@@ -177,7 +177,7 @@ internal fun SoundStep(
     OnboardingPage(
         badge = { PageBadge(PebbleIcons.Equalizer) },
         title = "How should it sound?",
-        subtitle = "Auris asks the sources for the best copy they hold, up to this ceiling.",
+        subtitle = "Pebblify asks the sources for the best copy they hold, up to this ceiling.",
         footer = footer,
     ) {
         OnbCard(Modifier.fillMaxWidth()) {
@@ -445,7 +445,7 @@ internal fun FeelStep(
     OnboardingPage(
         badge = { PageBadge(PebbleIcons.Spark) },
         title = "Make it yours",
-        subtitle = "Auris' player is glass over the music — the whole app takes its colour from the cover.",
+        subtitle = "Pebblify' player is glass over the music — the whole app takes its colour from the cover.",
         footer = footer,
     ) {
         NowPlayingPreview(song = song, palette = palette, glass = liquidGlass, frosted = frosted)
@@ -949,7 +949,7 @@ internal fun ArtistsStep(
     OnboardingPage(
         badge = { PageBadge(PebbleIcons.Spark) },
         title = "Who do you already love?",
-        subtitle = "Pick a few and Auris will build your home around them. Skip it if you would rather not.",
+        subtitle = "Pick a few and Pebblify will build your home around them. Skip it if you would rather not.",
         footer = footer,
     ) {
         OnbField(
@@ -1137,7 +1137,7 @@ internal fun DoneStep(
         SummaryChip("Artists", if (artists == 0) "None yet" else "$artists picked")
         Spacer(Modifier.height(20.dp))
         Text(
-            text = "Auris is built for people who can hear the difference. Put on something with a real " +
+            text = "Pebblify is built for people who can hear the difference. Put on something with a real " +
                 "master and open the Automix panel.",
             color = Onb.Subtitle,
             fontSize = 13.sp,

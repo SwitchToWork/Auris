@@ -76,7 +76,7 @@ object ArtworkDownload {
             } else {
                 val dir = File(
                     Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES),
-                    "Auris",
+                    "Pebblify",
                 ).also { it.mkdirs() }
                 FileOutputStream(File(dir, name)).use { it.write(stored.data) }
             }
@@ -99,7 +99,7 @@ object ArtworkDownload {
 
     private fun fetch(url: String): Fetched {
         val request = Request.Builder().url(url)
-            .header("User-Agent", "Auris")
+            .header("User-Agent", "Pebblify")
             .build()
         Http.client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) error("HTTP ${response.code}")

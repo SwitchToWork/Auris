@@ -16,7 +16,7 @@ package com.music.bitchord.data.sources.module
  */
 internal object AurisModuleIdentity {
     const val ID = "auris"
-    const val NAME = "Auris"
+    const val NAME = "Pebblify"
     const val WEBSITE = "https://auris.shehriyar.ink"
 
     /** Only this origin receives the host secret; a user-added source never sees it. */

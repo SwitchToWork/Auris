@@ -418,7 +418,7 @@ class AddonSource(
         if (answer.isEncrypted) {
             TrackLog.w(
                 TAG,
-                "${config.displayName}: $trackId came back encrypted, which Auris never asked for — passing",
+                "${config.displayName}: $trackId came back encrypted, which Pebblify never asked for — passing",
             )
             return null
         }

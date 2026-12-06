@@ -232,7 +232,7 @@ fun DiscordScreen(
             ),
         ) {
             Text(
-                text = "Auris",
+                text = "Pebblify",
                 style = PebbleType.eyebrow,
                 color = pebble.muted,
             )

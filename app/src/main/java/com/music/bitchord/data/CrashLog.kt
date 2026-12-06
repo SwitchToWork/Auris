@@ -17,7 +17,7 @@ import java.util.Locale
  *
  * ## Why the previous handler is still called
  *
- * Android's default handler is what shows "Auris keeps stopping" and what tells
+ * Android's default handler is what shows "Pebblify keeps stopping" and what tells
  * the system an app died. Swallowing it would leave a process that has crashed
  * and does not know it, so the chain is kept: this writes first, then hands the
  * exception on.

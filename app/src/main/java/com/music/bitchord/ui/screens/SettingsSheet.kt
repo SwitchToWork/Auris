@@ -268,7 +268,7 @@ fun SettingsScreen(
             Modifier.padding(start = PebbleDim.gutter, end = PebbleDim.gutter, top = 6.dp, bottom = 14.dp),
         ) {
             Text(
-                text = if (openCategory == null) "Auris" else stringResource(R.string.settings),
+                text = if (openCategory == null) "Pebblify" else stringResource(R.string.settings),
                 style = PebbleType.eyebrow,
                 color = pebble.muted,
             )
@@ -292,7 +292,7 @@ fun SettingsScreen(
         }
 
         // The pass is also a row of its own in the search, so that typing
-        // "pass" or "Auris" finds it without knowing which category it lives
+        // "pass" or "Pebblify" finds it without knowing which category it lives
         // under.
         if (openCategory == null && searchActive) {
             SearchableSettingsGroup(search, SettingsCategory.PASS) {
@@ -568,7 +568,7 @@ private fun AurisPassHeader(account: Account?) {
     }
 }
 
-/** "Auris 3.0  Discord  Website": the version line under the index. */
+/** "Pebblify 3.0  Discord  Website": the version line under the index. */
 @Composable
 private fun SettingsColophon() {
     // Asked here rather than by the screen, so the package manager is only
@@ -581,7 +581,7 @@ private fun SettingsColophon() {
     }
     Text(
         text = buildAnnotatedString {
-            append("Auris $version  ")
+            append("Pebblify $version  ")
             val linkStyles = TextLinkStyles(
                 style = SpanStyle(
                     color = MaterialTheme.colorScheme.primary,

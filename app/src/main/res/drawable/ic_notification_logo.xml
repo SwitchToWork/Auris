@@ -1,5 +1,5 @@
 <!--
-  Status-bar / notification variant of the Auris note mark.
+  Status-bar / notification variant of the Pebblify note mark.
 
   Notification small icons are drawn as a silhouette: the system throws away
   every colour and keeps only the alpha channel, so the black note PNG works

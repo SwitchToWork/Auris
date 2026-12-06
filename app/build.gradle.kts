@@ -140,7 +140,7 @@ android {
         create("dev") {
             dimension = "env"
             applicationId = "com.dev.bitchord"
-            resValue("string", "app_name", "Auris")
+            resValue("string", "app_name", "Pebblify")
         }
         create("prod") {
             dimension = "env"

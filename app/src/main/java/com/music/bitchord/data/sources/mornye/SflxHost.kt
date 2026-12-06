@@ -759,10 +759,10 @@ class SflxHost(
         }) {
             is CencHead.Result.Encrypted -> {
                 if (!head.info.fragmented) {
-                    throw SflxException("this encrypted file is not fragmented, which Auris cannot decrypt yet")
+                    throw SflxException("this encrypted file is not fragmented, which Pebblify cannot decrypt yet")
                 }
                 if (head.info.scheme != "cenc" && head.info.scheme != "cbcs") {
-                    throw SflxException("this file is encrypted with '${head.info.scheme}', which Auris cannot decrypt")
+                    throw SflxException("this file is encrypted with '${head.info.scheme}', which Pebblify cannot decrypt")
                 }
                 CencKeys.register(head.info.kid, key)
                 Log.d(TAG, "sflx[$extensionId] encrypted answer (${head.info.scheme}); key kept for its key id")
@@ -771,7 +771,7 @@ class SflxHost(
             // A key for a file that turned out to be clear is simply not needed.
             CencHead.Result.Clear -> null
             CencHead.Result.NotMp4, CencHead.Result.NeedMore ->
-                throw SflxException("the extension's encrypted answer is not an MP4 Auris can read")
+                throw SflxException("the extension's encrypted answer is not an MP4 Pebblify can read")
         }
     }
 

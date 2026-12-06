@@ -27,7 +27,7 @@ import okhttp3.Request
  *     {
  *       "id": "2026-10-addon-lock",
  *       "title": "Addon changes",
- *       "body": "The Auris addon now refuses other hosts.",
+ *       "body": "The Pebblify addon now refuses other hosts.",
  *       "url": "https://auris.shehriyar.ink",
  *       "action": "Read more",
  *       "once": true,

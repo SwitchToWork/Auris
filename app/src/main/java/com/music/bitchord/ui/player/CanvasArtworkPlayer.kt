@@ -112,7 +112,7 @@ private val mainHandler = Handler(Looper.getMainLooper())
  * finishes. One thread, alive only while a clip is on screen.
  */
 private class FrameCopyThread {
-    private val thread = HandlerThread("AurisFrameCopy").apply { start() }
+    private val thread = HandlerThread("PebblifyFrameCopy").apply { start() }
     val handler = Handler(thread.looper)
 
     fun stop() {
