@@ -190,6 +190,11 @@ fun PebbleLine(
     guides: List<Float> = emptyList(),
 ) {
     val pal = pebble
+    // One brush per colour, built in composition — a draw lambda cannot call
+    // remember, and a gradient is an allocation.
+    val areaBrush = remember(color) {
+        Brush.verticalGradient(listOf(color.copy(alpha = 0.22f), color.copy(alpha = 0.02f)))
+    }
     Canvas(
         modifier
             .fillMaxWidth()
@@ -228,12 +233,7 @@ fun PebbleLine(
         }
         area.lineTo(size.width, size.height)
         area.close()
-        drawPath(
-            path = area,
-            brush = remember(color) {
-                Brush.verticalGradient(listOf(color.copy(alpha = 0.22f), color.copy(alpha = 0.02f)))
-            },
-        )
+        drawPath(path = area, brush = areaBrush)
         drawPath(path = line, color = color, style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round))
         if (marker) {
             val last = Offset(size.width, y(values.last()))
