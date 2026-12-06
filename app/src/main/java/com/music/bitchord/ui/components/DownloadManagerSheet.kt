@@ -145,7 +145,7 @@ fun TopBarDownloadButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
                 }
                 Icon(
                     imageVector = when {
-                        failed -> Icons.Rounded.ErrorOutline
+                        failed -> PebbleIcons.Alert
                         // A bare arrow inside the ring, not the tray-and-arrow: the
                         // ring is already saying "downloading", and a second glyph
                         // that says it too is detail nobody can resolve at 15dp.
@@ -324,7 +324,7 @@ private fun DownloadManagerRow(
                 ) {
                     Icon(
                         imageVector = if (failed != null) {
-                            Icons.Rounded.ErrorOutline
+                            PebbleIcons.Alert
                         } else {
                             PebbleIcons.Download
                         },

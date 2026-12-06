@@ -302,7 +302,7 @@ internal fun HomeShelfOrderSheet(homeShelfTitles: List<String>, onDismiss: () ->
                         ) {
                             Icon(
                                 imageVector = if (isHidden) {
-                                    Icons.Rounded.VisibilityOff
+                                    PebbleIcons.Hidden
                                 } else {
                                     Icons.Rounded.Visibility
                                 },
@@ -589,7 +589,7 @@ private fun ColorSettingRow(label: String, value: Int?, onPick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = Icons.Rounded.Palette,
+            imageVector = PebbleIcons.Palette,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )

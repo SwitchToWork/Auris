@@ -581,7 +581,7 @@ private fun QueueSearchRow(
             onClick = onAddToQueue,
         )
         SearchActionButton(
-            icon = Icons.Rounded.PlaylistPlay,
+            icon = PebbleIcons.Playlist,
             description = stringResource(Res.string.play_next),
             onClick = onPlayNext,
         )

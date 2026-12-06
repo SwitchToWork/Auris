@@ -271,7 +271,7 @@ internal fun PlaybackSettings(
         val playNextOnSwipeTitle = stringResource(R.string.play_next_on_swipe)
         row(playNextOnSwipeTitle, "swipe", "queue") {
             SettingsRow(
-                icon = Icons.Rounded.PlaylistPlay,
+                icon = PebbleIcons.Playlist,
                 title = playNextOnSwipeTitle,
                 subtitle = if (swipeToPlayNext) {
                     stringResource(R.string.swipe_plays_next)

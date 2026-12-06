@@ -298,7 +298,7 @@ internal fun SoundStep(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        Icons.Rounded.Extension,
+                        PebbleIcons.Puzzle,
                         contentDescription = null,
                         tint = Onb.Title,
                         modifier = Modifier.size(20.dp),
@@ -501,7 +501,7 @@ internal fun FeelStep(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        Icons.Rounded.CheckCircle,
+                        PebbleIcons.CheckCircle,
                         contentDescription = null,
                         tint = Onb.Muted,
                         modifier = Modifier.size(18.dp),
@@ -1123,7 +1123,7 @@ internal fun DoneStep(
     footer: @Composable ColumnScope.() -> Unit,
 ) {
     OnboardingPage(
-        badge = { PageBadge(Icons.Rounded.CheckCircle) },
+        badge = { PageBadge(PebbleIcons.CheckCircle) },
         title = if (name.isBlank()) "You're all set" else "You're all set, ${name.trim()}",
         subtitle = "Everything here can be changed later — nothing is locked in.",
         footer = footer,

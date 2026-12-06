@@ -90,7 +90,7 @@ internal fun StorageSettings(
         val clearSongCacheTitle = stringResource(R.string.clear_song_cache)
         row(clearSongCacheTitle, "cache", "free space") {
             SettingsRow(
-                icon = Icons.Rounded.DeleteSweep,
+                icon = PebbleIcons.Trash,
                 title = clearSongCacheTitle,
                 subtitle = stringResource(R.string.clear_song_cache_subtitle),
                 onClick = { sheets.confirmClearSongCache = true },
@@ -99,7 +99,7 @@ internal fun StorageSettings(
         val clearImageCacheTitle = stringResource(R.string.clear_image_cache)
         row(clearImageCacheTitle, "cache", "artwork", "free space") {
             SettingsRow(
-                icon = Icons.Rounded.DeleteSweep,
+                icon = PebbleIcons.Trash,
                 title = clearImageCacheTitle,
                 subtitle = stringResource(R.string.clear_image_cache_subtitle),
                 onClick = {

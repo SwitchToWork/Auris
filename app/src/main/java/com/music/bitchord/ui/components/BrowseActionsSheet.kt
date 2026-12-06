@@ -299,7 +299,7 @@ fun BrowseActionsSheet(
                 }
                 if (confirmingLocalDelete) {
                     ActionRow(
-                        icon = Icons.Rounded.DeleteForever,
+                        icon = PebbleIcons.Trash,
                         label = stringResource(R.string.delete_folder_confirmation, target.title),
                         tint = MaterialTheme.colorScheme.error,
                         onClick = local.onDelete,
@@ -316,7 +316,7 @@ fun BrowseActionsSheet(
             if (onDelete != null) {
                 if (confirmingDelete) {
                     ActionRow(
-                        icon = Icons.Rounded.DeleteForever,
+                        icon = PebbleIcons.Trash,
                         label = stringResource(R.string.delete_playlist_confirmation, target.title),
                         tint = MaterialTheme.colorScheme.error,
                         onClick = onDelete,
@@ -328,7 +328,7 @@ fun BrowseActionsSheet(
             if (onDeleteDownload != null) {
                 if (confirmingDeleteDownload) {
                     ActionRow(
-                        icon = Icons.Rounded.DeleteForever,
+                        icon = PebbleIcons.Trash,
                         label = stringResource(R.string.delete_download_confirmation, target.title),
                         tint = MaterialTheme.colorScheme.error,
                         onClick = onDeleteDownload,

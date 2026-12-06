@@ -115,7 +115,7 @@ fun libraryLinks(): List<LibraryLink> {
             ).takeIf { showCacheFolder },
             // Only once set up in Sources; unconfigured, they'd just be dead ends.
             link(
-                Icons.Rounded.Cloud,
+                PebbleIcons.Cloud,
                 webdavLabel,
                 webdavSubtitleLabel,
                 com.music.bitchord.data.webdav.WebDavConfig.BROWSE_ID,
@@ -129,7 +129,7 @@ fun libraryLinks(): List<LibraryLink> {
             // Only while signed in to Spotify in Settings → Accounts; it opens that
             // account's playlists rather than a browse page.
             link(
-                Icons.Rounded.Cloud,
+                PebbleIcons.Cloud,
                 spotifyLabel,
                 spotifyLibrarySubtitleLabel,
                 SPOTIFY_BROWSE_ID,

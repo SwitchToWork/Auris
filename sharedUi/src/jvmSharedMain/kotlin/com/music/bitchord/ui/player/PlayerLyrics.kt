@@ -1305,7 +1305,7 @@ internal fun TranslationToggleButton(
             )
         } else {
             Icon(
-                imageVector = Icons.Rounded.Translate,
+                imageVector = PebbleIcons.Globe,
                 contentDescription = stringResource(
                     if (showingTranslation) Res.string.show_original_lyrics
                     else Res.string.translate_lyrics,

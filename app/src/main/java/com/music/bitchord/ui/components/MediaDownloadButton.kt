@@ -82,7 +82,7 @@ fun MediaDownloadButton(
 
         is DownloadState.Failed -> IconButton(onClick = onDownload, modifier = modifier) {
             Icon(
-                imageVector = Icons.Rounded.ErrorOutline,
+                imageVector = PebbleIcons.Alert,
                 contentDescription = stringResource(R.string.retry),
                 tint = MaterialTheme.colorScheme.error,
             )

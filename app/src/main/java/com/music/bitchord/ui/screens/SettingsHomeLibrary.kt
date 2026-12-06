@@ -62,7 +62,7 @@ internal fun HomeLibrarySettings(
         val blockedArtistsTitle = stringResource(R.string.blocked_artists)
         row(blockedArtistsTitle, "block", "hide", "artist") {
             SettingsRow(
-                icon = Icons.Rounded.VisibilityOff,
+                icon = PebbleIcons.Hidden,
                 title = blockedArtistsTitle,
                 subtitle = if (blockedArtists.isEmpty()) {
                     stringResource(R.string.blocked_artists_subtitle)
@@ -114,7 +114,7 @@ internal fun HomeLibrarySettings(
         val showReplayTitle = stringResource(R.string.custom_show_replay)
         row(showReplayTitle, "replay", "library", "stats") {
             SettingsRow(
-                icon = Icons.Rounded.BarChart,
+                icon = PebbleIcons.Equalizer,
                 title = showReplayTitle,
                 subtitle = stringResource(R.string.custom_show_replay_subtitle),
                 trailing = {

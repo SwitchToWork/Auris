@@ -43,7 +43,7 @@ internal fun AdvancedSettings(
         val showNerdStatsTitle = stringResource(R.string.show_nerd_stats)
         row(showNerdStatsTitle, "debug", "bitrate", "codec") {
             SettingsRow(
-                icon = Icons.Rounded.BarChart,
+                icon = PebbleIcons.Equalizer,
                 title = showNerdStatsTitle,
                 subtitle = stringResource(R.string.show_nerd_stats_subtitle),
                 trailing = {

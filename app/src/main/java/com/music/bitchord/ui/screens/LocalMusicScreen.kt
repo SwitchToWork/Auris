@@ -1187,7 +1187,7 @@ private fun AlbumRow(
             )
         }
         Icon(
-            imageVector = if (selected) Icons.Rounded.CheckCircle else PebbleIcons.Play,
+            imageVector = if (selected) PebbleIcons.CheckCircle else PebbleIcons.Play,
             contentDescription = if (selected) stringResource(R.string.selected) else null,
             tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(20.dp),

@@ -4659,7 +4659,7 @@ internal fun BitChordApp(
                                 when (val state = partyServerStatus) {
                                     is ServerConnectionState.CustomFallback -> {
                                         Icon(
-                                            Icons.Rounded.CloudOff,
+                                            PebbleIcons.CloudOff,
                                             contentDescription = stringResource(R.string.listen_together_top_bar_fallback, stringResource(R.string.listen_together_ping, state.latencyMs)),
                                             tint = MaterialTheme.colorScheme.error,
                                             modifier = Modifier.size(14.dp),

@@ -751,7 +751,7 @@ private fun InlineQueueRow(
     ) {
         if (draggable) {
             Icon(
-                Icons.Rounded.DragHandle,
+                PebbleIcons.DragHandle,
                 contentDescription = stringResource(Res.string.drag_to_reorder),
                 tint = Color.White.copy(alpha = 0.4f),
                 modifier = Modifier

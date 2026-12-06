@@ -473,7 +473,7 @@ fun SourcesScreen(
         // so it takes no part in the ranking and gets its own group. The
         // editor is raised to the activity like every other alert.
         RemoteLibrarySection(
-            icon = Icons.Rounded.Cloud,
+            icon = PebbleIcons.Cloud,
             title = stringResource(R.string.webdav),
             description = stringResource(R.string.webdav_description),
             subtitle = if (webdavUrl.isBlank()) {
@@ -610,7 +610,7 @@ private fun RemoteLibrarySection(
             )
             RowDivider()
             SettingsRow(
-                icon = Icons.Rounded.DeleteSweep,
+                icon = PebbleIcons.Trash,
                 title = disconnectTitle,
                 onClick = {
                     onDisconnect()
@@ -703,7 +703,7 @@ private fun ReorderableAddons(
             ) {
                 row(index + 1, config) {
                     Icon(
-                        imageVector = Icons.Rounded.DragHandle,
+                        imageVector = PebbleIcons.DragHandle,
                         contentDescription = stringResource(R.string.drag_to_reorder),
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f),
                         modifier = Modifier
@@ -993,9 +993,9 @@ private fun SourceRow(
         Spacer(Modifier.width(6.dp))
         Icon(
             imageVector = when (config.kind) {
-                SourceKind.ADDON -> Icons.Rounded.Extension
-                SourceKind.CUSTOM_MODULE -> Icons.Rounded.Extension
-                SourceKind.MODULE -> Icons.Rounded.Extension
+                SourceKind.ADDON -> PebbleIcons.Puzzle
+                SourceKind.CUSTOM_MODULE -> PebbleIcons.Puzzle
+                SourceKind.MODULE -> PebbleIcons.Puzzle
                 SourceKind.JIOSAAVN -> PebbleIcons.Equalizer // or some other icon
                 SourceKind.YOUTUBE -> Icons.Rounded.PlayCircle
             },

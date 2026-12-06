@@ -25,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.music.bitchord.R
+import com.music.bitchord.ui.pebble.PebbleIcons
 
 @Composable
 fun OfflineBanner(
@@ -49,7 +50,7 @@ fun OfflineBanner(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Icon(
-                    Icons.Rounded.CloudOff,
+                    PebbleIcons.CloudOff,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
                 )

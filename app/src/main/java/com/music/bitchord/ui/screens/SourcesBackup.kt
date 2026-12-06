@@ -156,7 +156,7 @@ internal fun AddonBackupGroup() {
         )
         RowDivider()
         SettingsRow(
-            icon = Icons.Rounded.FileDownload,
+            icon = PebbleIcons.Download,
             title = stringResource(R.string.import_addons),
             subtitle = importStatus ?: stringResource(R.string.import_addons_subtitle),
             // Any type: Drive and most other providers don't know `.aurisaddons`

@@ -30,7 +30,7 @@ internal fun DataSettings(
         val replayTitle = stringResource(R.string.replay)
         row(replayTitle, "stats", "history", "wrapped") {
             SettingsRow(
-                icon = Icons.Rounded.BarChart,
+                icon = PebbleIcons.Equalizer,
                 title = replayTitle,
                 subtitle = stringResource(R.string.replay_subtitle),
                 onClick = onOpenReplay,
@@ -67,7 +67,7 @@ internal fun DataSettings(
         val importDataTitle = stringResource(R.string.import_data)
         row(importDataTitle, "backup", "restore") {
             SettingsRow(
-                icon = Icons.Rounded.FileDownload,
+                icon = PebbleIcons.Download,
                 title = importDataTitle,
                 subtitle = importStatus ?: stringResource(R.string.import_data_subtitle),
                 onClick = { sheets.confirmImport = true },

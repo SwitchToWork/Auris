@@ -216,6 +216,33 @@ object PebbleIcons {
         icon("SearchFilled", 2f, false, "M10.5 17.5a7 7 0 1 1 0-14 7 7 0 0 1 0 14z", "M15.8 15.8L21 21")
     }
 
+    // ── The rest of what the app asks for ───────────────────────
+    val Cloud: ImageVector by lazy {
+        icon("Cloud", 2f, false, "M7.2,18.5a4.2,4.2 0 0 1 0-8.4a5.6,5.6 0 0 1 10.7-1.2a3.8,3.8 0 0 1-.4,9.6z")
+    }
+    val CloudOff: ImageVector by lazy {
+        icon("CloudOff", 2f, false, "M7.2,18.5a4.2,4.2 0 0 1-.9-8.3M17.5,9a3.8,3.8 0 0 1 .4,9.5H9.6", "M3,3l18,18")
+    }
+    val CheckCircle: ImageVector by lazy {
+        icon("CheckCircle", 2f, false, "M21,12a9,9 0 1 1-18,0a9,9 0 1 1 18,0z", "M8.4,12.2l2.6,2.6 4.6-5")
+    }
+    val DragHandle: ImageVector by lazy { icon("DragHandle", 2f, false, "M5,9.5h14M5,14.5h14") }
+    val Palette: ImageVector by lazy {
+        icon("Palette", 2f, false, "M12,3.4a8.6,8.6 0 0 0 0,17.2c1.2,0 1.8-.8 1.8-1.8 0-1.6 1.2-2.4 2.6-2.4h1.2A3,3 0 0 0 20.6,13 8.9,8.9 0 0 0 12,3.4z", "M8.2,9.4h.01", "M12,7.4h.01", "M15.8,9.4h.01")
+    }
+    val Playlist: ImageVector by lazy {
+        icon("Playlist", 2f, false, "M4,6.5h10M4,11.5h10M4,16.5h6", "M15.4,12.4l5.2,3.1-5.2,3.1z")
+    }
+    val Alert: ImageVector by lazy {
+        icon("Alert", 2f, false, "M12,4.2l8.6,15H3.4z", "M12,10v3.6", "M12,16.4h.01")
+    }
+    val Hidden: ImageVector by lazy {
+        icon("Hidden", 2f, false, "M2.6,12S6,6.4 12,6.4 21.4,12 21.4,12 18,17.6 12,17.6 2.6,12 2.6,12z", "M14.4,12a2.4,2.4 0 1 1-4.8,0a2.4,2.4 0 1 1 4.8,0z", "M4,20L20,4")
+    }
+    val Puzzle: ImageVector by lazy {
+        icon("Puzzle", 2f, false, "M9.4,4.2a1.9,1.9 0 1 1 3.8,0V6h2.6a1.6,1.6 0 0 1 1.6,1.6V10h1.6a1.9,1.9 0 1 1 0,3.8h-1.6v2.6a1.6,1.6 0 0 1-1.6,1.6h-2.6v-1.8a1.9,1.9 0 1 0-3.8,0V20H7a1.6,1.6 0 0 1-1.6-1.6v-2.6H3.8a1.9,1.9 0 1 1 0-3.8h1.6V7.6A1.6,1.6 0 0 1 7,6h2.4z")
+    }
+
     val Sort: ImageVector by lazy { icon("Sort", 2f, false, "M4 7h13M4 12h9M4 17h5", "M18 8v11M15.5 16.5L18 19l2.5-2.5") }
     val Equalizer: ImageVector by lazy { icon("Equalizer", 2f, false, "M6 20V10M12 20V4M18 20v-7") }
 }

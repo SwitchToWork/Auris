@@ -87,7 +87,7 @@ internal fun NowPlayingSettings(
         val nowPlayingColorsTitle = stringResource(R.string.custom_now_playing)
         row(nowPlayingColorsTitle, "colour", "color", "buttons", "seekbar", "text", "lyrics", "artwork") {
             SettingsRow(
-                icon = Icons.Rounded.Palette,
+                icon = PebbleIcons.Palette,
                 title = nowPlayingColorsTitle,
                 subtitle = stringResource(R.string.custom_now_playing_help),
                 onClick = { sheets.showPlayerColors = true },
@@ -237,7 +237,7 @@ internal fun NowPlayingSettings(
                 "save",
             ) {
                 SettingsRow(
-                    icon = Icons.Rounded.FileDownload,
+                    icon = PebbleIcons.Download,
                     title = stringResource(R.string.perf_save_log),
                     subtitle = stringResource(
                         R.string.perf_save_log_help,
@@ -435,7 +435,7 @@ internal fun NowPlayingSettings(
             val translationLanguageTitle = stringResource(R.string.translation_language)
             row(translationLanguageTitle, "lyrics", "translate") {
                 SettingsRow(
-                    icon = Icons.Rounded.Translate,
+                    icon = PebbleIcons.Globe,
                     title = translationLanguageTitle,
                     subtitle = if (translationLanguage.isBlank()) {
                         stringResource(R.string.translation_language_subtitle)
@@ -468,7 +468,7 @@ internal fun NowPlayingSettings(
         val hideSongStatusTitle = stringResource(R.string.hide_song_status)
         row(hideSongStatusTitle, "player", "playing from", "played by") {
             SettingsRow(
-                icon = Icons.Rounded.VisibilityOff,
+                icon = PebbleIcons.Hidden,
                 title = hideSongStatusTitle,
                 subtitle = stringResource(R.string.hide_song_status_subtitle),
                 trailing = {

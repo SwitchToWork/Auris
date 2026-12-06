@@ -395,7 +395,7 @@ fun SongActionsSheet(
         DownloadRow(song, palette, isOffline, onDownload)
         onRemoveFromCache?.let {
             ActionRow(
-                icon = Icons.Rounded.DeleteSweep,
+                icon = PebbleIcons.Trash,
                 label = stringResource(R.string.remove_from_cache),
                 accent = palette.accent,
                 onClick = it,
@@ -673,7 +673,7 @@ private fun DownloadRow(song: Song, palette: ArtworkPalette, isOffline: Boolean,
         ) { Downloads.cancel(song.videoId) }
 
         is DownloadState.Failed -> ActionRow(
-            icon = Icons.Rounded.ErrorOutline,
+            icon = PebbleIcons.Alert,
             label = state.reason,
             value = stringResource(R.string.retry),
             // Not the artwork's colour: a failure has to stay legible as a

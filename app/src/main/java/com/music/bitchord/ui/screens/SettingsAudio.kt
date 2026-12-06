@@ -91,7 +91,7 @@ internal fun AudioSettings(
         val sourceSubtitle = stringResource(R.string.sources_subtitle)
         row(sourceTitle, sourceSubtitle, "addon", "lossless") {
             SettingsRow(
-                icon = Icons.Rounded.Extension,
+                icon = PebbleIcons.Puzzle,
                 title = sourceTitle,
                 subtitle = sourceSubtitle,
                 onClick = onSources,
@@ -111,7 +111,7 @@ internal fun AudioSettings(
         val detectedOffline by AppSettings.effectiveOffline.collectAsStateWithLifecycle()
         row(offlineTitle, offlineSubtitle, "downloads", "no internet", "local files") {
             SettingsRow(
-                icon = Icons.Rounded.CloudOff,
+                icon = PebbleIcons.CloudOff,
                 title = offlineTitle,
                 subtitle = offlineSubtitle,
                 badge = when {

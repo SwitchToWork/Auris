@@ -55,6 +55,7 @@ import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.music.bitchord.ui.pebble.PebbleIcons
 
 /**
  * Now Playing, 1-for-1 from Classipod's NowPlayingWidget +
@@ -171,7 +172,7 @@ fun ClassipodNowPlaying(
                 Spacer(Modifier.weight(1f))
                 if (shuffleOn) {
                     Icon(
-                        Icons.Rounded.Shuffle, null,
+                        PebbleIcons.Shuffle, null,
                         tint = lcd.text,
                         modifier = Modifier.size(20.dp).clickable(onClick = onToggleShuffle),
                     )
@@ -485,7 +486,7 @@ private fun NpStatusBar(isPlaying: Boolean, lcd: ClassipodTheme.Lcd) {
                 modifier = Modifier.weight(1f),
             )
             Icon(
-                if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                if (isPlaying) PebbleIcons.Pause else PebbleIcons.Play,
                 null,
                 tint = ClassipodTheme.PLAYBACK_BLUE,
                 modifier = Modifier.size(17.dp),

@@ -878,10 +878,10 @@ private val SettingsCategory.icon: ImageVector
         SettingsCategory.NOW_PLAYING -> PebbleIcons.MusicNote
         SettingsCategory.HOME_LIBRARY -> Icons.Rounded.Home
         SettingsCategory.PODCASTS -> Icons.Rounded.Podcasts
-        SettingsCategory.APPEARANCE -> Icons.Rounded.Palette
+        SettingsCategory.APPEARANCE -> PebbleIcons.Palette
         SettingsCategory.PERFORMANCE -> Icons.Rounded.Speed
         SettingsCategory.STORAGE -> PebbleIcons.Storage
-        SettingsCategory.DATA -> Icons.Rounded.BarChart
+        SettingsCategory.DATA -> PebbleIcons.Equalizer
         SettingsCategory.LANGUAGE -> PebbleIcons.Globe
         SettingsCategory.ADVANCED -> PebbleIcons.Sliders
         SettingsCategory.SUPPORT -> PebbleIcons.Heart

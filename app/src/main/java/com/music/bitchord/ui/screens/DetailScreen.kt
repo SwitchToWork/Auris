@@ -1904,7 +1904,7 @@ internal fun ColumnScope.ArtistOverflowRows(
         onToggleAiArtist()
     }
     onHideArtist?.let { hide ->
-        MenuRow(icon = Icons.Rounded.VisibilityOff, label = stringResource(R.string.hide_artist), ink = ink) {
+        MenuRow(icon = PebbleIcons.Hidden, label = stringResource(R.string.hide_artist), ink = ink) {
             close()
             hide()
         }

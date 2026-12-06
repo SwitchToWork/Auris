@@ -216,7 +216,7 @@ private fun QuickPicksHeader(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        Icons.Rounded.Shuffle,
+                        PebbleIcons.Shuffle,
                         contentDescription = stringResource(
                             R.string.quick_picks_shuffle,
                         ),
