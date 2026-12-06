@@ -7,7 +7,9 @@ name: Pebble APK
 # who only wants to see the redesign on a real phone, and it is already paid
 # for on every push here.
 #
-# What you get: the `dev` flavour's debug APK — package com.dev.bitchord, so it
+# What you get: the `dev` flavour's release APK — R8, shrunk, non-debuggable —
+# signed with the debug key so it installs over the existing build. Package
+# com.dev.bitchord, so it upgrades in place rather than adding another app.
 # installs BESIDE the app already on the phone rather than over it, and needs
 # no keystore and no repository secrets. For the signed, minified build, run
 # the "Android Draft APK" workflow instead; it is the same project with the
@@ -86,15 +88,15 @@ jobs:
       - name: Point the build at the SDK
         run: echo "sdk.dir=$ANDROID_HOME" > local.properties
 
-      # The benchmark build type, not debug.
+      # The release build type, not debug.
       #
       # It is the release runtime — R8, shrinking, non-debuggable — signed with
-      # the debug key so it installs beside everything else under
-      # com.dev.bitchord.benchmark. A debug APK is interpreted, unminified and
-      # carries the debug runtime: measuring smoothness on one measures the
-      # compiler, not the app.
+      # the debug key when no release keystore is present, so it installs over
+      # the existing com.dev.bitchord build and keeps its data. A debug APK is
+      # interpreted, unminified and carries the debug runtime: measuring
+      # smoothness on one measures the compiler, not the app.
       #
-      # No test task in front of this. :app:assembleDevBenchmark compiles every
+      # No test task in front of this. :app:assembleDevRelease compiles every
       # module the app is made of, so a build that does not compile never
       # produces an APK — which is the gate that matters for a design build.
       # Run :app:testDevDebugUnitTest locally before pushing anything that
@@ -102,7 +104,7 @@ jobs:
       - name: Build the debug APK
         run: |
           set -o pipefail
-          ./gradlew :app:assembleDevBenchmark --stacktrace --no-daemon 2>&1 | tee build.log
+          ./gradlew :app:assembleDevRelease --stacktrace --no-daemon 2>&1 | tee build.log
 
       # A failed first build is the expected outcome for code that has never
       # been through a compiler. Printing the errors into the run summary means
@@ -133,7 +135,7 @@ jobs:
               echo "Built. No errors."
               echo ""
               echo '```'
-              ls -1 app/build/outputs/apk/dev/benchmark/*.apk 2>/dev/null || echo "no APKs"
+              ls -1 app/build/outputs/apk/dev/release/*.apk 2>/dev/null || echo "no APKs"
               echo '```'
             else
               echo "Stopped before it finished (status ${{ job.status }})."
@@ -198,7 +200,7 @@ jobs:
           {
             echo "## auris-pebble-${GITHUB_RUN_NUMBER}"
             echo ""
-            echo "Package \`com.dev.bitchord\` — installs beside the app already on the phone."
+            echo "Package \`com.dev.bitchord\` — release build, upgrades the app already on the phone."
             echo ""
             echo "| File | Use it on |"
             echo "|---|---|"
@@ -229,7 +231,7 @@ jobs:
           body: |
             Debug APK of the Pebble redesign, built from ${{ github.sha }}.
 
-            Package `com.dev.bitchord` — installs beside the existing app.
+            Package `com.dev.bitchord` — release build, installs over the existing app and keeps its data.
           files: out/*.apk
           draft: false
           prerelease: true

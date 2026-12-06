@@ -200,9 +200,17 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // Null without a keystore to sign with: the build then produces
-            // app-release-unsigned.apk instead of failing outright.
+            // The fork's key when there is one, the debug key when there is
+            // not.
+            //
+            // CI has no keystore and cannot have one in a public workflow, so a
+            // release build there would come out unsigned and uninstallable.
+            // Falling back to the debug key keeps the package the same — so it
+            // upgrades the install already on the phone instead of adding a
+            // third app — while still being the release runtime: R8, shrunk,
+            // non-debuggable.
             signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
         }
         /*
          * The release build, installable next to the dev and prod apps: same R8,
