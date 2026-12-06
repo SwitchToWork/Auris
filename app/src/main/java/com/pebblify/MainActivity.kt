@@ -4246,6 +4246,7 @@ internal fun BitChordApp(
             downloadedReleasesState = downloadedReleasesState,
             flowTile = flowTile,
             folderItems = folderItems,
+            localFavourites = localFavourites,
             homeFlowLeading = homeFlowLeading,
             listPadding = listPadding,
             localPlaylistItems = localPlaylistItems,
@@ -6365,6 +6366,25 @@ private fun RootPage(
             // belongs to the device and works signed out.
             onNewFolder = { sheets.creatingFolder = true },
             folders = inputs.folderItems,
+            // Songs starred on this device, mapped into the shape the list
+            // draws. The store keeps what it needs to render one; this is only
+            // the conversion across the module boundary, since sharedUi cannot
+            // read the settings store.
+            favourites = inputs.localFavourites.map { fav ->
+                Song(
+                    videoId = fav.id,
+                    title = fav.title,
+                    artist = fav.artist,
+                    thumbnailUrl = fav.artwork,
+                )
+            },
+            onFavouriteClick = { song ->
+                pageActions.playFrom(
+                    listOf(song),
+                    0,
+                    QueueSource("Favourites", PlaybackSourceType.BROWSE),
+                )
+            },
             onShowAll = { shelf -> sheets.libraryShowAll = shelf },
             replay = {
                 if (libraryReplayVisible) {
@@ -6520,6 +6540,7 @@ private data class PageInputs(
     val downloadedReleasesState: androidx.compose.runtime.State<List<com.pebblify.download.SavedCollection>>,
     val flowTile: ShelfItem?,
     val folderItems: List<ShelfItem>,
+    val localFavourites: List<AppSettings.LocalFavourite>,
     val homeFlowLeading: ShelfItem?,
     val listPadding: PaddingValues,
     val localPlaylistItems: List<ShelfItem>,

@@ -82,6 +82,8 @@ import com.pebblify.ui.components.SHELF_CARD_WIDTH
 import com.pebblify.ui.components.libraryGrid
 import com.pebblify.ui.components.librarySkeleton
 import com.pebblify.ui.pebble.PebblifyIcons
+import com.pebblify.data.model.Song
+import com.pebblify.ui.components.SongRow
 
 /**
  * The signed-in library: the saved collections, as shelves of cards.
@@ -149,6 +151,15 @@ fun LibraryScreen(
      * The folders themselves, as cards on the On Device shelf.
      */
     folders: List<ShelfItem> = emptyList(),
+
+    /**
+     * Songs starred on this device.
+     *
+     * Songs rather than a bespoke row model: [SongRow] already knows how to draw
+     * one, and a second shape would need a converter at every call.
+     */
+    favourites: List<Song> = emptyList(),
+    onFavouriteClick: (Song) -> Unit = {},
 
     /**
      * A shelf's "Show all" — every shelf's row here stops at five cards (see
@@ -414,6 +425,18 @@ fun LibraryScreen(
                 is UiState.Loading -> if (showsLibrarySkeleton(signedIn, state)) librarySkeleton()
                 is UiState.Error -> item {
                     MessageState(state.message, actionLabel = stringResource(Res.string.retry), onAction = onRetry)
+                }
+                LibrarySegment.Favourites -> {
+                    if (favourites.isEmpty()) {
+                        item(key = "favourites:empty") { LibraryEmptySegment() }
+                    } else {
+                        items(favourites, key = { "favourite:${it.videoId}" }) { song ->
+                            SongRow(
+                                song = song,
+                                onClick = { onFavouriteClick(song) },
+                            )
+                        }
+                    }
                 }
                 else -> Unit
             }
