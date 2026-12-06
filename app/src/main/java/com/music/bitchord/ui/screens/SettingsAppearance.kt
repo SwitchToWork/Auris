@@ -156,10 +156,11 @@ internal fun AppearanceSettings(
 }
 
 @Composable
-private fun ThemeMode.localizedLabel(): String = stringResource(
-    when (this) {
-        ThemeMode.SYSTEM -> R.string.system
-        ThemeMode.LIGHT -> R.string.light
-        ThemeMode.DARK -> R.string.dark
-    },
-)
+private fun ThemeMode.localizedLabel(): String = when (this) {
+    ThemeMode.SYSTEM -> stringResource(R.string.system)
+    ThemeMode.LIGHT -> stringResource(R.string.light)
+    ThemeMode.DARK -> stringResource(R.string.dark)
+    // Not a string resource: the mode postdates the translations, and an
+    // untranslated label is better than a missing one.
+    ThemeMode.PITCH_BLACK -> "Pitch black"
+}

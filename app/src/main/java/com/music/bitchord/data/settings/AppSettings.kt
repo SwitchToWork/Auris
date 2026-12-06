@@ -167,7 +167,17 @@ enum class DownloadQuality(
 }
 
 enum class ThemeMode(val label: String) {
-    SYSTEM("System"), LIGHT("Light"), DARK("Dark")
+    SYSTEM("System"), LIGHT("Light"), DARK("Dark"),
+
+    /**
+     * Dark with the page at true black.
+     *
+     * A mode of its own rather than a change to [DARK], because the two answer
+     * different questions: Dark is "I am in a dim room", Pitch black is "this
+     * panel is OLED and a black pixel is a pixel that is off". Making Dark
+     * black would take the choice away from anyone who wants a lifted page.
+     */
+    PITCH_BLACK("Pitch black"),
 }
 
 /**

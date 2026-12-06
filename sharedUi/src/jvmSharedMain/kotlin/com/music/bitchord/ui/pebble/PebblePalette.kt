@@ -110,18 +110,15 @@ object SageDark {
     // Pebble page is a *tint*, so even at night it carries the sage: green-grey
     // rather than blue-grey, with the cards lifted far enough to read as slabs
     // on it. That lift is what makes a card a card without a shadow.
-    // Pitch black. On an OLED panel a black pixel is off, so the page is the
-    // panel and every card is the smallest lift that still reads as a slab —
-    // not a grey that spends battery drawing light nobody asked for.
-    val bg = Color(0xFF000000)
-    val bgTop = Color(0xFF060706)
-    val card = Color(0xFF14160F)
-    val panel = Color(0xFF1C1F16)
+    val bg = Color(0xFF191C17)
+    val bgTop = Color(0xFF1E221B)
+    val card = Color(0xFF272B23)
+    val panel = Color(0xFF31352B)
     val ink = Color(0xFFF1F3EC)
     val muted = Color(0xFFAAB3A1)
-    val hair = Color(0xFF262A1E)
-    val chip = Color(0xFF1C1F16)
-    val seg = Color(0xFF22261A)
+    val hair = Color(0xFF3A3F34)
+    val chip = Color(0xFF31352B)
+    val seg = Color(0xFF363A30)
     val accent = Color(0xFFA8C97D)
     val accentDeep = Color(0xFFC0DC97)
     val soft = Color(0xFF37402C)
@@ -130,10 +127,43 @@ object SageDark {
     val danger = Color(0xFFE58469)
 }
 
+/**
+ * Pitch black: the same roles as [SageDark] with the page at true black.
+ *
+ * On an OLED panel a black pixel is off, so the page is the panel and a card is
+ * the smallest lift that still reads as a slab — not a grey that spends battery
+ * drawing light nobody asked for. Ink and accent lift with it, because a page
+ * this dark punishes anything dim.
+ */
+object SagePitch {
+    val bg = Color(0xFF000000)
+    val bgTop = Color(0xFF050505)
+    val card = Color(0xFF12140F)
+    val panel = Color(0xFF1A1D14)
+    val ink = Color(0xFFF4F6EF)
+    val muted = Color(0xFFA9B2A2)
+    val hair = Color(0xFF24271D)
+    val chip = Color(0xFF1A1D14)
+    val seg = Color(0xFF20241A)
+    val accent = Color(0xFFB3D489)
+    val accentDeep = Color(0xFFCBE6A6)
+    val soft = Color(0xFF2A3320)
+    val ok = Color(0xFFA6D677)
+    val warn = Color(0xFFEFC670)
+    val danger = Color(0xFFEE8C71)
+}
+
 object PebblePalette {
 
     /** The sage palette for [dark], with no sleeve involved. */
-    fun sage(dark: Boolean): PebblePal = if (dark) PebblePal(
+    fun sage(dark: Boolean, pitchBlack: Boolean = false): PebblePal = when {
+        pitchBlack -> PebblePal(
+            dark = true, bg = SagePitch.bg, bgTop = SagePitch.bgTop, card = SagePitch.card, panel = SagePitch.panel,
+            ink = SagePitch.ink, muted = SagePitch.muted, hair = SagePitch.hair, chip = SagePitch.chip, seg = SagePitch.seg,
+            accent = SagePitch.accent, accentDeep = SagePitch.accentDeep, onAccent = readableOn(SagePitch.accent),
+            soft = SagePitch.soft, ok = SagePitch.ok, warn = SagePitch.warn, danger = SagePitch.danger,
+        )
+        dark -> PebblePal(
         dark = true, bg = SageDark.bg, bgTop = SageDark.bgTop, card = SageDark.card, panel = SageDark.panel,
         ink = SageDark.ink, muted = SageDark.muted, hair = SageDark.hair, chip = SageDark.chip, seg = SageDark.seg,
         accent = SageDark.accent, accentDeep = SageDark.accentDeep, onAccent = readableOn(SageDark.accent),
@@ -144,6 +174,7 @@ object PebblePalette {
         accent = Sage.accent, accentDeep = Sage.accentDeep, onAccent = readableOn(Sage.accent),
         soft = Sage.soft, ok = Sage.ok, warn = Sage.warn, danger = Sage.danger,
     )
+    }
 
     /**
      * Pebble roles read out of a sleeve.

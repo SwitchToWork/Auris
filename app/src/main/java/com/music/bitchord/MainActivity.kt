@@ -535,8 +535,12 @@ class MainActivity : AppCompatActivity() {
                 ThemeMode.SYSTEM -> isSystemInDarkTheme()
                 ThemeMode.LIGHT -> false
                 ThemeMode.DARK -> true
+                ThemeMode.PITCH_BLACK -> true
             }
-            BitChordTheme(darkTheme = darkTheme) {
+            BitChordTheme(
+                darkTheme = darkTheme,
+                pitchBlack = theme == ThemeMode.PITCH_BLACK,
+            ) {
                 // The glass surfaces sample this layer, and a layer records only
                 // what is drawn into it — which, for BitChord, is a page that
                 // paints no background of its own. Everywhere a page is not

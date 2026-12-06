@@ -27,6 +27,7 @@ import com.music.bitchord.ui.components.ScriptFontFamilies
 import com.music.bitchord.ui.pebble.PebblePalette
 import com.music.bitchord.ui.pebble.Sage
 import com.music.bitchord.ui.pebble.SageDark
+import com.music.bitchord.ui.pebble.SagePitch
 import com.music.bitchord.ui.pebble.ProvidePebblePal
 
 // Apple Music's signature red. No longer the primary accent, but kept for the
@@ -70,6 +71,28 @@ private val DarkColors = darkColorScheme(
     outline = SageDark.hair,
     outlineVariant = SageDark.hair,
     error = SageDark.danger,
+    onError = Color.White,
+)
+
+private val PitchColors = darkColorScheme(
+    primary = SagePitch.accent,
+    onPrimary = Color(0xFF151515),
+    primaryContainer = SagePitch.soft,
+    onPrimaryContainer = SagePitch.accentDeep,
+    background = Color.Black,
+    onBackground = SagePitch.ink,
+    surface = SagePitch.card,
+    onSurface = SagePitch.ink,
+    surfaceVariant = SagePitch.panel,
+    onSurfaceVariant = SagePitch.muted,
+    surfaceContainerLowest = Color.Black,
+    surfaceContainerLow = SagePitch.card,
+    surfaceContainer = SagePitch.card,
+    surfaceContainerHigh = SagePitch.card,
+    surfaceContainerHighest = SagePitch.panel,
+    outline = SagePitch.hair,
+    outlineVariant = SagePitch.hair,
+    error = SagePitch.danger,
     onError = Color.White,
 )
 
@@ -173,6 +196,8 @@ private fun Typography.withFamily(family: FontFamily) = Typography(
 @Composable
 fun BitChordTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    /** True for [com.music.bitchord.data.settings.ThemeMode.PITCH_BLACK]. */
+    pitchBlack: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val fontChoice by AppSettings.appFont.collectAsStateWithLifecycle()
@@ -190,14 +215,14 @@ fun BitChordTheme(
     }
     CompositionLocalProvider(LocalScriptFontFamilies provides scriptFamilies) {
         MaterialTheme(
-            colorScheme = if (darkTheme) DarkColors else LightColors,
+            colorScheme = if (pitchBlack) PitchColors else if (darkTheme) DarkColors else LightColors,
             typography = BitChordTypography.withFamily(family),
         ) {
             // Pebble's roles, on top of the Material scheme. Every surface that is
             // not about a song — Settings, an empty library, a first run — wears
             // the sage palette; a page with a sleeve replaces it with the
             // sleeve's own (see ProvidePebblePal in the screens).
-            ProvidePebblePal(PebblePalette.sage(darkTheme), content)
+            ProvidePebblePal(PebblePalette.sage(darkTheme || pitchBlack, pitchBlack), content)
         }
     }
 }
