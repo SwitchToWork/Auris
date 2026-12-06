@@ -4643,41 +4643,8 @@ internal fun BitChordApp(
                         }
                     },
                     modifier = Modifier.align(Alignment.TopCenter),
-                    // Only on the Search tab itself, not on anything pushed over it.
-                    accessory = if (
-                        !useFoldingNav &&
-                        nav.selectedTab == TAB_SEARCH && detail == null && selectedMoodGenreState.value == null &&
-                        sheets.libraryShowAll == null && !nav.showSettings && !nav.showAccountScrobbling &&
-                        !nav.showSources && !nav.showListenTogether && !nav.showEqualizer && !sheets.showDiscord &&
-                        !sheets.showHistory && !sheets.showFlow && !sheets.showQuickPicks && !nav.showReplay
-                    ) {
-                        {
-                            // The search field lives up here in the bar, beside the
-                            // account photo, so it answers the nav bar's Search tap
-                            // itself: focus and keyboard, the way the page used to.
-                            val keyboard = LocalSoftwareKeyboardController.current
-                            LaunchedEffect(searchFocusRequested) {
-                                if (searchFocusRequested) {
-                                    searchFieldFocus.requestFocus()
-                                    keyboard?.show()
-                                    searchFocusRequested = false
-                                }
-                            }
-                            SearchField(
-                                query = queryState.value,
-                                onQueryChange = viewModel::onQueryChange,
-                                onSubmit = viewModel::submitSearch,
-                                focusRequester = searchFieldFocus,
-                                placeholder = org.jetbrains.compose.resources.stringResource(
-                                    if (searchSourceState.value == SearchSource.LIBRARY) {
-                                        SharedRes.string.search_library_hint
-                                    } else {
-                                        SharedRes.string.search_hint
-                                    },
-                                ),
-                            )
-                        }
-                    } else null,
+                    // No search field in the bar — see the note on the pebblify
+                    // branch. It is at the foot of the page now, and only one.
                     actions = {
                         // This is intentionally scoped to Listen together: the
                         // round-trip time is meaningful while coordinating a
@@ -6315,7 +6282,7 @@ private fun RootPage(
             contentPadding = listPadding,
             topPadding = topBarContentPadding(),
             // The field is in the top bar; see the bar's accessory.
-            showField = false,
+            showField = true,
             // The settings page's own two-state selector, so the
             // app has one look for "pick one of these".
             sourceSwitcher = {
