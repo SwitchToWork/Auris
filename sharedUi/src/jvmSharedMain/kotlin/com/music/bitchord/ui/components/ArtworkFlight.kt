@@ -547,18 +547,24 @@ private fun TravellingArtwork(flight: Flight) {
             // the join is closed gradually rather than by a flat tint: a picture
             // that arrives under a flat wash arrives as a different picture.
             val fade = if (flight.returning) 1f - progress.value else progress.value
+            // Built once per wash, not once per frame: a draw lambda runs on
+            // every frame of the flight, and this gradient was being allocated
+            // on each one — during the very animation it exists to smooth.
+            val flightWash = remember(wash) {
+                Brush.verticalGradient(
+                    0.45f to Color.Transparent,
+                    0.65f to wash.copy(alpha = 0.30f),
+                    0.82f to wash.copy(alpha = 0.72f),
+                    0.95f to wash.copy(alpha = 0.95f),
+                    1f to wash,
+                )
+            }
             Box(
                 Modifier
                     .matchParentSize()
                     .drawBehind {
                         drawRect(
-                            Brush.verticalGradient(
-                                0.45f to Color.Transparent,
-                                0.65f to wash.copy(alpha = 0.30f),
-                                0.82f to wash.copy(alpha = 0.72f),
-                                0.95f to wash.copy(alpha = 0.95f),
-                                1f to wash,
-                            ),
+                            flightWash,
                             alpha = fade,
                         )
                     },
