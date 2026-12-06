@@ -196,7 +196,14 @@ object PebblePalette {
         // panel and the hairlines is enough to make the page belong to the
         // accent without turning the app into a different one — the ink stays
         // Pebble's, and the page is still a page.
-        val mix = if (base.dark) 0.18f else 0.07f
+        // A hint, not a wash.
+        //
+        // Eighteen percent turned every card olive: the surfaces stopped being
+        // Pebble's and became the accent's, which is the thing a palette is not
+        // supposed to do. Six percent is enough that a blue accent reads as a
+        // blue room rather than a green one, and small enough that sage still
+        // looks like the app's own page.
+        val mix = if (base.dark) 0.06f else 0.05f
         val surface = if (base.dark) {
             lerp(base.card, accent, mix)
         } else {
@@ -212,8 +219,8 @@ object PebblePalette {
             chip = lerp(base.chip, surface, 0.55f),
             seg = lerp(base.seg, surface, 0.55f),
             hair = lerp(base.hair, accent, mix * 1.4f),
-            bg = lerp(base.bg, accent, if (base.dark) 0.06f else 0.02f),
-            bgTop = lerp(base.bgTop, accent, if (base.dark) 0.08f else 0.03f),
+            bg = lerp(base.bg, accent, if (base.dark) 0.02f else 0.02f),
+            bgTop = lerp(base.bgTop, accent, if (base.dark) 0.03f else 0.03f),
         )
     }
 
