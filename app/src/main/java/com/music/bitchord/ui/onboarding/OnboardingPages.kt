@@ -1,3 +1,5 @@
+
+
 package com.music.bitchord.ui.onboarding
 
 import androidx.compose.animation.AnimatedContent
@@ -10,6 +12,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -72,25 +75,28 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
+import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.model.SearchFilter
 import com.music.bitchord.data.model.SearchResult
 import com.music.bitchord.data.model.Song
+import com.music.bitchord.data.settings.AccentPreset
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.AudioQuality
 import com.music.bitchord.data.settings.DownloadQuality
 import com.music.bitchord.data.settings.HomeProvider
-import com.music.bitchord.data.YtMusicRepository
-import com.music.bitchord.ui.pebble.PebblifyIcons
-import com.music.bitchord.ui.components.isGlassAllowed
-import com.music.bitchord.ui.player.MeshGradientBackground
-import com.music.bitchord.ui.player.MeshPalette
+import com.music.bitchord.data.settings.ThemeMode
 import com.music.bitchord.sharedui.resources.Res
 import com.music.bitchord.sharedui.resources.spotify_logo
+import com.music.bitchord.ui.components.isGlassAllowed
+import com.music.bitchord.ui.pebble.PebblePalette
+import com.music.bitchord.ui.pebble.PebblifyIcons
+import com.music.bitchord.ui.player.MeshGradientBackground
+import com.music.bitchord.ui.player.MeshPalette
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
-
 /**
  * The pages of the first-run flow.
  *
@@ -442,6 +448,9 @@ internal fun FeelStep(
         }
     }
 
+    val themeMode by AppSettings.themeMode.collectAsStateWithLifecycle()
+    val accentPreset by AppSettings.accentPreset.collectAsStateWithLifecycle()
+
     OnboardingPage(
         badge = { PageBadge(PebblifyIcons.Spark) },
         title = "Make it yours",
@@ -450,43 +459,63 @@ internal fun FeelStep(
     ) {
         NowPlayingPreview(song = song, palette = palette, glass = liquidGlass, frosted = frosted)
         Spacer(Modifier.height(14.dp))
-        OnbToggle(
-            icon = PebblifyIcons.Animation,
-            title = "Liquid glass",
-            description = if (glassAvailable) {
-                "Real refraction: the bar bends what is behind it, at a cost of a few frames."
-            } else {
-                "This device cannot render the lens, so the surfaces stay tinted instead."
-            },
-            checked = liquidGlass && glassAvailable,
-            onCheckedChange = { onLiquidGlass(it) },
-            enabled = glassAvailable,
-        )
-        Spacer(Modifier.height(9.dp))
-        OnbToggle(
-            icon = PebblifyIcons.SparkleDots,
-            title = "Frosted glass",
-            description = "Deeper blur without the lens — the cheaper half of the look.",
-            checked = frosted,
-            onCheckedChange = { onFrosted(it) },
-            enabled = liquidGlass,
-        )
-        if (liquidGlass && glassAvailable) {
-            Spacer(Modifier.height(9.dp))
-            OnbCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(horizontal = 18.dp, vertical = 16.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Glass strength", color = Onb.Title, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                        Spacer(Modifier.weight(1f))
-                        Text(
-                            "${(live * 100).toInt()}%",
-                            color = Onb.Muted,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
-                        )
+        // Theme and accent, which is what "make it yours" means now that the
+        // glass is gone. Both write straight to settings — there is nothing to
+        // confirm at the end of the flow, so the page shows the change as you
+        // make it.
+        OnbCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(horizontal = 18.dp, vertical = 16.dp)) {
+                Text("Theme", color = Onb.Title, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(10.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ThemeMode.entries.forEach { mode ->
+                        val chosen = mode == themeMode
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(50))
+                                .background(if (chosen) Onb.Ink else Onb.PillSecondary)
+                                .clickable { AppSettings.setThemeMode(mode) }
+                                .padding(vertical = 9.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = when (mode) {
+                                    ThemeMode.SYSTEM -> "System"
+                                    ThemeMode.LIGHT -> "Light"
+                                    ThemeMode.DARK -> "Dark"
+                                    ThemeMode.PITCH_BLACK -> "Black"
+                                },
+                                color = if (chosen) Onb.Ink else Onb.Muted,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
                     }
-                    Spacer(Modifier.height(8.dp))
-                    GlassStrength(value = live, onChange = { live = it })
+                }
+            }
+        }
+        Spacer(Modifier.height(9.dp))
+        OnbCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(horizontal = 18.dp, vertical = 16.dp)) {
+                Text("Accent", color = Onb.Title, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(10.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    AccentPreset.entries
+                        .filter { it != AccentPreset.CUSTOM }
+                        .forEach { preset ->
+                            val chosen = preset == accentPreset
+                            Box(
+                                modifier = Modifier
+                                    .size(34.dp)
+                                    .clip(CircleShape)
+                                    .background(PebblePalette.hex(preset.hex) ?: Onb.PillSecondary)
+                                    .then(
+                                        if (chosen) Modifier.border(2.5.dp, Onb.Title, CircleShape) else Modifier,
+                                    )
+                                    .clickable { AppSettings.setAccentPreset(preset) },
+                            )
+                        }
                 }
             }
         }
