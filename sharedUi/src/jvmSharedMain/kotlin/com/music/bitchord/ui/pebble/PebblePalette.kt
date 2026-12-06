@@ -196,7 +196,7 @@ object PebblePalette {
         // panel and the hairlines is enough to make the page belong to the
         // accent without turning the app into a different one — the ink stays
         // Pebble's, and the page is still a page.
-        val mix = if (base.dark) 0.10f else 0.07f
+        val mix = if (base.dark) 0.18f else 0.07f
         val surface = if (base.dark) {
             lerp(base.card, accent, mix)
         } else {
@@ -212,8 +212,8 @@ object PebblePalette {
             chip = lerp(base.chip, surface, 0.55f),
             seg = lerp(base.seg, surface, 0.55f),
             hair = lerp(base.hair, accent, mix * 1.4f),
-            bg = lerp(base.bg, accent, if (base.dark) 0.03f else 0.02f),
-            bgTop = lerp(base.bgTop, accent, if (base.dark) 0.04f else 0.03f),
+            bg = lerp(base.bg, accent, if (base.dark) 0.06f else 0.02f),
+            bgTop = lerp(base.bgTop, accent, if (base.dark) 0.08f else 0.03f),
         )
     }
 
