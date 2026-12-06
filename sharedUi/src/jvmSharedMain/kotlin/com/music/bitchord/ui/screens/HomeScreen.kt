@@ -1460,7 +1460,7 @@ private fun HeroCard(
                         listOf(Color.Transparent, Color.Black.copy(alpha = 0.78f)),
                     ),
                 )
-                .padding(start = 16.dp, end = 16.dp, top = 34.dp, bottom = 14.dp),
+                .padding(start = PebbleDim.gutter, end = PebbleDim.gutter, top = 34.dp, bottom = 14.dp),
         ) {
             Text(
                 text = item.title,

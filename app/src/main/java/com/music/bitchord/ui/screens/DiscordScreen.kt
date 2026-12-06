@@ -64,6 +64,7 @@ import com.music.bitchord.data.model.CARD_ART_PX
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.data.settings.AppSettings
+import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.components.AlertAction
 import com.music.bitchord.ui.components.AlertRule
@@ -548,7 +549,7 @@ private fun NoticeCard(text: String, onDismiss: () -> Unit) {
                 .fillMaxWidth()
                 .clip(GroupShape)
                 .background(MaterialTheme.colorScheme.surfaceVariant)
-                .padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 4.dp),
+                .padding(start = PebbleDim.gutter, end = PebbleDim.gutter, top = 14.dp, bottom = 4.dp),
         ) {
             Text(
                 text = text,
@@ -915,7 +916,7 @@ private fun ButtonEditorAlert(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 19.dp),
+                .padding(horizontal = PebbleDim.gutter, vertical = 19.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
