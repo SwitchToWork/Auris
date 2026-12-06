@@ -100,8 +100,8 @@ internal object Onb {
     val Muted: Color @Composable get() = pebble.muted
     val Faint: Color @Composable get() = pebble.hair
 
-    /** The ink a primary control's label is drawn in. */
-    val Ink: Color @Composable get() = pebble.ink
+    /** The ink a primary control's label is drawn in — readable on the accent. */
+    val Ink: Color @Composable get() = pebble.onAccent
 
     /** Page surface: the slab a card is cut from. */
     val Surface: Color @Composable get() = pebble.card
@@ -109,7 +109,7 @@ internal object Onb {
     val SurfacePressed: Color @Composable get() = pebble.seg
     val Hairline: Color @Composable get() = pebble.hair
 
-    val PillPrimary: Color @Composable get() = pebble.ink
+    val PillPrimary: Color @Composable get() = pebble.accent
     val PillSecondary: Color @Composable get() = pebble.chip
 
     /** The accent, for the one control per page that moves the flow on. */
@@ -372,7 +372,7 @@ internal fun OnbToggle(
                 enabled = enabled,
                 colors = SwitchDefaults.colors(
                     checkedTrackColor = Onb.PillPrimary,
-                    checkedThumbColor = Onb.Ink,
+                    checkedThumbColor = pebble.onAccent,
                     uncheckedTrackColor = Onb.SurfaceHigh,
                     uncheckedThumbColor = Onb.Muted,
                 ),
