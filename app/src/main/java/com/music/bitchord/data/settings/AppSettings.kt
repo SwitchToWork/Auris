@@ -166,6 +166,26 @@ enum class DownloadQuality(
     ),
 }
 
+/**
+ * The accent the whole app is tinted with.
+ *
+ * A palette is not a theme: the page, the cards and the ink stay Pebble's, and
+ * only the accent moves. That is deliberate — recolouring the page turns every
+ * screen into a different app, and the point of a palette is that a listener can
+ * make it theirs without relearning where anything is.
+ */
+enum class AccentPreset(val label: String, val hex: String) {
+    SAGE("Sage", "#B3D489"),
+    LAVENDER("Lavender", "#B7A6E8"),
+    OCEAN("Ocean", "#7FB6E0"),
+    ROSE("Rose", "#E79BAE"),
+    AMBER("Amber", "#E8C169"),
+    CLAY("Clay", "#D99A6C"),
+
+    /** Whatever the listener typed. [AppSettings.customAccent] holds it. */
+    CUSTOM("Custom", "#B3D489"),
+}
+
 enum class ThemeMode(val label: String) {
     SYSTEM("System"), LIGHT("Light"), DARK("Dark"),
 
@@ -660,6 +680,12 @@ object AppSettings {
 
     val playbackSpeed = MutableStateFlow(1.0f)
     val themeMode = MutableStateFlow(ThemeMode.DARK)
+
+    /** Which accent tint the app wears. See [AccentPreset]. */
+    val accentPreset = MutableStateFlow(AccentPreset.SAGE)
+
+    /** The hex a listener typed, used when [accentPreset] is CUSTOM. */
+    val customAccent = MutableStateFlow(AccentPreset.SAGE.hex)
 
     /** Which shell the app wears — see [AppUi]. Defaults to the modern UI. */
     val appUi = MutableStateFlow(AppUi.BITCHORD)
@@ -1689,6 +1715,10 @@ object AppSettings {
         playbackSpeed.value = prefs.getFloat(KEY_SPEED, 1.0f)
         themeMode.value = runCatching {
             ThemeMode.valueOf(prefs.getString(KEY_THEME, null) ?: "DARK")
+        accentPreset.value = runCatching {
+            AccentPreset.valueOf(prefs.getString(KEY_ACCENT, null) ?: "SAGE")
+        }.getOrDefault(AccentPreset.SAGE)
+        customAccent.value = prefs.getString(KEY_ACCENT_CUSTOM, null) ?: AccentPreset.SAGE.hex
         }.getOrDefault(ThemeMode.DARK)
         appUi.value = runCatching {
             AppUi.valueOf(prefs.getString(KEY_APP_UI, null) ?: "BITCHORD")
@@ -2357,6 +2387,20 @@ object AppSettings {
     fun setThemeMode(value: ThemeMode) {
         themeMode.value = value
         prefs.edit().putString(KEY_THEME, value.name).apply()
+
+    fun setAccentPreset(value: AccentPreset) {
+        accentPreset.value = value
+        prefs.edit().putString(KEY_ACCENT, value.name).apply()
+    }
+
+    /** Accepts "#RRGGBB" or "RRGGBB"; anything else is ignored rather than saved. */
+    fun setCustomAccent(hex: String) {
+        val clean = hex.trim().removePrefix("#")
+        if (clean.length != 6 || !clean.all { it.isDigit() || it in "abcdefABCDEF" }) return
+        val value = "#" + clean.uppercase()
+        customAccent.value = value
+        prefs.edit().putString(KEY_ACCENT_CUSTOM, value).apply()
+    }
     }
 
     fun setAppUi(value: AppUi) {
@@ -3336,6 +3380,8 @@ object AppSettings {
     private const val KEY_JAMESDSP_LIMITER = "jamesdsp_limiter"
     private const val KEY_SPEED = "playback_speed"
     private const val KEY_THEME = "theme_mode"
+    private const val KEY_ACCENT = "accent_preset"
+    private const val KEY_ACCENT_CUSTOM = "accent_custom"
     private const val KEY_APP_UI = "app_ui"
     private const val KEY_CLASSIPOD_COLORWAY = "classipod_colorway"
     private const val KEY_CLASSIPOD_CLICKS = "classipod_clicks"

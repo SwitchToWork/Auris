@@ -1,6 +1,14 @@
-package com.music.bitchord.ui.screens
-
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BlurOff
@@ -13,20 +21,31 @@ import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material.icons.rounded.ViewWeek
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
+import com.music.bitchord.data.settings.AccentPreset
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.AppUi
 import com.music.bitchord.data.settings.ThemeMode
-import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.components.isGlassSupported
+import com.music.bitchord.ui.pebble.PebblePalette
+import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.theme.AppFonts
 import kotlin.math.roundToInt
+import com.music.bitchord.ui.pebble.pebble
+
+package com.music.bitchord.ui.screens
+
 
 /** The Appearance category: theme, fonts and Liquid Glass. */
 @Composable
@@ -57,6 +76,67 @@ internal fun AppearanceSettings(
                 onSelect = { AppSettings.setThemeMode(ThemeMode.entries[it]) },
                 modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET, bottom = 14.dp),
             )
+        }
+        val accent by AppSettings.accentPreset.collectAsStateWithLifecycle()
+        val customAccent by AppSettings.customAccent.collectAsStateWithLifecycle()
+        val accentTitle = stringResource(R.string.accent_colour)
+        row(accentTitle, "accent", "palette", "colour", "color", "tint", "hex") {
+            SettingsRow(
+                icon = PebblifyIcons.Palette,
+                title = accentTitle,
+                subtitle = if (accent == AccentPreset.CUSTOM) {
+                    customAccent
+                } else {
+                    stringResource(R.string.accent_colour_subtitle)
+                },
+            )
+            // The swatches. A row of dots rather than a menu: choosing a tint is
+            // a thing you do by looking, and a list of names makes you picture
+            // them first.
+            Row(
+                modifier = Modifier
+                    .padding(start = ROW_INSET, end = ROW_INSET, bottom = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                AccentPreset.entries.forEach { preset ->
+                    val selected = preset == accent
+                    Box(
+                        modifier = Modifier
+                            .size(38.dp)
+                            .clip(CircleShape)
+                            .background(
+                                PebblePalette.hex(preset.hex) ?: MaterialTheme.colorScheme.primary,
+                            )
+                            .then(
+                                if (selected) {
+                                    Modifier.border(2.5.dp, pebble.ink, CircleShape)
+                                } else {
+                                    Modifier
+                                },
+                            )
+                            .clickable {
+                                AppSettings.setAccentPreset(preset)
+                            },
+                    )
+                }
+            }
+            // The hex field, only while Custom is the choice.
+            if (accent == AccentPreset.CUSTOM) {
+                var draft by remember(customAccent) { mutableStateOf(customAccent) }
+                OutlinedTextField(
+                    value = draft,
+                    onValueChange = {
+                        draft = it
+                        AppSettings.setCustomAccent(it)
+                    },
+                    singleLine = true,
+                    label = { Text("#RRGGBB") },
+                    modifier = Modifier
+                        .padding(start = ROW_INSET, end = ROW_INSET, bottom = 14.dp)
+                        .fillMaxWidth(),
+                    shape = RoundedCornerShape(50),
+                )
+            }
         }
         val appUiTitle = stringResource(R.string.app_ui)
         row(appUiTitle, "interface", "ipod", "classipod") {

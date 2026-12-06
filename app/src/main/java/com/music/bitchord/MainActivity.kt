@@ -410,6 +410,7 @@ import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import java.util.Locale
+import com.music.bitchord.data.settings.AccentPreset
 
 /** A full first screen of a native YouTube Music radio before AutoPlay tops it up. */
 /** How much of an artist page's header scrolls away before the top fade begins. */
@@ -537,9 +538,15 @@ class MainActivity : AppCompatActivity() {
                 ThemeMode.DARK -> true
                 ThemeMode.PITCH_BLACK -> true
             }
+            val accentPreset by AppSettings.accentPreset.collectAsStateWithLifecycle()
+            val customAccent by AppSettings.customAccent.collectAsStateWithLifecycle()
+            val accentColor = com.music.bitchord.ui.pebble.PebblePalette.hex(
+                if (accentPreset == AccentPreset.CUSTOM) customAccent else accentPreset.hex,
+            )
             BitChordTheme(
                 darkTheme = darkTheme,
                 pitchBlack = theme == ThemeMode.PITCH_BLACK,
+                accent = accentColor,
             ) {
                 // The glass surfaces sample this layer, and a layer records only
                 // what is drawn into it — which, for BitChord, is a page that

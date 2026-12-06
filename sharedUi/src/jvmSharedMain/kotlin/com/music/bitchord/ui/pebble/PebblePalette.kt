@@ -178,6 +178,33 @@ object PebblePalette {
     }
 
     /**
+     * The sage palette with its accent replaced.
+     *
+     * Only the accent moves: [PebblePal.soft], the accent's own wash, is derived
+     * from it so a switch filled with the new tint still reads as a control
+     * rather than a block of colour. Everything else — page, card, ink — stays
+     * Pebble's, which is what keeps a palette from becoming a different app.
+     */
+    fun tinted(dark: Boolean, pitchBlack: Boolean, accent: Color): PebblePal {
+        val base = sage(dark || pitchBlack, pitchBlack)
+        val soft = if (base.dark) lerp(accent, base.bg, 0.72f) else lerp(accent, base.card, 0.80f)
+        return base.copy(
+            accent = accent,
+            accentDeep = if (base.dark) lerp(accent, Color.White, 0.22f) else lerp(accent, Color.Black, 0.18f),
+            onAccent = readableOn(accent),
+            soft = soft,
+        )
+    }
+
+    /** "#RRGGBB" to a Color, or null when it is not one. */
+    fun hex(value: String): Color? {
+        val clean = value.trim().removePrefix("#")
+        if (clean.length != 6) return null
+        val n = clean.toLongOrNull(16) ?: return null
+        return Color(0xFF000000 or n)
+    }
+
+    /**
      * Pebble roles read out of a sleeve.
      *
      * The sleeve's wash is already a pale tint in light mode and a near-black one

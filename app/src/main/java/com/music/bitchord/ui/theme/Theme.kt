@@ -198,6 +198,8 @@ fun BitChordTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     /** True for [com.music.bitchord.data.settings.ThemeMode.PITCH_BLACK]. */
     pitchBlack: Boolean = false,
+    /** The accent the whole app is tinted with — see [AccentPreset]. */
+    accent: Color? = null,
     content: @Composable () -> Unit,
 ) {
     val fontChoice by AppSettings.appFont.collectAsStateWithLifecycle()
@@ -222,7 +224,14 @@ fun BitChordTheme(
             // not about a song — Settings, an empty library, a first run — wears
             // the sage palette; a page with a sleeve replaces it with the
             // sleeve's own (see ProvidePebblePal in the screens).
-            ProvidePebblePal(PebblePalette.sage(darkTheme || pitchBlack, pitchBlack), content)
+            ProvidePebblePal(
+                if (accent == null) {
+                    PebblePalette.sage(darkTheme || pitchBlack, pitchBlack)
+                } else {
+                    PebblePalette.tinted(darkTheme || pitchBlack, pitchBlack, accent)
+                },
+                content,
+            )
         }
     }
 }
