@@ -50,13 +50,16 @@ permissions:
 
 # A second push to the same branch cancels the first build: the newer commit is
 # the one worth looking at, and a queue of stale APKs helps nobody.
-# A second push does NOT cancel the first run. It used to, and that is exactly
-# how a failure disappeared: the run that had the error was killed by the next
-# push before it could write the report, so the only evidence left in the repo
-# was an older failure. Runs queue instead.
+# A second push cancels the first run. That is right for a branch being worked
+# on — the newest commit is the one worth building, and a queue of stale runs
+# means the report you read describes a commit four pushes old.
+#
+# It used to lose failures: the run holding the error was killed before it could
+# write its report. That is fixed at the source now — the record step runs on
+# every outcome, so whatever finishes leaves its result in .ci/last-build.md.
 concurrency:
   group: pebble-apk-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   apk:
