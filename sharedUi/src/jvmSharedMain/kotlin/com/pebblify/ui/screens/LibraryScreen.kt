@@ -112,6 +112,13 @@ import com.pebblify.ui.pebble.PebblifyIcons
  */
 enum class LibrarySegment {
     Playlists,
+    /**
+     * Songs starred on this device.
+     *
+     * First after the playlists because it is the one shelf a listener with no
+     * account can fill on their own — everything else here needs one.
+     */
+    Favourites,
     Device,
     Artists,
     Albums,
@@ -443,6 +450,7 @@ private fun LibrarySegmentBar(
 ) {
     val labels = listOf(
         stringResource(Res.string.playlists),
+        "Favourites",
         stringResource(Res.string.on_device),
         stringResource(Res.string.artists),
         stringResource(Res.string.albums),
