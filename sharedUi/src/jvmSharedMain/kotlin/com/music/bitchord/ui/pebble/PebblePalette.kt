@@ -197,6 +197,14 @@ object PebblePalette {
         )
     }
 
+    /** "#RRGGBB" to a Color, or null when it is not one. */
+    fun hex(value: String): Color? {
+        val clean = value.trim().removePrefix("#")
+        if (clean.length != 6) return null
+        val n = clean.toLongOrNull(16) ?: return null
+        return Color(0xFF000000 or n)
+    }
+
     /**
      * Pebble roles read out of a sleeve.
      *

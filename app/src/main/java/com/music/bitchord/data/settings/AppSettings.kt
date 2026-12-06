@@ -2423,11 +2423,11 @@ object AppSettings {
      * new ones. Nothing is written to anyone's account without being asked.
      */
     fun favouriteIds(accountLikes: Set<String> = emptySet()): Set<String> =
-        accountLikes + localFavourites.value
+        accountLikes + localFavourites.value.map { it.id }
 
     /** True when a song is starred either on the account or on the device. */
     fun isFavourite(videoId: String, accountLikes: Set<String> = emptySet()): Boolean =
-        videoId in accountLikes || videoId in localFavourites.value
+        videoId in accountLikes || localFavourites.value.any { it.id == videoId }
 
     /**
      * Star or unstar a song locally, and return the state it landed in.
