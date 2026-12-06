@@ -41,6 +41,15 @@ enum class SettingsCategory(
     LANGUAGE("language", R.string.settings_category_language),
     ADVANCED("advanced", R.string.settings_category_advanced),
     SUPPORT("support", R.string.settings_category_support),
+
+    /**
+     * Who made this, and what they changed.
+     *
+     * A page rather than a row in Support: the list of what a fork changed is
+     * the thing a listener wants when the app behaves differently from the one
+     * they had, and burying it in a support list hides it.
+     */
+    ABOUT("about", R.string.settings_category_about),
     ;
 
     companion object {

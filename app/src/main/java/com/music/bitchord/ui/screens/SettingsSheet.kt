@@ -287,6 +287,10 @@ fun SettingsScreen(
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 4.dp),
         )
 
+        if (openCategory == SettingsCategory.ABOUT) {
+            AboutAppPage()
+        }
+
         if (openCategory == SettingsCategory.PASS) {
             AurisPassHeader(account)
         }
@@ -885,6 +889,7 @@ private val SettingsCategory.icon: ImageVector
         SettingsCategory.LANGUAGE -> PebbleIcons.Globe
         SettingsCategory.ADVANCED -> PebbleIcons.Sliders
         SettingsCategory.SUPPORT -> PebbleIcons.Heart
+        SettingsCategory.ABOUT -> PebbleIcons.Info
     }
 
 /**
