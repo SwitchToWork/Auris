@@ -94,7 +94,6 @@ import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import java.util.Locale
 
-@Composable
 /**
  * The extra the field needs to sit level with the other tabs.
  *
@@ -104,6 +103,7 @@ import java.util.Locale
  */
 private val SEARCH_HEAD_LIFT = 28.dp
 
+@Composable
 fun SearchScreen(
     query: String,
     onQueryChange: (String) -> Unit,
