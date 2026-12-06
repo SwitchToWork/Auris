@@ -1159,7 +1159,8 @@ internal fun BitChordApp(
     }
     val likeStatusesState = viewModel.likeStatuses.collectAsStateWithLifecycle()
     val likeStatuses by likeStatusesState
-    // Stars kept on this device — see the note on the pebblify branch.
+    // Stars kept on this device, for a listener with no account. Collected here
+    // so a tap redraws the star instead of only writing to preferences.
     val localFavourites by AppSettings.localFavourites.collectAsStateWithLifecycle()
 
     // Settings has no tab of its own — it sits on top of whatever page was
@@ -3214,8 +3215,16 @@ internal fun BitChordApp(
             shuffleEnabled = shuffleEnabled,
             autoplayEnabled = autoplayEnabled,
             signedIn = signedIn,
+            // A local star counts as liked.
+            //
+            // Without this the star toggles and stores, and then draws hollow —
+            // the tap works and nothing says so, which is worse than not
+            // offering it.
+            // Account and device, merged where it is read. Signing in adds the
+            // account's stars to the ones kept here; signing out stops fetching
+            // them but does not take them off the screen mid-song.
             likeStatus = likeStatuses[song.videoId]
-                ?: if (song.videoId in localFavourites) LikeStatus.LIKE else LikeStatus.INDIFFERENT,
+                ?: if (localFavourites.any { it.id == song.videoId }) LikeStatus.LIKE else LikeStatus.INDIFFERENT,
             onToggleLike = { viewModel.toggleLike(song) },
             // The service owns both the queue and the Shuffle state. Keeping
             // the toggle on that side prevents the UI from changing the icon
@@ -3800,8 +3809,9 @@ internal fun BitChordApp(
                 song = song,
                 presentation = presentation,
                 signedIn = signedInState.value,
+                // Merged the same way as the portrait player.
                 likeStatus = likeStatusesState.value[song.videoId]
-                    ?: if (song.videoId in AppSettings.localFavourites.value) {
+                    ?: if (AppSettings.localFavourites.value.any { it.id == song.videoId }) {
                         LikeStatus.LIKE
                     } else {
                         LikeStatus.INDIFFERENT
