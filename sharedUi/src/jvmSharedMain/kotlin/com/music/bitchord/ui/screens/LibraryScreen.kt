@@ -112,6 +112,8 @@ import com.music.bitchord.ui.pebble.PebblifyIcons
  */
 enum class LibrarySegment {
     Playlists,
+    /** Songs starred on this device — see the note on the pebblify branch. */
+    Favourites,
     Device,
     Artists,
     Albums,
@@ -443,6 +445,7 @@ private fun LibrarySegmentBar(
 ) {
     val labels = listOf(
         stringResource(Res.string.playlists),
+        "Favourites",
         stringResource(Res.string.on_device),
         stringResource(Res.string.artists),
         stringResource(Res.string.albums),
