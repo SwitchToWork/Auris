@@ -4,6 +4,10 @@ import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
+import com.music.bitchord.ui.pebble.PebblePalette
+import com.music.bitchord.ui.pebble.ProvidePebblePal
+import com.music.bitchord.ui.pebble.Sage
+import com.music.bitchord.ui.pebble.SageDark
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
@@ -23,27 +27,47 @@ import com.music.bitchord.R
 val AccentRed = Color(0xFFFA2D48)
 
 private val DarkColors = darkColorScheme(
-    primary = Color.White,
-    onPrimary = Color.Black,
-    background = Color.Black,
-    onBackground = Color.White,
-    surface = Color(0xFF0D0D0F),
-    onSurface = Color.White,
-    surfaceVariant = Color(0xFF1C1C1E),
-    onSurfaceVariant = Color(0xFF8E8E93),
-    outline = Color(0xFF2C2C2E),
+    primary = SageDark.accent,
+    onPrimary = Color(0xFF151515),
+    primaryContainer = SageDark.soft,
+    onPrimaryContainer = SageDark.accentDeep,
+    background = SageDark.bg,
+    onBackground = SageDark.ink,
+    surface = SageDark.card,
+    onSurface = SageDark.ink,
+    surfaceVariant = SageDark.panel,
+    onSurfaceVariant = SageDark.muted,
+    surfaceContainerLowest = SageDark.bg,
+    surfaceContainerLow = SageDark.card,
+    surfaceContainer = SageDark.card,
+    surfaceContainerHigh = SageDark.card,
+    surfaceContainerHighest = SageDark.panel,
+    outline = SageDark.hair,
+    outlineVariant = SageDark.hair,
+    error = SageDark.danger,
+    onError = Color.White,
 )
 
 private val LightColors = lightColorScheme(
-    primary = Color.Black,
+    primary = Sage.accent,
     onPrimary = Color.White,
-    background = Color.White,
-    onBackground = Color.Black,
-    surface = Color(0xFFF7F7F9),
-    onSurface = Color.Black,
-    surfaceVariant = Color(0xFFF2F2F7),
-    onSurfaceVariant = Color(0xFF6E6E73),
-    outline = Color(0xFFE5E5EA),
+    primaryContainer = Sage.soft,
+    onPrimaryContainer = Sage.accentDeep,
+    background = Sage.bg,
+    onBackground = Sage.ink,
+    surface = Sage.card,
+    onSurface = Sage.ink,
+    surfaceVariant = Sage.panel,
+    onSurfaceVariant = Sage.muted,
+    surfaceContainerLowest = Color.White,
+    surfaceContainerLow = Sage.card,
+    surfaceContainer = Sage.card,
+    surfaceContainerHigh = Sage.card,
+    surfaceContainerHighest = Sage.panel,
+    outline = Sage.hair,
+    outlineVariant = Sage.hair,
+    error = Sage.danger,
+    onError = Color.White,
 )
 
 /**
@@ -59,18 +83,27 @@ val SFProDisplay = FontFamily(
     Font(R.font.sf_pro_display_heavy, FontWeight.W800),
 )
 
-// Heavy, tight typography — the backbone of the Apple Music look.
+/**
+ * Pebble's type scale, stated in Material's names: heavy and tight headings,
+ * 15/14 body, and the largest sizes reserved for numbers.
+ */
 private val BitChordTypography = Typography(
-    displayLarge = TextStyle(fontWeight = FontWeight.W800, fontSize = 34.sp, letterSpacing = (-0.8).sp),
-    headlineLarge = TextStyle(fontWeight = FontWeight.W800, fontSize = 30.sp, letterSpacing = (-0.7).sp),
-    headlineMedium = TextStyle(fontWeight = FontWeight.W700, fontSize = 22.sp, letterSpacing = (-0.4).sp),
-    titleLarge = TextStyle(fontWeight = FontWeight.W700, fontSize = 20.sp, letterSpacing = (-0.3).sp),
-    titleMedium = TextStyle(fontWeight = FontWeight.W600, fontSize = 16.sp, letterSpacing = (-0.2).sp),
-    bodyLarge = TextStyle(fontWeight = FontWeight.W400, fontSize = 16.sp),
-    bodyMedium = TextStyle(fontWeight = FontWeight.W400, fontSize = 14.sp),
-    labelMedium = TextStyle(fontWeight = FontWeight.W600, fontSize = 12.sp),
-    labelSmall = TextStyle(fontWeight = FontWeight.W600, fontSize = 11.sp),
-).withFamily(SFProDisplay)
+    displayLarge = TextStyle(fontWeight = FontWeight.W700, fontSize = 34.sp, letterSpacing = (-0.9).sp, lineHeight = 38.sp),
+    displayMedium = TextStyle(fontWeight = FontWeight.W700, fontSize = 30.sp, letterSpacing = (-0.7).sp, lineHeight = 34.sp),
+    displaySmall = TextStyle(fontWeight = FontWeight.W700, fontSize = 26.sp, letterSpacing = (-0.5).sp, lineHeight = 30.sp),
+    headlineLarge = TextStyle(fontWeight = FontWeight.W700, fontSize = 28.sp, letterSpacing = (-0.6).sp, lineHeight = 32.sp),
+    headlineMedium = TextStyle(fontWeight = FontWeight.W700, fontSize = 20.sp, letterSpacing = (-0.3).sp, lineHeight = 25.sp),
+    headlineSmall = TextStyle(fontWeight = FontWeight.W600, fontSize = 18.sp, letterSpacing = (-0.2).sp, lineHeight = 23.sp),
+    titleLarge = TextStyle(fontWeight = FontWeight.W700, fontSize = 18.sp, letterSpacing = (-0.2).sp, lineHeight = 23.sp),
+    titleMedium = TextStyle(fontWeight = FontWeight.W600, fontSize = 16.sp, letterSpacing = (-0.1).sp, lineHeight = 21.sp),
+    titleSmall = TextStyle(fontWeight = FontWeight.W600, fontSize = 14.sp, lineHeight = 19.sp),
+    bodyLarge = TextStyle(fontWeight = FontWeight.W400, fontSize = 15.sp, lineHeight = 21.sp),
+    bodyMedium = TextStyle(fontWeight = FontWeight.W400, fontSize = 14.sp, lineHeight = 19.sp),
+    bodySmall = TextStyle(fontWeight = FontWeight.W400, fontSize = 13.sp, lineHeight = 18.sp),
+    labelLarge = TextStyle(fontWeight = FontWeight.W600, fontSize = 14.sp, lineHeight = 18.sp),
+    labelMedium = TextStyle(fontWeight = FontWeight.W600, fontSize = 13.sp, letterSpacing = 0.1.sp, lineHeight = 17.sp),
+    labelSmall = TextStyle(fontWeight = FontWeight.W600, fontSize = 12.sp, letterSpacing = 0.2.sp, lineHeight = 16.sp),
+).withFamily(PebbleSans)
 
 /** Applies [family] to every style in the scale, so nothing is left on Roboto. */
 private fun Typography.withFamily(family: FontFamily) = Typography(
@@ -99,8 +132,12 @@ fun BitChordTheme(
     MaterialTheme(
         colorScheme = if (darkTheme) DarkColors else LightColors,
         typography = BitChordTypography,
-        content = content,
-    )
+    ) {
+        // Pebble's roles on top of the Material scheme: every surface that is
+        // not about a song wears the sage palette, and a page with a sleeve
+        // replaces it with the sleeve's own.
+        ProvidePebblePal(PebblePalette.sage(darkTheme), content)
+    }
 }
 
 /**
