@@ -121,12 +121,18 @@ jobs:
               echo '```'
               sed -n '/\* What went wrong/,/\* Try:/p' build.log | head -60
               echo '```'
-            else
-              echo "No errors in the log."
+            elif [ "${{ job.status }}" = "success" ]; then
+              echo "Built. No errors."
               echo ""
               echo '```'
               ls -1 app/build/outputs/apk/dev/debug/*.apk 2>/dev/null || echo "no APKs"
               echo '```'
+            else
+              echo "Stopped before it finished (status ${{ job.status }})."
+              echo ""
+              echo "A cancelled run means a newer commit was pushed while this one"
+              echo "was building — only the newest is built. Nothing is wrong with"
+              echo "the code; there is simply no APK from this run."
             fi
           } > .ci/last-build.md
           cat .ci/last-build.md >> "$GITHUB_STEP_SUMMARY"
