@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.player
 
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -43,6 +45,12 @@ import org.jetbrains.compose.resources.stringResource
  * of the collapse or of Spotify's chrome fading.
  */
 @Composable
+/** The disc behind the player's round buttons: the page's card colour, near-white. */
+private val PlayerPebbleDisc = Color(0xFFFFFFFF).copy(alpha = 0.94f)
+
+/** What is drawn on that disc. The palette's ink, not the player's sleeve ink. */
+private val PlayerPebbleInk = Color(0xFF1D2A17)
+
 internal fun PlayerTopStrip(
     height: Dp,
     statusBarTop: Dp,
@@ -155,7 +163,14 @@ internal fun PlayerTopStrip(
                     .offset(x = PLAYER_GUTTER - 10.dp, y = 24.dp)
                     .size(44.dp)
                     .graphicsLayer { alpha = chromeAlpha() }
+                    // Pebble's round button: a white disc with a soft edge, not
+                    // a bare glyph floating on the sleeve. The player's own ink
+                    // is judged against the cover's top band, which is right for
+                    // type and wrong for a control — a chevron the colour of the
+                    // sleeve is a chevron that disappears on a pale cover.
+                    .shadow(2.dp, CircleShape)
                     .clip(CircleShape)
+                    .background(PlayerPebbleDisc)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -166,8 +181,8 @@ internal fun PlayerTopStrip(
                 Icon(
                     painter = PlayerIcons.ChevronDown.painter(),
                     contentDescription = null,
-                    tint = LocalPlayerInk.current.value.copy(alpha = HEADER_CHEVRON_ALPHA),
-                    modifier = Modifier.size(24.dp),
+                    tint = PlayerPebbleInk,
+                    modifier = Modifier.size(22.dp),
                 )
             }
             // [p] is the shared album-to-panel transition. Keeping this in
