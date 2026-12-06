@@ -166,8 +166,17 @@ jobs:
         if: success()
         run: |
           mkdir -p out
-          cd app/build/outputs/apk/dev/debug
-          for f in *.apk; do
+          # Find them, do not assume. The ABI split and the flavour both appear
+          # in the path, and a bare `cd` into one hard-coded directory fails the
+          # whole run when Gradle puts them somewhere else — which is what
+          # happened: the build passed and this step died on a missing path.
+          mapfile -t apks < <(find app/build/outputs -name '*.apk' -type f | sort)
+          if [ ${#apks[@]} -eq 0 ]; then
+            echo "No APK was produced. What the build left behind:"
+            find app/build/outputs -maxdepth 4 -type d | head -40
+            exit 1
+          fi
+          for f in "${apks[@]}"; do
             case "$f" in
               *universal*)   abi=universal ;;
               *arm64-v8a*)   abi=arm64-v8a ;;
@@ -175,9 +184,8 @@ jobs:
               *x86_64*)      abi=x86_64 ;;
               *)             abi=other ;;
             esac
-            cp "$f" "$GITHUB_WORKSPACE/out/auris-pebble-${GITHUB_RUN_NUMBER}-${abi}.apk"
+            cp "$f" "out/auris-pebble-${GITHUB_RUN_NUMBER}-${abi}.apk"
           done
-          cd "$GITHUB_WORKSPACE"
           ls -lh out
           {
             echo "## auris-pebble-${GITHUB_RUN_NUMBER}"
@@ -190,8 +198,6 @@ jobs:
             echo "| \`…-arm64-v8a.apk\` | any phone from the last several years |"
             echo "| \`…-armeabi-v7a.apk\` | older 32-bit phones |"
             echo "| \`…-x86_64.apk\` | emulators only |"
-            echo ""
-            echo "Testing builds carry one ABI (\`pebbleAbis\` in gradle.properties). If a phone refuses with \`INSTALL_FAILED_NO_MATCHING_ABIS\`, set it to \`arm64-v8a\` and push."
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the APK
