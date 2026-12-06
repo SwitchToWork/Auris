@@ -1033,12 +1033,20 @@ private fun ReleaseHeader(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = HEADER_GUTTER),
+                    // Start, not centre: the row sits under a left-aligned
+                    // title, and a centred row of five circles under a
+                    // left-aligned name reads as two different pages stacked.
                     horizontalArrangement = Arrangement.spacedBy(
-                        if (full) 8.dp else 10.dp,
-                        Alignment.CenterHorizontally,
+                        if (full) 10.dp else 12.dp,
+                        Alignment.Start,
                     ),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    PlayPill(
+                        onClick = onPlay,
+                        iconOnly = true,
+                        size = circleSize,
+                    )
                     if (library != null) {
                         CircleIconButton(
                             // A tick, not a filled-in plus: the pair reads as
@@ -1061,11 +1069,6 @@ private fun ReleaseHeader(
                         palette = palette,
                         onClick = onShuffle,
                         haptic = Haptic.Resume,
-                        size = circleSize,
-                    )
-                    PlayPill(
-                        onClick = onPlay,
-                        iconOnly = true,
                         size = circleSize,
                     )
                     // Where the download circle used to be. Downloading a
