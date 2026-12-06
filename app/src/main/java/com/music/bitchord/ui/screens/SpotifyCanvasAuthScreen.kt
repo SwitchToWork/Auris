@@ -34,6 +34,7 @@ import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.R
 import com.music.bitchord.ui.pebble.PebbleType
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.music.bitchord.ui.pebble.PebbleIcons
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -53,7 +54,7 @@ fun SpotifyCanvasAuthScreen(
                 navigationIcon = {
                     IconButton(onClick = onNavigateUp) {
                         Icon(
-                            Icons.AutoMirrored.Rounded.ArrowBack,
+                            PebbleIcons.Back,
                             contentDescription = stringResource(R.string.back),
                         )
                     }

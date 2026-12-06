@@ -299,9 +299,9 @@ fun SongActionsSheet(
             (onRollbackToOriginal ?: onUpgradeQuality)?.let {
                 ActionRow(
                     icon = if (onRollbackToOriginal != null) {
-                        Icons.AutoMirrored.Rounded.Undo
+                        PebbleIcons.Undo
                     } else {
-                        Icons.Rounded.HighQuality
+                        PebbleIcons.HighQuality
                     },
                     label = stringResource(
                         if (onRollbackToOriginal != null) {
@@ -320,7 +320,7 @@ fun SongActionsSheet(
             // into it, but still ahead of the divider both share.
             onToggleAudioVersion?.let {
                 ActionRow(
-                    icon = if (isAudioVersion) Icons.Rounded.Videocam else PebbleIcons.MusicNote,
+                    icon = if (isAudioVersion) PebbleIcons.Videocam else PebbleIcons.MusicNote,
                     label = stringResource(
                         if (isAudioVersion) R.string.convert_to_video else R.string.convert_to_audio,
                     ),
@@ -340,21 +340,21 @@ fun SongActionsSheet(
                 onClick = onToggleLike,
             )
             ActionRow(
-                icon = if (disliked) Icons.Rounded.ThumbDown else Icons.Rounded.ThumbDownOffAlt,
+                icon = if (disliked) PebbleIcons.ThumbDown else PebbleIcons.ThumbDown,
                 label = if (disliked) stringResource(R.string.undo_dislike) else stringResource(R.string.dislike),
                 tint = if (disliked) palette.accent else null,
                 accent = palette.accent,
                 onClick = onToggleDislike,
             )
             ActionRow(
-                icon = Icons.AutoMirrored.Rounded.PlaylistAdd,
+                icon = PebbleIcons.PlaylistAdd,
                 label = stringResource(R.string.add_to_playlist),
                 accent = palette.accent,
                 onClick = onAddToPlaylist,
             )
             onRemoveFromPlaylist?.let {
                 ActionRow(
-                    icon = Icons.Rounded.PlaylistRemove,
+                    icon = PebbleIcons.PlaylistRemove,
                     label = stringResource(R.string.remove_from_playlist),
                     accent = palette.accent,
                     onClick = it,
@@ -377,7 +377,7 @@ fun SongActionsSheet(
         }
         onRemoveFromFolder?.let {
             ActionRow(
-                icon = Icons.Rounded.PlaylistRemove,
+                icon = PebbleIcons.PlaylistRemove,
                 label = stringResource(R.string.remove_from_folder),
                 accent = palette.accent,
                 onClick = it,
@@ -403,19 +403,19 @@ fun SongActionsSheet(
         }
         WebDavUploadRow(song, palette, isOffline, onUploadToWebDav)
         ActionRow(
-            icon = Icons.Rounded.Radio,
+            icon = PebbleIcons.Radio,
             label = stringResource(R.string.start_radio),
             accent = palette.accent,
             onClick = onStartRadio,
         )
         ActionRow(
-            icon = Icons.AutoMirrored.Rounded.PlaylistPlay,
+            icon = PebbleIcons.Playlist,
             label = stringResource(R.string.play_next),
             accent = palette.accent,
             onClick = onPlayNext,
         )
         ActionRow(
-            icon = Icons.AutoMirrored.Rounded.QueueMusic,
+            icon = PebbleIcons.Queue,
             label = stringResource(R.string.add_to_queue),
             accent = palette.accent,
             onClick = onAddToQueue,
@@ -442,7 +442,7 @@ fun SongActionsSheet(
         }
         if (showSleepTimer) {
             ActionRow(
-                icon = Icons.Rounded.Bedtime,
+                icon = PebbleIcons.Bedtime,
                 label = stringResource(R.string.sleep_timer),
                 value = sleepTimerStatus(),
                 accent = palette.accent,
@@ -521,14 +521,14 @@ fun SongActionsSheet(
         // when there is no art to save.
         if (song.thumbnailUrl != null) {
             onSaveArtwork?.let {
-                ActionRow(Icons.Rounded.Image, stringResource(R.string.save_cover_art), accent = palette.accent, onClick = it)
+                ActionRow(PebbleIcons.Image, stringResource(R.string.save_cover_art), accent = palette.accent, onClick = it)
             }
         }
         // Last, and only from the player: it is about the track playing right
         // now rather than about the song as a thing in a library, and it is
         // the one row here nobody reaches for by accident.
         onCopyLog?.let {
-            ActionRow(Icons.Rounded.BugReport, stringResource(R.string.copy_log), accent = palette.accent, onClick = it)
+            ActionRow(PebbleIcons.BugReport, stringResource(R.string.copy_log), accent = palette.accent, onClick = it)
         }
     }
 
@@ -793,7 +793,7 @@ private fun SleepTimerPicker(
         ) {
             IconButton(onClick = onBack, enabled = LocalMenuInteractive.current) {
                 Icon(
-                    Icons.AutoMirrored.Rounded.ArrowBack,
+                    PebbleIcons.Back,
                     contentDescription = stringResource(R.string.back),
                     tint = ink,
                 )

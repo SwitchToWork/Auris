@@ -260,7 +260,7 @@ fun EqualizerScreen(
             if (!outputStatus.dspAvailable) {
                 SettingsGroup(footer = stringResource(R.string.equalizer_bitstream_footer)) {
                     SettingsRow(
-                        icon = Icons.Rounded.Warning,
+                        icon = PebbleIcons.Alert,
                         title = stringResource(R.string.equalizer_bitstream_title),
                         subtitle = stringResource(R.string.equalizer_bitstream_subtitle),
                     )
@@ -459,7 +459,7 @@ private fun ToneReadout(x: Int, y: Int) {
         )
         Spacer(Modifier.width(22.dp))
         Icon(
-            imageVector = Icons.AutoMirrored.Rounded.ShowChart,
+            imageVector = PebbleIcons.Equalizer,
             contentDescription = stringResource(R.string.equalizer_contour),
             tint = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.size(20.dp),

@@ -210,12 +210,12 @@ fun BrowseActionsSheet(
             onPlay?.let { ActionRow(PebbleIcons.Play, stringResource(R.string.play), onClick = it) }
             onShuffle?.let { ActionRow(PebbleIcons.Shuffle, stringResource(R.string.shuffle), onClick = it) }
             ActionRow(
-                Icons.AutoMirrored.Rounded.PlaylistPlay,
+                PebbleIcons.Playlist,
                 stringResource(R.string.play_next),
                 onClick = onPlayNext,
             )
             ActionRow(
-                Icons.AutoMirrored.Rounded.QueueMusic,
+                PebbleIcons.Queue,
                 stringResource(R.string.add_to_queue),
                 onClick = onAddToQueue,
             )
@@ -262,7 +262,7 @@ fun BrowseActionsSheet(
             }
             onAddToPlaylist?.let {
                 ActionRow(
-                    Icons.AutoMirrored.Rounded.PlaylistAdd,
+                    PebbleIcons.PlaylistAdd,
                     stringResource(R.string.add_to_playlist),
                     onClick = it,
                 )
@@ -285,7 +285,7 @@ fun BrowseActionsSheet(
                 )
             }
             if (onRename != null && playlist != null) {
-                ActionRow(Icons.Rounded.Edit, stringResource(R.string.rename)) {
+                ActionRow(PebbleIcons.Edit, stringResource(R.string.rename)) {
                     onAskForName(renamePlaylistHeading, playlist.title, onRename)
                 }
             }
@@ -294,7 +294,7 @@ fun BrowseActionsSheet(
             // the one collection here whose loss cannot be undone by tapping
             // the same row again.
             localCollection?.let { local ->
-                ActionRow(Icons.Rounded.Edit, stringResource(R.string.rename_folder)) {
+                ActionRow(PebbleIcons.Edit, stringResource(R.string.rename_folder)) {
                     onAskForName(renameFolderHeading, local.title, local.onRename)
                 }
                 if (confirmingLocalDelete) {
@@ -311,7 +311,7 @@ fun BrowseActionsSheet(
                 }
             }
             onReorder?.let {
-                ActionRow(Icons.Rounded.SwapVert, stringResource(R.string.reorder_songs), onClick = it)
+                ActionRow(PebbleIcons.SwapVert, stringResource(R.string.reorder_songs), onClick = it)
             }
             if (onDelete != null) {
                 if (confirmingDelete) {

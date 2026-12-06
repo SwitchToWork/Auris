@@ -320,7 +320,7 @@ internal fun SoundStep(
                     )
                 }
                 Icon(
-                    Icons.Rounded.HighQuality,
+                    PebbleIcons.HighQuality,
                     contentDescription = null,
                     tint = Onb.Faint,
                     modifier = Modifier.size(18.dp),
@@ -451,7 +451,7 @@ internal fun FeelStep(
         NowPlayingPreview(song = song, palette = palette, glass = liquidGlass, frosted = frosted)
         Spacer(Modifier.height(14.dp))
         OnbToggle(
-            icon = Icons.Rounded.Animation,
+            icon = PebbleIcons.Animation,
             title = "Liquid glass",
             description = if (glassAvailable) {
                 "Real refraction: the bar bends what is behind it, at a cost of a few frames."

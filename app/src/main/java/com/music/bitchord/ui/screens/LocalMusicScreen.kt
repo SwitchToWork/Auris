@@ -1078,7 +1078,7 @@ private fun AlbumGridCard(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = if (entry.playlist) Icons.AutoMirrored.Rounded.QueueMusic else PebbleIcons.Album,
+                imageVector = if (entry.playlist) PebbleIcons.Queue else PebbleIcons.Album,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.size(36.dp),
@@ -1215,7 +1215,7 @@ private fun CollectionArtwork(url: String?, playlist: Boolean, size: Dp) {
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            imageVector = if (playlist) Icons.AutoMirrored.Rounded.QueueMusic else PebbleIcons.Album,
+            imageVector = if (playlist) PebbleIcons.Queue else PebbleIcons.Album,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSecondaryContainer,
             modifier = Modifier.size(size * 0.54f),

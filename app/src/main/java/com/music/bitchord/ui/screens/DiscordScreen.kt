@@ -258,7 +258,7 @@ fun DiscordScreen(
                 footer = stringResource(R.string.discord_sign_in_footer),
             ) {
                 SettingsRow(
-                    icon = Icons.Rounded.Key,
+                    icon = PebbleIcons.Key,
                     title = stringResource(R.string.enter_token_instead),
                     subtitle = stringResource(R.string.enter_token_instead_subtitle),
                     onClick = { onOpenDialog(DiscordDialog.TOKEN) },
@@ -297,7 +297,7 @@ fun DiscordScreen(
             )
             RowDivider()
             SettingsRow(
-                icon = Icons.AutoMirrored.Rounded.Label,
+                icon = PebbleIcons.Tag,
                 title = stringResource(R.string.lead_with_song),
                 subtitle = stringResource(R.string.lead_with_song_subtitle),
                 enabled = connected && rpcEnabled,
@@ -358,7 +358,7 @@ fun DiscordScreen(
             Column(Modifier.fillMaxWidth()) {
                 SettingsGroup(header = stringResource(R.string.presence)) {
                     SettingsRow(
-                        icon = Icons.Rounded.RadioButtonChecked,
+                        icon = PebbleIcons.RadioChecked,
                         title = stringResource(R.string.status),
                         value = statusOf(status).localizedLabel(),
                         onClick = { onOpenDialog(DiscordDialog.STATUS) },
@@ -372,7 +372,7 @@ fun DiscordScreen(
                     )
                     RowDivider()
                     SettingsRow(
-                        icon = Icons.AutoMirrored.Rounded.Label,
+                        icon = PebbleIcons.Tag,
                         title = stringResource(R.string.name),
                         subtitle = activityName.ifEmpty { appName() },
                         onClick = { onOpenDialog(DiscordDialog.ACTIVITY_NAME) },

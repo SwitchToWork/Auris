@@ -100,7 +100,7 @@ fun AccountAndScrobblingScreen(
             if (signedIn) {
                 FullWidthDivider()
                 SettingsRow(
-                    icon = Icons.Rounded.SwitchAccount,
+                    icon = PebbleIcons.Person,
                     title = stringResource(R.string.listen_as),
                     subtitle = channelName ?: stringResource(R.string.default_youtube_profile),
                     onClick = onSwitchChannel,

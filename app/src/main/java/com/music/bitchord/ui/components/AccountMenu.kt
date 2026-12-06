@@ -108,7 +108,7 @@ fun AccountMenu(
         MenuDivider(ink.copy(alpha = 0.08f))
         MenuRow(PebbleIcons.Plus, stringResource(R.string.add_account), ink = ink, onClick = onAddAccount)
         MenuRow(
-            Icons.Rounded.ManageAccounts,
+            PebbleIcons.Person,
             stringResource(R.string.manage_accounts),
             ink = ink,
             onClick = { managing = !managing },

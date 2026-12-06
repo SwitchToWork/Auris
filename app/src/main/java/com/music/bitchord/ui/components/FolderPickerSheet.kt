@@ -210,7 +210,7 @@ private fun NewFolderForm(
             onBack?.let {
                 IconButton(onClick = it) {
                     Icon(
-                        Icons.AutoMirrored.Rounded.ArrowBack,
+                        PebbleIcons.Back,
                         contentDescription = stringResource(R.string.back),
                         tint = MaterialTheme.colorScheme.onBackground,
                     )

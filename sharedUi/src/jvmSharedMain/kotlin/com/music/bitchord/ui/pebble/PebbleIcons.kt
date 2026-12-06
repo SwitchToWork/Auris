@@ -335,6 +335,45 @@ object PebbleIcons {
         icon("Animation", 2f, false, "M12,8.6a3.4,3.4 0 1 1 0,6.8a3.4,3.4 0 1 1 0-6.8z", "M4.2,12a7.8,7.8 0 0 1 15.6,0", "M19.8,12a7.8,7.8 0 0 1-15.6,0")
     }
 
+    // ── The last of the tail ────────────────────────────────────
+    val Lock: ImageVector by lazy { icon("Lock", 2f, false, "M6,11h12v9H6z", "M9,11V8a3,3 0 0 1 6,0v3") }
+    val Headphones: ImageVector by lazy { icon("Headphones", 2f, false, "M4,15v-3a8,8 0 0 1 16,0v3", "M4,15h3v5H5.5A1.5,1.5 0 0 1 4,18.5z", "M20,15h-3v5h1.5a1.5,1.5 0 0 0 1.5-1.5z") }
+    val Bluetooth: ImageVector by lazy { icon("Bluetooth", 2f, false, "M8,7l8,10-4,3V4l4,3L8,17") }
+    val Usb: ImageVector by lazy { icon("Usb", 2f, false, "M12,4v12", "M9.4,7.6L12,4l2.6,3.6", "M12,16a2,2 0 1 1 0-4a2,2 0 1 1 0,4z", "M12,13h-4v2.4M12,11h4v-2.4") }
+    val Radio: ImageVector by lazy { icon("Radio", 2f, false, "M4,9h16v10H4z", "M8,4l10,5", "M8.6,14h.01") }
+    val Stop: ImageVector by lazy { icon("Stop", 2f, false, "M6.4,6.4h11.2v11.2H6.4z") }
+    val RepeatOne: ImageVector by lazy { icon("RepeatOne", 2f, false, "M4,9V7a2,2 0 0 1 2-2h12M20,15v2a2,2 0 0 1-2,2H6M17,3l3,3-3,3M7,19l-3-3 3-3", "M11,10.6l1.4-.9V15") }
+    val PlayCircle: ImageVector by lazy { icon("PlayCircle", 2f, false, "M21,12a9,9 0 1 1-18,0a9,9 0 1 1 18,0z", "M10.4,8.4l5.2,3.6-5.2,3.6z") }
+    val PlaylistAdd: ImageVector by lazy { icon("PlaylistAdd", 2f, false, "M4,7h9M4,12h9M4,17h6", "M17,12v7M13.5,15.5h7") }
+    val PlaylistRemove: ImageVector by lazy { icon("PlaylistRemove", 2f, false, "M4,7h9M4,12h9M4,17h6", "M13.6,15.5h7") }
+    val Undo: ImageVector by lazy { icon("Undo", 2f, false, "M4,10h10a5,5 0 0 1 0,10H8", "M8,6l-4,4 4,4") }
+    val Edit: ImageVector by lazy { icon("Edit", 2f, false, "M4,20h4L20,8l-4-4L4,16z", "M14.4,5.6l4,4") }
+    val ContentCopy: ImageVector by lazy { icon("ContentCopy", 2f, false, "M9,9h11v11H9z", "M5,15V4h11") }
+    val Key: ImageVector by lazy { icon("Key", 2f, false, "M15.4,8.6a3.4,3.4 0 1 1-4.8,0a3.4,3.4 0 0 1 4.8,0z", "M10.6,12.2L4,18.8v2h2l1-1v-1.6h1.6v-1.6") }
+    val Image: ImageVector by lazy { icon("Image", 2f, false, "M3.6,5.4h16.8v13.2H3.6z", "M8.4,10.6a1.4,1.4 0 1 1 0-2.8a1.4,1.4 0 0 1 0,2.8z", "M3.6,16l4.6-4.4 3.6,3.4 3-2.8 5.6,5") }
+    val Tv: ImageVector by lazy { icon("Tv", 2f, false, "M3,7h18v11H3z", "M8,21h8") }
+    val Videocam: ImageVector by lazy { icon("Videocam", 2f, false, "M3,7h11v10H3z", "M14,11l6-3v8l-6-3z") }
+    val MicOff: ImageVector by lazy { icon("MicOff", 2f, false, "M9,9V6a3,3 0 0 1 6,0v5", "M5,11a7,7 0 0 0 10.4,6.1", "M12,18v3", "M4,4l16,16") }
+    val Block: ImageVector by lazy { icon("Block", 2f, false, "M21,12a9,9 0 1 1-18,0a9,9 0 1 1 18,0z", "M6,18L18,6") }
+    val Login: ImageVector by lazy { icon("Login", 2f, false, "M14,4h5v16h-5", "M3,12h11", "M10.4,8.6L14,12l-3.6,3.4") }
+    val Logout: ImageVector by lazy { icon("Logout", 2f, false, "M10,4H5v16h5", "M21,12H10", "M13.6,8.6L10,12l3.6,3.4") }
+    val Phone: ImageVector by lazy { icon("Phone", 2f, false, "M7.6,3.6h8.8v16.8H7.6z", "M11,17.6h2") }
+    val SwapVert: ImageVector by lazy { icon("SwapVert", 2f, false, "M8,4v16M5,17l3,3 3-3", "M16,20V4M13,7l3-3 3,3") }
+    val ThumbDown: ImageVector by lazy { icon("ThumbDown", 2f, false, "M", "9", ",", "4", "h", "8", "a", "2", ",", "2", " ", "0", " ", "0", " ", "1", " ", "2", ",", "2", "v", "6", "a", "2", ",", "2", " ", "0", " ", "0", " ", "1", "-", "2", ",", "2", "h", "-", "3", "l", "-", "1", ",", "6", "a", "2", ",", "2", " ", "0", " ", "0", " ", "1", "-", "4", ",", "0", "v", "-", "6", "H", "6", "a", "2", ",", "2", " ", "0", " ", "0", " ", "1", "-", "2", "-", "2", "V", "6", "a", "2", ",", "2", " ", "0", " ", "0", " ", "1", " ", "2", "-", "2", "z") }
+    val NorthWest: ImageVector by lazy { icon("NorthWest", 2f, false, "M6,6h9M6,6v9", "M6,6l12,12") }
+    val Explore: ImageVector by lazy { icon("Explore", 2f, false, "M21,12a9,9 0 1 1-18,0a9,9 0 1 1 18,0z", "M15.6,8.4l-2.2,5-5,2.2 2.2-5z") }
+    val BugReport: ImageVector by lazy { icon("BugReport", 2f, false, "M8.4,8h7.2v8a3.6,3.6 0 0 1-7.2,0z", "M12,4v4M4,10h4.4M15.6,10H20M4,16h4.4M15.6,16H20") }
+    val Lan: ImageVector by lazy { icon("Lan", 2f, false, "M3.6,3.6h5v5h-5z", "M15.4,3.6h5v5h-5z", "M9.6,15.4h4.8v5H9.6z", "M6.1,8.6v3h11.8v-3M12,11.6v3.8") }
+    val Dns: ImageVector by lazy { icon("Dns", 2f, false, "M4,6h16v5H4z", "M4,13h16v5H4z", "M7,8.5h.01M7,15.5h.01") }
+    val Memory: ImageVector by lazy { icon("Memory", 2f, false, "M6.4,6.4h11.2v11.2H6.4z", "M9.6,9.6h4.8v4.8H9.6z", "M9,6.4V3M15,6.4V3M9,21v-3M15,21v-3M6.4,9H3M6.4,15H3M21,9h-3M21,15h-3") }
+    val HighQuality: ImageVector by lazy { icon("HighQuality", 2f, false, "M3.6,5.4h16.8v13.2H3.6z", "M8,9.4v5.2M8,12h2.8v2.6M10.8,9.4v5.2", "M17.4,11a1.6,1.6 0 1 1-3.2,0a1.6,1.6 0 0 1 3.2,0zM14.2,14.6l3.4-1.4") }
+    val Bedtime: ImageVector by lazy { icon("Bedtime", 2f, false, "M", "2", "0", ".", "4", ",", "1", "3", ".", "6", "A", "8", ".", "4", ",", "8", ".", "4", " ", "0", " ", "1", " ", "1", " ", "1", "0", ".", "4", ",", "3", ".", "6", "a", "6", ".", "8", ",", "6", ".", "8", " ", "0", " ", "0", " ", "0", " ", "1", "0", ",", "1", "0", "z") }
+    val BookmarkAdd: ImageVector by lazy { icon("BookmarkAdd", 2f, false, "M6.4,4h11.2v16.4L12,16.6 6.4,20.4z", "M12,7v5M9.5,9.5h5") }
+    val BookmarkRemove: ImageVector by lazy { icon("BookmarkRemove", 2f, false, "M6.4,4h11.2v16.4L12,16.6 6.4,20.4z", "M9.5,9.5h5") }
+    val AllInclusive: ImageVector by lazy { icon("AllInclusive", 2f, false, "M", "7", ".", "4", ",", "1", "2", "a", "2", ".", "6", ",", "2", ".", "6", " ", "0", " ", "1", " ", "1", " ", "2", ".", "6", "-", "2", ".", "6", "c", "0", ",", "2", ".", "6", " ", "2", ".", "6", ",", "5", ".", "2", " ", "5", ".", "2", ",", "5", ".", "2", "a", "2", ".", "6", ",", "2", ".", "6", " ", "0", " ", "1", " ", "0", " ", "0", "-", "5", ".", "2", "c", "-", "2", ".", "6", ",", "0", "-", "5", ".", "2", ",", "2", ".", "6", "-", "5", ".", "2", ",", "5", ".", "2", "A", "2", ".", "6", ",", "2", ".", "6", " ", "0", " ", "1", " ", "1", " ", "7", ".", "4", ",", "1", "2", "z") }
+    val MenuBook: ImageVector by lazy { icon("MenuBook", 2f, false, "M12,6.4C10,4.8 7,4.4 4,4.6v13c3-.2 6,.2 8,1.8 2-1.6 5-2 8-1.8v-13c-3-.2-6,.2-8,1.8z", "M12,6.4v13") }
+    val RadioChecked: ImageVector by lazy { icon("RadioChecked", 2f, false, "M21,12a9,9 0 1 1-18,0a9,9 0 1 1 18,0z", "M15,12a3,3 0 1 1-6,0a3,3 0 1 1 6,0z") }
+
     val Sort: ImageVector by lazy { icon("Sort", 2f, false, "M4 7h13M4 12h9M4 17h5", "M18 8v11M15.5 16.5L18 19l2.5-2.5") }
     val Equalizer: ImageVector by lazy { icon("Equalizer", 2f, false, "M6 20V10M12 20V4M18 20v-7") }
 }

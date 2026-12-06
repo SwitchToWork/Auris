@@ -111,7 +111,7 @@ internal fun NowPlayingSettings(
         val nowPlayingLyricsTitle = stringResource(R.string.custom_now_playing_lyrics)
         row(nowPlayingLyricsTitle, "lyrics", "line", "clean") {
             SettingsRow(
-                icon = Icons.AutoMirrored.Rounded.Notes,
+                icon = PebbleIcons.Lyrics,
                 title = nowPlayingLyricsTitle,
                 subtitle = stringResource(R.string.custom_now_playing_lyrics_help),
                 trailing = {
@@ -387,7 +387,7 @@ internal fun NowPlayingSettings(
         // translation rows are only here while this is on.
         row(syncedLyricsTitle, "lyrics", "translation", "lrclib", "musixmatch") {
             SettingsRow(
-                icon = Icons.AutoMirrored.Rounded.Notes,
+                icon = PebbleIcons.Lyrics,
                 title = syncedLyricsTitle,
                 subtitle = stringResource(R.string.synced_lyrics_subtitle),
                 trailing = {

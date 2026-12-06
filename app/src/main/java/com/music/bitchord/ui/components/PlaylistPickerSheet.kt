@@ -357,7 +357,7 @@ private fun NewPlaylistForm(
             onBack?.let {
                 IconButton(onClick = it) {
                     Icon(
-                        Icons.AutoMirrored.Rounded.ArrowBack,
+                        PebbleIcons.Back,
                         contentDescription = stringResource(R.string.back),
                         tint = MaterialTheme.colorScheme.onBackground,
                     )
@@ -466,9 +466,9 @@ private fun NewPlaylistForm(
  */
 private val PlaylistPrivacy.icon: ImageVector
     get() = when (this) {
-        PlaylistPrivacy.PRIVATE -> Icons.Rounded.Lock
-        PlaylistPrivacy.UNLISTED -> Icons.Rounded.Link
-        PlaylistPrivacy.PUBLIC -> Icons.Rounded.Public
+        PlaylistPrivacy.PRIVATE -> PebbleIcons.Lock
+        PlaylistPrivacy.UNLISTED -> PebbleIcons.Link
+        PlaylistPrivacy.PUBLIC -> PebbleIcons.Globe
     }
 
 /** The search filters' pill, carrying an icon ahead of its label. */

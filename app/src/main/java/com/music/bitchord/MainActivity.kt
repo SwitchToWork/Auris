@@ -8500,7 +8500,7 @@ internal fun SongSortMenu(browseId: String, onChosen: () -> Unit) {
         )
         if (dateActive) {
             Icon(
-                Icons.Rounded.ArrowUpward,
+                PebbleIcons.ArrowUp,
                 contentDescription = null,
                 tint = accent,
                 modifier = Modifier

@@ -553,7 +553,7 @@ private fun AutomixBarsChip(
                 color = AutomixInk,
             )
             Icon(
-                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                imageVector = PebbleIcons.Chevron,
                 contentDescription = null,
                 tint = AutomixInkTertiary,
                 modifier = Modifier
@@ -603,7 +603,7 @@ private fun AutomixPreviewButton(playing: Boolean, onToggle: () -> Unit) {
             .padding(horizontal = PebbleDim.gutter, vertical = 9.dp),
     ) {
         Icon(
-            imageVector = if (playing) Icons.Rounded.Stop else PebbleIcons.Play,
+            imageVector = if (playing) PebbleIcons.Stop else PebbleIcons.Play,
             contentDescription = null,
             tint = if (playing) AutomixGreen else AutomixInk,
             modifier = Modifier.size(16.dp),
@@ -765,7 +765,7 @@ private fun AutomixSettingRow(
                     modifier = Modifier.widthIn(max = 200.dp),
                 )
                 Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                    imageVector = PebbleIcons.Chevron,
                     contentDescription = null,
                     tint = AutomixInkFaint,
                     modifier = Modifier

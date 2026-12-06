@@ -378,7 +378,7 @@ fun AudioPipelineDialog(
             PipelineRule()
             PipelineSection(
                 stageIndex = 0,
-                icon = Icons.AutoMirrored.Rounded.InsertDriveFile,
+                icon = PebbleIcons.List,
                 title = stringResource(R.string.pipeline_track_info),
                 columnCoordinates = columnCoordinates,
                 stageActivationProvider = stageActivation,
@@ -403,7 +403,7 @@ fun AudioPipelineDialog(
             PipelineRule()
             PipelineSection(
                 stageIndex = 1,
-                icon = Icons.Rounded.Memory,
+                icon = PebbleIcons.Memory,
                 title = stringResource(R.string.pipeline_decoder),
                 columnCoordinates = columnCoordinates,
                 stageActivationProvider = stageActivation,
@@ -573,7 +573,7 @@ fun AudioPipelineDialog(
             PipelineRule()
             PipelineSection(
                 stageIndex = 4,
-                icon = Icons.AutoMirrored.Rounded.VolumeUp,
+                icon = PebbleIcons.VolumeHigh,
                 title = stringResource(R.string.pipeline_output_device),
                 columnCoordinates = columnCoordinates,
                 stageActivationProvider = stageActivation,

@@ -100,7 +100,7 @@ fun libraryLinks(): List<LibraryLink> {
             // Public-domain books, read aloud. A library of long things that are
             // not songs — the one shelf a music library is otherwise missing.
             link(
-                Icons.Rounded.MenuBook,
+                PebbleIcons.MenuBook,
                 audiobooksLabel,
                 audiobooksSubtitleLabel,
                 AUDIOBOOKS_BROWSE_ID,
@@ -121,7 +121,7 @@ fun libraryLinks(): List<LibraryLink> {
                 com.music.bitchord.data.webdav.WebDavConfig.BROWSE_ID,
             ).takeIf { webdavConfigured.isNotBlank() },
             link(
-                Icons.Rounded.Lan,
+                PebbleIcons.Lan,
                 smbLabel,
                 smbSubtitleLabel,
                 com.music.bitchord.data.smb.SmbConfig.BROWSE_ID,

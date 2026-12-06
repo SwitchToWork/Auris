@@ -180,8 +180,8 @@ fun ClassipodNowPlaying(
                 }
                 if (repeatMode != Player.REPEAT_MODE_OFF) {
                     Icon(
-                        if (repeatMode == Player.REPEAT_MODE_ONE) Icons.Rounded.RepeatOne
-                        else Icons.Rounded.Repeat,
+                        if (repeatMode == Player.REPEAT_MODE_ONE) PebbleIcons.RepeatOne
+                        else PebbleIcons.Repeat,
                         null,
                         tint = lcd.text,
                         modifier = Modifier.size(20.dp).clickable(onClick = onCycleRepeat),

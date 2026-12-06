@@ -169,7 +169,7 @@ object PlayerIcons {
      * Convx ships no undo glyph, so this stays on Material — see [Shuffle] for
      * why a role without a swap target is a [PlayerIcon.Vector].
      */
-    val Revert = PlayerIcon.Vector(Icons.AutoMirrored.Rounded.Undo)
+    val Revert = PlayerIcon.Vector(PebbleIcons.Undo)
 
     // ---- Output ----------------------------------------------------------
 
@@ -199,7 +199,7 @@ object PlayerIcons {
      *
      * The player's output control is now AirPlay — see [AirPlay].
      */
-    val Output = PlayerIcon.Vector(Icons.Rounded.Headphones)
+    val Output = PlayerIcon.Vector(PebbleIcons.Headphones)
 
     /** The party row in the output sheet and the Listen Together menu row. */
     val Party = PlayerIcon.Vector(PebbleIcons.Users)

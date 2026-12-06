@@ -159,7 +159,7 @@ internal fun PlaybackSettings(
         val skipSilenceTitle = stringResource(R.string.skip_silence)
         row(skipSilenceTitle, "silence") {
             SettingsRow(
-                icon = Icons.AutoMirrored.Rounded.VolumeOff,
+                icon = PebbleIcons.VolumeOff,
                 title = skipSilenceTitle,
                 // Silence skipping is Media3's own processor, and
                 // `DefaultAudioSink.configure` appends that processor list

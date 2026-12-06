@@ -120,7 +120,7 @@ fun PodcastEpisodeSheet(
             )
 
             ActionRow(
-                icon = if (isLater) Icons.Rounded.BookmarkRemove else Icons.Rounded.BookmarkAdd,
+                icon = if (isLater) PebbleIcons.BookmarkRemove else PebbleIcons.BookmarkAdd,
                 label = stringResource(
                     if (isLater) R.string.remove_from_episodes_for_later else R.string.add_to_episodes_for_later,
                 ),
@@ -132,7 +132,7 @@ fun PodcastEpisodeSheet(
             // on the shelf cannot be taken off it.
             if (isInContinueListening) {
                 ActionRow(
-                    icon = Icons.Rounded.HistoryToggleOff,
+                    icon = PebbleIcons.Clock,
                     label = stringResource(R.string.remove_from_continue_listening),
                     onClick = onRemoveFromContinueListening,
                 )

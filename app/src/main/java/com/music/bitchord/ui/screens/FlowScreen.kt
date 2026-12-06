@@ -354,7 +354,7 @@ private fun FlowHero(
             )
             Spacer(Modifier.width(8.dp))
             Icon(
-                Icons.Rounded.AllInclusive, null, tint = dim,
+                PebbleIcons.AllInclusive, null, tint = dim,
                 modifier = Modifier.size(30.dp),
             )
         }
@@ -601,7 +601,7 @@ private fun FlowTunerGroup(
         topSpacing = 8.dp,
     ) {
         FlowTunerSlider(
-            icon = Icons.Rounded.Explore,
+            icon = PebbleIcons.Explore,
             title = stringResource(R.string.flow_discovery),
             startLabel = stringResource(R.string.flow_personal),
             endLabel = stringResource(R.string.flow_adventurous),
@@ -779,7 +779,7 @@ private fun FlowLockedCard(status: FlowStatus) {
             Modifier.fillMaxWidth().padding(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Icon(Icons.Rounded.AllInclusive, null, modifier = Modifier.size(28.dp))
+            Icon(PebbleIcons.AllInclusive, null, modifier = Modifier.size(28.dp))
             Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.flow_locked_title),
@@ -808,7 +808,7 @@ private fun FlowBans(
     ) {
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.Block, null, modifier = Modifier.size(18.dp))
+                Icon(PebbleIcons.Block, null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(
                     stringResource(R.string.flow_banned),

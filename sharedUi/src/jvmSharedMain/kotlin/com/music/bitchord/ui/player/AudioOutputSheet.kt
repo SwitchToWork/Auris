@@ -212,7 +212,7 @@ private fun PartyRow(inParty: Boolean, members: Int, onClick: () -> Unit) {
             }
         }
         Icon(
-            imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+            imageVector = PebbleIcons.Chevron,
             contentDescription = null,
             tint = Color.White.copy(alpha = 0.35f),
             modifier = Modifier.size(20.dp),
@@ -351,7 +351,7 @@ private fun AudioPipelineRow(onClick: () -> Unit) {
             )
         }
         Icon(
-            imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+            imageVector = PebbleIcons.Chevron,
             contentDescription = null,
             tint = Color.White.copy(alpha = 0.35f),
             modifier = Modifier.size(20.dp),
@@ -424,7 +424,7 @@ private fun CastRow(cast: CastUi, onClick: () -> Unit) {
             )
         }
         Icon(
-            imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+            imageVector = PebbleIcons.Chevron,
             contentDescription = null,
             tint = Color.White.copy(alpha = 0.35f),
             modifier = Modifier.size(20.dp),
@@ -571,12 +571,12 @@ private fun VolumeRow(routeKey: Any) {
 }
 
 private fun iconFor(kind: AudioOutputKind): ImageVector = when (kind) {
-    AudioOutputKind.PHONE -> Icons.Rounded.PhoneAndroid
-    AudioOutputKind.WIRED -> Icons.Rounded.Headphones
-    AudioOutputKind.USB -> Icons.Rounded.Usb
-    AudioOutputKind.BLUETOOTH -> Icons.Rounded.Bluetooth
-    AudioOutputKind.HDMI -> Icons.Rounded.Tv
-    AudioOutputKind.OTHER -> Icons.Rounded.Speaker
+    AudioOutputKind.PHONE -> PebbleIcons.Phone
+    AudioOutputKind.WIRED -> PebbleIcons.Headphones
+    AudioOutputKind.USB -> PebbleIcons.Usb
+    AudioOutputKind.BLUETOOTH -> PebbleIcons.Bluetooth
+    AudioOutputKind.HDMI -> PebbleIcons.Tv
+    AudioOutputKind.OTHER -> PebbleIcons.Speaker
 }
 
 /** How many times the level is re-read after a route change, and how far apart. */

@@ -1799,7 +1799,7 @@ internal fun ShelfCard(
             "local:cache" -> ServiceCard(
                 colors = listOf(Color(0xFF42275A), Color(0xFF734B6D)),
                 trackKey = "local:cache",
-                icon = Icons.Rounded.Cached,
+                icon = PebbleIcons.Refresh,
             )
             "local:webdav" -> ServiceCard(
                 colors = listOf(Color(0xFF3A1C71), Color(0xFFD76D77)),
