@@ -20,11 +20,17 @@ name: Pebble APK
 # from that release's Assets.
 
 on:
-  # Every push that can change what the app looks like. Scoped by path so a
-  # README edit does not spend ten minutes of runner time, but wide enough
-  # that nobody has to remember to touch a specific file.
+  # The Pebblify branch only.
+  #
+  # Every branch used to build, which meant a change mirrored onto main and onto
+  # pebblify produced two APKs of the same code — twice the runner time for one
+  # installable, and the second one arrives late enough to look like a different
+  # build. pebblify is the branch that ships; main is kept in step but does not
+  # spend a runner.
+  #
+  # Paths are still scoped so a README edit does not build anything.
   push:
-    branches: ["**"]
+    branches: ["pebblify"]
     paths:
       - "app/**"
       - "shared/**"
