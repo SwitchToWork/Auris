@@ -124,7 +124,7 @@ fun ItunesPodcastScreen(
                 }
                 IconButton(onClick = onToggleLikeShow) {
                     Icon(
-                        imageVector = if (isLikedShow) BitChordIcons.HeartFilled else BitChordIcons.Heart,
+                        imageVector = if (isLikedShow) PebbleIcons.HeartFilled else PebbleIcons.Heart,
                         contentDescription = null,
                         tint = if (isLikedShow) MaterialTheme.colorScheme.primary
                                else MaterialTheme.colorScheme.onSurfaceVariant,

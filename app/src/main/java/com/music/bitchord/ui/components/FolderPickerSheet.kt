@@ -87,7 +87,7 @@ fun FolderPickerSheet(
     Column(modifier.fillMaxWidth()) {
         SheetHeading(stringResource(R.string.add_to_folder).uppercase(Locale.getDefault()))
         ActionRow(
-            icon = BitChordIcons.Plus,
+            icon = PebbleIcons.Plus,
             label = stringResource(R.string.new_folder),
             onClick = { creating = true },
         )
@@ -149,7 +149,7 @@ private fun FolderRow(folder: LocalPlaylist, selected: Boolean, onClick: () -> U
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = BitChordIcons.Plus,
+                imageVector = PebbleIcons.Plus,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(20.dp),

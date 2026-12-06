@@ -2654,7 +2654,7 @@ private fun CurrentLyricLine(
                 .padding(vertical = 8.dp),
         ) {
             Icon(
-                imageVector = BitChordIcons.MusicNote,
+                imageVector = PebbleIcons.MusicNote,
                 contentDescription = null,
                 tint = ink,
                 modifier = Modifier.size(16.dp),
@@ -2670,7 +2670,7 @@ private fun CurrentLyricLine(
             )
             Spacer(Modifier.width(6.dp))
             Icon(
-                imageVector = BitChordIcons.ChevronRight,
+                imageVector = PebbleIcons.Chevron,
                 contentDescription = null,
                 tint = ink.copy(alpha = 0.5f),
                 modifier = Modifier.size(14.dp),
@@ -2720,7 +2720,7 @@ private fun CurrentLyricLine(
     ) {
         if (instrumental) {
             Icon(
-                imageVector = BitChordIcons.MusicNote,
+                imageVector = PebbleIcons.MusicNote,
                 contentDescription = null,
                 tint = ink,
                 modifier = Modifier.size(16.dp),
@@ -2779,7 +2779,7 @@ private fun CurrentLyricLine(
         Spacer(Modifier.width(6.dp))
         // Disclosure hint: this strip opens the full lyrics screen.
         Icon(
-            imageVector = BitChordIcons.ChevronRight,
+            imageVector = PebbleIcons.Chevron,
             contentDescription = null,
             tint = ink.copy(alpha = 0.5f),
             modifier = Modifier.size(14.dp),

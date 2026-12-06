@@ -141,7 +141,7 @@ fun PlaylistPickerSheet(
         )
 
         ActionRow(
-            icon = BitChordIcons.Plus,
+            icon = PebbleIcons.Plus,
             label = stringResource(R.string.new_playlist),
             onClick = { creating = true },
         )

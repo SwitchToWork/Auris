@@ -660,9 +660,9 @@ private fun RecentSectionHeader(
         ) {
             Icon(
                 imageVector = if (viewType == LibraryViewType.LIST) {
-                    BitChordIcons.GridView
+                    PebbleIcons.Grid
                 } else {
-                    BitChordIcons.ListView
+                    PebbleIcons.List
                 },
                 contentDescription = stringResource(
                     if (viewType == LibraryViewType.LIST) {
@@ -1195,7 +1195,7 @@ internal fun SectionHeader(
             )
         } else if (onNavigate != null) {
             Icon(
-                imageVector = BitChordIcons.ChevronRight,
+                imageVector = PebbleIcons.Chevron,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                 modifier = Modifier
@@ -1740,7 +1740,7 @@ internal fun ShelfCard(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        imageVector = BitChordIcons.MusicNote,
+                        imageVector = PebbleIcons.MusicNote,
                         contentDescription = null,
                         tint = Color.White.copy(alpha = 0.92f),
                         modifier = Modifier.size(40.dp),
@@ -1784,7 +1784,7 @@ internal fun ShelfCard(
                         animated = false,
                     )
                     Icon(
-                        imageVector = BitChordIcons.Download,
+                        imageVector = PebbleIcons.Download,
                         contentDescription = null,
                         tint = Color.White,
                         modifier = Modifier.size(40.dp),
@@ -1840,7 +1840,7 @@ internal fun ShelfCard(
         ) {
             if (isPinned) {
                 Icon(
-                    imageVector = BitChordIcons.Pin,
+                    imageVector = PebbleIcons.Pin,
                     contentDescription = stringResource(Res.string.pinned),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(14.dp),

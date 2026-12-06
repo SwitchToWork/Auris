@@ -81,6 +81,7 @@ import com.music.bitchord.ui.components.PullToRefresh
 import com.music.bitchord.ui.components.SHELF_CARD_WIDTH
 import com.music.bitchord.ui.components.libraryGrid
 import com.music.bitchord.ui.components.librarySkeleton
+import com.music.bitchord.ui.pebble.PebbleIcons
 
 /**
  * The signed-in library: the saved collections, as shelves of cards.
@@ -471,7 +472,7 @@ private fun LibrarySegmentBar(
         }
         Spacer(Modifier.width(8.dp))
         PebbleRoundButton(
-            icon = BitChordIcons.Plus,
+            icon = PebbleIcons.Plus,
             description = stringResource(Res.string.new_folder),
             onClick = onCreate,
             size = 38.dp,
@@ -539,7 +540,7 @@ private fun LibraryLinkList(links: List<LibraryLink>, onClick: (ShelfItem) -> Un
                     modifier = Modifier.weight(1f),
                 )
                 Icon(
-                    imageVector = BitChordIcons.ChevronRight,
+                    imageVector = PebbleIcons.Chevron,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = .6f),
                     modifier = Modifier.size(20.dp),
@@ -619,7 +620,7 @@ private fun PlaylistShelf(
         pinnedPlaylists = pinnedPlaylists,
         leadingCard = {
             NewShelfCard(
-                icon = BitChordIcons.Plus,
+                icon = PebbleIcons.Plus,
                 label = stringResource(Res.string.new_playlist),
                 subtitle = stringResource(Res.string.saved_to_youtube_music),
                 onClick = onNewPlaylist,
@@ -644,9 +645,9 @@ internal fun ViewTypeToggle(viewType: LibraryViewType, onToggle: () -> Unit) {
     ) {
         Icon(
             imageVector = if (viewType == LibraryViewType.LIST) {
-                BitChordIcons.GridView
+                PebbleIcons.Grid
             } else {
-                BitChordIcons.ListView
+                PebbleIcons.List
             },
             contentDescription = stringResource(
                 if (viewType == LibraryViewType.LIST) {
@@ -679,7 +680,7 @@ private fun NewPlaylistRow(onClick: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = BitChordIcons.Plus,
+                imageVector = PebbleIcons.Plus,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(20.dp),
@@ -734,7 +735,7 @@ private fun PlaylistListRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (isPinned) {
                     Icon(
-                        imageVector = BitChordIcons.Pin,
+                        imageVector = PebbleIcons.Pin,
                         contentDescription = stringResource(Res.string.pinned),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(13.dp),
@@ -866,7 +867,7 @@ fun LibraryGridPage(
             if (onNewPlaylist != null) {
                 item(key = "leading", contentType = LazyContent.LEADING_CARD) {
                     NewShelfCard(
-                        icon = BitChordIcons.Plus,
+                        icon = PebbleIcons.Plus,
                         label = stringResource(Res.string.new_playlist),
                         subtitle = stringResource(Res.string.saved_to_youtube_music),
                         onClick = onNewPlaylist,

@@ -208,7 +208,7 @@ fun BrowseActionsSheet(
                 .verticalScroll(rememberScrollState()),
         ) {
             onPlay?.let { ActionRow(PebbleIcons.Play, stringResource(R.string.play), onClick = it) }
-            onShuffle?.let { ActionRow(BitChordIcons.Shuffle, stringResource(R.string.shuffle), onClick = it) }
+            onShuffle?.let { ActionRow(PebbleIcons.Shuffle, stringResource(R.string.shuffle), onClick = it) }
             ActionRow(
                 Icons.AutoMirrored.Rounded.PlaylistPlay,
                 stringResource(R.string.play_next),
@@ -247,9 +247,9 @@ fun BrowseActionsSheet(
                 val downloaded = !waiting && ids.isNotEmpty() && ids.all { it in saved }
                 ActionRow(
                     icon = when {
-                        waiting -> BitChordIcons.Clock
-                        downloaded -> BitChordIcons.Check
-                        else -> BitChordIcons.Download
+                        waiting -> PebbleIcons.Clock
+                        downloaded -> PebbleIcons.Check
+                        else -> PebbleIcons.Download
                     },
                     label = stringResource(R.string.download_all),
                     value = when {
@@ -269,7 +269,7 @@ fun BrowseActionsSheet(
             }
             onOpen?.let {
                 ActionRow(
-                    BitChordIcons.ChevronRight,
+                    PebbleIcons.Chevron,
                     target.type.localizedOpenLabel(),
                     onClick = it,
                 )
@@ -279,7 +279,7 @@ fun BrowseActionsSheet(
             }
             onTogglePin?.let {
                 ActionRow(
-                    BitChordIcons.Pin,
+                    PebbleIcons.Pin,
                     stringResource(if (isPinned) R.string.unpin else R.string.pin),
                     onClick = it,
                 )

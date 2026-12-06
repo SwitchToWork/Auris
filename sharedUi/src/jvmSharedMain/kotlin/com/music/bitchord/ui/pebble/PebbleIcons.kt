@@ -272,6 +272,22 @@ object PebbleIcons {
         icon("SparkleDots", 2f, false, "M12,4v4M12,16v4M4,12h4M16,12h4", "M7,7l2.4,2.4M14.6,14.6L17,17M17,7l-2.4,2.4M9.4,14.6L7,17")
     }
 
+    val List: ImageVector by lazy {
+        icon("List", 2f, false, "M8.4,7h12M8.4,12h12M8.4,17h12", "M4.2,7h.01", "M4.2,12h.01", "M4.2,17h.01")
+    }
+    val Pin: ImageVector by lazy {
+        icon("Pin", 2f, false, "M9.2,3.4h5.6l-.8,5.2 3.2,3.2v1.8H6.8v-1.8l3.2-3.2z", "M12,13.6V20.6")
+    }
+    val VolumeOff: ImageVector by lazy {
+        icon("VolumeOff", 2f, false, "M4,9.4h3.2L11,6v12l-3.8-3.4H4z", "M15.4,9.6l5,4.8M20.4,9.6l-5,4.8")
+    }
+    val VolumeLow: ImageVector by lazy {
+        icon("VolumeLow", 2f, false, "M4,9.4h3.2L11,6v12l-3.8-3.4H4z", "M14.6,9.6a3.4,3.4 0 0 1 0,4.8")
+    }
+    val VolumeHigh: ImageVector by lazy {
+        icon("VolumeHigh", 2f, false, "M4,9.4h3.2L11,6v12l-3.8-3.4H4z", "M14.6,9.6a3.4,3.4 0 0 1 0,4.8", "M17.4,7a7,7 0 0 1 0,10")
+    }
+
     val Sort: ImageVector by lazy { icon("Sort", 2f, false, "M4 7h13M4 12h9M4 17h5", "M18 8v11M15.5 16.5L18 19l2.5-2.5") }
     val Equalizer: ImageVector by lazy { icon("Equalizer", 2f, false, "M6 20V10M12 20V4M18 20v-7") }
 }

@@ -1071,7 +1071,7 @@ private fun ReleaseHeader(
                         CircleIconButton(
                             // A tick, not a filled-in plus: the pair reads as
                             // "not yet / done", which is what the state is.
-                            icon = if (library.saved) BitChordIcons.Check else BitChordIcons.Plus,
+                            icon = if (library.saved) PebbleIcons.Check else PebbleIcons.Plus,
                             contentDescription = if (library.saved) {
                                 stringResource(R.string.remove_from_library)
                             } else {
@@ -1084,7 +1084,7 @@ private fun ReleaseHeader(
                         )
                     }
                     CircleIconButton(
-                        icon = BitChordIcons.Shuffle,
+                        icon = PebbleIcons.Shuffle,
                         contentDescription = stringResource(R.string.shuffle),
                         palette = palette,
                         onClick = onShuffle,
@@ -1097,7 +1097,7 @@ private fun ReleaseHeader(
                     // reading the page, so it is the one that earns a button and
                     // the download moved to the overflow beside it.
                     CircleIconButton(
-                        icon = if (searching) PebbleIcons.Close else BitChordIcons.Search,
+                        icon = if (searching) PebbleIcons.Close else PebbleIcons.Search,
                         contentDescription = stringResource(
                             if (searching) R.string.close_search else R.string.search_this_list,
                         ),
@@ -1210,7 +1210,7 @@ private fun DetailSearchField(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = BitChordIcons.Search,
+            imageVector = PebbleIcons.Search,
             contentDescription = null,
             tint = palette.onBackgroundVariant,
             modifier = Modifier.size(18.dp),
@@ -1579,7 +1579,7 @@ private fun ActionRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         CircleIconButton(
-            icon = BitChordIcons.Shuffle,
+            icon = PebbleIcons.Shuffle,
             contentDescription = stringResource(R.string.shuffle),
             palette = palette,
             onClick = onShuffle,
@@ -1693,7 +1693,7 @@ private fun PlayPill(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = BitChordIcons.Play,
+            imageVector = PebbleIcons.Play,
             contentDescription = if (iconOnly) stringResource(R.string.play) else null,
             tint = contentColor,
             modifier = Modifier.size(if (iconOnly) size * iconScale else 18.dp),

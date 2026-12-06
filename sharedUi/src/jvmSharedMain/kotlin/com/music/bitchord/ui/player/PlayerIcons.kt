@@ -96,13 +96,13 @@ object PlayerIcons {
     // ---- Volume ----------------------------------------------------------
 
     /** The speaker at the low end of the volume row. */
-    val VolumeLow = PlayerIcon.Vector(BitChordIcons.PlayerVolumeLow)
+    val VolumeLow = PlayerIcon.Vector(PebbleIcons.VolumeLow)
 
     /** The speaker at the high end of the volume row. See [VolumeLow]. */
-    val VolumeHigh = PlayerIcon.Vector(BitChordIcons.PlayerVolumeHigh)
+    val VolumeHigh = PlayerIcon.Vector(PebbleIcons.VolumeHigh)
 
     /** The volume row's speaker at zero, and the output sheet's. See [VolumeLow]. */
-    val VolumeMuted = PlayerIcon.Vector(BitChordIcons.PlayerVolumeMuted)
+    val VolumeMuted = PlayerIcon.Vector(PebbleIcons.VolumeOff)
 
     // ---- Queue, lyrics, ellipsis -----------------------------------------
 
@@ -155,10 +155,10 @@ object PlayerIcons {
      * one tinted twice: the player draws every glyph white on album artwork,
      * and a colour change is the one signal the backdrop can swallow.
      */
-    val Liked = PlayerIcon.Vector(BitChordIcons.PlayerStarFilled)
+    val Liked = PlayerIcon.Vector(PebbleIcons.StarFilled)
 
     /** The star, not liked — the same sharp outline. */
-    val LikedOff = PlayerIcon.Vector(BitChordIcons.PlayerStar)
+    val LikedOff = PlayerIcon.Vector(PebbleIcons.Star)
 
     // ---- The credits row's second button ---------------------------------
 
@@ -186,10 +186,10 @@ object PlayerIcons {
     // ---- Playback modes --------------------------------------------------
 
     /** Shuffle, in the three-up capsule. */
-    val Shuffle = PlayerIcon.Vector(BitChordIcons.PlayerShuffle)
+    val Shuffle = PlayerIcon.Vector(PebbleIcons.Shuffle)
 
     /** Repeat all / off, in the three-up capsule. */
-    val Repeat = PlayerIcon.Vector(BitChordIcons.PlayerRepeat)
+    val Repeat = PlayerIcon.Vector(PebbleIcons.Repeat)
 
     /** Autoplay's lemniscate, in the three-up capsule. */
     val Autoplay = PlayerIcon.Vector(BitChordIcons.PlayerAutoplay)
@@ -213,7 +213,7 @@ object PlayerIcons {
      * the artwork's own box in both layouts, and leaving it out of the map is
      * how a second icon pool quietly grows back.
      */
-    val NoArtwork = PlayerIcon.Vector(BitChordIcons.MusicNote)
+    val NoArtwork = PlayerIcon.Vector(PebbleIcons.MusicNote)
 
     // ---- Roles whose only call site is frozen ----------------------------
 

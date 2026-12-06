@@ -59,6 +59,7 @@ import com.music.bitchord.ui.player.CanvasArtworkPlayer
 import com.music.bitchord.ui.player.CanvasContentMode
 import com.music.bitchord.ui.player.PlayerSettings
 import com.music.bitchord.ui.player.rememberFlowVideo
+import com.music.bitchord.ui.pebble.PebbleIcons
 
 /**
  * The Radio tab, built the way Apple Music's is: one featured station at the
@@ -267,7 +268,7 @@ private fun RadioFeatureCard(item: ShelfItem?, onClick: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = BitChordIcons.Play,
+                imageVector = PebbleIcons.Play,
                 contentDescription = null,
                 tint = Color.White,
                 modifier = Modifier.size(18.dp),
@@ -304,7 +305,7 @@ private fun GenresRow(onClick: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = BitChordIcons.TabExplore,
+                imageVector = PebbleIcons.SearchFilled,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.size(19.dp),
@@ -350,7 +351,7 @@ private fun StartStationRow(onClick: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = BitChordIcons.Search,
+                imageVector = PebbleIcons.Search,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.size(19.dp),
@@ -372,7 +373,7 @@ private fun StartStationRow(onClick: () -> Unit) {
             )
         }
         Icon(
-            imageVector = BitChordIcons.ChevronRight,
+            imageVector = PebbleIcons.Chevron,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
             modifier = Modifier.size(20.dp),
