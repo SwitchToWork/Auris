@@ -2444,7 +2444,7 @@ object AppSettings {
                 id = song.videoId,
                 title = song.title,
                 artist = song.artist,
-                artwork = song.artwork,
+                artwork = song.thumbnailUrl,
             )
         } else {
             now.filterNot { it.id == song.videoId }
