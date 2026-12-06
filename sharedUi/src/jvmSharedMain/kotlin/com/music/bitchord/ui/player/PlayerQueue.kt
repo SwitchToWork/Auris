@@ -280,17 +280,20 @@ internal fun InlineQueue(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            // Pebble's section label: 14/600 in muted ink, not a 20sp heading
+            // in pure white. The queue's own rows are what the eye should land
+            // on; the word above them is a signpost, not a title.
             Text(
                 text = stringResource(Res.string.queue),
-                style = MaterialTheme.typography.titleLarge,
-                color = Color.White,
+                style = MaterialTheme.typography.titleSmall,
+                color = Color.White.copy(alpha = 0.62f),
                 modifier = Modifier.weight(1f),
             )
             if (tracks.user.isNotEmpty()) {
-                QueueClearButton(MaterialTheme.typography.titleMedium, controlsLocked, onClear)
+                QueueClearButton(MaterialTheme.typography.labelMedium, controlsLocked, onClear)
             }
         }
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(8.dp))
         // The way into the search, at the head of the queue where the queue
         // begins: the listener is looking at what plays next, and this is how
         // they change it. Hidden while a party's host owns the order — there
