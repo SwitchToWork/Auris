@@ -6378,6 +6378,9 @@ private fun RootPage(
                     thumbnailUrl = fav.artwork,
                 )
             },
+            // Hold to unstar. The list is the only place a favourite can be
+            // taken off without opening the song in the player.
+            onFavouriteLongPress = { song -> AppSettings.toggleLocalFavourite(song) },
             onFavouriteClick = { song ->
                 pageActions.playFrom(
                     listOf(song),

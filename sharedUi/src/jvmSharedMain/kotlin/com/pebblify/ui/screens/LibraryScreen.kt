@@ -160,6 +160,8 @@ fun LibraryScreen(
      */
     favourites: List<Song> = emptyList(),
     onFavouriteClick: (Song) -> Unit = {},
+    /** Hold a favourite to unstar it — the list is the only place to do it. */
+    onFavouriteLongPress: (Song) -> Unit = {},
 
     /**
      * A shelf's "Show all" — every shelf's row here stops at five cards (see
@@ -434,6 +436,7 @@ fun LibraryScreen(
                             SongRow(
                                 song = song,
                                 onClick = { onFavouriteClick(song) },
+                                onLongPress = { onFavouriteLongPress(song) },
                             )
                         }
                     }
