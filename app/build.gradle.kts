@@ -467,6 +467,15 @@ dependencies {
     implementation(project(":sharedUi"))
     implementation(project(":audio:decent-usb-audio-driver"))
 
+    // Baseline profiles.
+    //
+    // Compose, Coil and the other libraries ship ahead-of-time compiled profiles
+    // inside their own artefacts; this is what installs them on the device at
+    // first run. Without it the first launch of every screen runs interpreted —
+    // which is most of what "the app is janky at first" turns out to be. It costs
+    // one dependency and does its work once, in the background.
+    implementation("androidx.profileinstaller:profileinstaller:1.4.1")
+
     // ---- Compose (Material 3) ----
     val composeBom = platform("androidx.compose:compose-bom:2024.12.01")
     implementation(composeBom)
