@@ -158,6 +158,14 @@ fun LibraryScreen(
      * Songs rather than a bespoke row model: [SongRow] already knows how to draw
      * one, and a second shape would need a converter at every call.
      */
+    /**
+     * Playlists made on this device.
+     *
+     * They belong on the Playlists shelf rather than under On Device: that shelf
+     * is for files, and a playlist is a collection you made. They were under On
+     * Device only because that is where the code happened to merge them.
+     */
+    localPlaylists: List<ShelfItem> = emptyList(),
     favourites: List<Song> = emptyList(),
     onFavouriteClick: (Song) -> Unit = {},
     /** Hold a favourite to unstar it — the list is the only place to do it. */
@@ -338,10 +346,17 @@ fun LibraryScreen(
                 }
 
                 LibrarySegment.Playlists -> {
-                    val playlists = shelfNamed(PLAYLISTS)
-                    if (playlists != null || !signedIn) {
+                    val accountPlaylists = shelfNamed(PLAYLISTS)
+                    // The device's own first: a listener with no account has
+                    // nothing else on this shelf, and one with an account can
+                    // still tell which of theirs is local.
+                    val playlists = HomeShelf(
+                        title = PLAYLISTS,
+                        items = localPlaylists + accountPlaylists?.items.orEmpty(),
+                    )
+                    if (playlists.items.isNotEmpty() || !signedIn) {
                         item(key = "shelf:$PLAYLISTS", contentType = LazyContent.SHELF) {
-                            val shelf = filtered(playlists ?: HomeShelf(PLAYLISTS, emptyList()))
+                            val shelf = filtered(playlists)
                             PlaylistShelf(
                                 shelf = shelf,
                                 onItemClick = onShelfItemClick,
