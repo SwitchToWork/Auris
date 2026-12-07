@@ -155,6 +155,28 @@ internal fun AppearanceSettings(
         // The launcher caches icons in its own process, so a colour change does
         // not show on the home screen until it re-reads the component. This is
         // the shortest path to that: switch the alias, then cold-start.
+        // Opt-in: the icon keeps the colour it shipped with until this is on.
+        val iconContext = LocalContext.current
+        val iconFollows by AppSettings.appIconFollowsTheme.collectAsStateWithLifecycle()
+        val iconFollowsTitle = "App icon follows theme"
+        row(iconFollowsTitle, "icon", "launcher", "theme") {
+            SettingsRow(
+                icon = PebblifyIcons.Palette,
+                title = iconFollowsTitle,
+                subtitle = if (iconFollows) {
+                    "Now: " + LauncherIcon.activeName(iconContext)
+                } else {
+                    "Off — the icon keeps its own colour"
+                },
+                trailing = {
+                    SettingsSwitch(
+                        checked = iconFollows,
+                        onCheckedChange = { AppSettings.setAppIconFollowsTheme(it) },
+                    )
+                },
+                onClick = { AppSettings.setAppIconFollowsTheme(!iconFollows) },
+            )
+        }
         val restartTitle = "Update launcher icon"
         val context = LocalContext.current
         row(restartTitle, "icon", "restart", "launcher") {

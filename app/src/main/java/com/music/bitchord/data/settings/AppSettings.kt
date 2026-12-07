@@ -690,6 +690,16 @@ object AppSettings {
     val wavyProgress = MutableStateFlow(false)
 
     /**
+     * Whether the launcher icon follows the theme.
+     *
+     * Off by default: the app keeps the icon it has always worn, and a listener
+     * who wants the icon to change colour with the theme turns this on. A
+     * launcher icon cannot be repainted, so turning it on costs a component
+     * switch — and with it, home-screen shortcuts on every theme change.
+     */
+    val appIconFollowsTheme = MutableStateFlow(false)
+
+    /**
      * Songs starred on this device, by video id.
      *
      * A like needs an account: it is a rating on YouTube Music's side and there
@@ -1738,6 +1748,7 @@ object AppSettings {
         }.getOrDefault(AccentPreset.SAGE)
         customAccent.value = prefs.getString(KEY_ACCENT_CUSTOM, null) ?: AccentPreset.SAGE.hex
         wavyProgress.value = prefs.getBoolean(KEY_WAVY_PROGRESS, false)
+        appIconFollowsTheme.value = prefs.getBoolean(KEY_ICON_FOLLOWS_THEME, false)
         localFavourites.value = readLocalFavourites()
         // Classipod is gone. Anyone who had it selected is moved to the Pebble
         // shell, because its switch no longer exists and a stored value would
@@ -2505,8 +2516,18 @@ object AppSettings {
      * was indistinguishable from "the effect never ran". A setter runs exactly
      * when the choice is made.
      */
+    fun setAppIconFollowsTheme(value: Boolean) {
+        appIconFollowsTheme.value = value
+        prefs.edit().putBoolean(KEY_ICON_FOLLOWS_THEME, value).apply()
+        applyLauncherIcon()
+    }
+
     fun applyLauncherIcon() {
         if (!::appContext.isInitialized) return
+        if (!appIconFollowsTheme.value) {
+            com.music.bitchord.ui.LauncherIcon.useDefault(appContext)
+            return
+        }
         val night = (appContext.resources.configuration.uiMode and
             android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
             android.content.res.Configuration.UI_MODE_NIGHT_YES

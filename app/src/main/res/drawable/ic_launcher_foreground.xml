@@ -20,13 +20,13 @@
         android:scaleX="3"
         android:scaleY="3">
         <path
-            android:fillColor="#FFFF8C42"
+            android:fillColor="#FFB3D489"
             android:pathData="M4 4.5A1.5 1.5 0 0 1 5.5 3h0.8A1.7 1.7 0 0 1 8 4.7V20H5.5A1.5 1.5 0 0 1 4 18.5z" />
         <path
-            android:fillColor="#FFFF8C42"
+            android:fillColor="#FFB3D489"
             android:pathData="M9.6 3.6a1.4 1.4 0 0 1 1.6-1l0.6 0.1a1.5 1.5 0 0 1 1.2 1.7L11.4 20H9.6z" />
         <path
-            android:fillColor="#FFFF8C42"
+            android:fillColor="#FFB3D489"
             android:pathData="M14.4 4.4a1.4 1.4 0 0 1 1.6-1l1.6 0.4a1.5 1.5 0 0 1 1.1 1.8l-2 13.6-3.2-0.7z" />
     </group>
 </vector>
