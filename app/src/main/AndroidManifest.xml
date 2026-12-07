@@ -65,7 +65,6 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:localeConfig="@xml/locales_config"
-        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.BitChord"
         tools:targetApi="34">
@@ -419,7 +418,6 @@
                 android:name=".launcher.IconDefault"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher"
-                android:roundIcon="@mipmap/ic_launcher_round"
                 android:label="@string/app_name"
                 android:enabled="true"
                 android:exported="true">
@@ -444,7 +442,6 @@
                 android:name=".launcher.IconLightSage"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_light_sage"
-                android:roundIcon="@mipmap/ic_launcher_light_sage"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -457,7 +454,6 @@
                 android:name=".launcher.IconLightAmber"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_light_amber"
-                android:roundIcon="@mipmap/ic_launcher_light_amber"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -470,7 +466,6 @@
                 android:name=".launcher.IconLightClay"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_light_clay"
-                android:roundIcon="@mipmap/ic_launcher_light_clay"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -483,7 +478,6 @@
                 android:name=".launcher.IconLightRose"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_light_rose"
-                android:roundIcon="@mipmap/ic_launcher_light_rose"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -496,7 +490,6 @@
                 android:name=".launcher.IconLightLavender"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_light_lavender"
-                android:roundIcon="@mipmap/ic_launcher_light_lavender"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -509,7 +502,6 @@
                 android:name=".launcher.IconLightOcean"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_light_ocean"
-                android:roundIcon="@mipmap/ic_launcher_light_ocean"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -522,7 +514,6 @@
                 android:name=".launcher.IconLightRed"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_light_red"
-                android:roundIcon="@mipmap/ic_launcher_light_red"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -535,7 +526,6 @@
                 android:name=".launcher.IconLightGreen"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_light_green"
-                android:roundIcon="@mipmap/ic_launcher_light_green"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -548,7 +538,6 @@
                 android:name=".launcher.IconLightMint"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_light_mint"
-                android:roundIcon="@mipmap/ic_launcher_light_mint"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -561,7 +550,6 @@
                 android:name=".launcher.IconLightCyan"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_light_cyan"
-                android:roundIcon="@mipmap/ic_launcher_light_cyan"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -574,7 +562,6 @@
                 android:name=".launcher.IconLightIndigo"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_light_indigo"
-                android:roundIcon="@mipmap/ic_launcher_light_indigo"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -587,7 +574,6 @@
                 android:name=".launcher.IconLightMagenta"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_light_magenta"
-                android:roundIcon="@mipmap/ic_launcher_light_magenta"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -600,7 +586,6 @@
                 android:name=".launcher.IconDarkSage"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_dark_sage"
-                android:roundIcon="@mipmap/ic_launcher_dark_sage"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -613,7 +598,6 @@
                 android:name=".launcher.IconDarkAmber"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_dark_amber"
-                android:roundIcon="@mipmap/ic_launcher_dark_amber"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -626,7 +610,6 @@
                 android:name=".launcher.IconDarkClay"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_dark_clay"
-                android:roundIcon="@mipmap/ic_launcher_dark_clay"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -639,7 +622,6 @@
                 android:name=".launcher.IconDarkRose"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_dark_rose"
-                android:roundIcon="@mipmap/ic_launcher_dark_rose"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -652,7 +634,6 @@
                 android:name=".launcher.IconDarkLavender"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_dark_lavender"
-                android:roundIcon="@mipmap/ic_launcher_dark_lavender"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -665,7 +646,6 @@
                 android:name=".launcher.IconDarkOcean"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_dark_ocean"
-                android:roundIcon="@mipmap/ic_launcher_dark_ocean"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -678,7 +658,6 @@
                 android:name=".launcher.IconDarkRed"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_dark_red"
-                android:roundIcon="@mipmap/ic_launcher_dark_red"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -691,7 +670,6 @@
                 android:name=".launcher.IconDarkGreen"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_dark_green"
-                android:roundIcon="@mipmap/ic_launcher_dark_green"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -704,7 +682,6 @@
                 android:name=".launcher.IconDarkMint"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_dark_mint"
-                android:roundIcon="@mipmap/ic_launcher_dark_mint"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -717,7 +694,6 @@
                 android:name=".launcher.IconDarkCyan"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_dark_cyan"
-                android:roundIcon="@mipmap/ic_launcher_dark_cyan"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -730,7 +706,6 @@
                 android:name=".launcher.IconDarkIndigo"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_dark_indigo"
-                android:roundIcon="@mipmap/ic_launcher_dark_indigo"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -743,7 +718,6 @@
                 android:name=".launcher.IconDarkMagenta"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_dark_magenta"
-                android:roundIcon="@mipmap/ic_launcher_dark_magenta"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -756,7 +730,6 @@
                 android:name=".launcher.IconPitchSage"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_pitch_sage"
-                android:roundIcon="@mipmap/ic_launcher_pitch_sage"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -769,7 +742,6 @@
                 android:name=".launcher.IconPitchAmber"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_pitch_amber"
-                android:roundIcon="@mipmap/ic_launcher_pitch_amber"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -782,7 +754,6 @@
                 android:name=".launcher.IconPitchClay"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_pitch_clay"
-                android:roundIcon="@mipmap/ic_launcher_pitch_clay"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -795,7 +766,6 @@
                 android:name=".launcher.IconPitchRose"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_pitch_rose"
-                android:roundIcon="@mipmap/ic_launcher_pitch_rose"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -808,7 +778,6 @@
                 android:name=".launcher.IconPitchLavender"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_pitch_lavender"
-                android:roundIcon="@mipmap/ic_launcher_pitch_lavender"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -821,7 +790,6 @@
                 android:name=".launcher.IconPitchOcean"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_pitch_ocean"
-                android:roundIcon="@mipmap/ic_launcher_pitch_ocean"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -834,7 +802,6 @@
                 android:name=".launcher.IconPitchRed"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_pitch_red"
-                android:roundIcon="@mipmap/ic_launcher_pitch_red"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -847,7 +814,6 @@
                 android:name=".launcher.IconPitchGreen"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_pitch_green"
-                android:roundIcon="@mipmap/ic_launcher_pitch_green"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -860,7 +826,6 @@
                 android:name=".launcher.IconPitchMint"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_pitch_mint"
-                android:roundIcon="@mipmap/ic_launcher_pitch_mint"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -873,7 +838,6 @@
                 android:name=".launcher.IconPitchCyan"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_pitch_cyan"
-                android:roundIcon="@mipmap/ic_launcher_pitch_cyan"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -886,7 +850,6 @@
                 android:name=".launcher.IconPitchIndigo"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_pitch_indigo"
-                android:roundIcon="@mipmap/ic_launcher_pitch_indigo"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">
@@ -899,7 +862,6 @@
                 android:name=".launcher.IconPitchMagenta"
                 android:targetActivity=".MainActivity"
                 android:icon="@mipmap/ic_launcher_pitch_magenta"
-                android:roundIcon="@mipmap/ic_launcher_pitch_magenta"
                 android:label="@string/app_name"
                 android:enabled="false"
                 android:exported="true">

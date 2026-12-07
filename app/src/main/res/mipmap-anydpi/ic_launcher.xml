@@ -2,5 +2,13 @@
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/ic_launcher_background" />
     <foreground android:drawable="@drawable/ic_launcher_foreground" />
-    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
+    <!--
+      No monochrome layer.
+
+      On Android 13+ a monochrome layer tells the launcher it may draw the icon
+      itself: it throws away our background, puts the mark on its own plate and
+      tints it from the wallpaper. With "Themed icons" on, that is a white
+      rounded square with a tinted glyph — which is not the icon this app has.
+      Without the layer the launcher has nothing to theme and draws ours.
+    -->
 </adaptive-icon>
