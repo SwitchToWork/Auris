@@ -213,7 +213,13 @@ internal fun PortraitCredits(
         // and the ellipsis are things about the song, and a filled
         // circle under each turned them into two more buttons on a
         // screen that already has a row of them.
-        if (signedIn && song.localUri == null) {
+        // Shown signed out too.
+        //
+        // A like used to need an account, so the star was hidden without one and
+        // there was no way to keep a song at all. Local favourites exist now, so
+        // the star is the same gesture either way: it rates the account when
+        // there is one and keeps the song on the device when there is not.
+        if (song.localUri == null) {
             val liked = likeStatus == LikeStatus.LIKE
             CircleGlyph(
                 icon = if (liked) PlayerIcons.Liked else PlayerIcons.LikedOff,
