@@ -176,6 +176,14 @@ internal fun PlayerPanelHost(
                         },
                         onDismiss = onDismissMenu,
                         hostOffsetInWindow = { IntOffset(rootOrigin.x.toInt(), rootOrigin.y.toInt()) },
+                        // A card at the foot, not a menu beside the button.
+                        //
+                        // Sixteen rows do not fit in the room around a three-dot
+                        // in the header — it was opening upward over the artwork
+                        // and running off both ends of the screen. As a sheet it
+                        // gets the full width and the whole height to scroll in,
+                        // and it is where a thumb already is.
+                        sheet = true,
                     ) {
                         key(shownOpening[0]) {
                             songMenuBody(menuTrack, SongActionsPresentation.Glass)
