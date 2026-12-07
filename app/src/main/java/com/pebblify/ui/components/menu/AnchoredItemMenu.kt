@@ -35,6 +35,8 @@ internal fun <T : Any> AnchoredItemMenu(
     centered: Boolean = false,
     /** Forces dark (true) or light (false) colours; null follows the theme. */
     dark: Boolean? = null,
+    /** Draws the panel at the foot of the screen rather than beside the anchor. */
+    sheet: Boolean = false,
     content: @Composable ColumnScope.(T) -> Unit,
 ) {
     val presence = rememberMenuPresence(item != null)
@@ -67,6 +69,7 @@ internal fun <T : Any> AnchoredItemMenu(
         pagePlate = true,
         centered = centered,
         dark = dark,
+        sheet = sheet,
     ) {
         key(shown.opening) { content(current) }
     }

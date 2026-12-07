@@ -25,6 +25,7 @@ class MenuHostState : MenuHost {
         val anchorInWindow: Rect?,
         val dark: Boolean?,
         val centered: Boolean,
+        val sheet: Boolean,
         val fromPlayer: Boolean,
         val content: @Composable ColumnScope.(close: () -> Unit) -> Unit,
     )
@@ -36,10 +37,11 @@ class MenuHostState : MenuHost {
         anchorInWindow: Rect?,
         dark: Boolean?,
         centered: Boolean,
+        sheet: Boolean,
         fromPlayer: Boolean,
         content: @Composable ColumnScope.(close: () -> Unit) -> Unit,
     ) {
-        request = Request(anchorInWindow, dark, centered, fromPlayer, content)
+        request = Request(anchorInWindow, dark, centered, sheet, fromPlayer, content)
     }
 
     override fun close() {
@@ -78,6 +80,7 @@ fun MenuHostOverlay(state: MenuHostState, fromPlayer: Boolean? = null) {
         onDismiss = state::close,
         centered = presentation?.centered == true,
         dark = presentation?.dark,
+        sheet = presentation?.sheet == true,
     ) { shown ->
         // The menu caps its height to the room around the button and leaves
         // the scroll to its content; a requester hands over rows, not a

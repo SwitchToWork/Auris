@@ -34,6 +34,8 @@ interface MenuHost {
         anchorInWindow: Rect?,
         dark: Boolean? = null,
         centered: Boolean = false,
+        /** Draws the menu as a card at the foot of the screen, not beside the anchor. */
+        sheet: Boolean = false,
         fromPlayer: Boolean = false,
         content: @Composable ColumnScope.(close: () -> Unit) -> Unit,
     )
