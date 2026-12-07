@@ -106,6 +106,8 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.foundation.border
+import androidx.compose.ui.window.Dialog
+import androidx.compose.material3.Surface
 
 /**
  * The left and right inset every page's content sits at — the artist page's
@@ -891,21 +893,46 @@ fun SignInBanner(
             onDismiss = { showWarning = false },
         )
     } else if (showWarning && onDismiss != null) {
-        AlertDialog(
-            onDismissRequest = { showWarning = false },
-            title = { Text(stringResource(Res.string.sign_in_dismiss_title)) },
-            text = { Text(stringResource(Res.string.sign_in_dismiss_message)) },
-            confirmButton = {
-                TextButton(onClick = { showWarning = false; onDismiss() }) {
-                    Text(stringResource(Res.string.dismiss))
+        // Pebble's own card, not Material's.
+        //
+        // AlertDialog draws a 28dp rectangle with a title/body/buttons grid and
+        // a shadow — a shape that appears nowhere else in this app, over a
+        // scrim it also supplies. This is the same card the rest of the app
+        // uses: a rounded panel, the message in body type, and the two actions
+        // stacked at the foot where a thumb reaches them.
+        Dialog(onDismissRequest = { showWarning = false }) {
+            Surface(
+                shape = RoundedCornerShape(28.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            ) {
+                Column(Modifier.padding(24.dp)) {
+                    Text(
+                        text = stringResource(Res.string.sign_in_dismiss_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        text = stringResource(Res.string.sign_in_dismiss_message),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.height(20.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End,
+                    ) {
+                        TextButton(onClick = { showWarning = false }) {
+                            Text(stringResource(Res.string.cancel))
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        TextButton(onClick = { showWarning = false; onDismiss() }) {
+                            Text(stringResource(Res.string.dismiss))
+                        }
+                    }
                 }
-            },
-            dismissButton = {
-                TextButton(onClick = { showWarning = false }) {
-                    Text(stringResource(Res.string.cancel))
-                }
-            },
-        )
+            }
+        }
     }
 }
 
