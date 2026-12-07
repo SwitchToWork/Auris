@@ -98,16 +98,22 @@ internal fun AppearanceSettings(
                     .padding(start = ROW_INSET, end = ROW_INSET, bottom = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                // Custom has no swatch of its own — it wears the sage hex
-                // until someone types one, which read as a duplicate.
-                AccentPreset.entries.filter { it != AccentPreset.CUSTOM }.forEach { preset ->
+                // Every preset, Custom included.
+                //
+                // Hiding Custom's swatch made the option unreachable: the hex
+                // field below only appears once Custom is the choice, and
+                // nothing could make it the choice. It draws in the colour
+                // actually typed, so it is the custom accent rather than a
+                // second sage.
+                AccentPreset.entries.forEach { preset ->
                     val selected = preset == accent
+                    val swatch = if (preset == AccentPreset.CUSTOM) customAccent else preset.hex
                     Box(
                         modifier = Modifier
                             .size(38.dp)
                             .clip(CircleShape)
                             .background(
-                                PebblePalette.hex(preset.hex) ?: MaterialTheme.colorScheme.primary,
+                                PebblePalette.hex(swatch) ?: MaterialTheme.colorScheme.primary,
                             )
                             .then(
                                 if (selected) {

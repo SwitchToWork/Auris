@@ -2499,6 +2499,9 @@ object AppSettings {
         val value = "#" + clean.uppercase()
         customAccent.value = value
         prefs.edit().putString(KEY_ACCENT_CUSTOM, value).apply()
+        // Typing a colour is choosing it. Without this the hex was saved and
+        // ignored until the Custom swatch was tapped as well.
+        setAccentPreset(AccentPreset.CUSTOM)
     }
 
     fun setAppUi(value: AppUi) {
