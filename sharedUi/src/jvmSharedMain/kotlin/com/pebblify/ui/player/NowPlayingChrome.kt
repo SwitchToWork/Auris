@@ -35,6 +35,7 @@ import androidx.compose.ui.zIndex
 import com.pebblify.data.model.Song
 import com.pebblify.sharedui.resources.*
 import org.jetbrains.compose.resources.stringResource
+import androidx.compose.ui.draw.rotate
 
 /**
  * The strip across the top of the portrait player: the status-bar scrim, the
@@ -183,7 +184,12 @@ internal fun PlayerTopStrip(
                     painter = PlayerIcons.ChevronDown.painter(),
                     contentDescription = null,
                     tint = headerInk.value,
-                    modifier = Modifier.size(26.dp),
+                    // A quarter turn clockwise: ">" becomes "v".
+                    //
+                    // The icon set has no down chevron, and this one is Material's
+                    // chevron_right — so the close mark pointed at the right edge
+                    // of the screen instead of down at the page it returns to.
+                    modifier = Modifier.size(26.dp).rotate(90f),
                 )
             }
             // [p] is the shared album-to-panel transition. Keeping this in
