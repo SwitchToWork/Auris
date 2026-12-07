@@ -106,6 +106,25 @@ object LauncherIcon {
         Runtime.getRuntime().exit(0)
     }
 
+    /**
+     * Which icon the package says is enabled, as "Pitch · Clay".
+     *
+     * Shown in Appearance so "nothing happened" can be told apart from "the
+     * launcher did not repaint": if this reads the new colour and the home
+     * screen still shows the old one, the switch worked and the launcher is
+     * caching. If it still reads the old colour, the switch never ran.
+     */
+    fun activeName(context: Context): String {
+        val pm = context.packageManager
+        val pkg = context.packageName
+        val on = ALL.firstOrNull { isEnabled(pm, pkg, it) } ?: return "none"
+        val parts = on.removePrefix(".launcher.Icon")
+        val mode = MODES.firstOrNull { parts.startsWith(it.replaceFirstChar(Char::uppercase)) }
+            ?: return on
+        val colour = parts.removePrefix(mode.replaceFirstChar(Char::uppercase))
+        return mode.replaceFirstChar(Char::uppercase) + " · " + colour
+    }
+
     /** The preset's own icon, or the nearest of the twelve for a typed colour. */
     private fun nearestColour(accent: AccentPreset, customHex: String): String {
         if (accent != AccentPreset.CUSTOM) {

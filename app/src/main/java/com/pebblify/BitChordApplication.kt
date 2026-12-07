@@ -252,6 +252,12 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory {
             backgroundScope().launch { Innertube.ensureSessionScope() }
         }
         AppSettings.init(this, authStore)
+        // Point the launcher at the right icon on every cold start.
+        //
+        // The setters do this when a choice is made, but a launcher that cached
+        // an old component keeps showing it until the package changes; a start
+        // is the one moment the app is definitely running and can re-assert it.
+        runCatching { AppSettings.applyLauncherIcon() }
         com.pebblify.data.settings.MediaProgress.init(this)
         com.pebblify.data.settings.PodcastLibrary.init(this)
         // Before anything resolves a track: an addon with `checkValidLossless`

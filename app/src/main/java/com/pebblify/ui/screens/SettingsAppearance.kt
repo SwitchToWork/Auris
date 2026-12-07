@@ -161,7 +161,8 @@ internal fun AppearanceSettings(
             SettingsRow(
                 icon = PebblifyIcons.Refresh,
                 title = restartTitle,
-                subtitle = "Restarts the app so the home screen picks up the new colour",
+                subtitle = "Now: " + LauncherIcon.activeName(context) +
+                    " — restarts the app so the home screen picks it up",
                 onClick = {
                     // The setters already applied it when the choice was made;
                     // this re-applies in case the theme came from elsewhere,
