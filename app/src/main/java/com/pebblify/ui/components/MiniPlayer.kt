@@ -89,6 +89,12 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import kotlin.math.abs
 import kotlin.math.sqrt
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 
 /**
  * The transport buttons' touch target. Material's default 48dp is what a bar
@@ -215,19 +221,38 @@ internal fun Modifier.miniArtPadding(art: MiniArt): Modifier = layout { measurab
  * [FloatingBottomBar] directly below it, so the two shapes are the same family.
  */
 /**
- * Pebble's mini player is a card, not a pill — but its corners have to survive
- * the bar's height moving.
+ * Pebble's mini player is a card: 22dp, the same family as the page cards.
+ *
+ * The radius is clamped to half the height rather than being a fixed corner.
  *
  * The bar grows out of the player's collapse, so its height animates from almost
- * nothing to 60dp. A fixed 22dp radius on a 20dp-tall bar is a semicircle, and on
- * the settled 60dp bar it is a card: the shape appeared to balloon to fully round
- * and then snap back square, when nothing was morphing at all — the height was,
- * and the radius was not following it.
+ * nothing to 60dp. A plain 22dp radius on a 20dp-tall bar is a semicircle, and on
+ * the settled bar it is a card — the shape appeared to balloon to fully round and
+ * then snap back square, when nothing was morphing at all: the height was, and
+ * the radius was not following it.
  *
- * Half the height, so the corners are the same curve at every size the bar is
- * ever drawn at.
+ * Clamping keeps the card corner everywhere it fits and stops it ever exceeding
+ * half the height, so the collapse no longer passes through a pill on its way.
  */
-private val PillShape = RoundedCornerShape(percent = 50)
+private val CardShape: Shape = object : Shape {
+    override fun createOutline(
+        size: Size,
+        layoutDirection: LayoutDirection,
+        density: Density,
+    ): Outline {
+        val radius = with(density) { 22.dp.toPx() }
+            .coerceAtMost(size.minDimension / 2f)
+        return Outline.Rounded(
+            RoundRect(
+                left = 0f,
+                top = 0f,
+                right = size.width,
+                bottom = size.height,
+                cornerRadius = CornerRadius(radius),
+            ),
+        )
+    }
+}
 
 /** Distance that makes a horizontal drag an intentional track change. */
 private val TRACK_SWIPE_THRESHOLD = 72.dp
@@ -503,7 +528,7 @@ fun MiniPlayer(
 ) {
     val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val haptics = rememberHaptics()
-    val shape = PillShape
+    val shape = CardShape
     val art = MiniArt.Expanded
     Box(
         modifier = modifier
