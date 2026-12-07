@@ -2,9 +2,9 @@
 <!--
   The library mark in lavender.
 
-  An adaptive icon is a 108dp canvas with a 72dp safe zone in the middle. The
-  group scales the 24dp glyph by three and centres it there — without it the
-  artwork fills the whole canvas and a circular mask crops the bars.
+  Same glyph, same scale and same centring as the default icon: 2.4 inside the
+  108dp canvas, which leaves the air the tab bar has around it. At 3 the slanted
+  third bar ran into the safe-zone edge and a circular mask cropped it.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
@@ -12,10 +12,10 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <group
-        android:translateX="18"
-        android:translateY="18"
-        android:scaleX="3"
-        android:scaleY="3">
+        android:translateX="25.2"
+        android:translateY="25.2"
+        android:scaleX="2.4"
+        android:scaleY="2.4">
         <path android:fillColor="#FFB7A6E8" android:pathData="M4 4.5A1.5 1.5 0 0 1 5.5 3h0.8A1.7 1.7 0 0 1 8 4.7V20H5.5A1.5 1.5 0 0 1 4 18.5z" />
         <path android:fillColor="#FFB7A6E8" android:pathData="M9.6 3.6a1.4 1.4 0 0 1 1.6-1l0.6 0.1a1.5 1.5 0 0 1 1.2 1.7L11.4 20H9.6z" />
         <path android:fillColor="#FFB7A6E8" android:pathData="M14.4 4.4a1.4 1.4 0 0 1 1.6-1l1.6 0.4a1.5 1.5 0 0 1 1.1 1.8l-2 13.6-3.2-0.7z" />
