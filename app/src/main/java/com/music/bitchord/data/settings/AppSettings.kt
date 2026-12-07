@@ -260,6 +260,8 @@ enum class SongSort {
 object AppSettings {
 
     private lateinit var prefs: SharedPreferences
+    /** Kept for the launcher icon, which needs a Context to switch components. */
+    private lateinit var appContext: Context
 
     /** Only for the Discord, WebDAV and SMB secrets — everything else on here is plain prefs. */
     private lateinit var authStore: AuthStore
@@ -1595,6 +1597,7 @@ object AppSettings {
     private var lowEndDevice = false
 
     fun init(context: Context, authStore: AuthStore) {
+        appContext = context.applicationContext
         prefs = context.getSharedPreferences("bitchord_settings", Context.MODE_PRIVATE)
         this.authStore = authStore
         lowEndDevice = runCatching {
@@ -2404,6 +2407,7 @@ object AppSettings {
     fun setThemeMode(value: ThemeMode) {
         themeMode.value = value
         prefs.edit().putString(KEY_THEME, value.name).apply()
+        applyLauncherIcon()
     }
 
     /** True when this song is starred on the device. */
@@ -2490,6 +2494,29 @@ object AppSettings {
     fun setAccentPreset(value: AccentPreset) {
         accentPreset.value = value
         prefs.edit().putString(KEY_ACCENT, value.name).apply()
+        applyLauncherIcon()
+    }
+
+    /**
+     * Points the launcher at the icon for the current theme and accent.
+     *
+     * Called from the setters rather than from a composable effect: the effect
+     * depended on the root recomposing for the right keys, and "nothing changed"
+     * was indistinguishable from "the effect never ran". A setter runs exactly
+     * when the choice is made.
+     */
+    fun applyLauncherIcon() {
+        if (!::appContext.isInitialized) return
+        val night = (appContext.resources.configuration.uiMode and
+            android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
+        com.music.bitchord.ui.LauncherIcon.apply(
+            context = appContext,
+            mode = themeMode.value,
+            accent = accentPreset.value,
+            customHex = customAccent.value,
+            systemInDark = night,
+        )
     }
 
     /** Accepts "#RRGGBB" or "RRGGBB"; anything else is ignored rather than saved. */
@@ -2502,6 +2529,7 @@ object AppSettings {
         // Typing a colour is choosing it. Without this the hex was saved and
         // ignored until the Custom swatch was tapped as well.
         setAccentPreset(AccentPreset.CUSTOM)
+        applyLauncherIcon()
     }
 
     fun setAppUi(value: AppUi) {

@@ -163,13 +163,10 @@ internal fun AppearanceSettings(
                 title = restartTitle,
                 subtitle = "Restarts the app so the home screen picks up the new colour",
                 onClick = {
-                    LauncherIcon.apply(
-                        context = context,
-                        mode = theme,
-                        accent = accent,
-                        customHex = customAccent,
-                        systemInDark = isSystemInDarkTheme(),
-                    )
+                    // The setters already applied it when the choice was made;
+                    // this re-applies in case the theme came from elsewhere,
+                    // then cold-starts so the launcher re-reads the component.
+                    AppSettings.applyLauncherIcon()
                     LauncherIcon.restart(context)
                 },
             )
