@@ -26,13 +26,30 @@ object LauncherIcon {
     /** Light, dark and pitch black, in that order. */
     private val MODES = listOf("light", "dark", "pitch")
 
-    /** The six named accents, in [AccentPreset] order. */
-    private val ACCENTS = listOf("sage", "lavender", "ocean", "rose", "amber", "clay")
+    /**
+     * The twelve icon colours.
+     *
+     * The six presets are among them, so a preset is exact. The other six fill
+     * the gaps between them so a typed colour lands within about fifteen
+     * degrees of hue instead of snapping to the nearest of six.
+     */
+    private val COLOURS = listOf(
+        "sage", "amber", "clay", "rose", "lavender", "ocean",
+        "red", "green", "mint", "cyan", "indigo", "magenta",
+    )
+
+    /** Hex per icon colour, for choosing the nearest to a typed one. */
+    private val HEX = mapOf(
+        "sage" to "#B3D489", "amber" to "#E8C169", "clay" to "#D99A6C",
+        "rose" to "#E79BAE", "lavender" to "#B7A6E8", "ocean" to "#7FB6E0",
+        "red" to "#E2705F", "green" to "#7FBF6A", "mint" to "#6FCBB0",
+        "cyan" to "#6FC4D6", "indigo" to "#8E9BE8", "magenta" to "#D98FCB",
+    )
 
     /** Every alias the manifest declares. */
     private val ALL: List<String> = MODES.flatMap { mode ->
-        ACCENTS.map { accent -> ".launcher.Icon${mode.replaceFirstChar(Char::uppercase)}${
-            accent.replaceFirstChar(Char::uppercase)
+        COLOURS.map { colour -> ".launcher.Icon${mode.replaceFirstChar(Char::uppercase)}${
+            colour.replaceFirstChar(Char::uppercase)
         }" }
     }
 
@@ -56,9 +73,9 @@ object LauncherIcon {
             ThemeMode.PITCH_BLACK -> "pitch"
             ThemeMode.SYSTEM -> if (systemInDark) "dark" else "light"
         }
-        val accentName = nearestAccent(accent, customHex)
+        val colourName = nearestColour(accent, customHex)
         val wanted = ".launcher.Icon${modeName.replaceFirstChar(Char::uppercase)}${
-            accentName.replaceFirstChar(Char::uppercase)
+            colourName.replaceFirstChar(Char::uppercase)
         }"
         val pm = context.packageManager
         val pkg = context.packageName
@@ -89,11 +106,16 @@ object LauncherIcon {
         Runtime.getRuntime().exit(0)
     }
 
-    private fun nearestAccent(accent: AccentPreset, customHex: String): String {
-        if (accent != AccentPreset.CUSTOM) return accent.name.lowercase()
-        val want = parseHex(customHex) ?: return "sage"
-        return ACCENTS.minByOrNull { name ->
-            val candidate = parseHex(AccentPreset.valueOf(name.uppercase()).hex) ?: return@minByOrNull Int.MAX_VALUE
+    /** The preset's own icon, or the nearest of the twelve for a typed colour. */
+    private fun nearestColour(accent: AccentPreset, customHex: String): String {
+        if (accent != AccentPreset.CUSTOM) {
+            val name = accent.name.lowercase()
+            if (name in COLOURS) return name
+        }
+        val want = parseHex(if (accent == AccentPreset.CUSTOM) customHex else accent.hex)
+            ?: return "sage"
+        return COLOURS.minByOrNull { name ->
+            val candidate = parseHex(HEX.getValue(name)) ?: return@minByOrNull Int.MAX_VALUE
             val dr = (want shr 16 and 0xFF) - (candidate shr 16 and 0xFF)
             val dg = (want shr 8 and 0xFF) - (candidate shr 8 and 0xFF)
             val db = (want and 0xFF) - (candidate and 0xFF)
