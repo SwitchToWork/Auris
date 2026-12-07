@@ -94,6 +94,13 @@ object LauncherIcon {
             ?: ALL.firstOrNull { isEnabled(pm, pkg, it) }
             ?: ALL.first()
         set(pm, pkg, target, enabled = true)
+        // The default icon goes off too.
+        //
+        // It was left out of this list — it is not in [ALL] — so turning the
+        // theme icons on enabled a second launcher entry and left the original
+        // one live. The launcher then had two to choose from and kept showing
+        // the one it already had.
+        set(pm, pkg, DEFAULT_ALIAS, enabled = false)
         ALL.filter { it != target }.forEach { set(pm, pkg, it, enabled = false) }
     }
 
@@ -160,9 +167,20 @@ object LauncherIcon {
         return clean.toIntOrNull(16)
     }
 
+    /**
+     * Explicitly enabled, or never touched and enabled in the manifest.
+     *
+     * DEFAULT is the state a component has before anything sets it, and it means
+     * "whatever the manifest says". Only the default icon is enabled there, so
+     * DEFAULT counts for it and not for the thirty-six theme icons — treating it
+     * as enabled made the readout name an icon that was not on.
+     */
     private fun isEnabled(pm: PackageManager, pkg: String, name: String): Boolean = runCatching {
-        pm.getComponentEnabledSetting(ComponentName(pkg, pkg + name)) !=
-            PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+        when (pm.getComponentEnabledSetting(ComponentName(pkg, pkg + name))) {
+            PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true
+            PackageManager.COMPONENT_ENABLED_STATE_DEFAULT -> name == DEFAULT_ALIAS
+            else -> false
+        }
     }.getOrDefault(false)
 
     private fun set(pm: PackageManager, pkg: String, name: String, enabled: Boolean) {
