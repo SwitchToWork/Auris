@@ -255,8 +255,7 @@ fun AnchoredMenu(
                         layout(widthPx, heightPx) {
                             placeable.place(left, (bottom - placeable.height).coerceAtLeast(top))
                         }
-                        return@layout
-                    }
+                    } else {
                     val menuWidthPx = menuWidth.roundToPx()
                         .coerceAtMost((right - left).coerceAtLeast(0))
                     val button = anchor() ?: IntRect(right, top, right, top)
@@ -283,6 +282,7 @@ fun AnchoredMenu(
                     }
                     val y = menuY(slot, placeable.height)
                     layout(widthPx, heightPx) { placeable.place(x, y) }
+                    }
                 }
                 .graphicsLayer {
                     val p = progress.value.coerceIn(0f, 1f)
