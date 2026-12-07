@@ -10,6 +10,16 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <!-- Saving a track to Music outlives the screen it was asked from. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!--
+      Used for one thing: restarting the home launcher after the icon changes.
+
+      A launcher caches the icon it read at install and is under no obligation to
+      notice a component switch, so the icon appears not to change until the
+      device is rebooted. Killing the launcher's background process makes it
+      start again and re-read, which is what apps with selectable icons do.
+    -->
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
+
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!-- Touch feedback. The system's own haptics switch is honoured on top of
