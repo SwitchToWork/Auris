@@ -157,6 +157,11 @@ internal fun AppearanceSettings(
         // the shortest path to that: switch the alias, then cold-start.
         val restartTitle = "Update launcher icon"
         val context = LocalContext.current
+        // Read during composition, not in the click.
+        //
+        // isSystemInDarkTheme() is @Composable, and onClick is an ordinary
+        // lambda — calling it there does not compile.
+        val systemInDark = isSystemInDarkTheme()
         row(restartTitle, "icon", "restart", "launcher") {
             SettingsRow(
                 icon = PebblifyIcons.Refresh,
@@ -168,7 +173,7 @@ internal fun AppearanceSettings(
                         mode = theme,
                         accent = accent,
                         customHex = customAccent,
-                        systemInDark = isSystemInDarkTheme(),
+                        systemInDark = systemInDark,
                     )
                     LauncherIcon.restart(context)
                 },
