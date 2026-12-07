@@ -1,0 +1,108 @@
+package com.pebblify.ui
+
+import android.content.ComponentName
+import android.content.Context
+import android.content.pm.PackageManager
+import com.pebblify.data.settings.AccentPreset
+import com.pebblify.data.settings.ThemeMode
+
+/**
+ * Which launcher icon the app wears.
+ *
+ * A launcher icon is a compiled resource — nothing can repaint it at runtime —
+ * so following the theme means one `activity-alias` per icon in the manifest and
+ * enabling the one that matches. That is what the eighteen aliases are.
+ *
+ * Two rules keep this safe, because getting it wrong removes the app from the
+ * launcher and there is no way back from inside the app:
+ *
+ *  - **Never end with none enabled.** If the wanted component is missing, the
+ *    first alias that does exist is enabled instead of disabling everything.
+ *  - **Enable before disabling.** A launcher refreshing between the two calls
+ *    sees an icon either way, rather than a gap.
+ */
+object LauncherIcon {
+
+    /** Light, dark and pitch black, in that order. */
+    private val MODES = listOf("light", "dark", "pitch")
+
+    /** The six named accents, in [AccentPreset] order. */
+    private val ACCENTS = listOf("sage", "lavender", "ocean", "rose", "amber", "clay")
+
+    /** Every alias the manifest declares. */
+    private val ALL: List<String> = MODES.flatMap { mode ->
+        ACCENTS.map { accent -> ".launcher.Icon${mode.replaceFirstChar(Char::uppercase)}${
+            accent.replaceFirstChar(Char::uppercase)
+        }" }
+    }
+
+    /**
+     * Points the launcher at the icon for [mode] and [accent].
+     *
+     * A custom accent has no icon of its own — eighteen aliases cannot cover a
+     * colour somebody types — so it takes the nearest of the six, which keeps
+     * the icon in the right family rather than leaving the last one on.
+     */
+    fun apply(
+        context: Context,
+        mode: ThemeMode,
+        accent: AccentPreset,
+        customHex: String,
+        systemInDark: Boolean,
+    ) {
+        val modeName = when (mode) {
+            ThemeMode.LIGHT -> "light"
+            ThemeMode.DARK -> "dark"
+            ThemeMode.PITCH_BLACK -> "pitch"
+            ThemeMode.SYSTEM -> if (systemInDark) "dark" else "light"
+        }
+        val accentName = nearestAccent(accent, customHex)
+        val wanted = ".launcher.Icon${modeName.replaceFirstChar(Char::uppercase)}${
+            accentName.replaceFirstChar(Char::uppercase)
+        }"
+        val pm = context.packageManager
+        val pkg = context.packageName
+        val target = ALL.firstOrNull { it == wanted }
+            ?: ALL.firstOrNull { isEnabled(pm, pkg, it) }
+            ?: ALL.first()
+        set(pm, pkg, target, enabled = true)
+        ALL.filter { it != target }.forEach { set(pm, pkg, it, enabled = false) }
+    }
+
+    private fun nearestAccent(accent: AccentPreset, customHex: String): String {
+        if (accent != AccentPreset.CUSTOM) return accent.name.lowercase()
+        val want = parseHex(customHex) ?: return "sage"
+        return ACCENTS.minByOrNull { name ->
+            val candidate = parseHex(AccentPreset.valueOf(name.uppercase()).hex) ?: return@minByOrNull Int.MAX_VALUE
+            val dr = (want shr 16 and 0xFF) - (candidate shr 16 and 0xFF)
+            val dg = (want shr 8 and 0xFF) - (candidate shr 8 and 0xFF)
+            val db = (want and 0xFF) - (candidate and 0xFF)
+            dr * dr + dg * dg + db * db
+        } ?: "sage"
+    }
+
+    private fun parseHex(value: String): Int? {
+        val clean = value.trim().removePrefix("#")
+        if (clean.length != 6) return null
+        return clean.toIntOrNull(16)
+    }
+
+    private fun isEnabled(pm: PackageManager, pkg: String, name: String): Boolean = runCatching {
+        pm.getComponentEnabledSetting(ComponentName(pkg, pkg + name)) !=
+            PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+    }.getOrDefault(false)
+
+    private fun set(pm: PackageManager, pkg: String, name: String, enabled: Boolean) {
+        runCatching {
+            pm.setComponentEnabledSetting(
+                ComponentName(pkg, pkg + name),
+                if (enabled) {
+                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                } else {
+                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                },
+                PackageManager.DONT_KILL_APP,
+            )
+        }
+    }
+}

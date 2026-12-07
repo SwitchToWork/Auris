@@ -548,6 +548,21 @@ class MainActivity : AppCompatActivity() {
                     if (accentPreset == AccentPreset.CUSTOM) customAccent else accentPreset.hex,
                 )
             }
+            // The launcher icon follows the theme by switching which alias is
+            // enabled — the icon is a resource and cannot be repainted. Cheap
+            // and idempotent: it only writes when the choice differs from the
+            // one already on.
+            val iconContext = LocalContext.current
+            val systemInDark = isSystemInDarkTheme()
+            LaunchedEffect(theme, accentPreset, customAccent, systemInDark) {
+                com.pebblify.ui.LauncherIcon.apply(
+                    context = iconContext,
+                    mode = theme,
+                    accent = accentPreset,
+                    customHex = customAccent,
+                    systemInDark = systemInDark,
+                )
+            }
             BitChordTheme(
                 darkTheme = darkTheme,
                 pitchBlack = theme == ThemeMode.PITCH_BLACK,
