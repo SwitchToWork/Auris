@@ -80,6 +80,8 @@ import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import com.music.bitchord.ui.player.PlayerDock
 import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeEffect
+import dev.chrisbanes.haze.HazeInputScale
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials
 import kotlinx.coroutines.Job
@@ -513,11 +515,30 @@ fun MiniPlayer(
                 onBlocked = onBlockedControl,
             )
             .clip(shape)
-            // Flat card, no frost and no rim. Pebble has no glass: a card on a
-            // tinted page reads as raised on its own, and the blur was the most
-            // expensive thing drawn on every screen that has this bar. The
-            // reduce-blur switch still exists for the rest of the app.
-            .background(pebble.card)
+            // Frosted, like the tab bar under it.
+            //
+            // It was flat for a while: the blur is the most expensive thing
+            // drawn on every screen that has this bar, and it was cut in a
+            // performance pass along with the rest. That left the bar the only
+            // opaque surface over a page that scrolls behind it, so it read as a
+            // hole rather than as part of the same material as the nav pill.
+            //
+            // Back, at a third of the samples and scaled up — the same trade the
+            // tab bar makes — and still off entirely when "Reduce dynamic blur"
+            // is on.
+            .then(
+                if (reduceDynamicBlur) {
+                    Modifier.background(pebble.card)
+                } else {
+                    Modifier.hazeEffect(
+                        state = hazeState,
+                        style = HazeMaterials.regular(pebble.card),
+                    ) {
+                        inputScale = HazeInputScale.Fixed(0.33f)
+                        noiseFactor = 0f
+                    }
+                },
+            )
             // Deliberately silent: the whole bar is the target, so it catches
             // stray taps meant for the page behind it, and the sheet rising is
             // its own confirmation. The glyphs on it still buzz.
