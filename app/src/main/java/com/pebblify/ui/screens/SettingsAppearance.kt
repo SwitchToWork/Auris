@@ -156,6 +156,7 @@ internal fun AppearanceSettings(
         // not show on the home screen until it re-reads the component. This is
         // the shortest path to that: switch the alias, then cold-start.
         // Opt-in: the icon keeps the colour it shipped with until this is on.
+        val iconContext = LocalContext.current
         val iconFollows by AppSettings.appIconFollowsTheme.collectAsStateWithLifecycle()
         val iconFollowsTitle = "App icon follows theme"
         row(iconFollowsTitle, "icon", "launcher", "theme") {
@@ -163,7 +164,7 @@ internal fun AppearanceSettings(
                 icon = PebblifyIcons.Palette,
                 title = iconFollowsTitle,
                 subtitle = if (iconFollows) {
-                    "Now: " + LauncherIcon.activeName(context)
+                    "Now: " + LauncherIcon.activeName(iconContext)
                 } else {
                     "Off — the icon keeps its own colour"
                 },
