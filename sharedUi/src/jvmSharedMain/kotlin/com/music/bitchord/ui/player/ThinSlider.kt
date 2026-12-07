@@ -54,9 +54,9 @@ import kotlin.math.cos
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import kotlin.math.sin
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.ui.pebble.LocalWavyProgress
 
 /** How much taller the Automix window's slice grows while its panel is open. */
@@ -300,12 +300,19 @@ fun ThinSlider(
             val barHeight = height.toPx()
             val barTop = (size.height - barHeight) / 2f
             val radius = CornerRadius(barHeight / 2f)
-            drawRoundRect(
-                color = inactiveColor,
-                topLeft = Offset(0f, barTop),
-                size = Size(size.width, barHeight),
-                cornerRadius = radius,
-            )
+            // The track is a capsule, or a wave when the waveform is on.
+            //
+            // Drawing both was the straight line: the capsule sat under the wave
+            // and filled the troughs, so the bar read as a wave with a solid bar
+            // running through it. The wave draws its own track below.
+            if (!wavyProgress) {
+                drawRoundRect(
+                    color = inactiveColor,
+                    topLeft = Offset(0f, barTop),
+                    size = Size(size.width, barHeight),
+                    cornerRadius = radius,
+                )
+            }
             // Between the two track colours, and drawn *under* the played fill:
             // once the playhead reaches the window the transition is no longer
             // upcoming, and the ordinary progress colour taking it over is what
@@ -344,37 +351,59 @@ fun ThinSlider(
             // zero progress retires with the fill instead of sitting as a
             // dot under the sheen.
             val filled = size.width * fraction * fillFactor
-            if (filled > 0f) {
+            if (wavyProgress) {
+                // The wave runs the whole track, not just the played part.
+                //
+                // Drawn only up to the fill, it stopped dead at the thumb and
+                // the rest of the bar stayed a capsule — a wave that turned into
+                // a straight line halfway across, which read as a drawing bug
+                // rather than as progress. The full wave is laid down in the
+                // track colour and the played stretch is drawn over it, so the
+                // shape is continuous and only its colour carries progress.
+                //
+                // Static, not animated: a phase that moves means a path rebuilt
+                // every frame of playback, which is the one thing this bar must
+                // not do.
+                val midY = barTop + barHeight / 2f
+                val amp = barHeight * 0.85f
+                val wave = Path().apply {
+                    moveTo(0f, midY)
+                    var x = 0f
+                    while (x <= size.width) {
+                        lineTo(x, midY + amp * sin(x / (barHeight * 3.4f) * 6.2832f))
+                        x += 3f
+                    }
+                }
+                val stroke = Stroke(
+                    width = barHeight,
+                    cap = StrokeCap.Round,
+                    join = StrokeJoin.Round,
+                )
+                drawPath(path = wave, color = inactiveColor, style = stroke)
+                if (filled > 0f) {
+                    val alpha = if (dragging) {
+                        activeColor.alpha
+                    } else {
+                        mixPulse?.alpha(activeColor.alpha) ?: activeColor.alpha
+                    }
+                    val width = filled.coerceAtLeast(barHeight * fillFactor).coerceAtMost(size.width)
+                    clipRect(right = width) {
+                        drawPath(
+                            path = wave,
+                            color = activeColor.copy(alpha = alpha),
+                            style = stroke,
+                        )
+                    }
+                }
+            } else if (filled > 0f) {
                 val alpha = if (dragging) activeColor.alpha else mixPulse?.alpha(activeColor.alpha) ?: activeColor.alpha
                 val width = filled.coerceAtLeast(barHeight * fillFactor).coerceAtMost(size.width)
-                if (wavyProgress) {
-                    // A waveform instead of a capsule: the same fill, drawn as a
-                    // sine along its length. Static, not animated — a phase that
-                    // moves means a path rebuilt on every frame of playback,
-                    // which is the one thing this bar must not do.
-                    val midY = barTop + barHeight / 2f
-                    val amp = barHeight * 0.85f
-                    val wave = Path().apply {
-                        moveTo(0f, midY)
-                        var x = 0f
-                        while (x <= width) {
-                            lineTo(x, midY + amp * sin(x / (barHeight * 3.4f) * 6.2832f))
-                            x += 3f
-                        }
-                    }
-                    drawPath(
-                        path = wave,
-                        color = activeColor.copy(alpha = alpha),
-                        style = Stroke(width = barHeight, cap = StrokeCap.Round, join = StrokeJoin.Round),
-                    )
-                } else {
-                    drawRoundRect(
-                        color = activeColor.copy(alpha = alpha),
-                        topLeft = Offset(0f, barTop),
-                        size = Size(width, barHeight),
-                        cornerRadius = radius,
-                    )
-                }
+                drawRoundRect(
+                    color = activeColor.copy(alpha = alpha),
+                    topLeft = Offset(0f, barTop),
+                    size = Size(width, barHeight),
+                    cornerRadius = radius,
+                )
             }
         }
         // Composed only while switching or mixing. The infinite animation therefore costs no
