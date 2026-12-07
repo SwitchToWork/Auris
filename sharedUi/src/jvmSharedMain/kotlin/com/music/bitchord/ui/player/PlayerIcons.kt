@@ -132,6 +132,14 @@ object PlayerIcons {
      * one stroke weight, and two strokes that meet at a rounded point are the
      * whole of it.
      */
+    /**
+     * The chevron, pointing right.
+     *
+     * Named for its role, not its direction: the set has no down chevron, and
+     * this one is turned a quarter turn where it is drawn. It was called
+     * ChevronDown while still pointing right, which is why the player's close
+     * mark has been a ">" — see the rotation in [PlayerTopStrip].
+     */
     val ChevronDown = PlayerIcon.Vector(PebblifyIcons.Chevron)
 
     /** Lyrics, in the player's bottom row. */
