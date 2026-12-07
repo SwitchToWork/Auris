@@ -69,6 +69,26 @@ object LauncherIcon {
         ALL.filter { it != target }.forEach { set(pm, pkg, it, enabled = false) }
     }
 
+    /**
+     * Relaunches the app.
+     *
+     * The launcher keeps its own icon cache in its own process, so nothing this
+     * app does repaints the home screen instantly. A cold start makes the
+     * launcher re-read the component, which is the closest a button can get to
+     * "show me the new colour now".
+     */
+    fun restart(context: Context) {
+        val intent = context.packageManager
+            .getLaunchIntentForPackage(context.packageName)
+            ?.addFlags(
+                android.content.Intent.FLAG_ACTIVITY_NEW_TASK or
+                    android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK,
+            )
+            ?: return
+        context.startActivity(intent)
+        Runtime.getRuntime().exit(0)
+    }
+
     private fun nearestAccent(accent: AccentPreset, customHex: String): String {
         if (accent != AccentPreset.CUSTOM) return accent.name.lowercase()
         val want = parseHex(customHex) ?: return "sage"

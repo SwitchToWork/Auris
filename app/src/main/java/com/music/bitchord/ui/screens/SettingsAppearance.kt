@@ -48,6 +48,9 @@ import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.pebble
 import com.music.bitchord.ui.theme.AppFonts
 import kotlin.math.roundToInt
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.isSystemInDarkTheme
+import com.music.bitchord.ui.LauncherIcon
 /** The Appearance category: theme, fonts and Liquid Glass. */
 @Composable
 internal fun AppearanceSettings(
@@ -149,6 +152,28 @@ internal fun AppearanceSettings(
         // The Classipod shell is gone. Its switch was the only way in, and a
         // second interface living in the same app meant every design decision
         // had to be made twice.
+        // The launcher caches icons in its own process, so a colour change does
+        // not show on the home screen until it re-reads the component. This is
+        // the shortest path to that: switch the alias, then cold-start.
+        val restartTitle = "Update launcher icon"
+        val context = LocalContext.current
+        row(restartTitle, "icon", "restart", "launcher") {
+            SettingsRow(
+                icon = PebblifyIcons.Refresh,
+                title = restartTitle,
+                subtitle = "Restarts the app so the home screen picks up the new colour",
+                onClick = {
+                    LauncherIcon.apply(
+                        context = context,
+                        mode = theme,
+                        accent = accent,
+                        customHex = customAccent,
+                        systemInDark = isSystemInDarkTheme(),
+                    )
+                    LauncherIcon.restart(context)
+                },
+            )
+        }
         val reduceAnimationTitle = stringResource(R.string.reduce_animation)
         row(reduceAnimationTitle, "motion") {
             SettingsRow(
