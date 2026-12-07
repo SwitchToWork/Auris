@@ -135,9 +135,10 @@ object LauncherIcon {
     }.getOrDefault(false)
 
     private fun set(pm: PackageManager, pkg: String, name: String, enabled: Boolean) {
-        runCatching {
+        val component = ComponentName(pkg, pkg + name)
+        try {
             pm.setComponentEnabledSetting(
-                ComponentName(pkg, pkg + name),
+                component,
                 if (enabled) {
                     PackageManager.COMPONENT_ENABLED_STATE_ENABLED
                 } else {
@@ -145,6 +146,14 @@ object LauncherIcon {
                 },
                 PackageManager.DONT_KILL_APP,
             )
+            android.util.Log.i(TAG, "icon " + (if (enabled) "on " else "off") + component.className)
+        } catch (e: Exception) {
+            // Was silent, which made "nothing changed" impossible to diagnose:
+            // a missing component and a refused write looked identical. The
+            // catch stays — a crash here is worse — but it says so now.
+            android.util.Log.w(TAG, "icon switch failed for ${component.className}", e)
         }
     }
+
+    private const val TAG = "LauncherIcon"
 }
