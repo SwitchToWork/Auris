@@ -105,6 +105,36 @@ object LauncherIcon {
     }
 
     /**
+     * Makes the home launcher re-read the icon.
+     *
+     * A launcher is under no obligation to notice a component switch — it caches
+     * the icon it read at install, and most of them keep showing it until they
+     * are restarted. Killing the launcher's background process is what apps with
+     * selectable icons do: it starts again on the next home press and reads the
+     * component that is now enabled.
+     *
+     * Needs KILL_BACKGROUND_PROCESSES, and even then it is a request rather than
+     * a command — the platform may decline, and some launchers are not background
+     * processes at all. Nothing here depends on it having worked.
+     */
+    fun refreshLauncher(context: Context) {
+        runCatching {
+            val pm = context.packageManager
+            val am = context.getSystemService(android.app.ActivityManager::class.java)
+            val home = android.content.Intent(android.content.Intent.ACTION_MAIN).apply {
+                addCategory(android.content.Intent.CATEGORY_HOME)
+                addCategory(android.content.Intent.CATEGORY_DEFAULT)
+            }
+            pm.queryIntentActivities(home, 0).forEach { info ->
+                val pkg = info.activityInfo?.packageName ?: return@forEach
+                if (pkg == context.packageName) return@forEach
+                android.util.Log.i(TAG, "restarting launcher " + pkg)
+                am?.killBackgroundProcesses(pkg)
+            }
+        }.onFailure { android.util.Log.w(TAG, "launcher restart refused", it) }
+    }
+
+    /**
      * Relaunches the app.
      *
      * The launcher keeps its own icon cache in its own process, so nothing this

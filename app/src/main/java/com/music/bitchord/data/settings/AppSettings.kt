@@ -2526,11 +2526,13 @@ object AppSettings {
         if (!::appContext.isInitialized) return
         if (!appIconFollowsTheme.value) {
             com.music.bitchord.ui.LauncherIcon.useDefault(appContext)
+            com.music.bitchord.ui.LauncherIcon.refreshLauncher(appContext)
             return
         }
         val night = (appContext.resources.configuration.uiMode and
             android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
             android.content.res.Configuration.UI_MODE_NIGHT_YES
+        com.music.bitchord.ui.LauncherIcon.refreshLauncher(appContext)
         com.music.bitchord.ui.LauncherIcon.apply(
             context = appContext,
             mode = themeMode.value,
