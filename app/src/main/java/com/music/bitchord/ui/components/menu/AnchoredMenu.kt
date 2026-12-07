@@ -135,6 +135,14 @@ fun AnchoredMenu(
     /** Centres the panel in its safe band instead of end-aligning it to the anchor. */
     centered: Boolean = false,
     /**
+     * Draws the panel as a card at the foot of the screen rather than beside
+     * its anchor.
+     *
+     * Same rows, same surface, same presence — only the placement differs, so a
+     * menu that outgrows the room around its button can still be the app's menu.
+     */
+    sheet: Boolean = false,
+    /**
      * Where this composable's root sits in the window, so the window's system
      * bars can be measured from it.
      */
@@ -231,6 +239,23 @@ fun AnchoredMenu(
                         inset = safeDrawing.getBottom(this),
                         hostStart = host.y,
                     ) - marginPx
+                    if (sheet) {
+                        // Full safe width, pinned to the foot. The rows are
+                        // the same rows; only where they sit changed.
+                        val sheetWidth = (right - left).coerceAtLeast(0)
+                        val sheetHeight = (bottom - top).coerceAtLeast(0)
+                        side.below = true
+                        val placeable = measurable.measure(
+                            Constraints(
+                                minWidth = sheetWidth,
+                                maxWidth = sheetWidth,
+                                maxHeight = sheetHeight,
+                            ),
+                        )
+                        layout(widthPx, heightPx) {
+                            placeable.place(left, (bottom - placeable.height).coerceAtLeast(top))
+                        }
+                    } else {
                     val menuWidthPx = menuWidth.roundToPx()
                         .coerceAtMost((right - left).coerceAtLeast(0))
                     val button = anchor() ?: IntRect(right, top, right, top)
@@ -257,6 +282,7 @@ fun AnchoredMenu(
                     }
                     val y = menuY(slot, placeable.height)
                     layout(widthPx, heightPx) { placeable.place(x, y) }
+                    }
                 }
                 .graphicsLayer {
                     val p = progress.value.coerceIn(0f, 1f)
