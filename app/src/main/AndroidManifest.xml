@@ -411,6 +411,25 @@
 
 
             <!--
+              The icon the app has always worn. Enabled by default; the
+              theme-driven icons below are only used when the listener turns
+              "App icon follows theme" on.
+            -->
+            <activity-alias
+                android:name=".launcher.IconDefault"
+                android:targetActivity=".MainActivity"
+                android:icon="@mipmap/ic_launcher"
+                android:roundIcon="@mipmap/ic_launcher_round"
+                android:label="@string/app_name"
+                android:enabled="true"
+                android:exported="true">
+                <intent-filter>
+                    <action android:name="android.intent.action.MAIN" />
+                    <category android:name="android.intent.category.LAUNCHER" />
+                </intent-filter>
+            </activity-alias>
+
+            <!--
               Launcher icons: three backgrounds by twelve colours.
 
               A launcher icon is a compiled resource, so following the theme means
@@ -765,7 +784,7 @@
                 android:icon="@mipmap/ic_launcher_pitch_clay"
                 android:roundIcon="@mipmap/ic_launcher_pitch_clay"
                 android:label="@string/app_name"
-                android:enabled="true"
+                android:enabled="false"
                 android:exported="true">
                 <intent-filter>
                     <action android:name="android.intent.action.MAIN" />

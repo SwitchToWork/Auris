@@ -46,6 +46,9 @@ object LauncherIcon {
         "cyan" to "#6FC4D6", "indigo" to "#8E9BE8", "magenta" to "#D98FCB",
     )
 
+    /** The icon the app shipped with; on unless the theme icons are chosen. */
+    private const val DEFAULT_ALIAS = ".launcher.IconDefault"
+
     /** Every alias the manifest declares. */
     private val ALL: List<String> = MODES.flatMap { mode ->
         COLOURS.map { colour -> ".launcher.Icon${mode.replaceFirstChar(Char::uppercase)}${
@@ -60,6 +63,14 @@ object LauncherIcon {
      * colour somebody types — so it takes the nearest of the six, which keeps
      * the icon in the right family rather than leaving the last one on.
      */
+    /** Back to the icon the app has always worn. */
+    fun useDefault(context: Context) {
+        val pm = context.packageManager
+        val pkg = context.packageName
+        set(pm, pkg, DEFAULT_ALIAS, enabled = true)
+        ALL.filter { it != DEFAULT_ALIAS }.forEach { set(pm, pkg, it, enabled = false) }
+    }
+
     fun apply(
         context: Context,
         mode: ThemeMode,
@@ -117,6 +128,7 @@ object LauncherIcon {
     fun activeName(context: Context): String {
         val pm = context.packageManager
         val pkg = context.packageName
+        if (isEnabled(pm, pkg, DEFAULT_ALIAS)) return "Default"
         val on = ALL.firstOrNull { isEnabled(pm, pkg, it) } ?: return "none"
         val parts = on.removePrefix(".launcher.Icon")
         val mode = MODES.firstOrNull { parts.startsWith(it.replaceFirstChar(Char::uppercase)) }
