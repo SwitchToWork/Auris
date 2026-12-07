@@ -215,10 +215,19 @@ internal fun Modifier.miniArtPadding(art: MiniArt): Modifier = layout { measurab
  * [FloatingBottomBar] directly below it, so the two shapes are the same family.
  */
 /**
- * Pebble's mini player is a card, not a pill: 20dp, the same family as the
- * 28dp page cards, one step down because it is a smaller thing.
+ * Pebble's mini player is a card, not a pill — but its corners have to survive
+ * the bar's height moving.
+ *
+ * The bar grows out of the player's collapse, so its height animates from almost
+ * nothing to 60dp. A fixed 22dp radius on a 20dp-tall bar is a semicircle, and on
+ * the settled 60dp bar it is a card: the shape appeared to balloon to fully round
+ * and then snap back square, when nothing was morphing at all — the height was,
+ * and the radius was not following it.
+ *
+ * Half the height, so the corners are the same curve at every size the bar is
+ * ever drawn at.
  */
-private val PillShape = RoundedCornerShape(22.dp)
+private val PillShape = RoundedCornerShape(percent = 50)
 
 /** Distance that makes a horizontal drag an intentional track change. */
 private val TRACK_SWIPE_THRESHOLD = 72.dp
