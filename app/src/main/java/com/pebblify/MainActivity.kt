@@ -6421,6 +6421,23 @@ private fun RootPage(
             // Hold to unstar. The list is the only place a favourite can be
             // taken off without opening the song in the player.
             onFavouriteLongPress = { song -> AppSettings.toggleLocalFavourite(song) },
+            onPlayFavourites = {
+                val all = inputs.localFavourites.map { fav ->
+                    Song(
+                        videoId = fav.id,
+                        title = fav.title,
+                        artist = fav.artist,
+                        thumbnailUrl = fav.artwork,
+                    )
+                }
+                if (all.isNotEmpty()) {
+                    pageActions.playFrom(
+                        all,
+                        0,
+                        QueueSource("Favourites", PlaybackSourceType.BROWSE),
+                    )
+                }
+            },
             onFavouriteClick = { song ->
                 pageActions.playFrom(
                     listOf(song),

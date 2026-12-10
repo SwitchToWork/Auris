@@ -168,6 +168,8 @@ fun LibraryScreen(
      * Device only because that is where the code happened to merge them.
      */
     localPlaylists: List<ShelfItem> = emptyList(),
+    /** Plays the whole favourites set as a queue. */
+    onPlayFavourites: () -> Unit = {},
     favourites: List<Song> = emptyList(),
     onFavouriteClick: (Song) -> Unit = {},
     /** Hold a favourite to unstar it — the list is the only place to do it. */
@@ -436,6 +438,33 @@ fun LibraryScreen(
                             LibraryEmptySegment()
                         }
                     } else {
+                        // The favourites list, played as a playlist.
+                        //
+                        // Starring a song has always put it here; what was
+                        // missing was a way to listen to the whole set without
+                        // tapping the first row and hoping. The list is the
+                        // playlist — nothing is copied, so it is never out of
+                        // step with what is starred.
+                        item(key = "favourites:play", contentType = LazyContent.MESSAGE) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = PebbleDim.gutter, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = favourites.size.toString() + " songs",
+                                    style = PebbleType.caption,
+                                    color = pebble.muted,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                PebblePill(
+                                    text = "Play all",
+                                    selected = true,
+                                    onClick = onPlayFavourites,
+                                )
+                            }
+                        }
                         items(favourites, key = { "favourite:${it.videoId}" }) { song ->
                             SongRow(
                                 song = song,
