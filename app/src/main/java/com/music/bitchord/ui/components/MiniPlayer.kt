@@ -178,13 +178,18 @@ internal enum class MiniArt(
     Expanded(size = 48.dp, padStart = 6.dp, padEnd = 12.dp, padVertical = 6.dp, gap = 10.dp),
     ;
 
-    val shape: Shape = CircleShape
-
     /**
-     * The corner the player's cover lands on when it closes here: half the
-     * cover, so the flight's corner blend ends on exactly this circle.
+     * Pebble's rounded square, not a circle.
+     *
+     * A third of the cover: 48dp reads as a rounded square, 32dp still does.
+     * Half the size is a circle by definition, and that is what the player's
+     * cover used to blend into as it closed — a flash of full round followed by
+     * a snap back to square, which is the jitter it looked like.
      */
-    val corner: Dp = size / 2
+    val shape: Shape = RoundedCornerShape(size * 0.30f)
+
+    /** The corner the flight blends to: the same rounded square. */
+    val corner: Dp = size * 0.30f
 
     companion object {
         fun of(inline: Boolean): MiniArt = if (inline) Inline else Expanded
