@@ -5,7 +5,7 @@
 <br/>
 <br/>
 
-[![Licence](https://img.shields.io/badge/Licence-GPL--3.0-C9E4A8?style=for-the-badge&labelColor=1A2216&logoColor=0F140C)](https://github.com/SwitchToWork/Pebblify/blob/main/LICENSE)
+[![Licence](https://img.shields.io/badge/Licence-GPL--3.0-111111?style=for-the-badge&labelColor=F2F5EA&logoColor=FFFFFF)](https://github.com/SwitchToWork/Pebblify/blob/main/LICENSE)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-C9E4A8?style=for-the-badge&labelColor=1A2216&logo=android&logoColor=0F140C)](#overview)
 [![Telegram](https://img.shields.io/badge/Telegram-support-C9E4A8?style=for-the-badge&labelColor=1A2216&logo=telegram&logoColor=0F140C)](https://t.me/WorkFluentlySupport)
 [![Issues](https://img.shields.io/badge/Issues-open-C9E4A8?style=for-the-badge&labelColor=1A2216&logo=github&logoColor=0F140C)](https://github.com/SwitchToWork/Pebblify/issues)
