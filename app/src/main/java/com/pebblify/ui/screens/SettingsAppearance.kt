@@ -65,6 +65,12 @@ import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 /** The Appearance category: theme, fonts and Liquid Glass. */
 @Composable
 internal fun AppearanceSettings(
@@ -169,6 +175,86 @@ internal fun AppearanceSettings(
         // The launcher caches icons in its own process, so a colour change does
         // not show on the home screen until it re-reads the component. This is
         // the shortest path to that: switch the alias, then cold-start.
+        // Backup and restore, over the app's own stores.
+        //
+        // A JSON document through the system file picker: the listener chooses
+        // where it goes, so it can live in Drive or on a card, and the app never
+        // needs storage permission to write it.
+        val backupContext = LocalContext.current
+        val backupScope = rememberCoroutineScope()
+        var backupMessage by remember { mutableStateOf<String?>(null) }
+
+        val saveBackup = rememberLauncherForActivityResult(
+            ActivityResultContracts.CreateDocument("application/json"),
+        ) { uri ->
+            if (uri == null) return@rememberLauncherForActivityResult
+            backupScope.launch {
+                val json = withContext(Dispatchers.IO) {
+                    com.pebblify.data.backup.AppBackup.export(backupContext)
+                }
+                val ok = withContext(Dispatchers.IO) {
+                    runCatching {
+                        backupContext.contentResolver.openOutputStream(uri)?.use {
+                            it.write(json.toByteArray())
+                        } ?: error("could not open the file")
+                    }.isSuccess
+                }
+                backupMessage = if (ok) {
+                    "Backed up " + com.pebblify.data.backup.AppBackup.countOf(json) + " entries"
+                } else {
+                    "Could not write the backup"
+                }
+            }
+        }
+        val loadBackup = rememberLauncherForActivityResult(
+            ActivityResultContracts.OpenDocument(),
+        ) { uri ->
+            if (uri == null) return@rememberLauncherForActivityResult
+            backupScope.launch {
+                val json = withContext(Dispatchers.IO) {
+                    runCatching {
+                        backupContext.contentResolver.openInputStream(uri)?.use {
+                            it.readBytes().decodeToString()
+                        }
+                    }.getOrNull()
+                }
+                if (json == null) {
+                    backupMessage = "Could not read that file"
+                    return@launch
+                }
+                val result = withContext(Dispatchers.IO) {
+                    com.pebblify.data.backup.AppBackup.restore(backupContext, json)
+                }
+                backupMessage = result.fold(
+                    onSuccess = { "Restored $it entries — restarting" },
+                    onFailure = { "That is not a Pebblify backup" },
+                )
+                // The stores are read once at start, so a running app would keep
+                // the values it already had.
+                if (result.isSuccess) LauncherIcon.restart(backupContext)
+            }
+        }
+
+        val backupTitle = "Back up app data"
+        row(backupTitle, "backup", "restore") {
+            SettingsRow(
+                icon = PebblifyIcons.CloudUpload,
+                title = backupTitle,
+                subtitle = backupMessage
+                    ?: "Playlists, favourites, podcasts, history and settings, to a file",
+                onClick = { saveBackup.launch("pebblify-backup.json") },
+            )
+        }
+        val restoreTitle = "Restore from a backup"
+        row(restoreTitle, "backup", "restore") {
+            SettingsRow(
+                icon = PebblifyIcons.CloudDownload,
+                title = restoreTitle,
+                subtitle = "Merges a backup over this device, then restarts",
+                onClick = { loadBackup.launch(arrayOf("application/json", "*/*")) },
+            )
+        }
+
         // Adaptive theme: the accent is the cover's colour, live.
         val adaptiveTheme by AppSettings.adaptiveTheme.collectAsStateWithLifecycle()
         val adaptiveTitle = "Adaptive theme"
