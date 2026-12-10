@@ -586,9 +586,6 @@ private fun SettingsColophon() {
                 append("Telegram")
             }
             append("  ")
-            withLink(LinkAnnotation.Url(COMMUNITY_DISCORD_URL, linkStyles)) {
-                append("Discord")
-            }
             append("\n~YouTube Music & Listen Together Backend")
         },
         style = PebbleType.label,
@@ -723,7 +720,6 @@ internal fun AccountCard(
 /** Support and release notes. */
 internal const val COMMUNITY_TELEGRAM_URL = "https://t.me/WorkFluentlySupport"
 
-internal const val COMMUNITY_DISCORD_URL = "https://discord.gg/8VnWqcuzqg"
 internal const val COMMUNITY_REDDIT_URL = "https://reddit.com/r/BitChordNext"
 
 internal fun openCommunityLink(context: Context, url: String) {

@@ -64,13 +64,13 @@ internal fun AccountSettings(
     // the links are found by the settings search like any other row.
     val context = LocalContext.current
     SearchableSettingsGroup(search, header = stringResource(R.string.community_header)) {
-        val discordTitle = stringResource(R.string.community_discord)
-        row(discordTitle, "community", "beta", "bugs", "features", "server") {
+        val telegramTitle = "Telegram support"
+        row(telegramTitle, "community", "support", "telegram", "help") {
             SettingsRow(
-                iconPainter = painterResource(R.drawable.ic_discord),
-                title = discordTitle,
-                subtitle = stringResource(R.string.community_discord_subtitle),
-                onClick = { openCommunityLink(context, COMMUNITY_DISCORD_URL) },
+                icon = PebblifyIcons.Forum,
+                title = telegramTitle,
+                subtitle = "Ask a question or report a bug",
+                onClick = { openCommunityLink(context, COMMUNITY_TELEGRAM_URL) },
             )
         }
         val redditTitle = stringResource(R.string.community_reddit)
