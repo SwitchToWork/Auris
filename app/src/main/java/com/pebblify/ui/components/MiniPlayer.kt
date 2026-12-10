@@ -597,7 +597,15 @@ fun MiniPlayer(
                     .playerDockArt(dock, art.corner)
                     .clip(art.shape)
                     .thumbnailBorder(art.shape)
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                    // A tile that is never a black hole.
+                    //
+                    // Not every track carries a thumbnail — a WebDAV file, a
+                    // local import, anything the resolver could not reach — and
+                    // the old fallback was one flat grey square, which read as a
+                    // broken image rather than as a cover that is missing. The
+                    // colour comes from the song itself, so it is stable for
+                    // that track and different from the one beside it.
+                    .background(placeholderBrush(song)),
             )
             Spacer(Modifier.width(art.gap))
             // The bar's title, reported for the handover: the player's own
@@ -729,3 +737,21 @@ internal fun MiniPlayerNextGlyph(tint: Color) {
 }
 
 private val NEXT_GLYPH_SIZE = 25.dp
+
+/**
+ * A stable two-colour wash for a track with no cover.
+ *
+ * Derived from the title so the same song always gets the same colours, and so
+ * two coverless tracks in a row do not look like the same broken image twice.
+ */
+private fun placeholderBrush(song: com.pebblify.data.model.Song): androidx.compose.ui.graphics.Brush {
+    val seed = (song.title + song.artist).hashCode()
+    // Three channels from three slices of the hash, each kept in a range that
+    // stays readable behind white text: no channel near zero, none near full.
+    val r = 0.28f + ((seed and 0xFF) / 255f) * 0.34f
+    val g = 0.28f + ((seed shr 8 and 0xFF) / 255f) * 0.34f
+    val b = 0.28f + ((seed shr 16 and 0xFF) / 255f) * 0.34f
+    val top = androidx.compose.ui.graphics.Color(r, g, b)
+    val bottom = androidx.compose.ui.graphics.Color(r * 0.52f, g * 0.52f, b * 0.52f)
+    return androidx.compose.ui.graphics.Brush.linearGradient(listOf(top, bottom))
+}
