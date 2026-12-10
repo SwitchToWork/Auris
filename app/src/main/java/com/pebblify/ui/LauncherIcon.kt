@@ -3,6 +3,7 @@ package com.pebblify.ui
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
+import com.pebblify.R
 import com.pebblify.data.settings.AccentPreset
 import com.pebblify.data.settings.ThemeMode
 
