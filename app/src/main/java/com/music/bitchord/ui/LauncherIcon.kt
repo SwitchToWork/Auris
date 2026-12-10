@@ -63,6 +63,50 @@ object LauncherIcon {
      * colour somebody types — so it takes the nearest of the six, which keeps
      * the icon in the right family rather than leaving the last one on.
      */
+
+    /**
+     * What the settings screen offers, in the order it offers it.
+     *
+     * [bg] and [fg] are the two colours the preview tile is drawn from — the same
+     * pair the icon file uses, so what you tap is what the launcher shows.
+     */
+    enum class Choice(
+        val alias: String,
+        val label: String,
+        val bg: Long,
+        val fg: Long,
+    ) {
+        Default(".launcher.IconDefault", "Green", 0xFF1D2A17, 0xFFB3D489),
+        White(".launcher.IconWhite", "White", 0xFFFFFFFF, 0xFF000000),
+        Black(".launcher.IconBlack", "Black", 0xFF000000, 0xFFFFFFFF),
+        Pitch(".launcher.IconPitchSage", "Pitch", 0xFF000000, 0xFFB3D489),
+        Light(".launcher.IconLightSage", "Light", 0xFFF6F3EA, 0xFF7FBF6A),
+        Dark(".launcher.IconDarkSage", "Dark", 0xFF1A1D14, 0xFFB3D489),
+    }
+
+    /** Which of [Choice] the package currently points at. */
+    fun current(context: Context): Choice {
+        val pm = context.packageManager
+        val pkg = context.packageName
+        return Choice.entries.firstOrNull {
+            pm.getComponentEnabledSetting(ComponentName(pkg, pkg + it.alias)) ==
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+        } ?: Choice.Default
+    }
+
+    /** Point the launcher at [choice] and nothing else. */
+    fun applyChoice(context: Context, choice: Choice) {
+        val pm = context.packageManager
+        val pkg = context.packageName
+        // Enable first, so there is never a moment with no launcher entry.
+        set(pm, pkg, choice.alias, enabled = true)
+        (Choice.entries.map { it.alias } + ALL + DEFAULT_ALIAS)
+            .distinct()
+            .filter { it != choice.alias }
+            .forEach { set(pm, pkg, it, enabled = false) }
+        refreshLauncher(context)
+    }
+
     /** Back to the icon the app has always worn. */
     fun useDefault(context: Context) {
         val pm = context.packageManager
@@ -151,7 +195,15 @@ object LauncherIcon {
             )
             ?: return
         context.startActivity(intent)
-        Runtime.getRuntime().exit(0)
+        // Exit a moment later, not on the next line.
+        //
+        // Killing the process in the same tick can take the pending launch with
+        // it, which is the worst outcome: the app closes and does not come back.
+        // The delay lets the activity manager take the intent first.
+        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(
+            { Runtime.getRuntime().exit(0) },
+            350L,
+        )
     }
 
     /**
