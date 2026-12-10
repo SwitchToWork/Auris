@@ -324,14 +324,12 @@ internal fun AppearanceSettings(
                             AppSettings.setIconChoice(choice.alias)
                             LauncherIcon.applyChoice(iconContext, choice)
                             iconChoice = choice
-                            // Restart straight away.
+                            // No restart.
                             //
-                            // Switching the alias alone changes nothing anyone
-                            // can see: the launcher keeps the icon it read when
-                            // the component was last enabled. The cold start is
-                            // what makes it re-read — without it the picker
-                            // looked like it did nothing at all.
-                            LauncherIcon.restart(iconContext)
+                            // BitChord switches and stays open, and the icon
+                            // changes. Restarting was my addition; it made the
+                            // picker feel like it did something while the
+                            // launcher was still showing its cache.
                         },
                     )
                 }

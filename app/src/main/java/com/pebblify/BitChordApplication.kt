@@ -258,12 +258,13 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory {
         // an old component keeps showing it until the package changes; a start
         // is the one moment the app is definitely running and can re-assert it.
         runCatching { AppSettings.applyLauncherIcon() }
-        // The icon the listener picked, re-asserted on every start: a launcher
-        // that reset the component gets corrected without them choosing again.
-        runCatching {
-            com.pebblify.ui.LauncherIcon.choiceFor(AppSettings.iconChoice.value)
-                ?.let { com.pebblify.ui.LauncherIcon.applyChoice(this, it) }
-        }
+        // No re-assert on start.
+        //
+        // BitChord sets the component once, when the choice is made, and never
+        // again — the enabled state is stored by the platform and survives a
+        // restart on its own. Re-applying it on every launch was mine, and at
+        // best it is redundant; at worst it rewrites the state the launcher just
+        // read, a moment before it draws.
         com.pebblify.data.settings.MediaProgress.init(this)
         com.pebblify.data.settings.ListeningLog.init(this)
         com.pebblify.data.settings.PodcastLibrary.init(this)
