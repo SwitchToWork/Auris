@@ -43,6 +43,7 @@ import com.pebblify.ui.pebble.PebbleType
 import androidx.compose.foundation.border
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.alpha
+import androidx.compose.foundation.layout.fillMaxHeight
 
 /**
  * You: what this listener has actually done, on this device.
@@ -67,41 +68,40 @@ fun YouScreen(
     // Counted once per change of the two lists rather than on every frame.
     val stats = remember(history, favourites) { buildStats(history, favourites) }
 
+    // The wash is the screen's background, not the first row's.
+    //
+    // Inside the list it began where the list began — below the status bar — and
+    // everything above it was the window behind the page: a black band across the
+    // top. Here it fills the screen, so it reaches the status bar.
+    Box(modifier.fillMaxSize()) {
+        currentSong?.thumbnailUrl?.let { cover ->
+            coil3.compose.AsyncImage(
+                model = cover,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .fillMaxHeight(0.40f)
+                    .blur(48.dp)
+                    .alpha(0.34f),
+            )
+        }
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .fillMaxHeight(0.40f)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color.Transparent, pebble.bg.copy(alpha = 0.65f), pebble.bg),
+                    ),
+                ),
+        )
     LazyColumn(
-        modifier = modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth(),
         state = listState,
         contentPadding = contentPadding,
     ) {
         item(key = "you:header") {
-            // The cover, blurred, behind the header.
-            //
-            // This is the one screen in the app with no artwork of its own, so it
-            // read as a settings page next to Home and Library. The picture is
-            // the song playing now, blurred past recognition and faded into the
-            // page — a wash of the album's colour rather than a photograph.
-            Box(Modifier.fillMaxWidth()) {
-                currentSong?.thumbnailUrl?.let { cover ->
-                    coil3.compose.AsyncImage(
-                        model = cover,
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .matchParentSize()
-                            .blur(48.dp)
-                            .alpha(0.34f),
-                    )
-                }
-                // Fade the picture into the page, so the header sits on colour
-                // rather than on a hard edge where the image stops.
-                Box(
-                    Modifier
-                        .matchParentSize()
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(Color.Transparent, pebble.bg.copy(alpha = 0.65f), pebble.bg),
-                            ),
-                        ),
-                )
             Column(Modifier.padding(horizontal = PebbleDim.gutter)) {
                 Text(
                     text = "You",
@@ -125,7 +125,6 @@ fun YouScreen(
                     StatTile("${stats.artists}", "artists", Modifier.weight(1f))
                     StatTile("${stats.unique}", "different songs", Modifier.weight(1f))
                 }
-            }
             }
         }
 
@@ -198,6 +197,7 @@ fun YouScreen(
         }
 
         item(key = "you:tail") { Spacer(Modifier.height(24.dp)) }
+    }
     }
 }
 
