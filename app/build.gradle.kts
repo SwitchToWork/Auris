@@ -85,12 +85,12 @@ val listenTogetherServer: String = (
 val betaSuffix = ""
 
 android {
-    namespace = "com.music.bitchord"
+    namespace = "com.pebblify"
     // InnerTubeX's AAR requires compiling against 37; targetSdk (runtime behaviour) stays 36.
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.music.bitchord"
+        applicationId = "com.pebblify"
         // 26 keeps reach wide; real-time blur (RenderEffect) kicks in on API 31+,
         // Haze falls back to a translucent scrim below that.
         minSdk = 26
@@ -125,7 +125,12 @@ android {
             isEnable = true
             reset()
             include(*pebbleAbis.toTypedArray())
-            isUniversalApk = pebbleAbis.size > 1
+            // Off unless asked for. A universal APK carries three sets of native
+            // libraries, which on this project is around 200 MB; three per-ABI
+            // files together are the same total, but each phone downloads one.
+            isUniversalApk = providers.gradleProperty("pebbleUniversal")
+                .getOrElse("false")
+                .toBoolean()
         }
     }
 
@@ -143,7 +148,7 @@ android {
     productFlavors {
         create("dev") {
             dimension = "env"
-            applicationId = "com.dev.bitchord"
+            applicationId = "com.dev.pebblify"
             resValue("string", "app_name", "Pebblify")
         }
         create("prod") {
@@ -270,36 +275,36 @@ android {
                 // interaction tests die with UnsatisfiedLinkError before
                 // reaching an assertion. CI is x86_64 and runs them for real.
                 if (System.getProperty("os.arch") in setOf("aarch64", "arm64")) {
-                    it.filter.excludeTestsMatching("com.music.bitchord.ui.apple.*InteractionTest")
-                    it.filter.excludeTestsMatching("com.music.bitchord.data.HomeFeedCacheTest")
-                    it.filter.excludeTestsMatching("com.music.bitchord.data.canvas.SpotifyTokenSessionTest")
+                    it.filter.excludeTestsMatching("com.pebblify.ui.apple.*InteractionTest")
+                    it.filter.excludeTestsMatching("com.pebblify.data.HomeFeedCacheTest")
+                    it.filter.excludeTestsMatching("com.pebblify.data.canvas.SpotifyTokenSessionTest")
                     // These playback/menu tests are Robolectric too. macOS on
                     // arm has a Conscrypt build and runs them; Linux on arm does not.
                     if (System.getProperty("os.name").startsWith("Linux")) {
-                        it.filter.excludeTestsMatching("com.music.bitchord.playback.ResolvedLocalPlaylistDataSourceTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.ui.components.menu.AnchoredMenuTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.ui.components.menu.AnchoredItemMenuTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.ui.components.menu.MenuHostTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.ui.components.menu.AppSheetTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.ui.components.menu.AppSheetFocusTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.ui.components.menu.SheetHostTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.ui.components.menu.DialogHostTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.ui.player.PlayerDrawerTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.ui.components.SeenWhenOnScreenTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.ui.components.MenuOpenCostProbe")
-                        it.filter.excludeTestsMatching("com.music.bitchord.SettingsOverDetailTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.SearchFoldOverPageTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.ui.components.MediaDownloadButtonRecomposeTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.RootRecomposeOnPageAppendTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.SflxFetchContentTypeTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.data.sources.mornye.SflxFilesTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.playback.BorrowedSiblingReopenTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.playback.cenc.CencExtractorsFactoryTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.playback.cenc.CencFlacFileTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.playback.cenc.CencReviewCasesTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.ui.player.PlayerPanelRotationTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.ui.screens.SettingsScrollRestoreTest")
-                        it.filter.excludeTestsMatching("com.music.bitchord.ui.screens.ArtistPageInteractionTest")
+                        it.filter.excludeTestsMatching("com.pebblify.playback.ResolvedLocalPlaylistDataSourceTest")
+                        it.filter.excludeTestsMatching("com.pebblify.ui.components.menu.AnchoredMenuTest")
+                        it.filter.excludeTestsMatching("com.pebblify.ui.components.menu.AnchoredItemMenuTest")
+                        it.filter.excludeTestsMatching("com.pebblify.ui.components.menu.MenuHostTest")
+                        it.filter.excludeTestsMatching("com.pebblify.ui.components.menu.AppSheetTest")
+                        it.filter.excludeTestsMatching("com.pebblify.ui.components.menu.AppSheetFocusTest")
+                        it.filter.excludeTestsMatching("com.pebblify.ui.components.menu.SheetHostTest")
+                        it.filter.excludeTestsMatching("com.pebblify.ui.components.menu.DialogHostTest")
+                        it.filter.excludeTestsMatching("com.pebblify.ui.player.PlayerDrawerTest")
+                        it.filter.excludeTestsMatching("com.pebblify.ui.components.SeenWhenOnScreenTest")
+                        it.filter.excludeTestsMatching("com.pebblify.ui.components.MenuOpenCostProbe")
+                        it.filter.excludeTestsMatching("com.pebblify.SettingsOverDetailTest")
+                        it.filter.excludeTestsMatching("com.pebblify.SearchFoldOverPageTest")
+                        it.filter.excludeTestsMatching("com.pebblify.ui.components.MediaDownloadButtonRecomposeTest")
+                        it.filter.excludeTestsMatching("com.pebblify.RootRecomposeOnPageAppendTest")
+                        it.filter.excludeTestsMatching("com.pebblify.SflxFetchContentTypeTest")
+                        it.filter.excludeTestsMatching("com.pebblify.data.sources.mornye.SflxFilesTest")
+                        it.filter.excludeTestsMatching("com.pebblify.playback.BorrowedSiblingReopenTest")
+                        it.filter.excludeTestsMatching("com.pebblify.playback.cenc.CencExtractorsFactoryTest")
+                        it.filter.excludeTestsMatching("com.pebblify.playback.cenc.CencFlacFileTest")
+                        it.filter.excludeTestsMatching("com.pebblify.playback.cenc.CencReviewCasesTest")
+                        it.filter.excludeTestsMatching("com.pebblify.ui.player.PlayerPanelRotationTest")
+                        it.filter.excludeTestsMatching("com.pebblify.ui.screens.SettingsScrollRestoreTest")
+                        it.filter.excludeTestsMatching("com.pebblify.ui.screens.ArtistPageInteractionTest")
                     }
                 }
                 // MenuOpenCostProbe runs only with MENU_PROBE=1, and Gradle
@@ -332,7 +337,7 @@ kotlin {
         // The window's size lives in one byte, 256 wraps to 0, and ART reads
         // that as "no arguments at all" and rejects the whole class:
         //
-        //   VerifyError: Verifier rejected class com.music.bitchord.MainActivityKt
+        //   VerifyError: Verifier rejected class com.pebblify.MainActivityKt
         //   [0xFFFFFFFF] invalid arg count (0) in invoke-direct/range
         //
         // A class-based lambda keeps the captured values in a constructor
@@ -340,15 +345,7 @@ kotlin {
         // instead, so the widest call is 253 words and fits. The flag costs a
         // little indirection and buys back the crash.
         freeCompilerArgs.add("-Xlambdas=class")
-        // Read metadata newer than this compiler.
-        //
-        // innertubex 0.7.0 and ktor 3.5.2 are built with Kotlin 2.4 and 2.3
-        // metadata; this project compiles with 2.3.20 and refuses anything above
-        // 2.1 by default. The check is a guard against API skew, not a hard
-        // incompatibility — these are libraries the app already runs — so it is
-        // switched off rather than holding the whole toolchain back. If one of
-        // them ever genuinely needs a newer language feature, this will surface
-        // as a real compile error at the call site instead.
+        // Read metadata newer than this compiler — see the note on main.
         freeCompilerArgs.add("-Xskip-metadata-version-check")
     }
 }
@@ -560,7 +557,7 @@ dependencies {
     // a camera scanner and an Activity with it, and nothing here reads a code —
     // a party is joined by tapping somebody else's link or typing six
     // characters. This produces the bit matrix; the drawing is ours, in
-    // [com.music.bitchord.ui.components.QrCode], so the result is styled like
+    // [com.pebblify.ui.components.QrCode], so the result is styled like
     // the rest of the app rather than a stock black-and-white bitmap.
     implementation("com.google.zxing:core:3.5.3")
 
@@ -626,7 +623,7 @@ dependencies {
     // The framework and the router only. media3-cast is left out on purpose:
     // its CastPlayer hands the receiver whatever URI a MediaItem carries, and
     // ours are `bitchord://` addresses that only the service's resolver can
-    // turn into a real stream — see [com.music.bitchord.playback.cast.CastPlayback].
+    // turn into a real stream — see [com.pebblify.playback.cast.CastPlayback].
     implementation("com.google.android.gms:play-services-cast-framework:22.2.0")
     implementation("androidx.mediarouter:mediarouter:1.8.1")
 
@@ -682,10 +679,10 @@ val verifyDevInstall = tasks.register("verifyDevInstall") {
             .drop(1)
             .mapNotNull { line -> line.split('\t').takeIf { it.size == 2 && it[1] == "device" }?.get(0) }
         serials.forEach { serial ->
-            logger.lifecycle("verifyDevInstall: compiling com.dev.bitchord on $serial")
+            logger.lifecycle("verifyDevInstall: compiling com.dev.pebblify on $serial")
             ProcessBuilder(
                 adbPath, "-s", serial, "shell", "cmd", "package", "compile",
-                "-m", "verify", "-f", "com.dev.bitchord",
+                "-m", "verify", "-f", "com.dev.pebblify",
             ).inheritIO().start().waitFor()
         }
     }
