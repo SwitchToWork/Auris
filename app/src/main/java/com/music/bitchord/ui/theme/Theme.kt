@@ -222,11 +222,20 @@ fun BitChordTheme(
     // both were being rebuilt on every recomposition of the theme, which is
     // every frame something above it changes. That is a jank source with no
     // visible symptom except the frame budget.
-    val pebblePal = remember(darkTheme, pitchBlack, accent) {
+    val fullTint by AppSettings.fullAdaptiveColor.collectAsStateWithLifecycle()
+    val pebblePal = remember(darkTheme, pitchBlack, accent, fullTint) {
         if (accent == null) {
             PebblePalette.sage(darkTheme || pitchBlack, pitchBlack)
         } else {
-            PebblePalette.tinted(darkTheme || pitchBlack, pitchBlack, accent)
+            // Full: the room follows the accent as hard as the controls do.
+            // That only makes sense when the accent is the playing cover's
+            // colour, which is the switch that turns the live colour on.
+            PebblePalette.tinted(
+                darkTheme || pitchBlack,
+                pitchBlack,
+                accent,
+                full = fullTint,
+            )
         }
     }
     val scheme = remember(darkTheme, pitchBlack, accent) {

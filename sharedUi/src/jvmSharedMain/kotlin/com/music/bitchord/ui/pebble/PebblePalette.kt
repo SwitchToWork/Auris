@@ -185,13 +185,39 @@ object PebblePalette {
      * rather than a block of colour. Everything else — page, card, ink — stays
      * Pebble's, which is what keeps a palette from becoming a different app.
      */
-    fun tinted(dark: Boolean, pitchBlack: Boolean, accent: Color): PebblePal {
+    fun tinted(
+        dark: Boolean,
+        pitchBlack: Boolean,
+        accent: Color,
+        /**
+         * Tint the room as hard as the controls, rather than a hint of it.
+         *
+         * The six-percent mix exists so a chosen accent colours the page without
+         * the page ceasing to be Pebble's. When the accent is the cover of what
+         * is playing, a hint is not what was asked for — the whole room should
+         * follow the album — so this is the same machinery at a strength that
+         * makes it visible.
+         */
+        full: Boolean = false,
+    ): PebblePal {
         val base = sage(dark || pitchBlack, pitchBlack)
         val soft = if (base.dark) lerp(accent, base.bg, 0.72f) else lerp(accent, base.card, 0.80f)
-        // The accent, and nothing else — see the note on the pebblify branch.
-        // A hint of the colour through the room — see the note on the pebblify
-        // branch. Six percent in dark, five in light, two through the page.
-        val mix = if (base.dark) 0.06f else 0.05f
+        // The accent, and a hint of it through the room.
+        //
+        // Two things were asked for here and they pull against each other: the
+        // page should take the colour you picked, and it should not turn green.
+        // Only the amount separates them.
+        //
+        // At 18% every card in dark went olive — the surfaces stopped being
+        // Pebble's. At 0% the controls change and the room does not, which reads
+        // as broken. Six is the value that does both: a blue accent makes a blue
+        // room, and sage still looks like the app's own page.
+        val mix = when {
+            full && base.dark -> 0.22f
+            full -> 0.16f
+            base.dark -> 0.06f
+            else -> 0.05f
+        }
         val surface = if (base.dark) {
             lerp(base.card, accent, mix)
         } else {

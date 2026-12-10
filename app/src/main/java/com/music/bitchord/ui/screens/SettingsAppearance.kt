@@ -279,6 +279,35 @@ internal fun AppearanceSettings(
             )
         }
 
+        // Full live colour: the room, not just the controls.
+        //
+        // Only offered while the accent is live — with a fixed accent this would
+        // simply wash every card in a colour nobody picked for that purpose.
+        val fullAdaptive by AppSettings.fullAdaptiveColor.collectAsStateWithLifecycle()
+        val fullTitle = "Full live colour"
+        row(fullTitle, "theme", "accent", "adaptive", "full") {
+            SettingsRow(
+                icon = PebblifyIcons.Palette,
+                title = fullTitle,
+                subtitle = when {
+                    !adaptiveTheme -> "Turn on Adaptive theme first"
+                    fullAdaptive -> "The page, cards and chips all follow the cover"
+                    else -> "Off — only the controls take the cover's colour"
+                },
+                trailing = {
+                    SettingsSwitch(
+                        checked = fullAdaptive && adaptiveTheme,
+                        onCheckedChange = {
+                            if (adaptiveTheme) AppSettings.setFullAdaptiveColor(it)
+                        },
+                    )
+                },
+                onClick = {
+                    if (adaptiveTheme) AppSettings.setFullAdaptiveColor(!fullAdaptive)
+                },
+            )
+        }
+
         // The icon picker.
         //
         // A list to choose from rather than a switch: a launcher icon cannot be
