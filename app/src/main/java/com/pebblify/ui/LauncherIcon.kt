@@ -8,6 +8,10 @@ import com.pebblify.data.settings.AccentPreset
 import com.pebblify.data.settings.ThemeMode
 
 /**
+ * Build trigger note: a commit that touches no file does not fire the workflow —
+ * its `paths` filter has nothing to match. Any real change under app/, shared/ or
+ * sharedUi/ is enough.
+ *
  * Which launcher icon the app wears.
  *
  * A launcher icon is a compiled resource — nothing can repaint it at runtime —
