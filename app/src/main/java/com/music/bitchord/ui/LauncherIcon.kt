@@ -117,7 +117,13 @@ object LauncherIcon {
             .distinct()
             .filter { it != choice.alias }
             .forEach { set(pm, pkg, it, enabled = false) }
-        refreshLauncher(context)
+        // No launcher kill either.
+        //
+        // BitChord does not do it, and its switching works. Killing the home
+        // app's background process was my addition, on the theory that it would
+        // make the launcher re-read; what it actually does on most launchers is
+        // nothing, and where it does something it can restart the launcher into
+        // the state it had cached.
     }
 
     /** Back to the icon the app has always worn. */
