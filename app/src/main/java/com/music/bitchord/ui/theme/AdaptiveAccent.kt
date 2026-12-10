@@ -129,6 +129,14 @@ fun RememberAdaptiveAccent(enabled: Boolean, imageUrl: String?, sizePx: Int = 20
                 ?.toImageBitmap()
         }.getOrNull()
         loaded = bitmap
-        AdaptiveAccent.color.value = AdaptiveAccent.from(bitmap)
+        val sampled = AdaptiveAccent.from(bitmap)
+        AdaptiveAccent.color.value = sampled
+        // Said out loud, because "the accent did not change" has three causes —
+        // no cover, a cover Coil could not fetch, and a colour that came out
+        // grey — and they look identical from the outside.
+        android.util.Log.i(
+            "AdaptiveAccent",
+            if (bitmap == null) "no cover for $imageUrl" else "cover ${bitmap.width}x${bitmap.height} -> $sampled",
+        )
     }
 }
