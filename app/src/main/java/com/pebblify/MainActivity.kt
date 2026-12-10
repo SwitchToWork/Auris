@@ -5034,6 +5034,19 @@ internal fun BitChordApp(
                         // The cover of what is playing, read for the accent.
                         // Sits here because this is where the player is in
                         // scope; the theme above reads what it publishes.
+                        // Every track that becomes the one playing is written
+                        // to the device log, so the You tab has a history
+                        // whether or not an account is signed in.
+                        LaunchedEffect(player.song?.videoId) {
+                            player.song?.let { s ->
+                                com.pebblify.data.settings.ListeningLog.record(
+                                    id = s.videoId,
+                                    title = s.title,
+                                    artist = s.artist,
+                                    artwork = s.thumbnailUrl,
+                                )
+                            }
+                        }
                         val adaptiveOn by AppSettings.adaptiveTheme.collectAsStateWithLifecycle()
                         com.pebblify.ui.theme.RememberAdaptiveAccent(
                             enabled = adaptiveOn,
@@ -6184,9 +6197,26 @@ private fun RootPage(
             // The history is fetched when something opens it, and nothing opened
             // it for this tab — so it sat on the empty state with the account's
             // listening never asked for. Same call the History page makes.
+            // The account's history when there is one, the device's own log
+            // otherwise — and the log is also what fills the gap while the
+            // account's answer is still in flight. Signed out, the account list
+            // is always empty, which is why this tab showed nothing at all.
             history = run {
                 LaunchedEffect(Unit) { viewModel.loadHistory() }
-                (historyState as? UiState.Success)?.data.orEmpty()
+                val fromAccount = (historyState as? UiState.Success)?.data.orEmpty()
+                val fromDevice = AppSettings.listeningLog.value
+                if (fromAccount.isNotEmpty()) {
+                    fromAccount
+                } else {
+                    fromDevice.map { e ->
+                        Song(
+                            videoId = e.id,
+                            title = e.title,
+                            artist = e.artist,
+                            thumbnailUrl = e.artwork,
+                        )
+                    }
+                }
             },
             favourites = inputs.localFavourites.map { fav ->
                 Song(

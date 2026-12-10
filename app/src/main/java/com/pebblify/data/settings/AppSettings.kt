@@ -951,6 +951,10 @@ object AppSettings {
      */
     val adaptiveTheme = MutableStateFlow(false)
 
+    /** What this device has played; see [ListeningLog]. */
+    val listeningLog: StateFlow<List<ListeningLog.Entry>>
+        get() = ListeningLog.entries
+
     /** The launcher icon the listener picked, by alias; blank means the default. */
     val iconChoice = MutableStateFlow("")
 

@@ -265,6 +265,7 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory {
                 ?.let { com.pebblify.ui.LauncherIcon.applyChoice(this, it) }
         }
         com.pebblify.data.settings.MediaProgress.init(this)
+        com.pebblify.data.settings.ListeningLog.init(this)
         com.pebblify.data.settings.PodcastLibrary.init(this)
         // Before anything resolves a track: an addon with `checkValidLossless`
         // is gated on this, and the gate reads "no" until it has looked.
