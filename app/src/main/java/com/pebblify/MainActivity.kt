@@ -3433,7 +3433,6 @@ internal fun BitChordApp(
             onDismissLyricsOffset = { sheets.showLyricsOffset = false },
             automixPanelOpen = sheets.automixPanelOpen,
             onAutomixPanelOpenChange = { sheets.automixPanelOpen = it },
-            onOpenSing = { sheets.showSing = true },
             singActive = AppSettings.singLevel.collectAsStateWithLifecycle().value > 0.001f,
             spatialAudioOn = AppSettings.spatialAudio.collectAsStateWithLifecycle().value,
             onToggleSpatial = { AppSettings.setSpatialAudio(!AppSettings.spatialAudio.value) },
@@ -4124,14 +4123,7 @@ internal fun BitChordApp(
                 } else {
                     null
                 },
-                onOpenSing = if (fromPlayer) {
-                    {
-                        sheets.songMenu.song = null
-                        sheets.showSing = true
-                    }
-                } else {
-                    null
-                },
+                onOpenSing = null,
                 onOpenReplay = if (fromPlayer) {
                     {
                         sheets.songMenu.song = null
@@ -7631,10 +7623,6 @@ private fun RootOverlays(
     // Opened from the player's ⋯ menu or the lyrics panel's mic button.
     // A plain bottom sheet: the slider writes AppSettings.singLevel
     // live, so the mix follows the finger with no apply step.
-    AppSheet(item = Unit.takeIf { sheets.showSing }, onDismiss = { sheets.showSing = false }) {
-        SingSheet(onDismiss = { sheets.showSing = false })
-    }
-
     if (sheets.showSmbEditor) {
         BackHandler { sheets.showSmbEditor = false }
         ServerEditorHost(
