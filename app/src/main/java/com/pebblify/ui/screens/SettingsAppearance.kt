@@ -1,0 +1,360 @@
+
+
+package com.music.bitchord.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.BlurOff
+import androidx.compose.material.icons.rounded.Brightness4
+import androidx.compose.material.icons.rounded.Fullscreen
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.MotionPhotosOff
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.TextFields
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Vibration
+import androidx.compose.material.icons.rounded.ViewWeek
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.music.bitchord.R
+import com.music.bitchord.data.settings.AccentPreset
+import com.music.bitchord.data.settings.AppSettings
+import com.music.bitchord.data.settings.ThemeMode
+import com.music.bitchord.ui.components.isGlassSupported
+import com.music.bitchord.ui.pebble.PebblePalette
+import com.music.bitchord.ui.pebble.PebblifyIcons
+import com.music.bitchord.ui.pebble.pebble
+import com.music.bitchord.ui.theme.AppFonts
+import kotlin.math.roundToInt
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.isSystemInDarkTheme
+import com.music.bitchord.ui.LauncherIcon
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.drawBehind
+/** The Appearance category: theme, fonts and Liquid Glass. */
+@Composable
+internal fun AppearanceSettings(
+    search: SettingsSearch,
+    sheets: SettingsSheets,
+) {
+    val liquidGlassHaptics by AppSettings.liquidGlassHaptics.collectAsStateWithLifecycle()
+    val hideStatusBarInPlayer by AppSettings.hideStatusBarInPlayer.collectAsStateWithLifecycle()
+    val reduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
+    val liquidGlass by AppSettings.liquidGlass.collectAsStateWithLifecycle()
+    val liquidGlassIntensity by AppSettings.liquidGlassIntensity.collectAsStateWithLifecycle()
+    val glassPerformance by AppSettings.glassPerformance.collectAsStateWithLifecycle()
+    val foldingNavBar by AppSettings.foldingNavBar.collectAsStateWithLifecycle()
+    val liquidGlassSupported = isGlassSupported()
+    val theme by AppSettings.themeMode.collectAsStateWithLifecycle()
+    val appFont by AppSettings.appFont.collectAsStateWithLifecycle()
+    val scriptFonts by AppSettings.scriptFonts.collectAsStateWithLifecycle()
+    SearchableSettingsGroup(search, SettingsCategory.APPEARANCE) {
+        val themeTitle = stringResource(R.string.theme)
+        row(themeTitle, "dark mode", "light mode") {
+            SettingsRow(icon = PebblifyIcons.Theme, title = themeTitle)
+            SegmentedControl(
+                options = ThemeMode.entries.map { it.localizedLabel() },
+                selectedIndex = ThemeMode.entries.indexOf(theme),
+                onSelect = { AppSettings.setThemeMode(ThemeMode.entries[it]) },
+                modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET, bottom = 14.dp),
+            )
+        }
+        val accent by AppSettings.accentPreset.collectAsStateWithLifecycle()
+        val customAccent by AppSettings.customAccent.collectAsStateWithLifecycle()
+        val accentTitle = stringResource(R.string.accent_colour)
+        row(accentTitle, "accent", "palette", "colour", "color", "tint", "hex") {
+            SettingsRow(
+                icon = PebblifyIcons.Palette,
+                title = accentTitle,
+                subtitle = if (accent == AccentPreset.CUSTOM) {
+                    customAccent
+                } else {
+                    stringResource(R.string.accent_colour_subtitle)
+                },
+            )
+            // The swatches. A row of dots rather than a menu: choosing a tint is
+            // a thing you do by looking, and a list of names makes you picture
+            // them first.
+            Row(
+                modifier = Modifier
+                    .padding(start = ROW_INSET, end = ROW_INSET, bottom = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                // Every preset, Custom included.
+                //
+                // Hiding Custom's swatch made the option unreachable: the hex
+                // field below only appears once Custom is the choice, and
+                // nothing could make it the choice. It draws in the colour
+                // actually typed, so it is the custom accent rather than a
+                // second sage.
+                AccentPreset.entries.forEach { preset ->
+                    val selected = preset == accent
+                    val swatch = if (preset == AccentPreset.CUSTOM) customAccent else preset.hex
+                    Box(
+                        modifier = Modifier
+                            .size(38.dp)
+                            .clip(CircleShape)
+                            .background(
+                                PebblePalette.hex(swatch) ?: MaterialTheme.colorScheme.primary,
+                            )
+                            .then(
+                                if (selected) {
+                                    Modifier.border(2.5.dp, pebble.ink, CircleShape)
+                                } else {
+                                    Modifier
+                                },
+                            )
+                            .clickable {
+                                AppSettings.setAccentPreset(preset)
+                            },
+                    )
+                }
+            }
+            // The hex field, only while Custom is the choice.
+            if (accent == AccentPreset.CUSTOM) {
+                var draft by remember(customAccent) { mutableStateOf(customAccent) }
+                OutlinedTextField(
+                    value = draft,
+                    onValueChange = {
+                        draft = it
+                        AppSettings.setCustomAccent(it)
+                    },
+                    singleLine = true,
+                    label = { Text("#RRGGBB") },
+                    modifier = Modifier
+                        .padding(start = ROW_INSET, end = ROW_INSET, bottom = 14.dp)
+                        .fillMaxWidth(),
+                    shape = RoundedCornerShape(50),
+                )
+            }
+        }
+        // The Classipod shell is gone. Its switch was the only way in, and a
+        // second interface living in the same app meant every design decision
+        // had to be made twice.
+        // The launcher caches icons in its own process, so a colour change does
+        // not show on the home screen until it re-reads the component. This is
+        // the shortest path to that: switch the alias, then cold-start.
+        // The icon picker.
+        //
+        // A list to choose from rather than a switch: a launcher icon cannot be
+        // repainted, so the honest interface is "here are the ones that exist,
+        // pick one" — and a preview drawn from the same two colours the icon
+        // file uses, so what you tap is what the home screen shows.
+        val iconContext = LocalContext.current
+        var iconChoice by remember { mutableStateOf(LauncherIcon.current(iconContext)) }
+        val iconPickerTitle = "App icon"
+        row(iconPickerTitle, "icon", "launcher", "theme") {
+            SettingsRow(
+                icon = PebblifyIcons.Palette,
+                title = iconPickerTitle,
+                subtitle = "Now: " + iconChoice.label,
+                onClick = {},
+            )
+        }
+        row("app_icon_choices", "icon", "launcher") {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                LauncherIcon.Choice.entries.forEach { choice ->
+                    IconChoiceTile(
+                        choice = choice,
+                        selected = choice == iconChoice,
+                        onClick = {
+                            LauncherIcon.applyChoice(iconContext, choice)
+                            iconChoice = choice
+                        },
+                    )
+                }
+            }
+        }
+        val restartTitle = "Restart to apply"
+        row(restartTitle, "icon", "restart", "launcher") {
+            SettingsRow(
+                icon = PebblifyIcons.Refresh,
+                title = restartTitle,
+                subtitle = "Closes and reopens the app so the launcher picks up " +
+                    iconChoice.label,
+                onClick = { LauncherIcon.restart(iconContext) },
+            )
+        }
+        val reduceAnimationTitle = stringResource(R.string.reduce_animation)
+        row(reduceAnimationTitle, "motion") {
+            SettingsRow(
+                icon = PebblifyIcons.MotionOff,
+                title = reduceAnimationTitle,
+                subtitle = stringResource(R.string.reduce_animation_subtitle),
+                trailing = {
+                    SettingsSwitch(
+                        checked = reduceAnimation,
+                        onCheckedChange = AppSettings::setReduceAnimation,
+                    )
+                },
+                onClick = { AppSettings.setReduceAnimation(!reduceAnimation) },
+            )
+        }
+        val reduceDynamicBlurTitle = stringResource(R.string.reduce_dynamic_blur)
+        row(reduceDynamicBlurTitle, "blur", "performance") {
+            SettingsRow(
+                icon = PebblifyIcons.BlurOff,
+                title = reduceDynamicBlurTitle,
+                subtitle = stringResource(R.string.reduce_dynamic_blur_subtitle),
+                trailing = {
+                    SettingsSwitch(
+                        checked = reduceDynamicBlur,
+                        onCheckedChange = AppSettings::setReduceDynamicBlur,
+                    )
+                },
+                onClick = { AppSettings.setReduceDynamicBlur(!reduceDynamicBlur) },
+            )
+        }
+        // Liquid Glass is gone. Pebble is flat: a card on a tinted page, no
+        // frosted layer and no lens shader anywhere in the app. The settings
+        // for it were three rows of switches that tuned a material that no
+        // longer exists.
+        val hideStatusBarTitle = stringResource(R.string.hide_status_bar_in_player)
+        row(hideStatusBarTitle, "status", "bar", "clock", "immersive", "fullscreen", "player") {
+            SettingsRow(
+                icon = PebblifyIcons.Expand,
+                title = hideStatusBarTitle,
+                subtitle = stringResource(R.string.hide_status_bar_in_player_subtitle),
+                trailing = {
+                    SettingsSwitch(
+                        checked = hideStatusBarInPlayer,
+                        onCheckedChange = AppSettings::setHideStatusBarInPlayer,
+                    )
+                },
+                onClick = { AppSettings.setHideStatusBarInPlayer(!hideStatusBarInPlayer) },
+            )
+        }
+        val fontsTitle = stringResource(R.string.custom_fonts)
+        val fontValue = when (appFont) {
+            AppFonts.CHOICE_SYSTEM -> stringResource(R.string.font_system)
+            AppFonts.CHOICE_SERIF -> stringResource(R.string.font_serif)
+            AppFonts.CHOICE_ROUNDED -> stringResource(R.string.font_rounded)
+            AppFonts.CHOICE_CUSTOM -> stringResource(R.string.font_custom)
+            else -> stringResource(R.string.font_default)
+        }
+        row(fontsTitle, "typeface", "face", "font") {
+            SettingsRow(
+                icon = PebblifyIcons.TextField,
+                title = fontsTitle,
+                value = fontValue,
+                onClick = { sheets.showFontSheet = true },
+            )
+        }
+        val scriptFontsTitle = stringResource(R.string.custom_script_fonts)
+        row(scriptFontsTitle, "arabic", "urdu", "hebrew", "script") {
+            SettingsRow(
+                icon = PebblifyIcons.Globe,
+                title = scriptFontsTitle,
+                subtitle = stringResource(R.string.custom_script_fonts_help),
+                trailing = {
+                    SettingsSwitch(
+                        checked = scriptFonts,
+                        onCheckedChange = AppSettings::setScriptFonts,
+                    )
+                },
+                onClick = { AppSettings.setScriptFonts(!scriptFonts) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun ThemeMode.localizedLabel(): String = when (this) {
+    ThemeMode.SYSTEM -> stringResource(R.string.system)
+    ThemeMode.LIGHT -> stringResource(R.string.light)
+    ThemeMode.DARK -> stringResource(R.string.dark)
+    // Not a string resource: the mode postdates the translations, and an
+    // untranslated label is better than a missing one.
+    ThemeMode.PITCH_BLACK -> "Pitch black"
+}
+
+/**
+ * One icon choice: the plate, the mark, and a ring when it is the one in use.
+ *
+ * Drawn rather than loaded from the mipmap, because an adaptive icon cannot be
+ * painted as a plain drawable — and because a preview should show the two colours
+ * the file contains, not whatever mask the launcher would put on it.
+ */
+@Composable
+private fun IconChoiceTile(
+    choice: LauncherIcon.Choice,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    val bg = Color(choice.bg)
+    val fg = Color(choice.fg)
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(
+            modifier = Modifier
+                .size(56.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .background(bg)
+                .then(
+                    if (selected) {
+                        Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(18.dp))
+                    } else {
+                        Modifier.border(1.dp, Color.White.copy(alpha = 0.10f), RoundedCornerShape(18.dp))
+                    },
+                )
+                .clickable(onClick = onClick)
+                .padding(11.dp)
+                .drawBehind {
+                    val w = size.width
+                    val h = size.height
+                    val barW = w * 0.18f
+                    listOf(0.06f, 0.40f, 0.74f).forEachIndexed { i, x ->
+                        val top = if (i == 2) h * 0.18f else h * 0.10f
+                        drawRoundRect(
+                            color = fg,
+                            topLeft = Offset(w * x, top),
+                            size = Size(barW, h - top - h * 0.06f),
+                            cornerRadius = CornerRadius(barW / 2f),
+                        )
+                    }
+                },
+        )
+        Spacer(Modifier.height(6.dp))
+        Text(
+            text = choice.label,
+            fontSize = 11.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+        )
+    }
+}
