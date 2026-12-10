@@ -539,7 +539,13 @@ private fun LibrarySegmentBar(
         // floating in it. A short fade at the end of the strip is what makes a
         // partially scrolled chip look like it continues rather than like it
         // broke, and it stops short of the plus so the button stays whole.
-        Box(Modifier.weight(1f, fill = false)) {
+        // fill = true, not false.
+        //
+        // With `fill = false` the box was allowed to be as wide as the chips
+        // inside it — wider than the screen — so the strip ran off the right
+        // edge and took the plus with it. The chips were still there and still
+        // selectable; they were simply drawn outside the screen.
+        Box(Modifier.weight(1f)) {
         Row(
             modifier = Modifier
                 .horizontalScroll(rememberScrollState()),
