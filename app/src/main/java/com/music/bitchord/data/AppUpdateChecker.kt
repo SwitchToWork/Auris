@@ -50,8 +50,15 @@ object AppUpdateChecker {
 
     private const val CACHE_SUBDIR = "updates"
 
+    /**
+     * Where the update comes from: this app's own repository.
+     *
+     * It pointed at OreoMuncher45/BitChordNext — a different project. Its latest
+     * release was not this app's, so the check either found nothing or offered a
+     * version that was not ours to install. Renamed with the repository.
+     */
     private const val LATEST_RELEASE_URL =
-        "https://api.github.com/repos/OreoMuncher45/BitChordNext/releases/latest"
+        "https://api.github.com/repos/SwitchToWork/Pebblify/releases/latest"
 
     private val json = Json { ignoreUnknownKeys = true }
 

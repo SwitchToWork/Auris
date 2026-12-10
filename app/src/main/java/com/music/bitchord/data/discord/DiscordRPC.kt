@@ -196,7 +196,7 @@ class DiscordRPC(
          * the fallback is the one thing that must never be missing.
          */
         private const val FALLBACK_ART_URL =
-            "https://raw.githubusercontent.com/OreoMuncher45/Pebblify/presence-icon-v1/app/src/main/res/drawable-nodpi/ic_launcher_monochrome.png"
+            "https://raw.githubusercontent.com/SwitchToWork/Pebblify/presence-icon-v1/app/src/main/res/drawable-nodpi/ic_launcher_monochrome.png"
 
         fun watchUrl(song: Song): String =
             "https://music.youtube.com/watch?v=${song.videoId}"

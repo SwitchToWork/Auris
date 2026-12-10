@@ -100,7 +100,7 @@ internal fun AboutAppPage() {
             AboutLine(
                 icon = PebblifyIcons.Globe,
                 label = "Source",
-                value = "github.com/SwitchToWork/Auris",
+                value = "github.com/SwitchToWork/Pebblify",
             )
         }
 
