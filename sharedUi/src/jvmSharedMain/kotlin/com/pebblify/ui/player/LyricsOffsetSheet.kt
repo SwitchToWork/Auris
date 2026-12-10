@@ -76,9 +76,17 @@ private const val DismissDragFraction = 0.25f
 internal fun LyricsOffsetSheet(
     hazeState: HazeState,
     onDismiss: () -> Unit,
+    /** The track whose offset is being edited; blank edits the shared value. */
+    trackId: String = "",
     modifier: Modifier = Modifier,
 ) {
     val offsetMs by PlayerSettings.lyricsOffsetMs.collectAsStateWithLifecycle()
+    // A sheet's timestamps come from whichever source answered, and sources do
+    // not agree: one song is half a second behind for its whole length while the
+    // next is exact. So the correction is remembered per track — a global offset
+    // could only ever fix one song by breaking the rest.
+    LaunchedEffect(trackId) { PlayerSettings.loadLyricsOffsetForTrack(trackId) }
+    LaunchedEffect(offsetMs, trackId) { PlayerSettings.saveLyricsOffsetForTrack(trackId) }
     val haptics = rememberHaptics()
     // The player's own drawer: its frame, drag, scrim and exit, rather than a
     // hand copy of them (UI 12, stage 6). The description follows the title
