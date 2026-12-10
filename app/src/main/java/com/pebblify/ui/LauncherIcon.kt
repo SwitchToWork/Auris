@@ -195,7 +195,15 @@ object LauncherIcon {
             )
             ?: return
         context.startActivity(intent)
-        Runtime.getRuntime().exit(0)
+        // Exit a moment later, not on the next line.
+        //
+        // Killing the process in the same tick can take the pending launch with
+        // it, which is the worst outcome: the app closes and does not come back.
+        // The delay lets the activity manager take the intent first.
+        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(
+            { Runtime.getRuntime().exit(0) },
+            350L,
+        )
     }
 
     /**

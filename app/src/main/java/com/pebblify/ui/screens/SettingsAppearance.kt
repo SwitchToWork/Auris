@@ -196,6 +196,14 @@ internal fun AppearanceSettings(
                         onClick = {
                             LauncherIcon.applyChoice(iconContext, choice)
                             iconChoice = choice
+                            // Restart straight away.
+                            //
+                            // Switching the alias alone changes nothing anyone
+                            // can see: the launcher keeps the icon it read when
+                            // the component was last enabled. The cold start is
+                            // what makes it re-read — without it the picker
+                            // looked like it did nothing at all.
+                            LauncherIcon.restart(iconContext)
                         },
                     )
                 }
