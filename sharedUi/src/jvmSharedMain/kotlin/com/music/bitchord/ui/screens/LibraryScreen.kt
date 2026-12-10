@@ -534,51 +534,28 @@ private fun LibrarySegmentBar(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // The chips scroll, and a chip that is only half on screen reads as a
-        // broken pill — its outline cut off square at the edge, with a letter
-        // floating in it. A short fade at the end of the strip is what makes a
-        // partially scrolled chip look like it continues rather than like it
-        // broke, and it stops short of the plus so the button stays whole.
-        // fill = true, not false.
+        // The chips scroll sideways; the plus stays pinned after them.
         //
-        // With `fill = false` the box was allowed to be as wide as the chips
-        // inside it — wider than the screen — so the strip ran off the right
-        // edge and took the plus with it. The chips were still there and still
-        // selectable; they were simply drawn outside the screen.
-        Box(Modifier.weight(1f)) {
+        // A plain Row with weight(1f, fill = false) and horizontalScroll inside.
+        // Wrapping it in a Box to hang a fade over the edge collapsed every pill
+        // to a dot — the pills size to their text, and inside that box they were
+        // measured at no width at all. The half-visible chip at the edge is the
+        // smaller problem, and it is the one to live with.
         Row(
             modifier = Modifier
+                .weight(1f, fill = false)
                 .horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             labels.forEachIndexed { index, label ->
                 val value = LibrarySegment.entries[index]
-                // Pebble's chip. A chosen segment is a filled accent pill, which
-                // is the one place in the app the accent is allowed to be large:
-                // it is a choice being made, not decoration.
                 PebblePill(
                     text = label,
                     selected = value == selected,
                     onClick = { onSelect(value) },
                 )
             }
-        }
-            Box(
-                Modifier
-                    .matchParentSize()
-                    .background(
-                        Brush.horizontalGradient(
-                            colors = listOf(
-                                Color.Transparent,
-                                Color.Transparent,
-                                pebble.bg,
-                            ),
-                            startX = 0f,
-                            endX = 1f,
-                        ),
-                    ),
-            )
         }
         Spacer(Modifier.width(8.dp))
         PebbleRoundButton(
