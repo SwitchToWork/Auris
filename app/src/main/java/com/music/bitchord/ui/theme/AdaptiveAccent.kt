@@ -1,0 +1,133 @@
+package com.music.bitchord.ui.theme
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.toPixelMap
+import coil3.SingletonImageLoader
+import coil3.compose.LocalPlatformContext
+import coil3.request.ImageRequest
+import coil3.request.SuccessResult
+import com.music.bitchord.ui.graphics.forPixelAccess
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
+
+/**
+ * The accent the whole app wears, taken from the cover of what is playing.
+ *
+ * A single colour, read off the artwork and adjusted until it is usable as an
+ * accent — which is the part that matters: the raw dominant colour of a cover is
+ * often almost black or almost white, and an accent like that turns every label,
+ * chip and selected tile into text nobody can read. The colour is pushed into a
+ * band of lightness where it still reads as the cover's colour and still carries
+ * legible text on top of it.
+ */
+object AdaptiveAccent {
+    /** Null until a cover has been read; the app's own accent is used then. */
+    val color = androidx.compose.runtime.mutableStateOf<Color?>(null)
+
+    /** The colour band an accent must sit in to carry text. */
+    private const val MIN_LIGHTNESS = 0.45f
+    private const val MAX_LIGHTNESS = 0.78f
+
+    /** Read a cover into an accent. Cheap: a 16 x 16 sample of one image. */
+    fun from(cover: ImageBitmap?): Color? {
+        if (cover == null) return null
+        val pixels = runCatching { cover.toPixelMap() }.getOrNull() ?: return null
+        val stepX = (pixels.width / 16).coerceAtLeast(1)
+        val stepY = (pixels.height / 16).coerceAtLeast(1)
+
+        // Weight by saturation, so a grey cover does not win over a coloured
+        // corner, and skip near-black and near-white, which carry no hue.
+        var bestWeight = -1f
+        var best = Color(0xFF7FB6E0)
+        var y = 0
+        while (y < pixels.height) {
+            var x = 0
+            while (x < pixels.width) {
+                val c = pixels[x, y]
+                val mx = max(c.red, max(c.green, c.blue))
+                val mn = min(c.red, min(c.green, c.blue))
+                val saturation = if (mx <= 0f) 0f else (mx - mn) / mx
+                val weight = saturation * (1f - abs(mx - 0.55f))
+                if (weight > bestWeight) {
+                    bestWeight = weight
+                    best = c
+                }
+                x += stepX
+            }
+            y += stepY
+        }
+        return usable(best)
+    }
+
+    /**
+     * The same hue, moved into the band an accent can live in.
+     *
+     * Without this the accent is whatever the cover happens to be, and a dark
+     * cover gives an accent that disappears into the background while a pale one
+     * gives text that vanishes into the accent.
+     */
+    private fun usable(c: Color): Color {
+        val mx = max(c.red, max(c.green, c.blue))
+        val mn = min(c.red, min(c.green, c.blue))
+        val lightness = (mx + mn) / 2f
+        val target = lightness.coerceIn(MIN_LIGHTNESS, MAX_LIGHTNESS)
+        if (abs(target - lightness) < 0.02f) return c
+
+        // Scale toward the target rather than mixing with grey: the hue and the
+        // relationship between the channels are what make it the cover's colour.
+        return if (target > lightness) {
+            val t = (target - lightness) / (1f - lightness).coerceAtLeast(0.01f)
+            Color(
+                red = c.red + (1f - c.red) * t * 0.85f,
+                green = c.green + (1f - c.green) * t * 0.85f,
+                blue = c.blue + (1f - c.blue) * t * 0.85f,
+            )
+        } else {
+            val t = (lightness - target) / lightness.coerceAtLeast(0.01f)
+            Color(
+                red = c.red * (1f - t * 0.55f),
+                green = c.green * (1f - t * 0.55f),
+                blue = c.blue * (1f - t * 0.55f),
+            )
+        }
+    }
+}
+
+/**
+ * Loads the playing track's cover and publishes its accent.
+ *
+ * Runs only while the setting is on: the decode is small, but it is still work
+ * nobody asked for when the theme is fixed.
+ */
+@Composable
+fun RememberAdaptiveAccent(enabled: Boolean, imageUrl: String?, sizePx: Int = 200) {
+    val context = LocalPlatformContext.current
+    var loaded by remember(imageUrl) { mutableStateOf<ImageBitmap?>(null) }
+    LaunchedEffect(imageUrl, enabled) {
+        loaded = null
+        if (!enabled || imageUrl.isNullOrBlank()) {
+            AdaptiveAccent.color.value = null
+            return@LaunchedEffect
+        }
+        val bitmap = runCatching {
+            val request = ImageRequest.Builder(context)
+                .data(imageUrl)
+                .size(sizePx)
+                .forPixelAccess()
+                .build()
+            (SingletonImageLoader.get(context).execute(request) as? SuccessResult)
+                ?.image
+                ?.toImageBitmap()
+        }.getOrNull()
+        loaded = bitmap
+        AdaptiveAccent.color.value = AdaptiveAccent.from(bitmap)
+    }
+}
