@@ -105,15 +105,14 @@ object LauncherIcon {
         val pkg = context.packageName
         // Enable first, so there is never a moment with no launcher entry.
         set(pm, pkg, choice.alias, enabled = true)
-        // Then bounce it: off, then on again.
+        // No bounce.
         //
-        // One enable is a single package-change broadcast, and a launcher that
-        // caches by package — rather than by component — ignores it and keeps
-        // the icon it drew before. Two changes, in quick succession, is the
-        // cheapest way to make it re-read: this is the trick icon switchers use
-        // on launchers that do not repaint on their own.
-        set(pm, pkg, choice.alias, enabled = false)
-        set(pm, pkg, choice.alias, enabled = true)
+        // I added one — disable, then enable — on the theory that a second
+        // package-change broadcast would make a launcher re-read. BitChord, whose
+        // switching demonstrably works, does not do this: it enables the chosen
+        // alias and disables the rest, once each. Two changes to the same
+        // component in the same tick is at best noise and at worst a launcher
+        // caching the moment it was missing.
         (Choice.entries.map { it.alias } + ALL + DEFAULT_ALIAS)
             .distinct()
             .filter { it != choice.alias }
