@@ -308,6 +308,33 @@ internal fun AppearanceSettings(
             )
         }
 
+        // Accent-driven icon, off by default.
+        //
+        // The picker above is a fixed choice; this makes the icon follow the
+        // accent instead, picking the nearest of the twelve colours the icon set
+        // covers. Off, the picker's choice stands — which is why the switch has to
+        // put that choice back when it is turned off.
+        val iconFollowsAccent by AppSettings.appIconFollowsTheme.collectAsStateWithLifecycle()
+        val iconAccentTitle = "App icon follows accent colour"
+        row(iconAccentTitle, "icon", "accent", "launcher") {
+            SettingsRow(
+                icon = PebblifyIcons.Palette,
+                title = iconAccentTitle,
+                subtitle = if (iconFollowsAccent) {
+                    "The icon takes the nearest of its twelve colours to your accent"
+                } else {
+                    "Off — the icon is the one you picked above"
+                },
+                trailing = {
+                    SettingsSwitch(
+                        checked = iconFollowsAccent,
+                        onCheckedChange = { AppSettings.setAppIconFollowsTheme(it) },
+                    )
+                },
+                onClick = { AppSettings.setAppIconFollowsTheme(!iconFollowsAccent) },
+            )
+        }
+
         // The icon picker.
         //
         // A list to choose from rather than a switch: a launcher icon cannot be

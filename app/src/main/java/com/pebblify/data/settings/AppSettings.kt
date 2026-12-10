@@ -2565,7 +2565,16 @@ object AppSettings {
     fun setAppIconFollowsTheme(value: Boolean) {
         appIconFollowsTheme.value = value
         prefs.edit().putBoolean(KEY_ICON_FOLLOWS_THEME, value).apply()
-        applyLauncherIcon()
+        if (value) {
+            applyLauncherIcon()
+        } else {
+            // Off: the picker's choice goes back on, or the theme's alias stays
+            // enabled and the switch looks like it did nothing.
+            if (::appContext.isInitialized) {
+                com.pebblify.ui.LauncherIcon.choiceFor(iconChoice.value)
+                    ?.let { com.pebblify.ui.LauncherIcon.applyChoice(appContext, it) }
+            }
+        }
     }
 
     fun applyLauncherIcon() {
