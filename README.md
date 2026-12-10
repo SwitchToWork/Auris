@@ -10,9 +10,9 @@
 
 <br/>
 
-[![Latest release](https://img.shields.io/github/v/release/OreoMuncher45/Auris?style=for-the-badge&labelColor=0d1117)](https://github.com/OreoMuncher45/Auris/releases)
-[![License](https://img.shields.io/github/license/OreoMuncher45/Auris?style=for-the-badge&labelColor=0d1117)](https://github.com/OreoMuncher45/Auris/blob/main/LICENSE)
-[![Downloads](https://img.shields.io/github/downloads/OreoMuncher45/Auris/total?style=for-the-badge&labelColor=0d1117)](https://github.com/OreoMuncher45/Auris/releases)
+[![Latest release](https://img.shields.io/github/v/release/SwitchToWork/Pebblify?style=for-the-badge&labelColor=0d1117)](https://github.com/SwitchToWork/Pebblify/releases)
+[![License](https://img.shields.io/github/license/SwitchToWork/Pebblify?style=for-the-badge&labelColor=0d1117)](https://github.com/SwitchToWork/Pebblify/blob/main/LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/SwitchToWork/Pebblify/total?style=for-the-badge&labelColor=0d1117)](https://github.com/SwitchToWork/Pebblify/releases)
 
 <br/>
 
@@ -73,7 +73,7 @@ Pebblify ranks sources itself: the ones you add first, then JioSaavn if you opt 
 
 ## Download
 
-Grab the latest signed APK from the [Releases](https://github.com/OreoMuncher45/Auris/releases) page. Current build: **2.2.20** (`versionCode 82`, package `com.dev.bitchord`).
+Grab the latest signed APK from the [Releases](https://github.com/SwitchToWork/Pebblify/releases) page. Current build: **2.2.20** (`versionCode 82`, package `com.dev.bitchord`).
 
 | APK | Use it for |
 |---|---|
@@ -102,7 +102,7 @@ A signed, installable release APK is produced by the **Flow Debug APK** workflow
 
 Pebblify is free and open source, and it is staying that way. A star, a bug report or a pull request is appreciated as much as a donation.
 
-- [Discord](https://discord.gg/8VnWqcuzqg) · [Reddit](https://reddit.com/r/BitChordNext) · [Issues](https://github.com/OreoMuncher45/Auris/issues)
+- [Discord](https://discord.gg/8VnWqcuzqg) · [Reddit](https://reddit.com/r/BitChordNext) · [Issues](https://github.com/SwitchToWork/Pebblify/issues)
 
 | Asset | Address |
 |---|---|
