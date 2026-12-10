@@ -240,7 +240,13 @@ internal class SleeveGeometry(
     // it docks.
     fun sleeveShown(): Float = bannerShown() * dockT()
     fun sleeveCorner(): Dp {
-        val corner = 8.dp * (1f - sleeveShown())
+        // Pebble's panel radius, not 8dp.
+        //
+        // Eight was small enough to read as a square-cornered photograph in a
+        // player where every other surface is a rounded card. The fade stays,
+        // because it is what makes the banner's edge-to-edge picture have no
+        // corners — only the size of the corner changed.
+        val corner = 22.dp * (1f - sleeveShown())
         val t = dockT()
         return if (dock == null || t >= 1f) corner else lerp(dock.miniArtCorner(), corner, t)
     }
