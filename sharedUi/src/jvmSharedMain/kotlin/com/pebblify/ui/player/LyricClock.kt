@@ -51,6 +51,9 @@ internal class LyricClock(startMs: Long) {
     /** When playback was last seen stopped; a reading taken before then was taken standing still. */
     private var heldAtMs = Double.NEGATIVE_INFINITY
 
+    /** Wall clock when a genuinely new reading last arrived. */
+    private var lastNewAtMs = Double.NaN
+
     private var lastDiscontinuity: Long? = null
     private var jumpPending = false
 
@@ -85,6 +88,10 @@ internal class LyricClock(startMs: Long) {
      */
     fun restart() {
         lastNowMs = Double.NaN
+        // A new run is not stalled: the next frame is the first of it, and it
+        // anchors afresh. Leaving the stamp behind would freeze the very first
+        // frame after a pause.
+        lastNewAtMs = Double.NaN
         jumpPending = false
         glideStartMs = Double.NaN
         clearSuspect()
@@ -141,7 +148,17 @@ internal class LyricClock(startMs: Long) {
         // by this frame a second time.
         val dt = (nowMs - lastNowMs).coerceAtLeast(0.0)
         lastNowMs = nowMs
-        advance(nowMs, dt)
+        if (isNew) lastNewAtMs = nowMs
+        // The song has stopped reporting while claiming to play.
+        //
+        // Between two tracks, and at the end of one, the player goes quiet but
+        // can keep saying it is playing and keep reporting the same position.
+        // Extrapolating through that ran the lyrics on for as long as the gap
+        // lasted — measured at six seconds on a recording where the audio had
+        // already ended — so the words outlived the song. Nothing new to go on
+        // for this long means the song is not moving, whatever it says.
+        val stalled = !lastNewAtMs.isNaN() && nowMs - lastNewAtMs > STALL_HOLD_MS
+        if (!stalled) advance(nowMs, dt)
 
         if (isNew) {
             // A stamp from the future is a frame clock running a hair behind
@@ -352,6 +369,9 @@ private const val MIN_PAIR_SPAN_MS = 300.0
 private const val PAIR_LEARNING = 0.5
 
 /** Playback rates the clock is allowed to conclude; a measurement outside these is noise. */
+/** How long a reading may repeat before the song is treated as standing still. */
+private const val STALL_HOLD_MS = 1_600.0
+
 private const val MIN_RATE = 0.25
 private const val MAX_RATE = 4.0
 
