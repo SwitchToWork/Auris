@@ -250,6 +250,7 @@ interface PlayerSettingsSource {
     val syncedLyrics: StateFlow<Boolean>
     val showNowPlayingLyrics: StateFlow<Boolean>
     val translationLanguage: StateFlow<String>
+    val autoTranslateLyrics: StateFlow<Boolean>
     val versionAlignmentInProgress: StateFlow<Boolean>
 
     fun setLastPlayerScreen(value: LastPlayerScreen)

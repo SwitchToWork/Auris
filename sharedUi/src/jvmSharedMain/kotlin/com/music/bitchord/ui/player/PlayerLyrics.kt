@@ -3075,6 +3075,19 @@ internal fun rememberLyricsTranslation(
         else -> stringResource(Res.string.lyrics_saved_with_download)
     }
 
+    // Auto-translate: press the button for the listener.
+    //
+    // Runs once per track, per target language and per lyric sheet — the same
+    // keys the state is reset on — so switching back to the original afterwards
+    // stays switched back instead of being translated again immediately.
+    val autoTranslate by PlayerSettings.autoTranslateLyrics.collectAsStateWithLifecycle()
+    LaunchedEffect(autoTranslate, trackId, translationLanguage, lyrics) {
+        if (!autoTranslate) return@LaunchedEffect
+        if (lyrics.isNullOrEmpty()) return@LaunchedEffect
+        if (translationState != LyricsTranslationUiState.Idle) return@LaunchedEffect
+        toggleTranslation()
+    }
+
     return LyricsTranslationUi(
         displayedLyrics = displayedLyrics,
         subLines = lyricsSubLines,
