@@ -949,6 +949,15 @@ object AppSettings {
      * Off by default: an app that changes colour on its own is a surprise, and
      * on a dark cover the colour it picks may not be the one anybody wants.
      */
+    /**
+     * The whole room follows the playing cover, not just the controls.
+     *
+     * Off by default: at this strength the page, the cards and the chips all take
+     * the album's colour, which is a look rather than a setting, and it is only
+     * worth having when [adaptiveTheme] is on.
+     */
+    val fullAdaptiveColor = MutableStateFlow(false)
+
     val adaptiveTheme = MutableStateFlow(false)
 
     /** What this device has played; see [ListeningLog]. */
@@ -1845,6 +1854,7 @@ object AppSettings {
         autoTranslateLyrics.value = prefs.getBoolean(KEY_AUTO_TRANSLATE, false)
         iconChoice.value = prefs.getString(KEY_ICON_CHOICE, "").orEmpty()
         adaptiveTheme.value = prefs.getBoolean(KEY_ADAPTIVE_THEME, false)
+        fullAdaptiveColor.value = prefs.getBoolean(KEY_FULL_ADAPTIVE, false)
         if (highPerformanceMode.value) {
             reduceAnimation.value = false
             reduceDynamicBlur.value = false
@@ -2791,6 +2801,11 @@ object AppSettings {
         prefs.edit().putInt(KEY_LYRICS_OFFSET_MS, normalized).apply()
     }
 
+    fun setFullAdaptiveColor(value: Boolean) {
+        fullAdaptiveColor.value = value
+        prefs.edit().putBoolean(KEY_FULL_ADAPTIVE, value).apply()
+    }
+
     fun setAdaptiveTheme(value: Boolean) {
         adaptiveTheme.value = value
         prefs.edit().putBoolean(KEY_ADAPTIVE_THEME, value).apply()
@@ -3609,6 +3624,7 @@ object AppSettings {
     private const val KEY_ICON_CHOICE = "icon_choice_alias"
     private const val KEY_LYRICS_OFFSET_TRACK = "lyrics_offset_track_"
     private const val KEY_ADAPTIVE_THEME = "adaptive_theme"
+    private const val KEY_FULL_ADAPTIVE = "full_adaptive_color"
     private const val KEY_WAVY_PROGRESS = "wavy_progress"
     private const val KEY_LOCAL_FAVOURITES = "local_favourites"
     private const val KEY_LOCAL_FAVOURITES_LEGACY = "local_favourites_ids"
