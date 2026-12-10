@@ -1,6 +1,6 @@
 # Last build
 
-Run 206 · commit a11c4c3 · status **failure**
+Run 207 · commit cef6621 · status **failure**
 
 ## Errors
 
@@ -58,18 +58,6 @@ e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/k
 e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
 e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib-jdk7.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
 e: file:///home/runner/work/Auris/Auris/sharedUi/build/tmp/kotlin-classes/release/META-INF/sharedUi_release.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/ui/LauncherIcon.kt:80:51 Unresolved reference 'R'.
-e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/ui/LauncherIcon.kt:80:86 Unresolved reference 'R'.
-e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/ui/LauncherIcon.kt:81:47 Unresolved reference 'R'.
-e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/ui/LauncherIcon.kt:81:71 Unresolved reference 'R'.
-e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/ui/LauncherIcon.kt:82:47 Unresolved reference 'R'.
-e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/ui/LauncherIcon.kt:82:71 Unresolved reference 'R'.
-e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/ui/LauncherIcon.kt:83:51 Unresolved reference 'R'.
-e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/ui/LauncherIcon.kt:83:75 Unresolved reference 'R'.
-e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/ui/LauncherIcon.kt:84:51 Unresolved reference 'R'.
-e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/ui/LauncherIcon.kt:84:75 Unresolved reference 'R'.
-e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/ui/LauncherIcon.kt:85:48 Unresolved reference 'R'.
-e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/ui/LauncherIcon.kt:85:71 Unresolved reference 'R'.
 e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/ui/theme/AdaptiveAccent.kt:120:22 Cannot infer type for type parameter 'R'. Specify it explicitly.
 e: file:///home/runner/work/Auris/Auris/app/src/main/java/com/pebblify/ui/theme/AdaptiveAccent.kt:128:19 Unresolved reference 'toImageBitmap'.
 ```
