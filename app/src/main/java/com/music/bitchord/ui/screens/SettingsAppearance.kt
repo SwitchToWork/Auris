@@ -61,6 +61,10 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.foundation.Image
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.layout.fillMaxSize
 /** The Appearance category: theme, fonts and Liquid Glass. */
 @Composable
 internal fun AppearanceSettings(
@@ -172,7 +176,16 @@ internal fun AppearanceSettings(
         // pick one" — and a preview drawn from the same two colours the icon
         // file uses, so what you tap is what the home screen shows.
         val iconContext = LocalContext.current
-        var iconChoice by remember { mutableStateOf(LauncherIcon.current(iconContext)) }
+        // Read from what was stored, not from PackageManager.
+        //
+        // The component state is what kept coming back as "default", so the
+        // picker reopened on Default after a switch that had worked.
+        val storedChoice by AppSettings.iconChoice.collectAsStateWithLifecycle()
+        var iconChoice by remember(storedChoice) {
+            mutableStateOf(
+                LauncherIcon.choiceFor(storedChoice) ?: LauncherIcon.current(iconContext),
+            )
+        }
         val iconPickerTitle = "App icon"
         row(iconPickerTitle, "icon", "launcher", "theme") {
             SettingsRow(
@@ -194,6 +207,7 @@ internal fun AppearanceSettings(
                         choice = choice,
                         selected = choice == iconChoice,
                         onClick = {
+                            AppSettings.setIconChoice(choice.alias)
                             LauncherIcon.applyChoice(iconContext, choice)
                             iconChoice = choice
                             // Restart straight away.
@@ -325,14 +339,11 @@ private fun IconChoiceTile(
     selected: Boolean,
     onClick: () -> Unit,
 ) {
-    val bg = Color(choice.bg)
-    val fg = Color(choice.fg)
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             modifier = Modifier
                 .size(56.dp)
                 .clip(RoundedCornerShape(18.dp))
-                .background(bg)
                 .then(
                     if (selected) {
                         Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(18.dp))
@@ -340,23 +351,24 @@ private fun IconChoiceTile(
                         Modifier.border(1.dp, Color.White.copy(alpha = 0.10f), RoundedCornerShape(18.dp))
                     },
                 )
-                .clickable(onClick = onClick)
-                .padding(11.dp)
-                .drawBehind {
-                    val w = size.width
-                    val h = size.height
-                    val barW = w * 0.18f
-                    listOf(0.06f, 0.40f, 0.74f).forEachIndexed { i, x ->
-                        val top = if (i == 2) h * 0.18f else h * 0.10f
-                        drawRoundRect(
-                            color = fg,
-                            topLeft = Offset(w * x, top),
-                            size = Size(barW, h - top - h * 0.06f),
-                            cornerRadius = CornerRadius(barW / 2f),
-                        )
-                    }
-                },
-        )
+                .clickable(onClick = onClick),
+        ) {
+            // The icon's own two layers, drawn at its own 108-unit size and
+            // cropped the way a launcher crops it — so this is the file, not an
+            // impression of it.
+            Image(
+                painter = painterResource(choice.bgRes),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
+            Image(
+                painter = painterResource(choice.fgRes),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
+        }
         Spacer(Modifier.height(6.dp))
         Text(
             text = choice.label,

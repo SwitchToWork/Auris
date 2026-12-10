@@ -258,6 +258,12 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory {
         // an old component keeps showing it until the package changes; a start
         // is the one moment the app is definitely running and can re-assert it.
         runCatching { AppSettings.applyLauncherIcon() }
+        // The icon the listener picked, re-asserted on every start: a launcher
+        // that reset the component gets corrected without them choosing again.
+        runCatching {
+            com.music.bitchord.ui.LauncherIcon.choiceFor(AppSettings.iconChoice.value)
+                ?.let { com.music.bitchord.ui.LauncherIcon.applyChoice(this, it) }
+        }
         com.music.bitchord.data.settings.MediaProgress.init(this)
         com.music.bitchord.data.settings.PodcastLibrary.init(this)
         // Before anything resolves a track: an addon with `checkValidLossless`
