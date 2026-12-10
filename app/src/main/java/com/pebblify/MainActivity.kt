@@ -555,7 +555,12 @@ class MainActivity : AppCompatActivity() {
             // one already on.
             val iconContext = LocalContext.current
             val systemInDark = isSystemInDarkTheme()
-            LaunchedEffect(theme, accentPreset, customAccent, systemInDark) {
+            val iconFollowsTheme by AppSettings.appIconFollowsTheme.collectAsStateWithLifecycle()
+            LaunchedEffect(theme, accentPreset, customAccent, systemInDark, iconFollowsTheme) {
+                // Only when the listener asked the icon to follow the theme.
+                // Running it unconditionally is what kept resetting the icon
+                // they had chosen from the picker.
+                if (!iconFollowsTheme) return@LaunchedEffect
                 com.pebblify.ui.LauncherIcon.apply(
                     context = iconContext,
                     mode = theme,
@@ -564,10 +569,22 @@ class MainActivity : AppCompatActivity() {
                     systemInDark = systemInDark,
                 )
             }
+            // Adaptive: the accent is the cover's colour, sampled at runtime.
+            // Read as state, so a track change repaints the whole app rather
+            // than only the player. [AdaptiveAccent] puts the sampled colour in
+            // a band where text stays legible, which is the whole reason it is
+            // not simply the dominant pixel.
+            val adaptiveTheme by AppSettings.adaptiveTheme.collectAsStateWithLifecycle()
+            val sampledAccent = com.pebblify.ui.theme.AdaptiveAccent.color.value
+            val themedAccent = if (adaptiveTheme && sampledAccent != null) {
+                sampledAccent
+            } else {
+                accentColor
+            }
             BitChordTheme(
                 darkTheme = darkTheme,
                 pitchBlack = theme == ThemeMode.PITCH_BLACK,
-                accent = accentColor,
+                accent = themedAccent,
             ) {
                 // The glass surfaces sample this layer, and a layer records only
                 // what is drawn into it — which, for BitChord, is a page that
@@ -5022,6 +5039,14 @@ internal fun BitChordApp(
                         // the whole root content lambda — every page, sheet and
                         // bar under AppRootBox — on each play/pause and each
                         // buffering flip. In here they re-run the mini player.
+                        // The cover of what is playing, read for the accent.
+                        // Sits here because this is where the player is in
+                        // scope; the theme above reads what it publishes.
+                        val adaptiveOn by AppSettings.adaptiveTheme.collectAsStateWithLifecycle()
+                        com.pebblify.ui.theme.RememberAdaptiveAccent(
+                            enabled = adaptiveOn,
+                            imageUrl = player.song?.thumbnailUrl,
+                        )
                         IsolatedScope {
                             QueueActionNoticeHost(queueNotice)
                             player.song?.let { song ->

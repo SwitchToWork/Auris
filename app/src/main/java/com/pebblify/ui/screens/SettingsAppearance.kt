@@ -169,6 +169,28 @@ internal fun AppearanceSettings(
         // The launcher caches icons in its own process, so a colour change does
         // not show on the home screen until it re-reads the component. This is
         // the shortest path to that: switch the alias, then cold-start.
+        // Adaptive theme: the accent is the cover's colour, live.
+        val adaptiveTheme by AppSettings.adaptiveTheme.collectAsStateWithLifecycle()
+        val adaptiveTitle = "Adaptive theme"
+        row(adaptiveTitle, "theme", "accent", "adaptive") {
+            SettingsRow(
+                icon = PebblifyIcons.Palette,
+                title = adaptiveTitle,
+                subtitle = if (adaptiveTheme) {
+                    "The accent follows the cover of what is playing"
+                } else {
+                    "Off — the accent is the one you chose"
+                },
+                trailing = {
+                    SettingsSwitch(
+                        checked = adaptiveTheme,
+                        onCheckedChange = { AppSettings.setAdaptiveTheme(it) },
+                    )
+                },
+                onClick = { AppSettings.setAdaptiveTheme(!adaptiveTheme) },
+            )
+        }
+
         // The icon picker.
         //
         // A list to choose from rather than a switch: a launcher icon cannot be
