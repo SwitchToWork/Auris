@@ -3778,6 +3778,23 @@ class PlaybackService : MediaLibraryService() {
 
     private fun toggleFavoriteFromNotification(videoId: String) {
         favoriteActionJob?.cancel()
+
+        // No account, no rating — so the heart keeps the song on this device
+        // instead, exactly as the in-app star does.
+        //
+        // It used to go straight to the rating API, which fails without a
+        // cookie: the optimistic state was then rolled back, so the heart in the
+        // notification looked like it did nothing at all.
+        val cookie = com.music.bitchord.auth.AuthStore(this).cookie
+        if (cookie.isNullOrBlank()) {
+            val song = player?.currentMediaItem?.toSong()
+            if (song != null) {
+                com.music.bitchord.data.settings.AppSettings.toggleLocalFavourite(song)
+                refreshCustomLayouts()
+            }
+            return
+        }
+
         val previous = LikeState.overrides.value[videoId] ?: LikeStatus.INDIFFERENT
         val target = if (previous == LikeStatus.LIKE) {
             LikeStatus.INDIFFERENT

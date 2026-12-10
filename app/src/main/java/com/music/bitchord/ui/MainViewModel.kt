@@ -1067,6 +1067,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * on a round trip before the heart fills reads as the tap not having
      * registered, and people tap again.
      */
+
     fun setLike(videoId: String, status: LikeStatus) {
         if (!requireSignIn()) return
         val previous = likeStatusOf(videoId)
@@ -1262,6 +1263,16 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         if (!signedIn.value) {
             AppSettings.toggleLocalFavourite(song)
             return
+        }
+        // Keep the device store in step with the account.
+        //
+        // The Favourites tab reads that store, and this path only ever wrote to
+        // YouTube — so a listener with an account could star a song, watch the
+        // heart light up, and find the tab empty.
+        // The status this tap is about to leave behind, not the one it found.
+        val willBeLiked = likeStatusOf(song) != LikeStatus.LIKE
+        if (willBeLiked != AppSettings.isLocalFavourite(song.videoId)) {
+            AppSettings.toggleLocalFavourite(song)
         }
         if (!RatingTarget.isRowId(song.videoId)) {
             toggleLike(song.videoId)
