@@ -77,6 +77,12 @@ kotlin {
             api("org.jetbrains.compose.components:components-resources:$cmp")
             api("org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose:2.8.4")
             api("io.coil-kt.coil3:coil-compose:3.0.4")
+            // The karaoke lyric renderer: the word-by-word fill, the soft glow
+            // and the nudge that Apple Music and Better Lyrics are known for.
+            // ArchiveTune's lyrics are built around it rather than on top of a
+            // renderer of its own — see LyricsEnhanced.kt there.
+            api("com.mocharealm.accompanist:lyrics-ui:2.0.0-rc.4")
+            api("com.mocharealm.accompanist:lyrics-core:0.5.1")
             api("dev.chrisbanes.haze:haze:1.3.1")
             api("dev.chrisbanes.haze:haze-materials:1.3.1")
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
