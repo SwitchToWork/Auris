@@ -34,6 +34,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.music.bitchord.data.model.Song
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.foundation.layout.fillMaxSize
 
 /**
  * You: what this listener has actually done, on this device.
@@ -234,6 +236,11 @@ private fun SongStatRow(
             .padding(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        // The cover, with the gradient behind it.
+        //
+        // This was the gradient alone — a placeholder that never loaded
+        // anything, so every row in this tab had an empty tile where the artwork
+        // belongs. The gradient stays as the backdrop for a track with no cover.
         Box(
             Modifier
                 .size(46.dp)
@@ -246,7 +253,14 @@ private fun SongStatRow(
                         ),
                     ),
                 ),
-        )
+        ) {
+            coil3.compose.AsyncImage(
+                model = song.thumbnailUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
+        }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
