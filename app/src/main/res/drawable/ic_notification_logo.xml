@@ -2,15 +2,15 @@
 <!--
   Status-bar / notification variant of the Pebblify library mark.
 
-  Notification small icons are drawn as a silhouette: the system throws away
-  every colour and keeps only the alpha channel, so the black-on-transparent
-  PNG works unchanged. It is square, so it fills the 24dp content box without
-  being stretched.
+  The system keeps only the alpha channel, so this is a black silhouette. It is
+  drawn at 24dp with almost no inset: a small icon that leaves a margin inside its
+  own box looks smaller than its neighbours in the shade, and three thin bars
+  shrink into a smudge long before that.
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item
-        android:width="22dp"
-        android:height="22dp"
+        android:width="24dp"
+        android:height="24dp"
         android:gravity="center">
         <bitmap
             android:gravity="fill"
