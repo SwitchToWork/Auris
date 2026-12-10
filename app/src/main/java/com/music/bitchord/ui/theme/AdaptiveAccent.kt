@@ -14,6 +14,7 @@ import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
 import com.music.bitchord.ui.graphics.forPixelAccess
+import com.music.bitchord.ui.graphics.toImageBitmap
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
