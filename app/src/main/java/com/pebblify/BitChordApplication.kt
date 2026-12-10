@@ -396,6 +396,10 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory {
                 // Covers filed on the SMB share; anything else falls
                 // through to Coil's own fetchers. See SmbCoverFetcher.
                 add(SmbCoverFetcher.Factory())
+                // A cover asked for at a size the upload does not have answers
+                // 404, and the tile went blank where it is drawn largest. This
+                // asks for the one size every video has instead.
+                add(com.pebblify.data.YouTubeThumbnailFallback())
             }
             .memoryCache {
                 // A fifth of the heap, as before, except on a phone that calls
