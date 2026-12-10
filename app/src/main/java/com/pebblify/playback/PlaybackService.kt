@@ -3790,6 +3790,20 @@ class PlaybackService : MediaLibraryService() {
             val song = player?.currentMediaItem?.toSong()
             if (song != null) {
                 com.pebblify.data.settings.AppSettings.toggleLocalFavourite(song)
+                // Tell the heart as well as the store.
+                //
+                // The layout draws its heart from [LikeState], so writing only
+                // the local store changed what was saved and nothing about what
+                // the notification showed — the tap worked and the icon never
+                // moved. This is the line that makes the two agree.
+                LikeState.set(
+                    videoId,
+                    if (com.pebblify.data.settings.AppSettings.isLocalFavourite(videoId)) {
+                        LikeStatus.LIKE
+                    } else {
+                        LikeStatus.INDIFFERENT
+                    },
+                )
                 refreshCustomLayouts()
             }
             return
