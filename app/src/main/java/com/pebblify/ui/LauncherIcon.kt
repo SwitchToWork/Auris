@@ -290,22 +290,31 @@ object LauncherIcon {
 
 
     /**
-     * The alias this name refers to, asked of the package manager.
+     * The alias this name refers to, asked of the launcher itself.
      *
-     * Matches on the tail of the class name, so it does not matter whether the
-     * component is `com.dev.pebblify.launcher.IconWhite` or
-     * `com.pebblify.launcher.IconWhite` — whichever the build actually produced is
-     * the one that gets switched.
+     * BitChord builds the component as `<namespace>.<alias>` — a literal, not
+     * `packageName`. That works for them because their applicationId is their
+     * namespace. Ours are not the same: the namespace is `com.pebblify` and the
+     * dev flavour's applicationId is `com.dev.pebblify`, so `packageName + alias`
+     * names a component that does not exist. setComponentEnabledSetting then
+     * throws NameNotFoundException, the catch swallows it, and the switch does
+     * nothing while the app reports success.
+     *
+     * Rather than guess which of the two forms the build produced, the launcher
+     * entries are asked for by their intent filter — which returns the aliases
+     * themselves, under whatever package they were actually installed as — and
+     * matched on the tail of the name.
      */
     private fun resolveAlias(pm: PackageManager, pkg: String, name: String): ComponentName? = runCatching {
-        val info = pm.getPackageInfo(
-            pkg,
-            android.content.pm.PackageManager.GET_ACTIVITIES,
-        )
-        info.activities
-            ?.map { it.name }
-            ?.firstOrNull { it == pkg + name || it.endsWith(name) }
-            ?.let { ComponentName(pkg, it) }
+        val intent = android.content.Intent(android.content.Intent.ACTION_MAIN)
+            .addCategory(android.content.Intent.CATEGORY_LAUNCHER)
+            .setPackage(pkg)
+        // MATCH_DISABLED_COMPONENTS matters: the alias being switched ON is
+        // disabled at the moment it is looked up, and a plain query hides it.
+        pm.queryIntentActivities(intent, android.content.pm.PackageManager.MATCH_DISABLED_COMPONENTS)
+            .mapNotNull { it.activityInfo }
+            .map { ComponentName(it.packageName, it.name) }
+            .firstOrNull { it.className.endsWith(name) }
     }.getOrNull()
 
     private fun set(pm: PackageManager, pkg: String, name: String, enabled: Boolean) {
