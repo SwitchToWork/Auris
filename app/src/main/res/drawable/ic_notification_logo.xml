@@ -1,19 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Status-bar / notification variant of the Pebblify library mark.
+  Status-bar variant of the Pebblify library mark.
 
-  The system keeps only the alpha channel, so this is a black silhouette. It is
-  drawn at 24dp with almost no inset: a small icon that leaves a margin inside its
-  own box looks smaller than its neighbours in the shade, and three thin bars
-  shrink into a smudge long before that.
+  A vector, not a bitmap. The bitmap was a 512px PNG in drawable-nodpi scaled into
+  a 24dp box: at status-bar size the bars closed up, and on some densities it was
+  drawn at the wrong size — which is what "it still looks wrong" was.
+
+  Three bars, five units wide with a two-unit gap. The gap is the whole design at
+  this size: any narrower and they merge into one block the moment the system
+  draws it small. The system keeps only the alpha channel, so the fill is black and
+  never seen.
 -->
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item
-        android:width="24dp"
-        android:height="24dp"
-        android:gravity="center">
-        <bitmap
-            android:gravity="fill"
-            android:src="@drawable/ic_note" />
-    </item>
-</layer-list>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M4.7,3.4 h0.6 a2.2,2.2 0 0 1 2.2,2.2 v12.8 a2.2,2.2 0 0 1 -2.2,2.2 h-0.6 a2.2,2.2 0 0 1 -2.2,-2.2 v-12.8 a2.2,2.2 0 0 1 2.2,-2.2 z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M11.7,2.8 h0.6 a2.2,2.2 0 0 1 2.2,2.2 v13.4 a2.2,2.2 0 0 1 -2.2,2.2 h-0.6 a2.2,2.2 0 0 1 -2.2,-2.2 v-13.4 a2.2,2.2 0 0 1 2.2,-2.2 z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M18.7,3.8 h0.6 a2.2,2.2 0 0 1 2.2,2.2 v12.4 a2.2,2.2 0 0 1 -2.2,2.2 h-0.6 a2.2,2.2 0 0 1 -2.2,-2.2 v-12.4 a2.2,2.2 0 0 1 2.2,-2.2 z" />
+</vector>

@@ -213,8 +213,14 @@ object PebblePalette {
         // as broken. Six is the value that does both: a blue accent makes a blue
         // room, and sage still looks like the app's own page.
         val mix = when {
-            full && base.dark -> 0.22f
-            full -> 0.16f
+            // Nine and twelve, not twenty-two and sixteen.
+            //
+            // At the higher mix every card in a bright album turned into the
+            // album — the room stopped being a room. This is still four times the
+            // hint, which is what makes the page follow the cover at all, but it
+            // leaves the surfaces dark enough to read on.
+            full && base.dark -> 0.12f
+            full -> 0.09f
             base.dark -> 0.06f
             else -> 0.05f
         }
