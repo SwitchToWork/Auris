@@ -265,6 +265,7 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory {
                 ?.let { com.music.bitchord.ui.LauncherIcon.applyChoice(this, it) }
         }
         com.music.bitchord.data.settings.MediaProgress.init(this)
+        com.music.bitchord.data.settings.ListeningLog.init(this)
         com.music.bitchord.data.settings.PodcastLibrary.init(this)
         // Before anything resolves a track: an addon with `checkValidLossless`
         // is gated on this, and the gate reads "no" until it has looked.
