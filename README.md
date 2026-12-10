@@ -1,11 +1,17 @@
 <div align="center">
 
-<img src="docs/pebblify-banner.png" alt="Pebblify — a lossless-first music player for Android" width="100%" />
-
-<br/>
 <br/>
 
-[![Licence](https://img.shields.io/badge/Licence-GPL--3.0-111111?style=for-the-badge&labelColor=F2F5EA&logoColor=FFFFFF)](https://github.com/SwitchToWork/Pebblify/blob/main/LICENSE)
+<img src="Logo.png" alt="Pebblify" width="150" />
+
+# Pebblify
+
+**A lossless-first music player for Android.**
+Local library, YouTube Music, and sources you add yourself.
+
+<br/>
+
+[![Licence](https://img.shields.io/badge/Licence-GPL--3.0-111111?style=for-the-badge&labelColor=F2F5EA)](https://github.com/SwitchToWork/Pebblify/blob/main/LICENSE)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-111111?style=for-the-badge&labelColor=F2F5EA&logo=android&logoColor=111111)](#overview)
 [![Telegram](https://img.shields.io/badge/Telegram-support-111111?style=for-the-badge&labelColor=F2F5EA&logo=telegram&logoColor=111111)](https://t.me/WorkFluentlySupport)
 [![Issues](https://img.shields.io/badge/Issues-open-111111?style=for-the-badge&labelColor=F2F5EA&logo=github&logoColor=111111)](https://github.com/SwitchToWork/Pebblify/issues)
