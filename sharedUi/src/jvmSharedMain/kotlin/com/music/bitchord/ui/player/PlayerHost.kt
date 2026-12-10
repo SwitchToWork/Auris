@@ -253,6 +253,12 @@ interface PlayerSettingsSource {
     val autoTranslateLyrics: StateFlow<Boolean>
     val versionAlignmentInProgress: StateFlow<Boolean>
 
+    /** Load a track's saved lyric offset into the live value. */
+    fun loadLyricsOffsetForTrack(trackId: String)
+
+    /** Save the live lyric offset against a track. */
+    fun saveLyricsOffsetForTrack(trackId: String)
+
     fun setLastPlayerScreen(value: LastPlayerScreen)
     fun setLyricsOffsetMs(value: Int)
 

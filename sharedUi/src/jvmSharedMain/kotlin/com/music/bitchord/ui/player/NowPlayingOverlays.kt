@@ -134,6 +134,7 @@ internal fun PlayerOverlays(
         LyricsOffsetSheet(
             hazeState = hazeState,
             onDismiss = onDismissLyricsOffset,
+            trackId = song.videoId,
         )
     }
     if (automixPanelOpen) {

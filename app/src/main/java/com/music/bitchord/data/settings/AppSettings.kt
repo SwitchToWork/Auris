@@ -2751,6 +2751,35 @@ object AppSettings {
         prefs.edit().putBoolean(KEY_SHOW_HI_RES_BADGE, value).apply()
     }
 
+    /**
+     * The offset for one track, remembered per track.
+     *
+     * A lyric sheet's timestamps come from whichever source answered, and two
+     * sources do not agree: one song is a half second behind for its whole
+     * length, the next is exact. A single global offset cannot fix the first
+     * without breaking the second, which is why a correction never seemed to
+     * help — it moved every other song too.
+     */
+    fun lyricsOffsetForTrack(trackId: String): Int =
+        if (trackId.isBlank()) 0
+        else prefs.getInt(KEY_LYRICS_OFFSET_TRACK + trackId, lyricsOffsetMs.value)
+
+    /** Load a track's saved offset into the live value, so the sheet shows it. */
+    fun loadLyricsOffsetForTrack(trackId: String) {
+        if (trackId.isBlank()) return
+        val stored = prefs.getInt(KEY_LYRICS_OFFSET_TRACK + trackId, Int.MIN_VALUE)
+        if (stored == Int.MIN_VALUE) return
+        lyricsOffsetMs.value = stored
+    }
+
+    /** Save the live offset against a track as well as globally. */
+    fun saveLyricsOffsetForTrack(trackId: String) {
+        if (trackId.isBlank()) return
+        prefs.edit()
+            .putInt(KEY_LYRICS_OFFSET_TRACK + trackId, lyricsOffsetMs.value)
+            .apply()
+    }
+
     fun setLyricsOffsetMs(value: Int) {
         val normalized = value.coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
         if (lyricsOffsetMs.value == normalized) return
@@ -3574,6 +3603,7 @@ object AppSettings {
     private const val KEY_ICON_FOLLOWS_THEME = "icon_follows_theme"
     private const val KEY_AUTO_TRANSLATE = "auto_translate_lyrics"
     private const val KEY_ICON_CHOICE = "icon_choice_alias"
+    private const val KEY_LYRICS_OFFSET_TRACK = "lyrics_offset_track_"
     private const val KEY_ADAPTIVE_THEME = "adaptive_theme"
     private const val KEY_WAVY_PROGRESS = "wavy_progress"
     private const val KEY_LOCAL_FAVOURITES = "local_favourites"
