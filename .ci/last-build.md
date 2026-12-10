@@ -1,6 +1,6 @@
 # Last build
 
-Run 238 · commit 5468775 · status **cancelled**
+Run 240 · commit d663a6d · status **cancelled**
 
 Stopped before it finished (status cancelled).
 
