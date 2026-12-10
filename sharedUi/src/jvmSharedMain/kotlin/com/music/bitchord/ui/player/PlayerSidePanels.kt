@@ -20,6 +20,7 @@ import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
+import com.music.bitchord.data.lyrics.withSyntheticWords
 
 // The player's lyrics and queue, standing on their own outside it: what a
 // window shows in a column beside the page, the way Apple Music's sidebar
@@ -106,7 +107,7 @@ fun LyricsSidePanel(
                     // is no transport hidden behind these lines for a tap to
                     // bring back.
                     LyricsPanel(
-                        lines = lyrics.orEmpty(),
+                        lines = remember(lyrics.orEmpty()) { lyrics.orEmpty().withSyntheticWords() },
                         subLines = lyricsTranslation.subLines,
                         trackKey = song.videoId,
                         playhead = lyricsPlayhead,

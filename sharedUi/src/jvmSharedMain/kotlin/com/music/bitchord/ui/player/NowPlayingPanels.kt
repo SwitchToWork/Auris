@@ -30,6 +30,7 @@ import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.playback.PlaybackPosition
 import com.music.bitchord.data.settings.LastPlayerScreen
+import com.music.bitchord.data.lyrics.withSyntheticWords
 
 /**
  * Which surface the portrait player is showing — the sleeve, the lyrics or the
@@ -206,7 +207,7 @@ internal fun BoxScope.PortraitLyricsPane(
             .graphicsLayer { alpha = if (visible) fade() else 0f },
     ) { particleProgress ->
         LyricsPanel(
-            lines = lyrics.orEmpty(),
+            lines = remember(lyrics.orEmpty()) { lyrics.orEmpty().withSyntheticWords() },
             subLines = lyricsTranslation.subLines,
             trackKey = song.videoId,
             playhead = lyricsPlayhead,
