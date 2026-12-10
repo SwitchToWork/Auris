@@ -58,7 +58,7 @@ It is Android-only. No ads. No telemetry. No account required to use it. No "Pro
 ### Audio
 
 - **JamesDSP** — reverb, bass boost, stereo width, tube warmth and a safety limiter, by **James Fung**, running inside the app's own playback stream. Used with permission, GPL-licensed, with its source and notices shipped in the app.
-- **Honest lossless numbers** — stats and Discord presence report the decoded PCM rate (1411 / 4608 kbps), never a guess from the container.
+- **Honest lossless numbers** — stats report the decoded PCM rate (1411 / 4608 kbps), never a guess from the container.
 - **Automix V2** — DJ-style transitions with beat locking, entrance rescoring and vocal gating.
 
 ### Interface
@@ -123,7 +123,6 @@ Last.fm credentials are optional and read from `local.properties`. Scrobbling st
 Pebblify is free and open source, and it is staying that way. A star, a bug report or a pull request is worth as much as a donation.
 
 - **Telegram** — [@WorkFluentlySupport](https://t.me/WorkFluentlySupport)
-- **Discord** — [discord.gg/8VnWqcuzqg](https://discord.gg/8VnWqcuzqg)
 - **Issues** — [github.com/SwitchToWork/Pebblify/issues](https://github.com/SwitchToWork/Pebblify/issues)
 
 <details>
