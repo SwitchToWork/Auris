@@ -8,10 +8,10 @@
 
 <br/>
 
-[![Latest release](https://img.shields.io/github/v/release/SwitchToWork/Pebblify?style=for-the-badge&labelColor=0d1117)](https://github.com/SwitchToWork/Pebblify/releases)
-[![License](https://img.shields.io/github/license/SwitchToWork/Pebblify?style=for-the-badge&labelColor=0d1117)](https://github.com/SwitchToWork/Pebblify/blob/main/LICENSE)
-[![Downloads](https://img.shields.io/github/downloads/SwitchToWork/Pebblify/total?style=for-the-badge&labelColor=0d1117)](https://github.com/SwitchToWork/Pebblify/releases)
+[![License](https://img.shields.io/badge/Licence-GPL--3.0-3DA639?style=for-the-badge&labelColor=0d1117)](https://github.com/SwitchToWork/Pebblify/blob/main/LICENSE)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&labelColor=0d1117)](#overview)
 [![Telegram](https://img.shields.io/badge/Telegram-support-26A5E4?style=for-the-badge&logo=telegram&labelColor=0d1117)](https://t.me/WorkFluentlySupport)
+[![Issues](https://img.shields.io/badge/Issues-open-8B5CF6?style=for-the-badge&logo=github&labelColor=0d1117)](https://github.com/SwitchToWork/Pebblify/issues)
 
 <br/>
 
