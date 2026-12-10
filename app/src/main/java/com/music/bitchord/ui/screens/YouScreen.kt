@@ -1,0 +1,277 @@
+package com.music.bitchord.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.music.bitchord.data.model.Song
+
+/**
+ * You: what this listener has actually done, on this device.
+ *
+ * Everything here is counted from data the app already holds — the listening
+ * history it draws on the History page and the songs starred on this device.
+ * Nothing is fetched, nothing is invented: if the history is short, the numbers
+ * are small, and that is the honest reading.
+ */
+@Composable
+fun YouScreen(
+    history: List<Song>,
+    favourites: List<Song>,
+    currentSong: Song?,
+    isPlaying: Boolean,
+    onSongClick: (List<Song>, Int) -> Unit,
+    contentPadding: PaddingValues,
+    modifier: Modifier = Modifier,
+) {
+    val listState = rememberLazyListState()
+
+    // Counted once per change of the two lists rather than on every frame.
+    val stats = remember(history, favourites) { buildStats(history, favourites) }
+
+    LazyColumn(
+        modifier = modifier.fillMaxWidth(),
+        state = listState,
+        contentPadding = contentPadding,
+    ) {
+        item(key = "you:header") {
+            Column(Modifier.padding(horizontal = 20.dp)) {
+                Text(
+                    text = "You",
+                    fontSize = 30.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onBackground,
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = "Your listening, on this device",
+                    fontSize = 13.5.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(18.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    StatTile("${stats.played}", "songs played", Modifier.weight(1f))
+                    StatTile("${favourites.size}", "favourites", Modifier.weight(1f))
+                }
+                Spacer(Modifier.height(12.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    StatTile("${stats.artists}", "artists", Modifier.weight(1f))
+                    StatTile("${stats.unique}", "different songs", Modifier.weight(1f))
+                }
+            }
+        }
+
+        if (stats.topArtists.isNotEmpty()) {
+            item(key = "you:artists:head") {
+                SectionTitle("Your top artists")
+            }
+            items(stats.topArtists, key = { "you:artist:${it.first}" }) { (name, count) ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = name,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        modifier = Modifier.weight(1f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = "$count plays",
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+
+        if (stats.topSongs.isNotEmpty()) {
+            item(key = "you:songs:head") {
+                SectionTitle("Most played")
+            }
+            items(stats.topSongs, key = { "you:song:${it.first.videoId}" }) { (song, count) ->
+                SongStatRow(song = song, trailing = "${count}x") {
+                    onSongClick(stats.topSongs.map { it.first }, stats.topSongs.indexOfFirst {
+                        it.first.videoId == song.videoId
+                    })
+                }
+            }
+        }
+
+        if (history.isNotEmpty()) {
+            item(key = "you:recent:head") {
+                SectionTitle("Recently played")
+            }
+            items(history.take(20), key = { "you:recent:${it.videoId}" }) { song ->
+                SongStatRow(
+                    song = song,
+                    trailing = null,
+                    playing = currentSong?.videoId == song.videoId && isPlaying,
+                ) {
+                    onSongClick(history, history.indexOfFirst { it.videoId == song.videoId })
+                }
+            }
+        }
+
+        if (history.isEmpty() && favourites.isEmpty()) {
+            item(key = "you:empty") {
+                Text(
+                    text = "Play something and this page fills in.",
+                    fontSize = 14.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(20.dp),
+                )
+            }
+        }
+
+        item(key = "you:tail") { Spacer(Modifier.height(24.dp)) }
+    }
+}
+
+private data class YouStats(
+    val played: Int,
+    val unique: Int,
+    val artists: Int,
+    val topArtists: List<Pair<String, Int>>,
+    val topSongs: List<Pair<Song, Int>>,
+)
+
+private fun buildStats(history: List<Song>, favourites: List<Song>): YouStats {
+    val byArtist = history.groupingBy { it.artist.ifBlank { "Unknown artist" } }.eachCount()
+    val bySong = history.groupBy { it.videoId }.mapValues { it.value.first() to it.value.size }
+    return YouStats(
+        played = history.size,
+        unique = history.map { it.videoId }.distinct().size,
+        artists = byArtist.size,
+        topArtists = byArtist.entries.sortedByDescending { it.value }.take(5).map { it.key to it.value },
+        topSongs = bySong.values.sortedByDescending { it.second }.take(5),
+    )
+}
+
+@Composable
+private fun StatTile(value: String, label: String, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(22.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
+            .padding(horizontal = 18.dp, vertical = 16.dp),
+    ) {
+        Text(
+            text = value,
+            fontSize = 24.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onBackground,
+        )
+        Spacer(Modifier.height(3.dp))
+        Text(text = label, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+private fun SectionTitle(text: String) {
+    Text(
+        text = text,
+        fontSize = 15.sp,
+        fontWeight = FontWeight.SemiBold,
+        color = MaterialTheme.colorScheme.onBackground,
+        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 10.dp),
+    )
+}
+
+@Composable
+private fun SongStatRow(
+    song: Song,
+    trailing: String?,
+    playing: Boolean = false,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp, vertical = 7.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(
+                if (playing) {
+                    MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                } else {
+                    Color.Transparent
+                },
+            )
+            .padding(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier
+                .size(46.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(
+                    Brush.linearGradient(
+                        listOf(
+                            MaterialTheme.colorScheme.surfaceVariant,
+                            MaterialTheme.colorScheme.surface,
+                        ),
+                    ),
+                ),
+        )
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = song.title,
+                fontSize = 14.5.sp,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onBackground,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = song.artist,
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        if (trailing != null) {
+            Spacer(Modifier.width(10.dp))
+            Text(
+                text = trailing,
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
