@@ -71,6 +71,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 /** The Appearance category: theme, fonts and Liquid Glass. */
 @Composable
 internal fun AppearanceSettings(
@@ -304,9 +306,13 @@ internal fun AppearanceSettings(
             )
         }
         row("app_icon_choices", "icon", "launcher") {
+            // Scrollable: six tiles are 386dp wide before padding, which is
+            // wider than the screen — the last of them was drawn past the edge
+            // and could not be reached at all.
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp, vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
