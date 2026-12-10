@@ -937,6 +937,14 @@ object AppSettings {
      * carry their lyrics with it rather than leaving them on the English they
      * happened to be reading the day the setting was written.
      */
+    /**
+     * Translate every lyric sheet on its own, without the translate button.
+     *
+     * Off by default: a translation replaces the words somebody came to read, and
+     * doing that without being asked is a surprise the first time it happens.
+     */
+    val autoTranslateLyrics = MutableStateFlow(false)
+
     val translationLanguage = MutableStateFlow("")
 
     /**
@@ -1819,6 +1827,7 @@ object AppSettings {
         lyricsOffsetMs.value = prefs.getInt(KEY_LYRICS_OFFSET_MS, 0)
             .coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
         translationLanguage.value = prefs.getString(KEY_TRANSLATION_LANGUAGE, "").orEmpty()
+        autoTranslateLyrics.value = prefs.getBoolean(KEY_AUTO_TRANSLATE, false)
         if (highPerformanceMode.value) {
             reduceAnimation.value = false
             reduceDynamicBlur.value = false
@@ -2736,6 +2745,11 @@ object AppSettings {
         prefs.edit().putInt(KEY_LYRICS_OFFSET_MS, normalized).apply()
     }
 
+    fun setAutoTranslateLyrics(value: Boolean) {
+        autoTranslateLyrics.value = value
+        prefs.edit().putBoolean(KEY_AUTO_TRANSLATE, value).apply()
+    }
+
     /** Blank restores "follow the app language"; see [translationLanguage]. */
     fun setTranslationLanguage(value: String) {
         translationLanguage.value = value
@@ -3535,6 +3549,7 @@ object AppSettings {
     private const val KEY_THEME = "theme_mode"
     private const val KEY_ACCENT = "accent_preset"
     private const val KEY_ICON_FOLLOWS_THEME = "icon_follows_theme"
+    private const val KEY_AUTO_TRANSLATE = "auto_translate_lyrics"
     private const val KEY_WAVY_PROGRESS = "wavy_progress"
     private const val KEY_LOCAL_FAVOURITES = "local_favourites"
     private const val KEY_LOCAL_FAVOURITES_LEGACY = "local_favourites_ids"

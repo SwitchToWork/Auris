@@ -448,6 +448,34 @@ internal fun NowPlayingSettings(
                     onClick = onLyricsSources,
                 )
             }
+            // Translate on its own, without the button in the lyric panel.
+            val autoTranslate by AppSettings.autoTranslateLyrics.collectAsStateWithLifecycle()
+            val autoTranslateTitle = "Auto-translate lyrics"
+            row(autoTranslateTitle, "lyrics", "translate", "auto") {
+                SettingsRow(
+                    icon = PebblifyIcons.Globe,
+                    title = autoTranslateTitle,
+                    subtitle = if (autoTranslate) {
+                        "Every song is translated into " + if (translationLanguage.isBlank()) {
+                            "your app language"
+                        } else {
+                            translationLanguageName(
+                                translationLanguage,
+                                rememberAppLocale() ?: Locale.getDefault(),
+                            )
+                        }
+                    } else {
+                        "Off — translate from the lyric panel"
+                    },
+                    trailing = {
+                        SettingsSwitch(
+                            checked = autoTranslate,
+                            onCheckedChange = { AppSettings.setAutoTranslateLyrics(it) },
+                        )
+                    },
+                    onClick = { AppSettings.setAutoTranslateLyrics(!autoTranslate) },
+                )
+            }
             val translationLanguageTitle = stringResource(R.string.translation_language)
             row(translationLanguageTitle, "lyrics", "translate") {
                 SettingsRow(
