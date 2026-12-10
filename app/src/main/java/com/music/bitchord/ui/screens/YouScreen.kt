@@ -132,13 +132,30 @@ fun YouScreen(
             item(key = "you:artists:head") {
                 SectionTitle("Your top artists")
             }
-            items(stats.topArtists, key = { "you:artist:${it.first}" }) { (name, count) ->
+            items(stats.topArtists, key = { "you:artist:${it.first}" }) { (name, count, cover) ->
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = PebbleDim.gutter, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    // Their face: the cover of a track of theirs, round.
+                    Box(
+                        Modifier
+                            .size(38.dp)
+                            .clip(androidx.compose.foundation.shape.CircleShape)
+                            .background(pebble.panel),
+                    ) {
+                        if (cover != null) {
+                            coil3.compose.AsyncImage(
+                                model = cover,
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                        }
+                    }
+                    Spacer(Modifier.width(12.dp))
                     Text(
                         text = name,
                         style = PebbleType.row,
@@ -205,7 +222,7 @@ private data class YouStats(
     val played: Int,
     val unique: Int,
     val artists: Int,
-    val topArtists: List<Pair<String, Int>>,
+    val topArtists: List<Triple<String, Int, String?>>,
     val topSongs: List<Pair<Song, Int>>,
 )
 
@@ -216,7 +233,19 @@ private fun buildStats(history: List<Song>, favourites: List<Song>): YouStats {
         played = history.size,
         unique = history.map { it.videoId }.distinct().size,
         artists = byArtist.size,
-        topArtists = byArtist.entries.sortedByDescending { it.value }.take(5).map { it.key to it.value },
+        topArtists = byArtist.entries
+            .sortedByDescending { it.value }
+            .take(5)
+            .map { entry ->
+                // The cover of one of their tracks, as their face.
+                //
+                // There is no artist image without an account, and a lettered
+                // circle for a list this short is worse than the artwork they
+                // are already known by here.
+                val cover = history.firstOrNull { it.artist.ifBlank { "Unknown artist" } == entry.key }
+                    ?.thumbnailUrl
+                Triple(entry.key, entry.value, cover)
+            },
         topSongs = bySong.values.sortedByDescending { it.second }.take(5),
     )
 }
