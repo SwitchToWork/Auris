@@ -51,6 +51,16 @@ import kotlin.math.roundToInt
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.isSystemInDarkTheme
 import com.pebblify.ui.LauncherIcon
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.drawBehind
 /** The Appearance category: theme, fonts and Liquid Glass. */
 @Composable
 internal fun AppearanceSettings(
@@ -155,43 +165,50 @@ internal fun AppearanceSettings(
         // The launcher caches icons in its own process, so a colour change does
         // not show on the home screen until it re-reads the component. This is
         // the shortest path to that: switch the alias, then cold-start.
-        // Opt-in: the icon keeps the colour it shipped with until this is on.
+        // The icon picker.
+        //
+        // A list to choose from rather than a switch: a launcher icon cannot be
+        // repainted, so the honest interface is "here are the ones that exist,
+        // pick one" — and a preview drawn from the same two colours the icon
+        // file uses, so what you tap is what the home screen shows.
         val iconContext = LocalContext.current
-        val iconFollows by AppSettings.appIconFollowsTheme.collectAsStateWithLifecycle()
-        val iconFollowsTitle = "App icon follows theme"
-        row(iconFollowsTitle, "icon", "launcher", "theme") {
+        var iconChoice by remember { mutableStateOf(LauncherIcon.current(iconContext)) }
+        val iconPickerTitle = "App icon"
+        row(iconPickerTitle, "icon", "launcher", "theme") {
             SettingsRow(
                 icon = PebblifyIcons.Palette,
-                title = iconFollowsTitle,
-                subtitle = if (iconFollows) {
-                    "Now: " + LauncherIcon.activeName(iconContext)
-                } else {
-                    "Off — the icon keeps its own colour"
-                },
-                trailing = {
-                    SettingsSwitch(
-                        checked = iconFollows,
-                        onCheckedChange = { AppSettings.setAppIconFollowsTheme(it) },
-                    )
-                },
-                onClick = { AppSettings.setAppIconFollowsTheme(!iconFollows) },
+                title = iconPickerTitle,
+                subtitle = "Now: " + iconChoice.label,
+                onClick = {},
             )
         }
-        val restartTitle = "Update launcher icon"
-        val context = LocalContext.current
+        row("app_icon_choices", "icon", "launcher") {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                LauncherIcon.Choice.entries.forEach { choice ->
+                    IconChoiceTile(
+                        choice = choice,
+                        selected = choice == iconChoice,
+                        onClick = {
+                            LauncherIcon.applyChoice(iconContext, choice)
+                            iconChoice = choice
+                        },
+                    )
+                }
+            }
+        }
+        val restartTitle = "Restart to apply"
         row(restartTitle, "icon", "restart", "launcher") {
             SettingsRow(
                 icon = PebblifyIcons.Refresh,
                 title = restartTitle,
-                subtitle = "Now: " + LauncherIcon.activeName(context) +
-                    " — restarts the app so the home screen picks it up",
-                onClick = {
-                    // The setters already applied it when the choice was made;
-                    // this re-applies in case the theme came from elsewhere,
-                    // then cold-starts so the launcher re-reads the component.
-                    AppSettings.applyLauncherIcon()
-                    LauncherIcon.restart(context)
-                },
+                subtitle = "Closes and reopens the app so the launcher picks up " +
+                    iconChoice.label,
+                onClick = { LauncherIcon.restart(iconContext) },
             )
         }
         val reduceAnimationTitle = stringResource(R.string.reduce_animation)
@@ -285,4 +302,59 @@ private fun ThemeMode.localizedLabel(): String = when (this) {
     // Not a string resource: the mode postdates the translations, and an
     // untranslated label is better than a missing one.
     ThemeMode.PITCH_BLACK -> "Pitch black"
+}
+
+/**
+ * One icon choice: the plate, the mark, and a ring when it is the one in use.
+ *
+ * Drawn rather than loaded from the mipmap, because an adaptive icon cannot be
+ * painted as a plain drawable — and because a preview should show the two colours
+ * the file contains, not whatever mask the launcher would put on it.
+ */
+@Composable
+private fun IconChoiceTile(
+    choice: LauncherIcon.Choice,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    val bg = Color(choice.bg)
+    val fg = Color(choice.fg)
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(
+            modifier = Modifier
+                .size(56.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .background(bg)
+                .then(
+                    if (selected) {
+                        Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(18.dp))
+                    } else {
+                        Modifier.border(1.dp, Color.White.copy(alpha = 0.10f), RoundedCornerShape(18.dp))
+                    },
+                )
+                .clickable(onClick = onClick)
+                .padding(11.dp)
+                .drawBehind {
+                    val w = size.width
+                    val h = size.height
+                    val barW = w * 0.18f
+                    listOf(0.06f, 0.40f, 0.74f).forEachIndexed { i, x ->
+                        val top = if (i == 2) h * 0.18f else h * 0.10f
+                        drawRoundRect(
+                            color = fg,
+                            topLeft = Offset(w * x, top),
+                            size = Size(barW, h - top - h * 0.06f),
+                            cornerRadius = CornerRadius(barW / 2f),
+                        )
+                    }
+                },
+        )
+        Spacer(Modifier.height(6.dp))
+        Text(
+            text = choice.label,
+            fontSize = 11.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+        )
+    }
 }

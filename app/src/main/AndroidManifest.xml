@@ -424,6 +424,37 @@
               theme-driven icons below are only used when the listener turns
               "App icon follows theme" on.
             -->
+            <!--
+              The two plain variants: white plate with the mark in black, and
+              black plate with it in white. No theme, no accent — the pair that
+              reads on any wallpaper.
+            -->
+            <activity-alias
+                android:name=".launcher.IconWhite"
+                android:targetActivity=".MainActivity"
+                android:icon="@mipmap/ic_launcher_white"
+                android:label="@string/app_name"
+                android:enabled="false"
+                android:exported="true">
+                <intent-filter>
+                    <action android:name="android.intent.action.MAIN" />
+                    <category android:name="android.intent.category.LAUNCHER" />
+                </intent-filter>
+            </activity-alias>
+
+            <activity-alias
+                android:name=".launcher.IconBlack"
+                android:targetActivity=".MainActivity"
+                android:icon="@mipmap/ic_launcher_black"
+                android:label="@string/app_name"
+                android:enabled="false"
+                android:exported="true">
+                <intent-filter>
+                    <action android:name="android.intent.action.MAIN" />
+                    <category android:name="android.intent.category.LAUNCHER" />
+                </intent-filter>
+            </activity-alias>
+
             <activity-alias
                 android:name=".launcher.IconDefault"
                 android:targetActivity=".MainActivity"

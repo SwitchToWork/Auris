@@ -2524,11 +2524,12 @@ object AppSettings {
 
     fun applyLauncherIcon() {
         if (!::appContext.isInitialized) return
-        if (!appIconFollowsTheme.value) {
-            com.pebblify.ui.LauncherIcon.useDefault(appContext)
-            com.pebblify.ui.LauncherIcon.refreshLauncher(appContext)
-            return
-        }
+        // Nothing here unless the theme is following.
+        //
+        // The icon is chosen by the picker now, and that choice is the alias the
+        // package already points at — so applying anything here would undo it on
+        // the next cold start, which is exactly the "it changes back" behaviour.
+        if (!appIconFollowsTheme.value) return
         val night = (appContext.resources.configuration.uiMode and
             android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
             android.content.res.Configuration.UI_MODE_NIGHT_YES
