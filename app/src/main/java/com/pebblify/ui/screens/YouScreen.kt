@@ -37,6 +37,9 @@ import com.pebblify.data.model.Song
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.clickable
+import com.pebblify.ui.pebble.pebble
+import com.pebblify.ui.pebble.PebbleDim
+import com.pebblify.ui.pebble.PebbleType
 
 /**
  * You: what this listener has actually done, on this device.
@@ -67,18 +70,18 @@ fun YouScreen(
         contentPadding = contentPadding,
     ) {
         item(key = "you:header") {
-            Column(Modifier.padding(horizontal = 20.dp)) {
+            Column(Modifier.padding(horizontal = PebbleDim.gutter)) {
                 Text(
                     text = "You",
                     fontSize = 30.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onBackground,
+                    color = pebble.ink,
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = "Your listening, on this device",
-                    fontSize = 13.5.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = PebbleType.eyebrow,
+                    color = pebble.muted,
                 )
                 Spacer(Modifier.height(18.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -101,22 +104,22 @@ fun YouScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 20.dp, vertical = 8.dp),
+                        .padding(horizontal = PebbleDim.gutter, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         text = name,
-                        fontSize = 15.sp,
+                        style = PebbleType.row,
                         fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onBackground,
+                        color = pebble.ink,
                         modifier = Modifier.weight(1f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
                         text = "$count plays",
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = PebbleType.caption,
+                        color = pebble.muted,
                     )
                 }
             }
@@ -154,8 +157,8 @@ fun YouScreen(
             item(key = "you:empty") {
                 Text(
                     text = "Play something and this page fills in.",
-                    fontSize = 14.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = PebbleType.row,
+                    color = pebble.muted,
                     modifier = Modifier.padding(20.dp),
                 )
             }
@@ -190,17 +193,17 @@ private fun StatTile(value: String, label: String, modifier: Modifier = Modifier
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(22.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
+            .background(pebble.panel.copy(alpha = 0.35f))
             .padding(horizontal = 18.dp, vertical = 16.dp),
     ) {
         Text(
             text = value,
-            fontSize = 24.sp,
+            style = PebbleType.title,
             fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onBackground,
+            color = pebble.ink,
         )
         Spacer(Modifier.height(3.dp))
-        Text(text = label, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(text = label, style = PebbleType.caption, color = pebble.muted)
     }
 }
 
@@ -208,9 +211,9 @@ private fun StatTile(value: String, label: String, modifier: Modifier = Modifier
 private fun SectionTitle(text: String) {
     Text(
         text = text,
-        fontSize = 15.sp,
+        style = PebbleType.row,
         fontWeight = FontWeight.SemiBold,
-        color = MaterialTheme.colorScheme.onBackground,
+        color = pebble.ink,
         modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 10.dp),
     )
 }
@@ -225,14 +228,14 @@ private fun SongStatRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 7.dp)
+            .padding(horizontal = PebbleDim.gutter, vertical = 7.dp)
             // Tappable. Without this the rows were drawn and nothing happened
             // when they were touched — the tab looked broken because it was.
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(PebbleDim.panel))
             .clickable(onClick = onClick)
             .background(
                 if (playing) {
-                    MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                    pebble.panel
                 } else {
                     Color.Transparent
                 },
@@ -248,12 +251,12 @@ private fun SongStatRow(
         Box(
             Modifier
                 .size(46.dp)
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(PebbleDim.tile))
                 .background(
                     Brush.linearGradient(
                         listOf(
-                            MaterialTheme.colorScheme.surfaceVariant,
-                            MaterialTheme.colorScheme.surface,
+                            pebble.panel,
+                            pebble.card,
                         ),
                     ),
                 ),
@@ -269,16 +272,16 @@ private fun SongStatRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = song.title,
-                fontSize = 14.5.sp,
+                style = PebbleType.row,
                 fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onBackground,
+                color = pebble.ink,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = song.artist,
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = PebbleType.caption,
+                color = pebble.muted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -287,8 +290,8 @@ private fun SongStatRow(
             Spacer(Modifier.width(10.dp))
             Text(
                 text = trailing,
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = PebbleType.caption,
+                color = pebble.muted,
             )
         }
     }
