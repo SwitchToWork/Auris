@@ -100,6 +100,15 @@ object LauncherIcon {
         val pkg = context.packageName
         // Enable first, so there is never a moment with no launcher entry.
         set(pm, pkg, choice.alias, enabled = true)
+        // Then bounce it: off, then on again.
+        //
+        // One enable is a single package-change broadcast, and a launcher that
+        // caches by package — rather than by component — ignores it and keeps
+        // the icon it drew before. Two changes, in quick succession, is the
+        // cheapest way to make it re-read: this is the trick icon switchers use
+        // on launchers that do not repaint on their own.
+        set(pm, pkg, choice.alias, enabled = false)
+        set(pm, pkg, choice.alias, enabled = true)
         (Choice.entries.map { it.alias } + ALL + DEFAULT_ALIAS)
             .distinct()
             .filter { it != choice.alias }
