@@ -125,7 +125,12 @@ android {
             isEnable = true
             reset()
             include(*pebbleAbis.toTypedArray())
-            isUniversalApk = pebbleAbis.size > 1
+            // Off unless asked for. A universal APK carries three sets of native
+            // libraries, which on this project is around 200 MB; three per-ABI
+            // files together are the same total, but each phone downloads one.
+            isUniversalApk = providers.gradleProperty("pebbleUniversal")
+                .getOrElse("false")
+                .toBoolean()
         }
     }
 
