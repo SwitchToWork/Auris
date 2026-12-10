@@ -85,6 +85,7 @@ import com.music.bitchord.ui.components.librarySkeleton
 import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.ui.components.SongRow
+import androidx.compose.ui.graphics.Brush
 
 /**
  * The signed-in library: the saved collections, as shelves of cards.
@@ -504,9 +505,14 @@ private fun LibrarySegmentBar(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        // The chips scroll, and a chip that is only half on screen reads as a
+        // broken pill — its outline cut off square at the edge, with a letter
+        // floating in it. A short fade at the end of the strip is what makes a
+        // partially scrolled chip look like it continues rather than like it
+        // broke, and it stops short of the plus so the button stays whole.
+        Box(Modifier.weight(1f, fill = false)) {
         Row(
             modifier = Modifier
-                .weight(1f, fill = false)
                 .horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -522,6 +528,22 @@ private fun LibrarySegmentBar(
                     onClick = { onSelect(value) },
                 )
             }
+        }
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .background(
+                        Brush.horizontalGradient(
+                            colors = listOf(
+                                Color.Transparent,
+                                Color.Transparent,
+                                pebble.bg,
+                            ),
+                            startX = 0f,
+                            endX = 1f,
+                        ),
+                    ),
+            )
         }
         Spacer(Modifier.width(8.dp))
         PebbleRoundButton(
