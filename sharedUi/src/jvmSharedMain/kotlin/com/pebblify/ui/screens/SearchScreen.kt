@@ -104,7 +104,15 @@ import java.util.Locale
 private val SEARCH_HEAD_LIFT = 28.dp
 
 /** Room for the floating search field and its chip row, which sit over the list. */
-private val SEARCH_FLOAT_CLEARANCE = 128.dp
+/**
+ * Room for the floating search field and its chip row.
+ *
+ * 128 was the field and the chips added up, which is not the same as what is drawn:
+ * the field carries its own vertical padding, the chips carry theirs, and the gap
+ * between them is the third piece. 160 is the three together with a little to
+ * spare, so the last row clears them completely rather than by a pixel.
+ */
+private val SEARCH_FLOAT_CLEARANCE = 160.dp
 
 @Composable
 fun SearchScreen(
