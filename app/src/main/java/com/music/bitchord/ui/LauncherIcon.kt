@@ -3,6 +3,7 @@ package com.music.bitchord.ui
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
+import com.music.bitchord.R
 import com.music.bitchord.data.settings.AccentPreset
 import com.music.bitchord.data.settings.ThemeMode
 
