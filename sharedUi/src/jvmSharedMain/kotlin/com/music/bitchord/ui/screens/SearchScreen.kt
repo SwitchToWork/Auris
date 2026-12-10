@@ -103,6 +103,9 @@ import java.util.Locale
  */
 private val SEARCH_HEAD_LIFT = 28.dp
 
+/** Room for the floating search field and its chip row, which sit over the list. */
+private val SEARCH_FLOAT_CLEARANCE = 128.dp
+
 @Composable
 fun SearchScreen(
     query: String,
@@ -233,7 +236,15 @@ fun SearchScreen(
         LazyColumn(
             state = listState,
             modifier = Modifier.weight(1f).fillMaxWidth(),
-            contentPadding = PaddingValues(top = topPadding + SEARCH_HEAD_LIFT),
+            // Bottom clearance for the floating search field and its chips.
+            //
+            // The field and the chips are drawn over the list, and the list had
+            // no bottom padding at all — so the last row sat underneath them,
+            // half-visible, and could not be scrolled clear of them.
+            contentPadding = PaddingValues(
+                top = topPadding + SEARCH_HEAD_LIFT,
+                bottom = SEARCH_FLOAT_CLEARANCE,
+            ),
         ) {
             when {
                 searchingLibrary -> librarySearchResults(
@@ -369,7 +380,11 @@ fun SearchScreen(
             }
         }
 
-        // At the foot, under the thumb — see the note on the pebblify branch.
+        // At the foot, under the thumb.
+        //
+        // The most-used control on the tab was at the top — a reach on a phone
+        // held in one hand. It sits above the tab bar now, and the results
+        // scroll above it instead of behind it.
         Column(
             modifier = Modifier.padding(bottom = contentPadding.calculateBottomPadding()),
         ) {
