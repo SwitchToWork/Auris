@@ -956,6 +956,15 @@ object AppSettings {
      * the album's colour, which is a look rather than a setting, and it is only
      * worth having when [adaptiveTheme] is on.
      */
+    /**
+     * Which lyric clock the panel uses.
+     *
+     * Pebblify's reads the transport out of the readings; BitChord's is told it
+     * on every reading and knows a resume from a seek. Neither is right for every
+     * recording, so both are kept and this picks.
+     */
+    val bitChordLyrics = MutableStateFlow(false)
+
     val fullAdaptiveColor = MutableStateFlow(false)
 
     val adaptiveTheme = MutableStateFlow(false)
@@ -1855,6 +1864,7 @@ object AppSettings {
         iconChoice.value = prefs.getString(KEY_ICON_CHOICE, "").orEmpty()
         adaptiveTheme.value = prefs.getBoolean(KEY_ADAPTIVE_THEME, false)
         fullAdaptiveColor.value = prefs.getBoolean(KEY_FULL_ADAPTIVE, false)
+        bitChordLyrics.value = prefs.getBoolean(KEY_BITCHORD_LYRICS, false)
         if (highPerformanceMode.value) {
             reduceAnimation.value = false
             reduceDynamicBlur.value = false
@@ -2801,6 +2811,11 @@ object AppSettings {
         prefs.edit().putInt(KEY_LYRICS_OFFSET_MS, normalized).apply()
     }
 
+    fun setBitChordLyrics(value: Boolean) {
+        bitChordLyrics.value = value
+        prefs.edit().putBoolean(KEY_BITCHORD_LYRICS, value).apply()
+    }
+
     fun setFullAdaptiveColor(value: Boolean) {
         fullAdaptiveColor.value = value
         prefs.edit().putBoolean(KEY_FULL_ADAPTIVE, value).apply()
@@ -3625,6 +3640,7 @@ object AppSettings {
     private const val KEY_LYRICS_OFFSET_TRACK = "lyrics_offset_track_"
     private const val KEY_ADAPTIVE_THEME = "adaptive_theme"
     private const val KEY_FULL_ADAPTIVE = "full_adaptive_color"
+    private const val KEY_BITCHORD_LYRICS = "bitchord_lyrics"
     private const val KEY_WAVY_PROGRESS = "wavy_progress"
     private const val KEY_LOCAL_FAVOURITES = "local_favourites"
     private const val KEY_LOCAL_FAVOURITES_LEGACY = "local_favourites_ids"

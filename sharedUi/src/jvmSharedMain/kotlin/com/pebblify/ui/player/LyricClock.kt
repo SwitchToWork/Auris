@@ -37,7 +37,7 @@ import kotlin.math.abs
  * with no Compose in it, so it can be tested frame by frame;
  * `rememberLyricClock` is the composable that drives it.
  */
-internal class LyricClock(startMs: Long) {
+internal class LyricClock(startMs: Long) : LyricClockEngine {
     /** Where the lyrics are drawn, in song milliseconds. */
     var displayedMs: Double = startMs.toDouble()
         private set
@@ -86,7 +86,7 @@ internal class LyricClock(startMs: Long) {
      * Forget the run so far: frames stopped arriving — playback paused, or the
      * app left the screen — and the next [frame] starts a new one.
      */
-    fun restart() {
+    override fun restart() {
         lastNowMs = Double.NaN
         // A new run is not stalled: the next frame is the first of it, and it
         // anchors afresh. Leaving the stamp behind would freeze the very first
@@ -102,7 +102,7 @@ internal class LyricClock(startMs: Long) {
      * Called again for every reading that arrives while stopped, which is how a
      * seek made while paused still moves the words.
      */
-    fun hold(positionMs: Long, nowMs: Double) {
+    override fun hold(positionMs: Long, nowMs: Double) {
         restart()
         displayedMs = positionMs.toDouble()
         heldAtMs = nowMs
@@ -117,7 +117,7 @@ internal class LyricClock(startMs: Long) {
      * sees it, the best that can be done. [discontinuity] is any value that
      * changes when the playhead jumps on purpose; only its changing matters.
      */
-    fun frame(nowMs: Double, reportedMs: Long, sampledAtMs: Double, discontinuity: Long): Long {
+    override fun frame(nowMs: Double, reportedMs: Long, sampledAtMs: Double, discontinuity: Long): Long {
         val firstOfRun = lastNowMs.isNaN()
         if (discontinuity != lastDiscontinuity) {
             if (lastDiscontinuity != null && !firstOfRun) jumpPending = true
