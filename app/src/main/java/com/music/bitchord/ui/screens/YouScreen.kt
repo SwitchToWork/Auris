@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import com.music.bitchord.data.model.Song
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.clickable
 
 /**
  * You: what this listener has actually done, on this device.
@@ -225,7 +226,10 @@ private fun SongStatRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 20.dp, vertical = 7.dp)
+            // Tappable. Without this the rows were drawn and nothing happened
+            // when they were touched — the tab looked broken because it was.
             .clip(RoundedCornerShape(16.dp))
+            .clickable(onClick = onClick)
             .background(
                 if (playing) {
                     MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
