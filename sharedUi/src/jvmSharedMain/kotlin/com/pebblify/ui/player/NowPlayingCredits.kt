@@ -233,11 +233,14 @@ internal fun PortraitCredits(
                 disc = false,
                 // A liked song says so: the filled star is written
                 // at full strength, an empty one quietly.
-                glyphAlpha = if (liked) {
-                    LocalPlayerAlphas.current.primary
-                } else {
-                    LocalPlayerAlphas.current.tertiary
-                },
+                glyphAlpha = if (liked) 1f else LocalPlayerAlphas.current.tertiary,
+                // A starred song is the accent, at full strength.
+                //
+                // Before, a liked star was the same ink as an unliked one and
+                // only a step brighter — the difference between "starred" and
+                // "not" was an opacity nobody could see. Colour is the part that
+                // reads without looking twice.
+                glyphTint = if (liked) LocalPlayerAccent.current else null,
             )
             Spacer(Modifier.width(2.dp))
         }

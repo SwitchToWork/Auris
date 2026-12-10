@@ -511,6 +511,10 @@ internal fun LandscapeCredits(
                 glyphSize = 24.dp,
                 touchSize = 40.dp,
                 disc = false,
+                // Same rule as the portrait player: a starred song is the
+                // accent, not the ink a shade brighter.
+                glyphAlpha = if (liked) 1f else LocalPlayerAlphas.current.tertiary,
+                glyphTint = if (liked) LocalPlayerAccent.current else null,
             )
             Spacer(Modifier.width(2.dp))
         }
