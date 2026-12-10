@@ -212,6 +212,7 @@ import com.pebblify.ui.screens.DiscordDialogHost
 import com.pebblify.ui.screens.DiscordScreen
 import com.pebblify.ui.screens.EqualizerScreen
 import com.pebblify.ui.screens.HistoryScreen
+import com.pebblify.ui.screens.YouScreen
 import com.pebblify.ui.screens.LibraryReplayEntry
 import com.pebblify.ui.screens.libraryDeviceItems
 import com.pebblify.ui.screens.SPOTIFY_BROWSE_ID
@@ -1441,11 +1442,13 @@ internal fun BitChordApp(
     val podcastListState = rememberLazyListState()
     val libraryListState = rememberLazyListState()
     val searchListState = rememberLazyListState()
+    val youListState = rememberLazyListState()
     val currentListState = when (nav.selectedTab) {
         TAB_HOME -> homeListState
         TAB_PODCASTS -> podcastListState
         TAB_RADIO -> if (selectedMoodGenre == null) radioListState else moodGenreListState
         TAB_LIBRARY -> libraryListState
+        TAB_YOU -> youListState
         else -> searchListState
     }
 
@@ -1545,6 +1548,7 @@ internal fun BitChordApp(
             // arrow at the end of its heading opening the whole set.
             TAB_LIBRARY to BottomTab(libraryLabel, PebblifyIcons.LibraryFilled),
             TAB_SEARCH to BottomTab(searchLabel, PebblifyIcons.SearchFilled),
+            TAB_YOU to BottomTab("You", PebblifyIcons.Person),
         )
     }
     val visibleTabDefs = tabDefs
@@ -6157,6 +6161,23 @@ private fun RootPage(
             pullState = scroll.explorePull,
             contentPadding = listPadding,
         )
+        TAB_YOU -> YouScreen(
+            history = (historyState as? UiState.Success)?.data.orEmpty(),
+            favourites = inputs.localFavourites.map { fav ->
+                Song(
+                    videoId = fav.id,
+                    title = fav.title,
+                    artist = fav.artist,
+                    thumbnailUrl = fav.artwork,
+                )
+            },
+            currentSong = player.song,
+            isPlaying = player.isPlaying,
+            onSongClick = { songs, index ->
+                pageActions.playFrom(songs, index, QueueSource("You", PlaybackSourceType.BROWSE))
+            },
+            contentPadding = listPadding,
+        )
         TAB_SEARCH -> SearchScreen(
             query = query,
             onQueryChange = viewModel::onQueryChange,
@@ -8766,6 +8787,7 @@ private const val TAB_PODCASTS = 1
 private const val TAB_RADIO = 2
 internal const val TAB_LIBRARY = 3
 private const val TAB_SEARCH = 4
+private const val TAB_YOU = 5
 
 /**
  * What a tab's key is prefixed with in the content switcher above.
