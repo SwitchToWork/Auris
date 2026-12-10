@@ -288,8 +288,36 @@ object LauncherIcon {
         }
     }.getOrDefault(false)
 
+
+    /**
+     * The alias this name refers to, asked of the package manager.
+     *
+     * Matches on the tail of the class name, so it does not matter whether the
+     * component is `com.dev.pebblify.launcher.IconWhite` or
+     * `com.pebblify.launcher.IconWhite` — whichever the build actually produced is
+     * the one that gets switched.
+     */
+    private fun resolveAlias(pm: PackageManager, pkg: String, name: String): ComponentName? = runCatching {
+        val info = pm.getPackageInfo(
+            pkg,
+            android.content.pm.PackageManager.GET_ACTIVITIES,
+        )
+        info.activities
+            ?.map { it.name }
+            ?.firstOrNull { it == pkg + name || it.endsWith(name) }
+            ?.let { ComponentName(pkg, it) }
+    }.getOrNull()
+
     private fun set(pm: PackageManager, pkg: String, name: String, enabled: Boolean) {
-        val component = ComponentName(pkg, pkg + name)
+        // The component is looked up, not built.
+        //
+        // `pkg + name` assumes the alias resolves against the applicationId. That
+        // holds for the main flavour and not necessarily for a flavoured one whose
+        // applicationId differs from the manifest's namespace — and when it does
+        // not hold, setComponentEnabledSetting throws NameNotFoundException, the
+        // catch below swallows it, and the switch does nothing at all while the
+        // app reports success.
+        val component = resolveAlias(pm, pkg, name) ?: ComponentName(pkg, pkg + name)
         try {
             pm.setComponentEnabledSetting(
                 component,
