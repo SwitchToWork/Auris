@@ -40,6 +40,9 @@ import androidx.compose.foundation.clickable
 import com.music.bitchord.ui.pebble.pebble
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.pebble.PebbleType
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.alpha
 
 /**
  * You: what this listener has actually done, on this device.
@@ -70,6 +73,35 @@ fun YouScreen(
         contentPadding = contentPadding,
     ) {
         item(key = "you:header") {
+            // The cover, blurred, behind the header.
+            //
+            // This is the one screen in the app with no artwork of its own, so it
+            // read as a settings page next to Home and Library. The picture is
+            // the song playing now, blurred past recognition and faded into the
+            // page — a wash of the album's colour rather than a photograph.
+            Box(Modifier.fillMaxWidth()) {
+                currentSong?.thumbnailUrl?.let { cover ->
+                    coil3.compose.AsyncImage(
+                        model = cover,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .matchParentSize()
+                            .blur(48.dp)
+                            .alpha(0.34f),
+                    )
+                }
+                // Fade the picture into the page, so the header sits on colour
+                // rather than on a hard edge where the image stops.
+                Box(
+                    Modifier
+                        .matchParentSize()
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(Color.Transparent, pebble.bg.copy(alpha = 0.65f), pebble.bg),
+                            ),
+                        ),
+                )
             Column(Modifier.padding(horizontal = PebbleDim.gutter)) {
                 Text(
                     text = "You",
@@ -93,6 +125,7 @@ fun YouScreen(
                     StatTile("${stats.artists}", "artists", Modifier.weight(1f))
                     StatTile("${stats.unique}", "different songs", Modifier.weight(1f))
                 }
+            }
             }
         }
 
@@ -192,9 +225,10 @@ private fun buildStats(history: List<Song>, favourites: List<Song>): YouStats {
 private fun StatTile(value: String, label: String, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(22.dp))
-            .background(pebble.panel.copy(alpha = 0.35f))
-            .padding(horizontal = 18.dp, vertical = 16.dp),
+            .clip(RoundedCornerShape(PebbleDim.panel))
+            .background(pebble.card)
+            .border(1.dp, pebble.hair, RoundedCornerShape(PebbleDim.panel))
+            .padding(horizontal = PebbleDim.cardPad, vertical = 16.dp),
     ) {
         Text(
             text = value,
