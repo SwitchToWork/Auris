@@ -621,7 +621,11 @@ private fun rememberLyricClock(
     val clock = remember(trackKey) {
         mutableLongStateOf(Snapshot.withoutReadObservation { playhead.positionMs })
     }
-    val engine = remember(trackKey) { LyricClock(clock.longValue) }
+    // Two clocks, one panel. See [LyricClockEngine].
+    val useBitChord by PlayerSettings.bitChordLyrics.collectAsStateWithLifecycle()
+    val engine: LyricClockEngine = remember(trackKey, useBitChord) {
+        if (useBitChord) BitChordLyricClock(clock.longValue) else LyricClock(clock.longValue)
+    }
 
     // Not moving: each reading is the truth, including a seek made while paused.
     // Followed off the snapshot rather than read here, so a reading recomposes

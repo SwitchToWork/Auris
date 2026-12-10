@@ -476,6 +476,28 @@ internal fun NowPlayingSettings(
                     onClick = { AppSettings.setAutoTranslateLyrics(!autoTranslate) },
                 )
             }
+            // Which lyric clock the panel runs on.
+            val bitChordLyrics by AppSettings.bitChordLyrics.collectAsStateWithLifecycle()
+            val clockTitle = "Lyric timing engine"
+            row(clockTitle, "lyrics", "sync", "engine") {
+                SettingsRow(
+                    icon = PebblifyIcons.Palette,
+                    title = clockTitle,
+                    subtitle = if (bitChordLyrics) {
+                        "BitChord — told the transport state on every reading"
+                    } else {
+                        "Pebblify — reads the transport from the readings"
+                    },
+                    trailing = {
+                        SettingsSwitch(
+                            checked = bitChordLyrics,
+                            onCheckedChange = { AppSettings.setBitChordLyrics(it) },
+                        )
+                    },
+                    onClick = { AppSettings.setBitChordLyrics(!bitChordLyrics) },
+                )
+            }
+
             val translationLanguageTitle = stringResource(R.string.translation_language)
             row(translationLanguageTitle, "lyrics", "translate") {
                 SettingsRow(

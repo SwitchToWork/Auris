@@ -250,6 +250,9 @@ interface PlayerSettingsSource {
     val syncedLyrics: StateFlow<Boolean>
     val showNowPlayingLyrics: StateFlow<Boolean>
     val translationLanguage: StateFlow<String>
+
+    /** Which lyric clock the panel uses; see [LyricClockEngine]. */
+    val bitChordLyrics: StateFlow<Boolean>
     val autoTranslateLyrics: StateFlow<Boolean>
     val versionAlignmentInProgress: StateFlow<Boolean>
 
