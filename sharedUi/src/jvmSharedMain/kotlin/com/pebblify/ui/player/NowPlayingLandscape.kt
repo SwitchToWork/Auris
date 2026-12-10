@@ -49,6 +49,7 @@ import com.pebblify.sharedui.resources.*
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import org.jetbrains.compose.resources.stringResource
+import com.pebblify.data.lyrics.withSyntheticWords
 
 /**
  * The player in a landscape window — a tablet, or a phone on its side: two
@@ -428,7 +429,7 @@ internal fun LandscapeNowPlaying(
                         // a tap to reveal, and leaving the reveal gesture
                         // armed would only eat taps meant for the lines.
                         LyricsPanel(
-                            lines = lyrics.orEmpty(),
+                            lines = remember(lyrics.orEmpty()) { lyrics.orEmpty().withSyntheticWords() },
                             subLines = lyricsTranslation.subLines,
                             trackKey = song.videoId,
                             playhead = lyricsPlayhead,

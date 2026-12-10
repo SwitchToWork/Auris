@@ -30,6 +30,7 @@ import com.pebblify.data.lyrics.LyricLine
 import com.pebblify.data.model.Song
 import com.pebblify.playback.PlaybackPosition
 import com.pebblify.data.settings.LastPlayerScreen
+import com.pebblify.data.lyrics.withSyntheticWords
 
 /**
  * Which surface the portrait player is showing — the sleeve, the lyrics or the
@@ -206,7 +207,7 @@ internal fun BoxScope.PortraitLyricsPane(
             .graphicsLayer { alpha = if (visible) fade() else 0f },
     ) { particleProgress ->
         LyricsPanel(
-            lines = lyrics.orEmpty(),
+            lines = remember(lyrics.orEmpty()) { lyrics.orEmpty().withSyntheticWords() },
             subLines = lyricsTranslation.subLines,
             trackKey = song.videoId,
             playhead = lyricsPlayhead,
