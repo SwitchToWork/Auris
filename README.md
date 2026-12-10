@@ -49,7 +49,7 @@ It is Android-only. No ads. No telemetry. No account required to use it. No "Pro
 <img src="docs/dot.png" width="10" height="10" /> **SCREENSHOTS**
 
 <div align="center">
-<img src="docs/screens.png" alt="The You tab: listening stats, top artists and recently played" width="320" />
+<img src="docs/screens.png" alt="Now Playing with live colour from the cover, and the You tab" width="100%" />
 </div>
 
 <img src="docs/dot.png" width="10" height="10" /> **FEATURES**
