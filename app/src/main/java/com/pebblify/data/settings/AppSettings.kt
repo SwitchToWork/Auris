@@ -943,6 +943,9 @@ object AppSettings {
      * Off by default: a translation replaces the words somebody came to read, and
      * doing that without being asked is a surprise the first time it happens.
      */
+    /** The launcher icon the listener picked, by alias; blank means the default. */
+    val iconChoice = MutableStateFlow("")
+
     val autoTranslateLyrics = MutableStateFlow(false)
 
     val translationLanguage = MutableStateFlow("")
@@ -1828,6 +1831,7 @@ object AppSettings {
             .coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
         translationLanguage.value = prefs.getString(KEY_TRANSLATION_LANGUAGE, "").orEmpty()
         autoTranslateLyrics.value = prefs.getBoolean(KEY_AUTO_TRANSLATE, false)
+        iconChoice.value = prefs.getString(KEY_ICON_CHOICE, "").orEmpty()
         if (highPerformanceMode.value) {
             reduceAnimation.value = false
             reduceDynamicBlur.value = false
@@ -2745,6 +2749,11 @@ object AppSettings {
         prefs.edit().putInt(KEY_LYRICS_OFFSET_MS, normalized).apply()
     }
 
+    fun setIconChoice(alias: String) {
+        iconChoice.value = alias
+        prefs.edit().putString(KEY_ICON_CHOICE, alias).apply()
+    }
+
     fun setAutoTranslateLyrics(value: Boolean) {
         autoTranslateLyrics.value = value
         prefs.edit().putBoolean(KEY_AUTO_TRANSLATE, value).apply()
@@ -3550,6 +3559,7 @@ object AppSettings {
     private const val KEY_ACCENT = "accent_preset"
     private const val KEY_ICON_FOLLOWS_THEME = "icon_follows_theme"
     private const val KEY_AUTO_TRANSLATE = "auto_translate_lyrics"
+    private const val KEY_ICON_CHOICE = "icon_choice_alias"
     private const val KEY_WAVY_PROGRESS = "wavy_progress"
     private const val KEY_LOCAL_FAVOURITES = "local_favourites"
     private const val KEY_LOCAL_FAVOURITES_LEGACY = "local_favourites_ids"

@@ -73,16 +73,20 @@ object LauncherIcon {
     enum class Choice(
         val alias: String,
         val label: String,
-        val bg: Long,
-        val fg: Long,
+        /** The adaptive icon's own layers, so the tile shows the real file. */
+        @androidx.annotation.DrawableRes val bgRes: Int,
+        @androidx.annotation.DrawableRes val fgRes: Int,
     ) {
-        Default(".launcher.IconDefault", "Green", 0xFF1D2A17, 0xFFB3D489),
-        White(".launcher.IconWhite", "White", 0xFFFFFFFF, 0xFF000000),
-        Black(".launcher.IconBlack", "Black", 0xFF000000, 0xFFFFFFFF),
-        Pitch(".launcher.IconPitchSage", "Pitch", 0xFF000000, 0xFFB3D489),
-        Light(".launcher.IconLightSage", "Light", 0xFFF6F3EA, 0xFF7FBF6A),
-        Dark(".launcher.IconDarkSage", "Dark", 0xFF1A1D14, 0xFFB3D489),
+        Default(".launcher.IconDefault", "Green", R.drawable.ic_launcher_background, R.drawable.ic_launcher_foreground),
+        White(".launcher.IconWhite", "White", R.drawable.ic_bg_white, R.drawable.ic_fg_ink),
+        Black(".launcher.IconBlack", "Black", R.drawable.ic_bg_black, R.drawable.ic_fg_paper),
+        Pitch(".launcher.IconPitchSage", "Pitch", R.drawable.ic_bg_pitch, R.drawable.ic_fg_sage),
+        Light(".launcher.IconLightSage", "Light", R.drawable.ic_bg_light, R.drawable.ic_fg_green),
+        Dark(".launcher.IconDarkSage", "Dark", R.drawable.ic_bg_dark, R.drawable.ic_fg_sage),
     }
+
+    /** The choice for an alias, if it is one we offer. */
+    fun choiceFor(alias: String): Choice? = Choice.entries.firstOrNull { it.alias == alias }
 
     /** Which of [Choice] the package currently points at. */
     fun current(context: Context): Choice {
