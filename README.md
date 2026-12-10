@@ -1,17 +1,14 @@
 <div align="center">
 
-<img src="Logo.png" alt="Pebblify" width="140" />
-
-# Pebblify
-
-**A lossless-first music player for Android — local library, YouTube Music, and sources you add yourself.**
+<img src="docs/pebblify-banner.png" alt="Pebblify — a lossless-first music player for Android" width="100%" />
 
 <br/>
+<br/>
 
-[![License](https://img.shields.io/badge/Licence-GPL--3.0-3DA639?style=for-the-badge&labelColor=0d1117)](https://github.com/SwitchToWork/Pebblify/blob/main/LICENSE)
-[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&labelColor=0d1117)](#overview)
-[![Telegram](https://img.shields.io/badge/Telegram-support-26A5E4?style=for-the-badge&logo=telegram&labelColor=0d1117)](https://t.me/WorkFluentlySupport)
-[![Issues](https://img.shields.io/badge/Issues-open-8B5CF6?style=for-the-badge&logo=github&labelColor=0d1117)](https://github.com/SwitchToWork/Pebblify/issues)
+[![Licence](https://img.shields.io/badge/Licence-GPL--3.0-C9E4A8?style=for-the-badge&labelColor=1A2216&logoColor=0F140C)](https://github.com/SwitchToWork/Pebblify/blob/main/LICENSE)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-C9E4A8?style=for-the-badge&labelColor=1A2216&logo=android&logoColor=0F140C)](#overview)
+[![Telegram](https://img.shields.io/badge/Telegram-support-C9E4A8?style=for-the-badge&labelColor=1A2216&logo=telegram&logoColor=0F140C)](https://t.me/WorkFluentlySupport)
+[![Issues](https://img.shields.io/badge/Issues-open-C9E4A8?style=for-the-badge&labelColor=1A2216&logo=github&logoColor=0F140C)](https://github.com/SwitchToWork/Pebblify/issues)
 
 <br/>
 
@@ -27,7 +24,8 @@
 
 ---
 
-## Overview
+<img src="docs/dot.png" width="10" height="10" /> **OVERVIEW**
+
 
 Pebblify plays **your** music: files on the device, YouTube Music, and any source you add. One library, one queue, one set of downloads, lyrics, scrobbling and presence.
 
@@ -42,7 +40,8 @@ It is Android-only. No ads. No telemetry. No account required to use it. No "Pro
 
 ---
 
-## Features
+<img src="docs/dot.png" width="10" height="10" /> **FEATURES**
+
 
 ### Audio
 
@@ -74,7 +73,8 @@ It is Android-only. No ads. No telemetry. No account required to use it. No "Pro
 
 ---
 
-## Download
+<img src="docs/dot.png" width="10" height="10" /> **DOWNLOAD**
+
 
 Grab the latest APK from [Releases](https://github.com/SwitchToWork/Pebblify/releases).
 
@@ -89,7 +89,8 @@ Grab the latest APK from [Releases](https://github.com/SwitchToWork/Pebblify/rel
 
 ---
 
-## Build from source
+<img src="docs/dot.png" width="10" height="10" /> **BUILD FROM SOURCE**
+
 
 JDK 21 and the Android SDK (**compileSdk 37**) are required. The desktop and backend trees are upstream code and are not part of the Pebblify build.
 
@@ -104,7 +105,8 @@ Last.fm credentials are optional and read from `local.properties`. Scrobbling st
 
 ---
 
-## Support
+<img src="docs/dot.png" width="10" height="10" /> **SUPPORT**
+
 
 Pebblify is free and open source, and it is staying that way. A star, a bug report or a pull request is worth as much as a donation.
 
@@ -125,7 +127,8 @@ Pebblify is free and open source, and it is staying that way. A star, a bug repo
 
 ---
 
-## Credits & licence
+<img src="docs/dot.png" width="10" height="10" /> **CREDITS & LICENCE**
+
 
 - **BitChord** by [kushagra](https://github.com/kushagrasinghx) — the app this fork is built on. Any redistribution of Pebblify must keep this credit.
 - **Zenith** by [rezapranata089-bit](https://github.com/rezapranata089-bit/Zenith) — a fellow GPL-3.0 fork of BitChord; the unified mini/full player panel is ported from it.
@@ -138,7 +141,8 @@ Pebblify is free software under the **GNU General Public License v3.0**. You may
 
 ---
 
-## Disclaimer
+<img src="docs/dot.png" width="10" height="10" /> **DISCLAIMER**
+
 
 Pebblify is an independent, community-driven fork. It is **not** associated with Google LLC, YouTube Music, Deezer, Tidal, or any of their parent companies.
 
