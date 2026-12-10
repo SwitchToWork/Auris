@@ -6187,7 +6187,15 @@ private fun RootPage(
             contentPadding = listPadding,
         )
         TAB_YOU -> YouScreen(
-            history = (historyState as? UiState.Success)?.data.orEmpty(),
+            // Asked for on arrival, not on the History page's arrival.
+            //
+            // The history is fetched when something opens it, and nothing opened
+            // it for this tab — so it sat on the empty state with the account's
+            // listening never asked for. Same call the History page makes.
+            history = run {
+                LaunchedEffect(Unit) { viewModel.loadHistory() }
+                (historyState as? UiState.Success)?.data.orEmpty()
+            },
             favourites = inputs.localFavourites.map { fav ->
                 Song(
                     videoId = fav.id,
