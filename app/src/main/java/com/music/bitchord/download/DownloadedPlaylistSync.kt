@@ -54,7 +54,7 @@ import java.util.concurrent.ConcurrentHashMap
  *    every launch paid for a full walk of everything.
  *  - The walk is also *event-driven*: [refresh] is called the moment the app
  *    itself changes a playlist, so the common case — the listener adds a song
- *    in Auris and expects it to land on the device — does not wait for a
+ *    in Pebblify and expects it to land on the device — does not wait for a
  *    timer at all.
  *
  * ## What it does not do

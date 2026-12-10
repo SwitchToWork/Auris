@@ -43,7 +43,7 @@ import com.music.bitchord.R
 import java.util.Calendar
 
 /**
- * The Auris Pass: the listener's name on the one card this app ever prints.
+ * The Pebblify Pass: the listener's name on the one card this app ever prints.
  *
  * The shape is a boarding pass — a narrow stub, a perforation, and a wider
  * body — because that is the shape a pass has taken for a century: something

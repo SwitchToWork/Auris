@@ -176,7 +176,7 @@ internal object QuickJsExecutor {
          * Whether a module that registers itself instead of filling
          * `module.exports` counts as loaded.
          *
-         * Auris's own modules are CommonJS: they export `searchTracks` or
+         * Pebblify's own modules are CommonJS: they export `searchTracks` or
          * `getTrackStreamUrl`, and the check below is what tells a working
          * module from one that failed to initialise.
          *
@@ -978,7 +978,7 @@ internal object QuickJsExecutor {
     private val POLYFILLS = """
         // The host identity a locked module can read at load time. Other
         // module hosts do not define it, and a plain id is not the lock: the
-        // key is only present in this build, which is how an Auris-only
+        // key is only present in this build, which is how a Pebblify-only
         // module refuses to initialise anywhere else.
         var __spine_app = ${AurisModuleIdentity.json};
 

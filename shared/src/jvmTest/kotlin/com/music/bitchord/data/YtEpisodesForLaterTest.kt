@@ -8,9 +8,9 @@ import kotlin.test.assertTrue
 /**
  * YouTube Music's "Episodes for later" is not ours.
  *
- * Auris takes its podcasts from Apple's catalogue, so YouTube's own list of
+ * Pebblify takes its podcasts from Apple's catalogue, so YouTube's own list of
  * saved podcast episodes is always empty here — and it is filed under the
- * same name as the shelf Auris keeps for itself, one card away from it. The
+ * same name as the shelf Pebblify keeps for itself, one card away from it. The
  * card is dropped wherever a YouTube feed can hand one over.
  */
 class YtEpisodesForLaterTest {

@@ -41,7 +41,7 @@ data class SourceConfig(
      * Whether this is one of the sources this build ships, rather than one the
      * listener pointed at.
      *
-     * Only a stock row is a permanent part of the list: it wears the Auris
+     * Only a stock row is a permanent part of the list: it wears the Pebblify
      * name for its kind and cannot be removed. A source the listener added is
      * theirs even when it speaks one of the built-in protocols — it keeps its
      * own name (or its host), against stock-or-not, and the delete button
@@ -106,7 +106,7 @@ data class SourceConfig(
     /** What the sources screen and the player show. Never blank. */
     val displayName: String
         get() {
-            // Only the rows this build seeded wear the Auris names. A link the
+            // Only the rows this build seeded wear the Pebblify names. A link the
             // listener pasted that happens to speak the same protocol is that
             // listener's source, not ours: calling it "Pebblify Addon" claimed an
             // addon this app does not run and made a user's own server

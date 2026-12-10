@@ -943,7 +943,7 @@ object YtMusicRepository {
      *
      * YouTube keeps the podcast episodes a listener saved in an auto-playlist
      * of its own, and that card turns up in the library's playlist feed. It is
-     * not ours: Auris takes its podcasts from Apple's catalogue, so YouTube's
+     * not ours: Pebblify takes its podcasts from Apple's catalogue, so YouTube's
      * list is always empty here, and it sits next to our own shelf of the
      * same name wearing the same words — two lists, one of them a dead end.
      *
