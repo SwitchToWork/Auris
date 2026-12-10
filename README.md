@@ -2,9 +2,9 @@
 
 <br/>
 
-<img src="Logo.png" alt="Auris app icon" width="160" />
+<img src="Logo.png" alt="Pebblify app icon" width="160" />
 
-# Auris
+# Pebblify
 
 ### A lossless-first Android music player, rebuilt from BitChord
 
@@ -21,14 +21,14 @@
 </div>
 
 > [!IMPORTANT]
-> Auris is a community fork of [BitChord](https://github.com/kushagrasinghx/BitChord) by [kushagra](https://github.com/kushagrasinghx) — the original app is his work, and credit belongs to him. This fork adds the interface and features described below and is maintained by [OreoMuncher45](https://github.com/OreoMuncher45).
+> Pebblify is a community fork of [BitChord](https://github.com/kushagrasinghx/BitChord) by [kushagra](https://github.com/kushagrasinghx) — the original app is his work, and credit belongs to him. This fork adds the interface and features described below and is maintained by [OreoMuncher45](https://github.com/OreoMuncher45).
 
 > [!NOTE]
-> Auris is not affiliated with, endorsed by, or connected to YouTube, Google, Deezer, Tidal, or any other service mentioned here.
+> Pebblify is not affiliated with, endorsed by, or connected to YouTube, Google, Deezer, Tidal, or any other service mentioned here.
 
 ---
 
-## What Auris is
+## What Pebblify is
 
 A free Android music player built around **lossless-first playback**. It plays your local library, YouTube Music, and sources you add yourself, with the same library, downloads, lyrics, scrobbling and Discord presence you expect from a modern player.
 
@@ -66,10 +66,10 @@ Android only. No ads, no telemetry, no account required, no "Pro" tier.
 
 ## Sources
 
-Auris ranks sources itself: the ones you add first, then JioSaavn if you opt in, then YouTube Music as the fallback. Every row has a health check and reports stream refusals instead of failing silently.
+Pebblify ranks sources itself: the ones you add first, then JioSaavn if you opt in, then YouTube Music as the fallback. Every row has a health check and reports stream refusals instead of failing silently.
 
 
-**Anything you add yourself stays yours**: it is listed under its own name or host, and it can always be deleted — including links that happen to speak a built-in protocol. Adding a source never creates a second "Auris" row.
+**Anything you add yourself stays yours**: it is listed under its own name or host, and it can always be deleted — including links that happen to speak a built-in protocol. Adding a source never creates a second "Pebblify" row.
 
 ## Download
 
@@ -77,10 +77,10 @@ Grab the latest signed APK from the [Releases](https://github.com/OreoMuncher45/
 
 | APK | Use it for |
 |---|---|
-| `Auris-v8a-release.apk` | Almost every modern phone (recommended). |
-| `Auris-v7a-release.apk` | Older 32-bit devices. |
-| `Auris-x86_64-release.apk` | Emulators and x86 Chromebooks. |
-| `Auris-universal-release.apk` | If you aren't sure which one you need. |
+| `Pebblify-v8a-release.apk` | Almost every modern phone (recommended). |
+| `Pebblify-v7a-release.apk` | Older 32-bit devices. |
+| `Pebblify-x86_64-release.apk` | Emulators and x86 Chromebooks. |
+| `Pebblify-universal-release.apk` | If you aren't sure which one you need. |
 
 - Sideloading requires enabling "Install unknown apps" for whichever app you download it with.
 - Every release is signed with the same key, so updates install over the old build. Your library, downloads and settings carry over.
@@ -88,7 +88,7 @@ Grab the latest signed APK from the [Releases](https://github.com/OreoMuncher45/
 
 ## Build from source
 
-This fork is developed for Android. The desktop and backend trees remain upstream code and are not part of the Auris build.
+This fork is developed for Android. The desktop and backend trees remain upstream code and are not part of the Pebblify build.
 
 ```bash
 # JDK 21 and the Android SDK (compileSdk 37) are required.
@@ -100,7 +100,7 @@ A signed, installable release APK is produced by the **Flow Debug APK** workflow
 
 ## Support
 
-Auris is free and open source, and it is staying that way. A star, a bug report or a pull request is appreciated as much as a donation.
+Pebblify is free and open source, and it is staying that way. A star, a bug report or a pull request is appreciated as much as a donation.
 
 - [Discord](https://discord.gg/8VnWqcuzqg) · [Reddit](https://reddit.com/r/BitChordNext) · [Issues](https://github.com/OreoMuncher45/Auris/issues)
 
@@ -128,17 +128,17 @@ u1z9k30yyvy63f5w0jypt02kvvw6dcpcgprlhzmsgc57mw6qc8rtuc5tfd9ny4atqhr448udexhkuc8x
 
 ## Credits & license
 
-- **BitChord** by [kushagra](https://github.com/kushagrasinghx) — the app this fork is built on. If you redistribute Auris, keep that credit.
+- **BitChord** by [kushagra](https://github.com/kushagrasinghx) — the app this fork is built on. If you redistribute Pebblify, keep that credit.
 - **Zenith** by [rezapranata089-bit](https://github.com/rezapranata089-bit/Zenith), a fellow GPL-3.0 fork of BitChord: the unified mini/full player panel is ported from it.
 - Everyone whose libraries and community services make the sources possible.
 - Third-party components and their licences are listed in [NOTICE](NOTICE).
 
-Auris is free software under the **GNU General Public License v3.0**. You may use, study, share and modify it, including commercially, but any distribution must keep this credit and ship the corresponding source under the same licence. See [LICENSE](LICENSE).
+Pebblify is free software under the **GNU General Public License v3.0**. You may use, study, share and modify it, including commercially, but any distribution must keep this credit and ship the corresponding source under the same licence. See [LICENSE](LICENSE).
 
 ## Disclaimer
 
-Auris is an independent, community-driven fork. It is **not** associated with Google LLC, YouTube Music, Deezer, Tidal, or any of their parent companies.
+Pebblify is an independent, community-driven fork. It is **not** associated with Google LLC, YouTube Music, Deezer, Tidal, or any of their parent companies.
 
-- **No media hosting.** Auris does not host, upload or store copyrighted music. It is an interface to local storage and to user-authenticated or public APIs.
+- **No media hosting.** Pebblify does not host, upload or store copyrighted music. It is an interface to local storage and to user-authenticated or public APIs.
 - **Fair use and API usage.** The software is provided for personal research, educational and fair-use purposes. You are responsible for complying with your local copyright law and the terms of any service you connect.
 - **No warranty.** Provided as is, without warranty of any kind. Use it at your own discretion.
