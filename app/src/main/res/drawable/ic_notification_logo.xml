@@ -1,16 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
 <!--
-  Status-bar / notification variant of the Pebblify note mark.
+  Status-bar / notification variant of the Pebblify library mark.
 
   Notification small icons are drawn as a silhouette: the system throws away
-  every colour and keeps only the alpha channel, so the black note PNG works
-  unchanged. It is a portrait 367x512 asset, so the layer scales it into a
-  17x24dp box (its own aspect ratio) inside the 24x24dp content box rather
-  than stretching it to a square.
+  every colour and keeps only the alpha channel, so the black-on-transparent
+  PNG works unchanged. It is square, so it fills the 24dp content box without
+  being stretched.
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item
-        android:width="17dp"
-        android:height="24dp"
+        android:width="22dp"
+        android:height="22dp"
         android:gravity="center">
         <bitmap
             android:gravity="fill"
