@@ -9,7 +9,7 @@ import java.util.Locale
 /**
  * The last uncaught exception, written to a file the listener can send.
  *
- * Auris has no crash reporting and no telemetry, and it is not getting any — but
+ * Pebblify has no crash reporting and no telemetry, and it is not getting any — but
  * "it crashed" with nothing attached is a report nobody can act on, and a
  * desktop-side reader is not available to everyone. So the stack goes to a file
  * in the app's own storage, where it stays until it is read or overwritten. It

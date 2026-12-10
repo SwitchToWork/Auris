@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 //
 // The idea of one panel, one row and one set of motion values across every
 // pop-up is taken from Zenith (rezapranata089-bit/Zenith, GPL-3.0), a sibling
-// fork of BitChord; the values are Auris's own.
+// fork of BitChord; the values are Pebblify's own.
 
 /** Sizes shared by every menu surface and row. */
 object MenuTokens {

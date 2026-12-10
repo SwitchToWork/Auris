@@ -53,7 +53,7 @@ object SflxRegistry {
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
 
     /**
-     * The store Auris knows by name.
+     * The store Pebblify knows by name.
      *
      * Mornye publishes its catalog at this address, and the packages it lists
      * sit beside it under `extensions/`. It is written down here rather than

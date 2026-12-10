@@ -216,7 +216,7 @@ object SourceFormats {
             .header("User-Agent", "Pebblify/v${com.pebblify.BuildConfig.VERSION_NAME}")
             .apply {
                 // The gated index refuses any host that cannot prove it is
-                // Auris; this runs before the source is saved, so the proof
+                // Pebblify; this runs before the source is saved, so the proof
                 // has to be here as well as in ModuleManager.
                 if (url.startsWith(AurisModuleIdentity.HOST)) {
                     header("X-Auris-Host", AurisModuleIdentity.KEY)

@@ -1,7 +1,7 @@
 package com.pebblify.data.sources.module
 
 /**
- * What an Auris-locked module checks before it will run.
+ * What an Pebblify-locked module checks before it will run.
  *
  * [ID] alone is not enough to be a lock: any host can define a global with an
  * id. [KEY] is a value only this build hands to a module sandbox, so a module

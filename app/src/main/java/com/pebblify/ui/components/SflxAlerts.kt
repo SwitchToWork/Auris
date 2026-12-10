@@ -106,7 +106,7 @@ fun SflxInstallDialog(
                     modifier = Modifier.fillMaxWidth(),
                 )
 
-                // The store Auris knows by name, one tap away.
+                // The store Pebblify knows by name, one tap away.
                 //
                 // A button rather than a pre-filled field, because the point
                 // of naming it is that the listener is shown where extensions

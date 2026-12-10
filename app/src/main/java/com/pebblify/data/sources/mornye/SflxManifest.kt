@@ -15,7 +15,7 @@ import kotlinx.serialization.json.jsonPrimitive
  * Mornye (formerly SpotiFLAC) `.sflx` extensions are the de-facto standard for
  * third-party music sources: Qobuz, Tidal, Amazon, Deezer, Apple Music, YouTube
  * Music and others are distributed as one of these, and another app has already
- * adopted the format. Auris reads the same format so those packages work here
+ * adopted the format. Pebblify reads the same format so those packages work here
  * unchanged, rather than inventing a source format of its own.
  *
  * ## Three types, two of which are sources

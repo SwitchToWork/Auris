@@ -4,7 +4,7 @@ package com.pebblify.data.sources.mornye
  * The JavaScript that lets a Mornye `.sflx` extension run in this app's module
  * sandbox.
  *
- * Auris's own modules are CommonJS: they fill `module.exports` with
+ * Pebblify's own modules are CommonJS: they fill `module.exports` with
  * `searchTracks` and `getTrackStreamUrl`, and [QuickJsExecutor] is built around
  * that. A Mornye extension does something else entirely — it calls
  * `registerExtension({…})` and hangs its API off a global — and it expects the
@@ -45,7 +45,7 @@ package com.pebblify.data.sources.mornye
  * Not faithful, and stubbed to say so out loud rather than fail silently:
  *
  *  - `file`, `ffmpeg` and `gobackend` are the *download-and-remux* half of the
- *    host. Auris streams from a URL instead of writing a file, so those calls
+ *    host. Pebblify streams from a URL instead of writing a file, so those calls
  *    raise a named error. The one exception is by design: during a stream probe
  *    [SflxHost] replaces `file.download` with a capturer, which is how an
  *    extension's own resolution logic — the part that knows the API — is made

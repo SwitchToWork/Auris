@@ -16,7 +16,7 @@ import androidx.compose.ui.graphics.luminance
 import com.pebblify.ui.theme.ArtworkPalette
 
 /**
- * Pebble's palette, as Auris needs it.
+ * Pebble's palette, as Pebblify needs it.
  *
  * Pebble is not one colour — it is a way of using a colour. A page is a wash of
  * something, cards sit on it as flat white (or near-black) slabs with a wide
@@ -24,7 +24,7 @@ import com.pebblify.ui.theme.ArtworkPalette
  * a hairline. The accent is used sparingly and always as a *fill*: a switch, the
  * chosen segment, a primary button. That is the whole system.
  *
- * Auris already owns a colour engine — the sleeve decides the page. So this
+ * Pebblify already owns a colour engine — the sleeve decides the page. So this
  * palette is the join: [of] takes the artwork's own tint and reads Pebble's
  * roles out of it. Nothing here invents a colour the sleeve did not have, and
  * nothing here is glass. The sage values in [Sage] are what the app falls back

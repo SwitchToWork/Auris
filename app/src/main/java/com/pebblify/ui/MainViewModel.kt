@@ -5331,7 +5331,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * Unlocks at 16 fav tracks+artists total, or 10 artists alone.
      *
      * A signed-in Spotify session counts on its own: the listener has a whole
-     * library over there and their Auris likes are often zero, which is what
+     * library over there and their Pebblify likes are often zero, which is what
      * put "Like 16 more songs" in front of somebody with thousands. The
      * session is the evidence, not the catalogue the listener browses — the
      * mix takes from both either way.
@@ -5431,7 +5431,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * Build the Flow opening queue from library + history + recommendations.
      * Returns tagged Flow tracks ready for playSongs().
      *
-     * One algorithm, whichever catalogue the listener browses: Auris's own
+     * One algorithm, whichever catalogue the listener browses: Pebblify's own
      * mix, expanded through YouTube Music's radio. What Spotify contributes is
      * *material* — what the listener plays there — and not a second algorithm
      * with its own idea of what a mix is.

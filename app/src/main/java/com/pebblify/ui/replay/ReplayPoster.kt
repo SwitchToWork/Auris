@@ -692,7 +692,7 @@ private fun drawRuns(
 }
 
 /**
- * The Auris note mark, baseline-aligned with the word beside it.
+ * The Pebblify note mark, baseline-aligned with the word beside it.
  *
  * The same bitmap the app draws everywhere, tinted and given bounds rather than
  * kept at a fixed size. It is a single portrait note, so the bounds keep its

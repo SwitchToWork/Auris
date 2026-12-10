@@ -412,7 +412,7 @@ fun SettingsScreen(
         }
         // Only for a search that found nothing. Without a query nothing has
         // been searched for, so nothing has missed — even on a page such as
-        // Auris Pass, which has no searchable rows at all.
+        // Pebblify Pass, which has no searchable rows at all.
         //
         // Read after every group, Support included, so the answer covers all
         // of them. When it shows, no group drew a row, so it is the last thing
@@ -543,7 +543,7 @@ internal fun searchScrollFor(previous: String?, current: String): SearchScroll =
     else -> SearchScroll.RESTORE
 }
 
-/** The Auris Pass page: the card itself, under the name it was made for. */
+/** The Pebblify Pass page: the card itself, under the name it was made for. */
 @Composable
 private fun AurisPassHeader(account: Account?) {
     val context = LocalContext.current
@@ -582,12 +582,12 @@ private fun SettingsColophon() {
                     textDecoration = TextDecoration.Underline,
                 ),
             )
-            withLink(LinkAnnotation.Url("https://discord.gg/8VnWqcuzqg", linkStyles)) {
-                append("Discord")
+            withLink(LinkAnnotation.Url(COMMUNITY_TELEGRAM_URL, linkStyles)) {
+                append("Telegram")
             }
             append("  ")
-            withLink(LinkAnnotation.Url("https://auris.shehriyar.ink", linkStyles)) {
-                append("Website")
+            withLink(LinkAnnotation.Url(COMMUNITY_DISCORD_URL, linkStyles)) {
+                append("Discord")
             }
             append("\n~YouTube Music & Listen Together Backend")
         },
@@ -720,6 +720,9 @@ internal fun AccountCard(
 
 // ---- Building blocks --------------------------------------------------------
 
+/** Support and release notes. */
+internal const val COMMUNITY_TELEGRAM_URL = "https://t.me/WorkFluentlySupport"
+
 internal const val COMMUNITY_DISCORD_URL = "https://discord.gg/8VnWqcuzqg"
 internal const val COMMUNITY_REDDIT_URL = "https://reddit.com/r/BitChordNext"
 
@@ -750,7 +753,7 @@ internal val TEXT_INSET = ROW_INSET + ICON_SIZE + ICON_GAP
  *
  * [anyMatch] answers only while a query is typed. With a blank one it is true
  * once any group has drawn a row, and still false on a page that draws none,
- * such as Auris Pass, so the empty state asks [foundNothing] instead.
+ * such as Pebblify Pass, so the empty state asks [foundNothing] instead.
  */
 internal class SettingsSearch(query: String) {
     // Trimmed, because a trailing space is a typo rather than a search for

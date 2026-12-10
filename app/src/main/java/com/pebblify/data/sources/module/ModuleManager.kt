@@ -378,7 +378,7 @@ class ModuleManager {
     private fun contextArg(settings: Map<String, String>): String =
         settings.entries.joinToString(
             separator = ",",
-            // The app identity is what lets an Auris-locked module tell this
+            // The app identity is what lets a Pebblify-locked module tell this
             // host from every other module runtime. It sits beside the module
             // settings, so a module that ignores it is unaffected.
             prefix = "{app:${AurisModuleIdentity.json},settings:{",
