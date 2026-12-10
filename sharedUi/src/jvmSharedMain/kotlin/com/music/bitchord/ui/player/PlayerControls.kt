@@ -1184,6 +1184,15 @@ internal fun CircleGlyph(
      * player, brighter than the transport and nearly as bright as the title.
      */
     glyphAlpha: Float? = null,
+    /**
+     * A colour for the glyph itself, when it has to say something the shape
+     * alone does not.
+     *
+     * The star uses it: a filled star in the same ink as an empty one, only
+     * slightly brighter, is not a difference anyone reads at a glance. The
+     * accent is.
+     */
+    glyphTint: androidx.compose.ui.graphics.Color? = null,
     modifier: Modifier = Modifier,
 ) {
     val haptics = rememberHaptics()
@@ -1221,7 +1230,7 @@ internal fun CircleGlyph(
             Icon(
                 painter = glyph.painter(),
                 contentDescription = contentDescription,
-                tint = glyphAlpha?.let { ink.copy(alpha = it) } ?: ink,
+                tint = glyphTint ?: (glyphAlpha?.let { ink.copy(alpha = it) } ?: ink),
                 modifier = Modifier
                     .size(glyphSize),
             )
