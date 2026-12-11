@@ -44,6 +44,23 @@ import androidx.compose.runtime.setValue
 internal fun AboutAppPage() {
     val context = LocalContext.current
 
+    // Above the Column, at function scope.
+    //
+    // The early return was written inside Column's content lambda, where 'return' is
+    // not allowed at all — the page could not compile, let alone open. Anything that
+    // has to leave the function early belongs here.
+    val appContext = context.applicationContext
+    val hof = remember(appContext) {
+        (appContext as? android.app.Application)?.let {
+            com.pebblify.data.halloffame.HallOfFame(it)
+        }
+    }
+    var showHof by remember { mutableStateOf(false) }
+    if (showHof && hof != null) {
+        com.pebblify.ui.screens.HallOfFameScreen(hof = hof, onBack = { showHof = false })
+        return
+    }
+
     Column(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
         // ── This build ────────────────────────────────────────────
         //
@@ -51,20 +68,6 @@ internal fun AboutAppPage() {
         // on and which commit it came from. That is the list a maintainer asks
         // for, and asking a listener to find it is how reports arrive without
         // it.
-        // Created here, once, before anything branches on it — the conditional
-        // remember is what broke the first version.
-        val appContext = context.applicationContext
-        val hof = remember(appContext) {
-            (appContext as? android.app.Application)?.let {
-                com.pebblify.data.halloffame.HallOfFame(it)
-            }
-        }
-        var showHof by remember { mutableStateOf(false) }
-        if (showHof && hof != null) {
-            com.pebblify.ui.screens.HallOfFameScreen(hof = hof, onBack = { showHof = false })
-            return
-        }
-
         SettingsGroup(header = "Community") {
             AboutLine(
                 icon = PebblifyIcons.Person,
@@ -74,7 +77,7 @@ internal fun AboutAppPage() {
             )
         }
 
-        SettingsGroup(header = "Community") {
+        SettingsGroup(header = "Install count") {
             val counted = com.pebblify.data.InstallCounter.count
             AboutLine(
                 icon = PebblifyIcons.Person,
