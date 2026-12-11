@@ -32,6 +32,7 @@ import com.music.bitchord.playback.PlaybackPosition
 import com.music.bitchord.data.settings.LastPlayerScreen
 import com.music.bitchord.data.lyrics.withSyntheticWords
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.unit.sp
 
 /**
  * Which surface the portrait player is showing — the sleeve, the lyrics or the
@@ -219,25 +220,32 @@ internal fun BoxScope.PortraitLyricsPane(
                 lyrics.orEmpty().toAppleLines(lyricsTranslation.subLines)
             }
 
-            // The engine's own clock, scaled to this recording.
+            // The hand control only — not the automatic ratio.
             //
-            // A sheet timed against the studio release cannot follow a slowed remix —
-            // the tempo differs, so the error is a rate and it grows every second. The
-            // engine takes a playbackRate for exactly this; an offset cannot correct a
-            // rate, which is why five earlier attempts at this did not help.
+            // The automatic one is derived from where the sheet's last line lands
+            // against the track's length, and that is a poor estimate: a last lyric
+            // several seconds before the outro makes the sheet look short and the
+            // ratio too strong, so the words run ahead; a trailing blank line makes it
+            // look long and they lag. That is the "sometimes faster, sometimes slower"
+            // — the correction was varying per song, not the sync.
+            //
+            // The slider is the honest version: one number, set by the listener, doing
+            // the same thing every time.
             val manualSpeed by PlayerSettings.lyricsSpeed.collectAsStateWithLifecycle()
-            val engineRate = remember(lyrics, song.durationText, manualSpeed) {
-                lyricRate(
-                    audioDurationMs = durationTextMs(song.durationText),
-                    sheetLastMs = lyrics.orEmpty().lastOrNull()?.timeMs ?: 0L,
-                ) * manualSpeed
-            }
+            val engineRate = manualSpeed
             top.met6.amll.AppleMusicLyricPlayer(
                 lyricLines = appleLines,
                 currentTimeMs = lyricsPlayhead.positionMs,
                 modifier = Modifier.fillMaxSize(),
                 isPlaying = isPlaying && position.advancing,
                 style = top.met6.amll.AppleMusicLyricPlayerStyle(
+                    // Smaller than the engine's 32sp.
+                    //
+                    // This sheet is transliterated Kannada — single long words with no
+                    // spaces, so a line cannot wrap and 32sp ran it off the right edge.
+                    // A size that fits the longest line beats one that fits the
+                    // shortest.
+                    fontSize = 24.sp,
                     // Fills the frames between position readings — the stepping no
                     // clock in this app managed to hide.
                     enableFrameInterpolation = true,
