@@ -84,6 +84,9 @@ internal fun AurisPass(
     tilt: () -> Pair<Float, Float> = { 0f to 0f },
     since: Int = remember { Calendar.getInstance().get(Calendar.YEAR) },
 ) {
+    // Read once, here: the palette is a composable getter, and the gradient and the
+    // Canvas below draw outside composition.
+    val pal = pebble
     val shape = RoundedCornerShape(28.dp)
 
     Box(
@@ -99,7 +102,7 @@ internal fun AurisPass(
             .clip(shape)
             .background(
                 Brush.linearGradient(
-                    colors = listOf(pebble.accentDeep, pebble.accent, pebble.card),
+                    colors = listOf(pal.accentDeep, pal.accent, pal.card),
                     start = Offset.Zero,
                     end = Offset(900f, 620f),
                 ),
@@ -111,7 +114,7 @@ internal fun AurisPass(
         Canvas(Modifier.fillMaxSize()) {
             drawCircle(
                 brush = Brush.radialGradient(
-                    colors = listOf(pebble.accent.copy(alpha = 0.48f), Color.Transparent),
+                    colors = listOf(pal.accent.copy(alpha = 0.48f), Color.Transparent),
                     center = Offset(size.width * 0.72f, size.height * 0.42f),
                     radius = size.width * 0.55f,
                 ),
@@ -120,7 +123,7 @@ internal fun AurisPass(
             )
             drawCircle(
                 brush = Brush.radialGradient(
-                    colors = listOf(pebble.hair.copy(alpha = 0.30f), Color.Transparent),
+                    colors = listOf(pal.hair.copy(alpha = 0.30f), Color.Transparent),
                     center = Offset(size.width * 0.18f, size.height * 0.86f),
                     radius = size.width * 0.35f,
                 ),
@@ -140,7 +143,7 @@ internal fun AurisPass(
                 )
             }
             drawCircle(
-                color = pebble.onAccent.copy(alpha = 0.85f),
+                color = pal.onAccent.copy(alpha = 0.85f),
                 radius = 3.4f * density,
                 center = Offset(orbit.x + ring * 0.62f, orbit.y - ring * 0.78f),
             )
@@ -186,6 +189,7 @@ internal fun AurisPass(
 /** The torn-off end: vertical label, matrix and the card's own address. */
 @Composable
 private fun PassStub(name: () -> String) {
+    val pal = pebble
     val raw = name()
     val serial = remember(raw) { passSerial(raw) }
     Column(
@@ -194,7 +198,7 @@ private fun PassStub(name: () -> String) {
             .width(92.dp)
             .background(
                 Brush.verticalGradient(
-                    colors = listOf(pebble.card.copy(alpha = 0.92f), pebble.panel),
+                    colors = listOf(pal.card.copy(alpha = 0.92f), pal.panel),
                 ),
             )
             .padding(horizontal = 10.dp, vertical = 12.dp),
@@ -230,6 +234,7 @@ private fun PassStub(name: () -> String) {
 /** The card proper: wordmark, serial, the name, and three facts. */
 @Composable
 private fun PassBody(name: () -> String, since: Int) {
+    val pal = pebble
     val raw = name()
     val serial = remember(raw) { passSerial(raw) }
     val displayName = raw.trim().ifBlank { stringResource(R.string.auris_pass_unnamed) }
@@ -248,7 +253,7 @@ private fun PassBody(name: () -> String, since: Int) {
             ) {
                 Text(
                     text = "A",
-                    color = pebble.ink,
+                    color = pal.ink,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Black,
                 )
@@ -326,6 +331,7 @@ private fun PassBody(name: () -> String, since: Int) {
 
 @Composable
 private fun PassField(label: String, value: String, modifier: Modifier = Modifier) {
+    val pal = pebble
     Column(modifier) {
         Text(
             text = label,
@@ -357,6 +363,7 @@ private fun PassField(label: String, value: String, modifier: Modifier = Modifie
  */
 @Composable
 private fun PassMatrix(seed: String, modifier: Modifier = Modifier) {
+    val pal = pebble
     val cells = remember(seed) {
         val hash = seed.fold(0x2F6E2B1) { acc, c -> acc * 31 + c.code }
         var state = hash
