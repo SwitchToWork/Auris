@@ -960,24 +960,21 @@ internal fun bannerDissolveRamp(startY: Float, endY: Float): Brush {
 }
 
 /**
- * The artwork's corner: a share of its own size, capped.
+ * The artwork's corner: the panel radius, as it was.
  *
- * The share alone was wrong at full size. 30% is right on a 48dp thumbnail — the
- * roundness reported as correct — but the open player's cover is over 300dp wide,
- * so the same share became a radius of more than 100dp and the artwork read as an
- * oval rather than a card.
+ * Back to a fixed 22dp. The share-of-size experiment was right in principle — the
+ * thumbnail's roundness is 30% of its width — but every version of it made the open
+ * player's cover rounder than this app draws anything, and 30dp was still a capsule
+ * on a full-width picture.
  *
- * A cap keeps the two ends agreeing while the artwork is small, and stops the big
- * one becoming a capsule. [SLEEVE_CORNER_MAX] is the most a card in this app rounds.
+ * 22dp is the panel radius: the same corner the player's own card takes, which is
+ * what this artwork sits inside.
  */
+private val SLEEVE_CORNER = 22.dp
+
 private object SleeveCorner : androidx.compose.ui.graphics.CornerSize {
-    override fun toPx(shapeSize: androidx.compose.ui.geometry.Size, density: androidx.compose.ui.unit.Density): Float =
-        (shapeSize.minDimension * SLEEVE_CORNER_FRACTION)
-            .coerceAtMost(with(density) { SLEEVE_CORNER_MAX.toPx() })
+    override fun toPx(
+        shapeSize: androidx.compose.ui.geometry.Size,
+        density: androidx.compose.ui.unit.Density,
+    ): Float = with(density) { SLEEVE_CORNER.toPx() }
 }
-
-/** The share the mini player rounds its thumbnail by. */
-private const val SLEEVE_CORNER_FRACTION = 0.30f
-
-/** The most the artwork rounds, however large it gets. */
-private val SLEEVE_CORNER_MAX = 30.dp
