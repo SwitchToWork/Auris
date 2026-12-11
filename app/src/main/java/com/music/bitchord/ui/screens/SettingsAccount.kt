@@ -11,9 +11,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.bitchord.R
-import com.music.bitchord.data.listentogether.ListenTogether
-import com.music.bitchord.data.model.Account
+import com.pebblify.R
+import com.pebblify.data.listentogether.ListenTogether
+import com.pebblify.data.model.Account
 import com.music.bitchord.ui.pebble.PebblifyIcons
 
 /**
@@ -64,24 +64,13 @@ internal fun AccountSettings(
     // the links are found by the settings search like any other row.
     val context = LocalContext.current
     SearchableSettingsGroup(search, header = stringResource(R.string.community_header)) {
-        val discordTitle = stringResource(R.string.community_discord)
-        row(discordTitle, "community", "beta", "bugs", "features", "server") {
-            SettingsRow(
-                iconPainter = painterResource(R.drawable.ic_discord),
-                title = discordTitle,
-                subtitle = stringResource(R.string.community_discord_subtitle),
-                onClick = { openCommunityLink(context, COMMUNITY_DISCORD_URL) },
-            )
-        }
-        val redditTitle = stringResource(R.string.community_reddit)
-        row(redditTitle, "community", "subreddit", "forum") {
+        val telegramTitle = "Telegram support"
+        row(telegramTitle, "community", "support", "telegram", "help") {
             SettingsRow(
                 icon = PebblifyIcons.Forum,
-                // Reddit's orange, as the old community card drew it.
-                iconTint = Color(0xFFFF4500),
-                title = redditTitle,
-                subtitle = stringResource(R.string.community_reddit_subtitle),
-                onClick = { openCommunityLink(context, COMMUNITY_REDDIT_URL) },
+                title = telegramTitle,
+                subtitle = "Ask a question or report a bug",
+                onClick = { openCommunityLink(context, COMMUNITY_TELEGRAM_URL) },
             )
         }
     }

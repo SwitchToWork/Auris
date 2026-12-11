@@ -4,8 +4,8 @@ import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.pebble.pebble
-import com.music.bitchord.ui.components.menuOriginOf
-import com.music.bitchord.ui.components.rememberMenuButtonOrigin
+import com.pebblify.ui.components.menuOriginOf
+import com.pebblify.ui.components.rememberMenuButtonOrigin
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -95,18 +95,18 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
-import com.music.bitchord.ui.components.AurisSlider
-import com.music.bitchord.ui.components.MessageState
-import com.music.bitchord.ui.components.SearchField
-import com.music.bitchord.ui.components.thumbnailBorder
-import com.music.bitchord.ui.onboarding.AurisPass
-import com.music.bitchord.ui.onboarding.OnboardingState
-import com.music.bitchord.ui.performance.resolvePerformanceRefreshRate
-import com.music.bitchord.ui.performance.supportedPerformanceRefreshRates
-import com.music.bitchord.data.model.Account
-import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.R
-import com.music.bitchord.data.stats.Backup
+import com.pebblify.ui.components.AurisSlider
+import com.pebblify.ui.components.MessageState
+import com.pebblify.ui.components.SearchField
+import com.pebblify.ui.components.thumbnailBorder
+import com.pebblify.ui.onboarding.AurisPass
+import com.pebblify.ui.onboarding.OnboardingState
+import com.pebblify.ui.performance.resolvePerformanceRefreshRate
+import com.pebblify.ui.performance.supportedPerformanceRefreshRates
+import com.pebblify.data.model.Account
+import com.pebblify.data.settings.AppSettings
+import com.pebblify.R
+import com.pebblify.data.stats.Backup
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -586,9 +586,6 @@ private fun SettingsColophon() {
                 append("Telegram")
             }
             append("  ")
-            withLink(LinkAnnotation.Url(COMMUNITY_DISCORD_URL, linkStyles)) {
-                append("Discord")
-            }
             append("\n~YouTube Music & Listen Together Backend")
         },
         style = PebbleType.label,
@@ -723,8 +720,6 @@ internal fun AccountCard(
 /** Support and release notes. */
 internal const val COMMUNITY_TELEGRAM_URL = "https://t.me/WorkFluentlySupport"
 
-internal const val COMMUNITY_DISCORD_URL = "https://discord.gg/8VnWqcuzqg"
-internal const val COMMUNITY_REDDIT_URL = "https://reddit.com/r/BitChordNext"
 
 internal fun openCommunityLink(context: Context, url: String) {
     runCatching {
