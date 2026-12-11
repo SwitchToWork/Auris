@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -30,7 +30,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.music.bitchord.data.halloffame.HallOfFame
+import com.pebblify.data.halloffame.HallOfFame
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.pebble.pebble
@@ -113,7 +113,13 @@ fun HallOfFameScreen(
         }
 
         LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
-            items(hof.members, key = { hof.key(it) }) { member ->
+            // Keyed by position, not by handle.
+            //
+            // LazyColumn throws if two items share a key, and the key here was the
+            // lowercased login — which the list does not guarantee to be unique. Two
+            // members with no handle at all both key on "", and the screen dies on
+            // open. Position is always unique and costs nothing at this size.
+            itemsIndexed(hof.members, key = { index, member -> "${hof.key(member)}:$index" }) { _, member ->
                 MemberCard(member, hof) { open = member }
             }
         }
