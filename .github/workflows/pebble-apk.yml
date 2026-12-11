@@ -73,7 +73,15 @@ concurrency:
   # removed — so grouping by ref is enough, and a stuck run on one ref can no
   # longer block another.
   group: pebble-apk-${{ github.ref }}
-  cancel-in-progress: true
+  # A running build finishes.
+  #
+  # This was true, so every push killed the build already running on that branch —
+  # and with each change going to two branches, one edit cancelled two builds. That is
+  # why so many runs end as "cancelled" and why an APK kept never arriving: the code
+  # was fine, the build was being shot in the head before it could produce one.
+  #
+  # GitHub still keeps only one waiting run per group, so nothing queues up.
+  cancel-in-progress: false
 
 jobs:
   apk:
