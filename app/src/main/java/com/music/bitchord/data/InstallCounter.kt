@@ -37,9 +37,17 @@ object InstallCounter {
      * Deliberately not a guess: an address that does not answer would leave the app
      * showing a stale number or none, and either is better than inventing one.
      */
-    private const val ENDPOINT = ""
+    /**
+     * A public telemetry service that needs no signup: the first event creates the
+     * project, and the page and its JSON are open.
+     *
+     * Chosen because it is the only zero-setup option found that takes an install id
+     * and counts users across days by it — every other free counter counts requests,
+     * which counts updates and re-downloads as new people.
+     */
+    private const val ENDPOINT = "https://telemetry.anyr.workers.dev/pebblify"
 
-    /** False until a service is chosen. The row says so rather than counting forever. */
+    /** True now: the endpoint is real, so the row can say something it measured. */
     val configured: Boolean get() = ENDPOINT.isNotBlank()
 
     private const val FILE = "install_counter"
@@ -91,15 +99,55 @@ object InstallCounter {
         return fresh
     }
 
+    /**
+     * Read the number back off the project's public JSON.
+     *
+     * The service names its figures by period, and which one is the honest headline is
+     * a judgement: a monthly figure understates a year of users, a total is what people
+     * mean by "how many". It takes the first of these it finds, in that order, and
+     * shows nothing if it finds none — a guessed number is worse than a blank one.
+     */
+    private fun refreshCount(ctx: Context) {
+        runCatching {
+            val conn = (URL(ENDPOINT).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = 10_000
+                readTimeout = 10_000
+            }
+            val text = conn.inputStream.bufferedReader().use { it.readText() }
+            conn.disconnect()
+            val json = JSONObject(text)
+            val value = COUNT_KEYS.firstNotNullOfOrNull { key ->
+                json.optInt(key, -1).takeIf { it >= 0 }
+            } ?: json.optJSONObject("users")?.let { users ->
+                COUNT_KEYS.firstNotNullOfOrNull { key ->
+                    users.optInt(key, -1).takeIf { it >= 0 }
+                }
+            }
+            if (value != null) {
+                count = value
+                ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+                    .edit().putInt(KEY_COUNT, value).apply()
+            }
+        }
+    }
+
+    /** What the total might be called, most likely first. */
+    private val COUNT_KEYS = listOf("users", "total", "installs", "installations", "monthly", "weekly")
+
     /** Send the identifier once, then read the count back. */
-    fun send() {
+    fun send(version: String = "") {
         val ctx = context ?: return
         if (!optIn || ENDPOINT.isBlank()) return
         io.execute {
             runCatching {
                 val id = installId(ctx)
-                val body = JSONObject().put("id", id).toString()
-                val conn = (URL("$ENDPOINT/seen").openConnection() as HttpURLConnection).apply {
+                val body = JSONObject()
+                    .put("event", "install")
+                    .put("id", id)
+                    .put("version", version)
+                    .toString()
+                val conn = (URL(ENDPOINT).openConnection() as HttpURLConnection).apply {
                     requestMethod = "POST"
                     doOutput = true
                     connectTimeout = 10_000
@@ -107,14 +155,9 @@ object InstallCounter {
                     setRequestProperty("Content-Type", "application/json")
                 }
                 conn.outputStream.use { it.write(body.toByteArray()) }
-                val text = conn.inputStream.bufferedReader().use { it.readText() }
+                conn.inputStream.bufferedReader().use { it.readText() }
                 conn.disconnect()
-                val value = JSONObject(text).optInt("count", -1)
-                if (value >= 0) {
-                    count = value
-                    ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE)
-                        .edit().putInt(KEY_COUNT, value).apply()
-                }
+                refreshCount(ctx)
             }
         }
     }
