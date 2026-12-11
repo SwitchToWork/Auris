@@ -926,6 +926,15 @@ object AppSettings {
     val showHiResBadge = MutableStateFlow(true)
 
     /** Positive values delay synced lyrics; negative values bring them forward. */
+    /**
+     * A hand correction on the lyrics' clock.
+     *
+     * The automatic ratio comes from the sheet's length against the track's, and it
+     * is only as good as the metadata. This is the multiplier on top: 0.8 for a
+     * slowed version, 1.25 for nightcore, 1 when the automatic guess is right.
+     */
+    val lyricsSpeed = MutableStateFlow(1f)
+
     val lyricsOffsetMs = MutableStateFlow(0)
 
     /**
@@ -2806,6 +2815,23 @@ object AppSettings {
         if (trackId.isBlank()) 0
         else prefs.getInt(KEY_LYRICS_OFFSET_TRACK + trackId, lyricsOffsetMs.value)
 
+    /**
+     * How fast a track's lyrics should run, as a multiplier.
+     *
+     * The automatic ratio comes from the sheet's length against the track's, which is
+     * only as good as the metadata — and a sheet with no length at all cannot be
+     * measured. This is the hand correction on top: 0.8 for a slowed version, 1.25 for
+     * nightcore, 1 when the automatic guess is right.
+     */
+    fun lyricsSpeedForTrack(trackId: String): Float =
+        if (trackId.isBlank()) 1f
+        else prefs.getFloat(KEY_LYRICS_SPEED_TRACK + trackId, 1f)
+
+    fun saveLyricsSpeedForTrack(trackId: String, speed: Float) {
+        if (trackId.isBlank()) return
+        prefs.edit().putFloat(KEY_LYRICS_SPEED_TRACK + trackId, speed).apply()
+    }
+
     /** Load a track's saved offset into the live value, so the sheet shows it. */
     fun loadLyricsOffsetForTrack(trackId: String) {
         if (trackId.isBlank()) return
@@ -2820,6 +2846,12 @@ object AppSettings {
         prefs.edit()
             .putInt(KEY_LYRICS_OFFSET_TRACK + trackId, lyricsOffsetMs.value)
             .apply()
+    }
+
+    fun setLyricsSpeed(value: Float) {
+        val clamped = value.coerceIn(0.5f, 2f)
+        lyricsSpeed.value = clamped
+        prefs.edit().putFloat(KEY_LYRICS_SPEED, clamped).apply()
     }
 
     fun setLyricsOffsetMs(value: Int) {
@@ -3669,6 +3701,8 @@ object AppSettings {
     private const val KEY_ICON_FOLLOWS_THEME = "icon_follows_theme"
     private const val KEY_AUTO_TRANSLATE = "auto_translate_lyrics"
     private const val KEY_ICON_CHOICE = "icon_choice_alias"
+    private const val KEY_LYRICS_SPEED = "lyrics_speed"
+    private const val KEY_LYRICS_SPEED_TRACK = "lyrics_speed_track_"
     private const val KEY_LYRICS_OFFSET_TRACK = "lyrics_offset_track_"
     private const val KEY_ADAPTIVE_THEME = "adaptive_theme"
     private const val KEY_FULL_ADAPTIVE = "full_adaptive_color"
