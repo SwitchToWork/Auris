@@ -57,7 +57,11 @@ internal fun AboutAppPage() {
     }
     var showHof by remember { mutableStateOf(false) }
     if (showHof && hof != null) {
-        com.music.bitchord.ui.screens.HallOfFameScreen(hof = hof, onBack = { showHof = false })
+        com.music.bitchord.ui.screens.HallOfFameScreen(
+            hof = hof,
+            versionName = BuildConfig.VERSION_NAME,
+            onBack = { showHof = false },
+        )
         return
     }
 
