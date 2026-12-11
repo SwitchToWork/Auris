@@ -29,6 +29,9 @@ object LrcLib {
 
     private val json = Json { ignoreUnknownKeys = true }
 
+    /** `[offset:±N]` — milliseconds, applied to every line in the file. */
+    private val OFFSET_TAG = Regex("""\[offset:\s*(-?\d+)\s*]""", RegexOption.IGNORE_CASE)
+
     /** Synced lyrics for a track, or null when nothing usable is published. */
     suspend fun lyrics(title: String, artist: String, durationMs: Long): List<LyricLine>? =
         withContext(Dispatchers.IO) {
@@ -89,6 +92,16 @@ object LrcLib {
      * with nothing after it closes the final line, so it always survives.
      */
     fun parseLrc(lrc: String): List<LyricLine> {
+        // The file's own [offset:N] tag, applied to every line.
+        //
+        // It was ignored, so any sheet that carried one played out of time by
+        // exactly that much — and the direction depends on the file, which is why it
+        // reads as "sometimes too early, sometimes too late" rather than as a
+        // constant error.
+        //
+        // The convention every player but one follows: a positive value shows the
+        // words sooner, so the timestamp is reduced by it.
+        val fileOffsetMs = OFFSET_TAG.find(lrc)?.groupValues?.get(1)?.trim()?.toLongOrNull() ?: 0L
         val all = lrc.lineSequence().mapNotNull { line ->
             val match = STAMP.find(line) ?: return@mapNotNull null
             val (minutes, seconds, fraction) = match.destructured
@@ -102,7 +115,8 @@ object LrcLib {
             // Detect the RTL marker that was written by [toEnhancedLrc].
             val (text, alignment) = stripAlignmentMarker(body)
             LyricLine(
-                timeMs = minutes.toLong() * 60_000 + seconds.toLong() * 1_000 + fractionMs,
+                timeMs = (minutes.toLong() * 60_000 + seconds.toLong() * 1_000 + fractionMs -
+                    fileOffsetMs).coerceAtLeast(0L),
                 // Stripped rather than rebuilt from the runs below: the spacing
                 // and punctuation between two words belong to the line, and
                 // re-joining the words with single spaces would quietly rewrite
