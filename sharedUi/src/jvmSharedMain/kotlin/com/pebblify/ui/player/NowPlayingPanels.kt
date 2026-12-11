@@ -257,6 +257,17 @@ internal fun BoxScope.PortraitLyricsPane(
                     // Fills the frames between position readings — the stepping no
                     // clock in this app managed to hide.
                     enableFrameInterpolation = true,
+                    // Told when the playhead jumps on purpose.
+                    //
+                    // The interpolator carries its own clock forward between readings,
+                    // and without this it cannot tell a seek from a late reading — so
+                    // after a seek it kept advancing from where it had been, and the
+                    // words sat off by however much was skipped until something else
+                    // corrected them. That is the sync that came and went.
+                    playbackDiscontinuityRevision = position.seeks.toLong(),
+                    // A line turns just before the singer starts, which is what the eye
+                    // expects when it reads ahead of the ear.
+                    lineTransitionLeadMs = 300L,
                     // Scales the lyric clock, which is the correct answer for a
                     // slowed remix rather than an offset that cannot follow one.
                     playbackRate = engineRate,
