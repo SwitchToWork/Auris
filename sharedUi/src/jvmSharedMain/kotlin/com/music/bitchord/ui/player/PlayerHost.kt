@@ -4,18 +4,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.unit.IntSize
-import com.pebblify.data.canvas.CanvasArtwork
-import com.pebblify.data.listentogether.PartyMember
-import com.pebblify.data.lyrics.LyricLine
-import com.pebblify.data.lyrics.LyricsSource
-import com.pebblify.data.model.Song
-import com.pebblify.data.settings.AudioQuality
-import com.pebblify.data.settings.AutomixPanelState
-import com.pebblify.data.settings.LastPlayerScreen
-import com.pebblify.data.settings.SmartAnalysis
-import com.pebblify.data.settings.MixBlend
-import com.pebblify.data.settings.TransitionWindow
-import com.pebblify.playback.smart.AutomixOverride
+import com.music.bitchord.data.canvas.CanvasArtwork
+import com.music.bitchord.data.listentogether.PartyMember
+import com.music.bitchord.data.lyrics.LyricLine
+import com.music.bitchord.data.lyrics.LyricsSource
+import com.music.bitchord.data.model.Song
+import com.music.bitchord.data.settings.AudioQuality
+import com.music.bitchord.data.settings.AutomixPanelState
+import com.music.bitchord.data.settings.LastPlayerScreen
+import com.music.bitchord.data.settings.SmartAnalysis
+import com.music.bitchord.data.settings.MixBlend
+import com.music.bitchord.data.settings.TransitionWindow
+import com.music.bitchord.playback.smart.AutomixOverride
 import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -220,6 +220,9 @@ interface PlayerSettingsSource {
 
     /** The hand correction on the lyrics' clock; 1 is none. */
     val lyricsSpeed: StateFlow<Float>
+
+    /** Draw with Apple Music's engine rather than this app's own renderer. */
+    val appleLyrics: StateFlow<Boolean>
 
     fun setLyricsSpeed(value: Float)
     val lyricsSourceOrder: StateFlow<List<LyricsSource>>

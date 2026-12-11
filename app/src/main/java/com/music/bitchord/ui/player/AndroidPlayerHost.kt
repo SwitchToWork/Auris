@@ -80,6 +80,9 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         override val liveBlur get() = AppSettings.liveBlur
         override val textGlow get() = AppSettings.textGlow
         override val lyricsOffsetMs get() = AppSettings.lyricsOffsetMs
+        override val lyricsSpeed get() = AppSettings.lyricsSpeed
+        override val appleLyrics get() = AppSettings.appleLyrics
+        override fun setLyricsSpeed(value: Float) = AppSettings.setLyricsSpeed(value)
         override fun loadLyricsOffsetForTrack(trackId: String) =
             AppSettings.loadLyricsOffsetForTrack(trackId)
         override fun saveLyricsOffsetForTrack(trackId: String) =
@@ -107,6 +110,7 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         override val showNowPlayingLyrics get() = AppSettings.showNowPlayingLyrics
         override val translationLanguage get() = AppSettings.translationLanguage
         override val bitChordLyrics get() = AppSettings.bitChordLyrics
+        override val directLyrics get() = AppSettings.directLyrics
         override val autoTranslateLyrics get() = AppSettings.autoTranslateLyrics
         override val versionAlignmentInProgress get() = AppSettings.versionAlignmentInProgress
 
@@ -144,7 +148,7 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
 
     @Composable
     override fun rememberRemoteArtworkUrl(song: Song?): String? =
-        com.music.bitchord.ui.components.rememberRemoteArtworkUrl(song)
+        com.pebblify.ui.components.rememberRemoteArtworkUrl(song)
 
     @Composable
     override fun rememberFlowVideo(square: Boolean): CanvasArtwork? {
@@ -322,11 +326,11 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
 
     @Composable
     override fun CastDialog(hazeState: HazeState, onDismiss: () -> Unit) =
-        com.music.bitchord.ui.components.CastDialog(hazeState = hazeState, onDismiss = onDismiss)
+        com.pebblify.ui.components.CastDialog(hazeState = hazeState, onDismiss = onDismiss)
 
     @Composable
     override fun AudioPipelineDialog(hazeState: HazeState, isPlaying: Boolean, onDismiss: () -> Unit) =
-        com.music.bitchord.ui.components.AudioPipelineDialog(
+        com.pebblify.ui.components.AudioPipelineDialog(
             hazeState = hazeState,
             onDismiss = onDismiss,
             isPlaying = isPlaying,
