@@ -31,6 +31,7 @@ import com.music.bitchord.data.model.Song
 import com.music.bitchord.playback.PlaybackPosition
 import com.music.bitchord.data.settings.LastPlayerScreen
 import com.music.bitchord.data.lyrics.withSyntheticWords
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 /**
  * Which surface the portrait player is showing — the sleeve, the lyrics or the
@@ -214,6 +215,21 @@ internal fun BoxScope.PortraitLyricsPane(
         // everything around it stays ours.
         if (com.music.bitchord.data.settings.AppSettings.appleLyrics.value) {
             val appleLines = remember(lyrics.orEmpty()) { lyrics.orEmpty().toAppleLines() }
+
+            // The engine's own clock, scaled to this recording.
+            //
+            // A sheet timed against the studio release cannot follow a slowed remix —
+            // the tempo differs, so the error is a rate and it grows every second. The
+            // engine takes a playbackRate for exactly this; an offset cannot correct a
+            // rate, which is why five earlier attempts at this did not help.
+            val manualSpeed by com.music.bitchord.data.settings.AppSettings.lyricsSpeed
+                .collectAsStateWithLifecycle()
+            val engineRate = remember(lyrics, song.durationText, manualSpeed) {
+                lyricRate(
+                    audioDurationMs = durationTextMs(song.durationText),
+                    sheetLastMs = lyrics.orEmpty().lastOrNull()?.timeMs ?: 0L,
+                ) * manualSpeed
+            }
             top.met6.amll.AppleMusicLyricPlayer(
                 lyricLines = appleLines,
                 currentTimeMs = lyricsPlayhead.positionMs,
@@ -225,7 +241,7 @@ internal fun BoxScope.PortraitLyricsPane(
                     enableFrameInterpolation = true,
                     // Scales the lyric clock, which is the correct answer for a
                     // slowed remix rather than an offset that cannot follow one.
-                    playbackRate = 1f,
+                    playbackRate = engineRate,
                 ),
                 onLineClick = { line -> onSeekToLine(line.startTime) },
             )

@@ -9,18 +9,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.pebblify.data.lyrics.LyricLine
-import com.pebblify.data.lyrics.LyricsSource
-import com.pebblify.data.model.Song
-import com.pebblify.playback.PlaybackPosition
-import com.pebblify.sharedui.resources.*
-import com.pebblify.ui.LyricsProviderState
-import com.pebblify.ui.haptics.rememberHaptics
+import com.music.bitchord.data.lyrics.LyricLine
+import com.music.bitchord.data.lyrics.LyricsSource
+import com.music.bitchord.data.model.Song
+import com.music.bitchord.playback.PlaybackPosition
+import com.music.bitchord.sharedui.resources.*
+import com.music.bitchord.ui.LyricsProviderState
+import com.music.bitchord.ui.haptics.rememberHaptics
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
-import com.pebblify.data.lyrics.withSyntheticWords
+import com.music.bitchord.data.lyrics.withSyntheticWords
 
 // The player's lyrics and queue, standing on their own outside it: what a
 // window shows in a column beside the page, the way Apple Music's sidebar
@@ -185,7 +185,7 @@ fun QueueSidePanel(
  * that carried this song does. Zero means unknown, which [lyricRate] treats as "no
  * scaling".
  */
-private fun durationTextMs(text: String?): Long {
+internal fun durationTextMs(text: String?): Long {
     val parts = text?.trim()?.split(':') ?: return 0L
     if (parts.size !in 2..3) return 0L
     val numbers = parts.map { it.toLongOrNull() ?: return 0L }
