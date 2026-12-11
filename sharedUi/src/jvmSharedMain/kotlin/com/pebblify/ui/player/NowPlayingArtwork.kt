@@ -240,23 +240,27 @@ internal class SleeveGeometry(
     // it docks.
     fun sleeveShown(): Float = bannerShown() * dockT()
     fun sleeveCorner(): Dp {
-        // Pebble's panel radius, not 8dp.
+        // Pebble's panel radius, and it stays there.
         //
-        // Eight was small enough to read as a square-cornered photograph in a
-        // player where every other surface is a rounded card. The fade stays,
-        // because it is what makes the banner's edge-to-edge picture have no
-        // corners — only the size of the corner changed.
+        // Two different mistakes lived in this one expression. The corner was
+        // multiplied by (1 - sleeveShown()), so it faded to zero as the sleeve
+        // came in — which squared the artwork off when the player was CLOSED,
+        // because closed counts as fully shown. That is fixed by returning the
+        // mini art's corner when docked.
         //
-        // Docked, the corner is the mini art's, NOT this one.
+        // It was still wrong when OPEN: fully expanded, the sleeve is fully shown,
+        // so the same factor drove the corner to zero again and the big cover sat
+        // there with square corners in a player where every other surface is a
+        // rounded card — and squarer than the thumbnail it grew out of.
         //
-        // The expression below goes to zero as the sleeve is shown, and when the
-        // player is closed the sleeve counts as fully shown — so the artwork
-        // settled square, a second after starting rounded. That is the shape that
-        // kept coming back: rounded while it flew, square once it landed.
-        val d = dock ?: return 22.dp * (1f - sleeveShown())
+        // The fade had a reason: the banner's picture is edge to edge, and corners
+        // on a full-bleed image look like a mistake. But the artwork here is a card
+        // with a margin, not a bleed, and a card has corners. One radius at both
+        // ends of the flight, and nothing that goes to zero.
+        val d = dock ?: return SLEEVE_CORNER
         val t = dockT()
         if (t >= 1f) return d.miniArtCorner()
-        return lerp(d.miniArtCorner(), 22.dp * (1f - sleeveShown()), t)
+        return lerp(d.miniArtCorner(), SLEEVE_CORNER, t)
     }
 }
 
@@ -958,3 +962,6 @@ internal fun bannerDissolveRamp(startY: Float, endY: Float): Brush {
     }
     return Brush.verticalGradient(colorStops = colorStops, startY = startY, endY = endY)
 }
+
+/** The artwork's corner in the open player — the panel's radius. */
+private val SLEEVE_CORNER = 22.dp
