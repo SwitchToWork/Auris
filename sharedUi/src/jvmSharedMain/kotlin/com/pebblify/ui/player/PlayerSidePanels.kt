@@ -53,7 +53,19 @@ fun LyricsSidePanel(
     // A sheet with word timings needs no lead; a line-synced one gets ArchiveTune's
     // 300ms so the line turns just before the singer starts.
     val lineSynced = remember(lyrics) { lyrics.orEmpty().none { it.words.isNotEmpty() } }
-    val lyricsPlayhead = rememberLyricPlayhead(position, lineSynced = lineSynced)
+
+    // The sheet's own clock, scaled to the audio's.
+    //
+    // A slowed remix plays the same song slower, and a sheet timed against the studio
+    // release therefore drifts further out every second. Scaling is the only thing
+    // that corrects a rate; an offset corrects a shift.
+    val lyricRate = remember(lyrics, song.durationText) {
+        lyricRate(
+            audioDurationMs = durationTextMs(song.durationText),
+            sheetLastMs = lyrics.orEmpty().lastOrNull()?.timeMs ?: 0L,
+        )
+    }
+    val lyricsPlayhead = rememberLyricPlayhead(position, lineSynced = lineSynced, rate = lyricRate)
     val seekToLyric: (Long) -> Unit = { lineTimeMs ->
         onSeek(adjustedLyricsSeekTarget(lineTimeMs, lyricsOffsetMs))
     }
@@ -161,4 +173,21 @@ fun QueueSidePanel(
         onClear = onClear,
         modifier = modifier,
     )
+}
+
+/**
+ * A duration written as "m:ss" or "h:mm:ss", in milliseconds.
+ *
+ * The player does not report a duration on the position it publishes, and the row
+ * that carried this song does. Zero means unknown, which [lyricRate] treats as "no
+ * scaling".
+ */
+private fun durationTextMs(text: String?): Long {
+    val parts = text?.trim()?.split(':') ?: return 0L
+    if (parts.size !in 2..3) return 0L
+    val numbers = parts.map { it.toLongOrNull() ?: return 0L }
+    return when (numbers.size) {
+        2 -> (numbers[0] * 60 + numbers[1]) * 1_000
+        else -> (numbers[0] * 3_600 + numbers[1] * 60 + numbers[2]) * 1_000
+    }
 }
