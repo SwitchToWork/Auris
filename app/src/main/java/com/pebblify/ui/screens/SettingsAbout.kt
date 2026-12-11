@@ -86,7 +86,7 @@ internal fun AboutAppPage() {
                     else -> "$counted installs"
                 },
                 modifier = Modifier.clickable {
-                    com.pebblify.data.InstallCounter.setOptIn(
+                    com.pebblify.data.InstallCounter.setEnabled(
                         !com.pebblify.data.InstallCounter.optIn,
                     )
                 },

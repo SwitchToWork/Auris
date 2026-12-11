@@ -65,7 +65,7 @@ object InstallCounter {
         if (optIn) send()
     }
 
-    fun setOptIn(value: Boolean) {
+    fun setEnabled(value: Boolean) {
         val ctx = context ?: return
         optIn = value
         ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE)
