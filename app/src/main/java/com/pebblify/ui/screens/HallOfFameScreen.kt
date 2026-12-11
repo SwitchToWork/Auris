@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,8 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -35,6 +32,7 @@ import com.pebblify.data.halloffame.HofMember
 import com.pebblify.ui.pebble.PebbleDim
 import com.pebblify.ui.pebble.PebbleType
 import com.pebblify.ui.pebble.pebble
+import androidx.compose.runtime.key
 
 /**
  * Everyone who helped build Pebblify.
@@ -112,9 +110,23 @@ fun HallOfFameScreen(
         if (open != null) {
             MemberPage(open)
         } else {
-            LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
-                items(hof.members, key = { it.id }) { member ->
-                    MemberCard(member) { openId = member.id }
+            // A plain column, not a LazyColumn.
+            //
+            // This page is drawn inside the settings page, which is already a
+            // vertically scrolling column. A lazy list measured inside one is given
+            // infinite height and throws — that is the crash, and it was never the
+            // remember or the keys.
+            //
+            // A credits list is a handful of people. Nothing here needs recycling.
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 24.dp),
+            ) {
+                hof.members.forEach { member ->
+                    key(member.id) {
+                        MemberCard(member) { openId = member.id }
+                    }
                 }
             }
         }
