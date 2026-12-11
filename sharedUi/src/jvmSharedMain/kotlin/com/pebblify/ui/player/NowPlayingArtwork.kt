@@ -251,7 +251,7 @@ internal class SleeveGeometry(
      * A share of the size is the same roundness at every size, which is why there
      * is nothing left to interpolate — and why the two ends cannot disagree.
      */
-    fun sleeveCornerShape(): androidx.compose.ui.graphics.Shape = RoundedCornerShape(SLEEVE_CORNER)
+    fun sleeveCornerShape(): androidx.compose.ui.graphics.Shape = RoundedCornerShape(SleeveCorner)
 }
 
 /**
@@ -959,5 +959,31 @@ internal fun bannerDissolveRamp(startY: Float, endY: Float): Brush {
     return Brush.verticalGradient(colorStops = colorStops, startY = startY, endY = endY)
 }
 
-/** The artwork's corner: the panel radius, the same corner the player's card takes. */
-private val SLEEVE_CORNER = 22.dp
+/**
+ * The artwork's corner: the thumbnail's share, capped at the panel radius.
+ *
+ * Two fixed answers were both wrong, and each showed at the other end of the flight.
+ *
+ * A fixed 22dp is right for the open player — it is the corner its own card takes —
+ * but the artwork shrinks to 48dp on the way down, and 22dp of corner on 48dp of
+ * picture is a circle. That is the circle that appeared when minimising.
+ *
+ * A fixed 30% is right for the thumbnail and becomes a capsule on a 300dp cover.
+ *
+ * So: the share, up to the panel radius. At 48dp that is 14.4dp — exactly the
+ * thumbnail's own corner, so the landing is seamless. At 300dp it stops at 22dp,
+ * which is what the open player should be.
+ */
+private object SleeveCorner : androidx.compose.foundation.shape.CornerSize {
+    override fun toPx(
+        shapeSize: androidx.compose.ui.geometry.Size,
+        density: androidx.compose.ui.unit.Density,
+    ): Float = (shapeSize.minDimension * SLEEVE_CORNER_SHARE)
+        .coerceAtMost(with(density) { SLEEVE_CORNER_MAX.toPx() })
+}
+
+/** What the mini player rounds its thumbnail by. */
+private const val SLEEVE_CORNER_SHARE = 0.30f
+
+/** The panel radius: the most the artwork rounds. */
+private val SLEEVE_CORNER_MAX = 22.dp
