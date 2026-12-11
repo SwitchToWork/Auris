@@ -239,13 +239,21 @@ internal fun BoxScope.PortraitLyricsPane(
                 modifier = Modifier.fillMaxSize(),
                 isPlaying = isPlaying && position.advancing,
                 style = top.met6.amll.AppleMusicLyricPlayerStyle(
-                    // Smaller than the engine's 32sp.
+                    // Sized and spaced for sheets that cannot wrap.
                     //
                     // This sheet is transliterated Kannada — single long words with no
-                    // spaces, so a line cannot wrap and 32sp ran it off the right edge.
-                    // A size that fits the longest line beats one that fits the
-                    // shortest.
-                    fontSize = 24.sp,
+                    // spaces. A line has nowhere to break, so the only two things that
+                    // keep it on screen are the type size and the width it is allowed.
+                    // The engine's own 32sp at 80% width ran the longest line off the
+                    // right edge; 22sp at 98% fits it.
+                    fontSize = 22.sp,
+                    lineWidthFraction = 0.98f,
+                    // The active line sits further down than the engine's default, so
+                    // it clears the player's header instead of scrolling up into it.
+                    alignPosition = 0.30f,
+                    // A little more air between a line and its translation — they were
+                    // touching, which made the pair read as one block of text.
+                    lineSpacing = 10.dp,
                     // Fills the frames between position readings — the stepping no
                     // clock in this app managed to hide.
                     enableFrameInterpolation = true,
