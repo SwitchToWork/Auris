@@ -253,6 +253,9 @@ interface PlayerSettingsSource {
 
     /** Which lyric clock the panel uses; see [LyricClockEngine]. */
     val bitChordLyrics: StateFlow<Boolean>
+
+    /** The ArchiveTune-style clock: the player's position, advanced at 1x. */
+    val directLyrics: StateFlow<Boolean>
     val autoTranslateLyrics: StateFlow<Boolean>
     val versionAlignmentInProgress: StateFlow<Boolean>
 
