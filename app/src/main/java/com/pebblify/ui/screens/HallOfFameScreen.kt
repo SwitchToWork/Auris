@@ -55,15 +55,23 @@ fun HallOfFameScreen(
     // simply closes rather than pointing at something gone.
     val open = openId?.let { id -> hof.members.firstOrNull { it.id == id } }
 
+    // Its own window, not a child of About.
+    //
+    // About is drawn inside a vertically scrolling column, and everything built for
+    // this page assumed it owned the screen: a lazy list threw on the infinite height,
+    // and replacing it only moved the same fault to fillMaxSize. A dialog owns its own
+    // bounds, so there is no constraint to fight and no class of fault left.
+    androidx.compose.ui.window.Dialog(
+        onDismissRequest = onBack,
+        properties = androidx.compose.ui.window.DialogProperties(
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false,
+        ),
+    ) {
+    androidx.compose.material3.Surface(color = pebble.bg) {
     Column(
         Modifier
-            // Width only.
-            //
-            // fillMaxSize asks for the parent's maximum height, and this page is drawn
-            // inside a vertically scrolling column, where that maximum is infinite.
-            // A constraint that cannot be represented throws — which is the same class
-            // of fault as the lazy list, one line up.
-            .fillMaxWidth()
+            .fillMaxSize()
             .statusBarsPadding(),
     ) {
         Row(
@@ -136,6 +144,8 @@ fun HallOfFameScreen(
                 }
             }
         }
+    }
+    }
     }
 }
 
