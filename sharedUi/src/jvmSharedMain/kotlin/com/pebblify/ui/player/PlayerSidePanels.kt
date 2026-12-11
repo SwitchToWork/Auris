@@ -185,7 +185,7 @@ fun QueueSidePanel(
  * that carried this song does. Zero means unknown, which [lyricRate] treats as "no
  * scaling".
  */
-private fun durationTextMs(text: String?): Long {
+internal fun durationTextMs(text: String?): Long {
     val parts = text?.trim()?.split(':') ?: return 0L
     if (parts.size !in 2..3) return 0L
     val numbers = parts.map { it.toLongOrNull() ?: return 0L }
