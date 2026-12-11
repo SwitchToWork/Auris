@@ -93,6 +93,7 @@ import com.pebblify.ui.components.songListSkeleton
 import com.pebblify.ui.haptics.Haptic
 import com.pebblify.ui.haptics.rememberHaptics
 import java.util.Locale
+import com.pebblify.ui.pebble.PebbleWash
 
 /**
  * The extra the field needs to sit level with the other tabs.
@@ -224,213 +225,217 @@ fun SearchScreen(
             if (!loadingMore && total > 0 && lastVisible >= total - 4) onLoadMore()
         }
     }
-    Column(modifier = modifier.fillMaxSize()) {
-        // Search field and filter tabs stay fixed at the top, outside the
-        // scrolling list, so they're always reachable rather than scrolling
-        // away with the results or recent searches beneath them.
-        // The FrostedTopBar is visible on this tab (showing "Search"), so we
-        // clear it fully — status bar inset + bar height + breathing gap — so
-        // the search field sits cleanly below the bar instead of overlapping it.
-        // The field lands where the other tabs' page title lands.
-        //
-        // Level with the other tabs' page head.
-        //
-        // Measured from a screen recording rather than guessed: on the home
-        // feed the first element lands at 12.2% of the screen height and here
-        // it landed at 8.8% — about 29dp higher — so switching tabs dragged the
-        // field up and back.
-
-
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.weight(1f).fillMaxWidth(),
-            // Bottom clearance for the floating search field and its chips.
+    // The same wash the You tab wears: the playing cover, blurred, behind
+    // the header.
+    PebbleWash(cover = currentSong?.thumbnailUrl) {
+        Column(modifier = modifier.fillMaxSize()) {
+            // Search field and filter tabs stay fixed at the top, outside the
+            // scrolling list, so they're always reachable rather than scrolling
+            // away with the results or recent searches beneath them.
+            // The FrostedTopBar is visible on this tab (showing "Search"), so we
+            // clear it fully — status bar inset + bar height + breathing gap — so
+            // the search field sits cleanly below the bar instead of overlapping it.
+            // The field lands where the other tabs' page title lands.
             //
-            // The field and the chips are drawn over the list, and the list had
-            // no bottom padding at all — so the last row sat underneath them,
-            // half-visible, and could not be scrolled clear of them.
-            contentPadding = PaddingValues(
-                top = topPadding + SEARCH_HEAD_LIFT,
-                bottom = SEARCH_FLOAT_CLEARANCE,
-            ),
-        ) {
-            when {
-                searchingLibrary -> librarySearchResults(
-                    query = query.trim(),
-                    results = libraryResults,
-                    currentSong = currentSong,
-                    isPlaying = isPlaying,
-                    onSongClick = onLibrarySongClick,
-                    onSongLongPress = onSongLongPress,
-                    onSongSwipe = onSongSwipe,
-                )
-                suggesting -> {
-                    searchSuggestions(
-                        suggestions = suggestions,
-                        // Picking one is done typing, so the keyboard comes down
-                        // with it and the results get the whole screen.
-                        onClick = { term ->
-                            onSuggestionClick(term)
-                            focusManager.clearFocus()
-                        },
-                        onFill = onQueryChange,
-                    )
-                    if (showTypeahead) {
-                        searchTypeaheadDropdown(
-                            typeaheadResults = typeaheadResults,
-                            onSongClick = { song -> onTopResultPlay(song) },
-                            onSongLongPress = onTypeaheadLongPress,
-                            onBrowseClick = { item ->
-                                onBrowseClick(item)
-                            },
-                            currentSong = currentSong,
-                            isPlaying = isPlaying,
-                        )
-                    }
-                }
-                results == null -> if (history.isEmpty()) {
-                    item { MessageState(stringResource(Res.string.search_empty)) }
-                } else {
-                    recentSearches(
-                        history = history,
+            // Level with the other tabs' page head.
+            //
+            // Measured from a screen recording rather than guessed: on the home
+            // feed the first element lands at 12.2% of the screen height and here
+            // it landed at 8.8% — about 29dp higher — so switching tabs dragged the
+            // field up and back.
+
+
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+                // Bottom clearance for the floating search field and its chips.
+                //
+                // The field and the chips are drawn over the list, and the list had
+                // no bottom padding at all — so the last row sat underneath them,
+                // half-visible, and could not be scrolled clear of them.
+                contentPadding = PaddingValues(
+                    top = topPadding + SEARCH_HEAD_LIFT,
+                    bottom = SEARCH_FLOAT_CLEARANCE,
+                ),
+            ) {
+                when {
+                    searchingLibrary -> librarySearchResults(
+                        query = query.trim(),
+                        results = libraryResults,
                         currentSong = currentSong,
                         isPlaying = isPlaying,
-                        onClick = onHistoryClick,
-                        onRemove = onHistoryRemove,
-                        onClear = onHistoryClear,
+                        onSongClick = onLibrarySongClick,
+                        onSongLongPress = onSongLongPress,
+                        onSongSwipe = onSongSwipe,
                     )
-                }
-                results is UiState.Loading -> songListSkeleton(circular = filter == SearchFilter.ARTISTS)
-                results is UiState.Error -> item { MessageState(results.message) }
-                results is UiState.Success -> {
-                    val tracks = results.data
-                        .mapNotNull { row -> when (row) {
-                            is SearchResult.TopTrack -> row.song
-                            is SearchResult.Track -> row.song
-                            is SearchResult.Browse -> null
-                            else -> null
-                        } }
-                    val topResult = results.data.filterIsInstance<SearchResult.TopTrack>().firstOrNull()
-                    if (filter == SearchFilter.ALL && topResult != null) {
-                        item(key = "search:top-result:${topResult.song.videoId}") {
-                            TopResultCard(
-                                song = topResult.song,
-                                onPlay = { onTopResultPlay(topResult.song) },
-                                onPlaylist = { onTopResultPlaylist(topResult.song) },
-                                onLongPress = { onSongLongPress(topResult.song) },
+                    suggesting -> {
+                        searchSuggestions(
+                            suggestions = suggestions,
+                            // Picking one is done typing, so the keyboard comes down
+                            // with it and the results get the whole screen.
+                            onClick = { term ->
+                                onSuggestionClick(term)
+                                focusManager.clearFocus()
+                            },
+                            onFill = onQueryChange,
+                        )
+                        if (showTypeahead) {
+                            searchTypeaheadDropdown(
+                                typeaheadResults = typeaheadResults,
+                                onSongClick = { song -> onTopResultPlay(song) },
+                                onSongLongPress = onTypeaheadLongPress,
+                                onBrowseClick = { item ->
+                                    onBrowseClick(item)
+                                },
+                                currentSong = currentSong,
+                                isPlaying = isPlaying,
                             )
                         }
                     }
-                    searchSections(results.data, filter).forEach { section ->
-                        section.title?.let { title ->
-                            item(key = "search-section:$title") {
-                                Text(
-                                    text = title,
-                                    modifier = Modifier.padding(
-                                        start = PebbleDim.gutter,
-                                        end = PebbleDim.gutter,
-                                        top = 16.dp,
-                                        bottom = 9.dp,
-                                    ),
-                                    style = MaterialTheme.typography.titleSmall,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                )
-                            }
-                        }
-                        itemsIndexed(
-                            items = section.rows,
-                            key = { index, row ->
-                                when (row) {
-                                    is SearchResult.TopTrack -> "top_${row.song.videoId}_$index"
-                                    is SearchResult.Track -> "track_${row.song.videoId}_$index"
-                                    is SearchResult.Browse -> "browse_${row.item.browseId}_$index"
-                                }
-                            },
-                            contentType = { _, row -> row.lazyContentType() },
-                        ) { index, row ->
-                            when (row) {
-                                is SearchResult.TopTrack -> Unit
-                                is SearchResult.Track -> SongRow(
-                                    song = row.song,
-                                    onClick = {
-                                        onSongClick(tracks, tracks.indexOf(row.song).coerceAtLeast(0))
-                                    },
-                                    onLongPress = { onSongLongPress(row.song) },
-                                    onSwipeToQueue = { onSongSwipe(row.song) },
-                                    isCurrent = row.song.isSameTrackAs(currentSong),
-                                    isPlaying = isPlaying && row.song.isSameTrackAs(currentSong),
-                                    searchPlayingStyle = true,
-                                    activeTint = PlayingAccent,
-                                )
-                                is SearchResult.Browse -> BrowseRow(
-                                    item = row.item,
-                                    onClick = { onBrowseClick(row.item) },
-                                    onLongPress = onBrowseLongPress?.let { { it(row.item) } },
-                                )
-                            }
-                            if (index < section.rows.lastIndex) {
-                                HorizontalDivider(
-                                    modifier = Modifier.padding(start = ROW_DIVIDER_INSET),
-                                    thickness = 0.5.dp,
-                                    color = MaterialTheme.colorScheme.outline,
-                                )
-                            }
-                        }
-                    }
-                    if (loadingMore) {
-                        songListSkeleton(
-                            count = 3,
-                            keyPrefix = "skeleton:search:more",
-                            circular = filter == SearchFilter.ARTISTS,
+                    results == null -> if (history.isEmpty()) {
+                        item { MessageState(stringResource(Res.string.search_empty)) }
+                    } else {
+                        recentSearches(
+                            history = history,
+                            currentSong = currentSong,
+                            isPlaying = isPlaying,
+                            onClick = onHistoryClick,
+                            onRemove = onHistoryRemove,
+                            onClear = onHistoryClear,
                         )
                     }
-                }
-            }
-        }
-
-        // At the foot, under the thumb.
-        //
-        // The most-used control on the tab was at the top — a reach on a phone
-        // held in one hand. It sits above the tab bar now, and the results
-        // scroll above it instead of behind it.
-        Column(
-            modifier = Modifier.padding(bottom = contentPadding.calculateBottomPadding()),
-        ) {
-            if (showField) {
-                SearchField(
-                    query = query,
-                    onQueryChange = onQueryChange,
-                    onSubmit = onSubmit,
-                    focusRequester = focusRequester,
-                    placeholder = if (searchingLibrary) {
-                        stringResource(Res.string.search_library_hint)
-                    } else {
-                        stringResource(Res.string.search_hint)
-                    },
-                    modifier = Modifier.padding(start = PebbleDim.gutter, end = PebbleDim.gutter, bottom = 4.dp),
-                )
-            }
-            if (sourceSwitcher != null) {
-                AnimatedVisibility(
-                    visible = query.isEmpty(),
-                    enter = fadeIn() + expandVertically(),
-                    exit = fadeOut() + shrinkVertically(),
-                ) {
-                    Box(Modifier.padding(start = PebbleDim.gutter, end = PebbleDim.gutter, bottom = 4.dp)) {
-                        sourceSwitcher()
+                    results is UiState.Loading -> songListSkeleton(circular = filter == SearchFilter.ARTISTS)
+                    results is UiState.Error -> item { MessageState(results.message) }
+                    results is UiState.Success -> {
+                        val tracks = results.data
+                            .mapNotNull { row -> when (row) {
+                                is SearchResult.TopTrack -> row.song
+                                is SearchResult.Track -> row.song
+                                is SearchResult.Browse -> null
+                                else -> null
+                            } }
+                        val topResult = results.data.filterIsInstance<SearchResult.TopTrack>().firstOrNull()
+                        if (filter == SearchFilter.ALL && topResult != null) {
+                            item(key = "search:top-result:${topResult.song.videoId}") {
+                                TopResultCard(
+                                    song = topResult.song,
+                                    onPlay = { onTopResultPlay(topResult.song) },
+                                    onPlaylist = { onTopResultPlaylist(topResult.song) },
+                                    onLongPress = { onSongLongPress(topResult.song) },
+                                )
+                            }
+                        }
+                        searchSections(results.data, filter).forEach { section ->
+                            section.title?.let { title ->
+                                item(key = "search-section:$title") {
+                                    Text(
+                                        text = title,
+                                        modifier = Modifier.padding(
+                                            start = PebbleDim.gutter,
+                                            end = PebbleDim.gutter,
+                                            top = 16.dp,
+                                            bottom = 9.dp,
+                                        ),
+                                        style = MaterialTheme.typography.titleSmall,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                    )
+                                }
+                            }
+                            itemsIndexed(
+                                items = section.rows,
+                                key = { index, row ->
+                                    when (row) {
+                                        is SearchResult.TopTrack -> "top_${row.song.videoId}_$index"
+                                        is SearchResult.Track -> "track_${row.song.videoId}_$index"
+                                        is SearchResult.Browse -> "browse_${row.item.browseId}_$index"
+                                    }
+                                },
+                                contentType = { _, row -> row.lazyContentType() },
+                            ) { index, row ->
+                                when (row) {
+                                    is SearchResult.TopTrack -> Unit
+                                    is SearchResult.Track -> SongRow(
+                                        song = row.song,
+                                        onClick = {
+                                            onSongClick(tracks, tracks.indexOf(row.song).coerceAtLeast(0))
+                                        },
+                                        onLongPress = { onSongLongPress(row.song) },
+                                        onSwipeToQueue = { onSongSwipe(row.song) },
+                                        isCurrent = row.song.isSameTrackAs(currentSong),
+                                        isPlaying = isPlaying && row.song.isSameTrackAs(currentSong),
+                                        searchPlayingStyle = true,
+                                        activeTint = PlayingAccent,
+                                    )
+                                    is SearchResult.Browse -> BrowseRow(
+                                        item = row.item,
+                                        onClick = { onBrowseClick(row.item) },
+                                        onLongPress = onBrowseLongPress?.let { { it(row.item) } },
+                                    )
+                                }
+                                if (index < section.rows.lastIndex) {
+                                    HorizontalDivider(
+                                        modifier = Modifier.padding(start = ROW_DIVIDER_INSET),
+                                        thickness = 0.5.dp,
+                                        color = MaterialTheme.colorScheme.outline,
+                                    )
+                                }
+                            }
+                        }
+                        if (loadingMore) {
+                            songListSkeleton(
+                                count = 3,
+                                keyPrefix = "skeleton:search:more",
+                                circular = filter == SearchFilter.ARTISTS,
+                            )
+                        }
                     }
                 }
             }
-            // The filters only mean something once there is a result set to narrow;
-            // they stay up for an empty or failed search too, or picking a filter
-            // that finds nothing would take away the control needed to leave it.
-            // They are YouTube's categories, so the Library source has none.
-            if (results != null && !suggesting && !searchingLibrary) {
-                SearchFilterTabs(
-                    filter = filter,
-                    onFilterChange = onFilterChange,
-                    availableFilters = availableFilters,
-                )
+
+            // At the foot, under the thumb.
+            //
+            // The most-used control on the tab was at the top — a reach on a phone
+            // held in one hand. It sits above the tab bar now, and the results
+            // scroll above it instead of behind it.
+            Column(
+                modifier = Modifier.padding(bottom = contentPadding.calculateBottomPadding()),
+            ) {
+                if (showField) {
+                    SearchField(
+                        query = query,
+                        onQueryChange = onQueryChange,
+                        onSubmit = onSubmit,
+                        focusRequester = focusRequester,
+                        placeholder = if (searchingLibrary) {
+                            stringResource(Res.string.search_library_hint)
+                        } else {
+                            stringResource(Res.string.search_hint)
+                        },
+                        modifier = Modifier.padding(start = PebbleDim.gutter, end = PebbleDim.gutter, bottom = 4.dp),
+                    )
+                }
+                if (sourceSwitcher != null) {
+                    AnimatedVisibility(
+                        visible = query.isEmpty(),
+                        enter = fadeIn() + expandVertically(),
+                        exit = fadeOut() + shrinkVertically(),
+                    ) {
+                        Box(Modifier.padding(start = PebbleDim.gutter, end = PebbleDim.gutter, bottom = 4.dp)) {
+                            sourceSwitcher()
+                        }
+                    }
+                }
+                // The filters only mean something once there is a result set to narrow;
+                // they stay up for an empty or failed search too, or picking a filter
+                // that finds nothing would take away the control needed to leave it.
+                // They are YouTube's categories, so the Library source has none.
+                if (results != null && !suggesting && !searchingLibrary) {
+                    SearchFilterTabs(
+                        filter = filter,
+                        onFilterChange = onFilterChange,
+                        availableFilters = availableFilters,
+                    )
+                }
             }
         }
     }
