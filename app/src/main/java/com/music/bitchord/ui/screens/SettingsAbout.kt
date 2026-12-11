@@ -44,33 +44,6 @@ import androidx.compose.runtime.setValue
 internal fun AboutAppPage() {
     val context = LocalContext.current
 
-    // The Hall of Fame is its own page, opened from here.
-    //
-    // Checked first, before anything is emitted: returning after the page had
-    // already been drawn is what left two screens composed at once the last time
-    // this was wired, and it is what crashed.
-    var showHof by remember { mutableStateOf(false) }
-
-    // Created unconditionally.
-    //
-    // This was inside the `if`, next to a `return` — so on the first frame the
-    // composition had no `remember` there and on the next it did. Compose keys its
-    // state by call order, and a slot that appears partway through a function is not
-    // a different value, it is a different shape: that is the crash on the seventh
-    // tap.
-    val appContext = context.applicationContext
-    val hof = remember(appContext) {
-        (appContext as? android.app.Application)
-            ?.let { com.music.bitchord.data.halloffame.HallOfFame(it) }
-    }
-    if (showHof && hof != null) {
-        com.music.bitchord.ui.screens.HallOfFameScreen(
-            hof = hof,
-            onBack = { showHof = false },
-        )
-        return
-    }
-
     Column(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
         // ── This build ────────────────────────────────────────────
         //
@@ -78,15 +51,6 @@ internal fun AboutAppPage() {
         // on and which commit it came from. That is the list a maintainer asks
         // for, and asking a listener to find it is how reports arrive without
         // it.
-        SettingsGroup(header = "Community") {
-            AboutLine(
-                icon = PebblifyIcons.StarFilled,
-                label = "Hall of Fame",
-                value = "The people who built this",
-                modifier = Modifier.clickable { showHof = true },
-            )
-        }
-
         SettingsGroup(header = "This build") {
             AboutLine(
                 icon = PebblifyIcons.Album,
