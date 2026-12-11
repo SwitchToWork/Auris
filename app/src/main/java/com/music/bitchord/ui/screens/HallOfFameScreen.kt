@@ -57,7 +57,13 @@ fun HallOfFameScreen(
 
     Column(
         Modifier
-            .fillMaxSize()
+            // Width only.
+            //
+            // fillMaxSize asks for the parent's maximum height, and this page is drawn
+            // inside a vertically scrolling column, where that maximum is infinite.
+            // A constraint that cannot be represented throws — which is the same class
+            // of fault as the lazy list, one line up.
+            .fillMaxWidth()
             .statusBarsPadding(),
     ) {
         Row(
