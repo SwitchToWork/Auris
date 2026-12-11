@@ -438,7 +438,20 @@ private fun BoxScope.PanelEdge(
             .matchParentSize()
             .drawWithContent { if (dock.panelFill(fillUntil) < 1f) drawContent() }
             .then(if (material == PanelPillMaterial.Glass) Modifier.glassRim(shape) else Modifier)
-            .border(GLASS_EDGE_WIDTH, GLASS_EDGE_COLOR, shape),
+            // The rim belongs to the glass panel, not to the pill.
+            //
+            // It was drawn at every fraction, so once the player was closed the
+            // panel was still the pill's size and still wore this border — a rim
+            // around the mini player that appeared as it landed and vanished when
+            // the panel was released. Below a twentieth open, the pill's own edge
+            // is the only one there should be.
+            .then(
+                if (dock.openFraction() > 0.05f) {
+                    Modifier.border(GLASS_EDGE_WIDTH, GLASS_EDGE_COLOR, shape)
+                } else {
+                    Modifier
+                },
+            ),
     )
 }
 
