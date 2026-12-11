@@ -86,6 +86,13 @@ subprojects {
         }
     }
     tasks.withType<org.jetbrains.kotlin.gradle.tasks.Kotlin2JsCompile>().configureEach {
-        freeCompilerArgs.add("-Xskip-metadata-version-check")
+        // Inside compilerOptions, like the block above.
+        //
+        // Called straight on the task it does not resolve — freeCompilerArgs lives
+        // on the task's compiler options, not on the task — and the whole build
+        // file failed on it, so nothing on this branch could compile at all.
+        compilerOptions {
+            freeCompilerArgs.add("-Xskip-metadata-version-check")
+        }
     }
 }
