@@ -720,7 +720,6 @@ internal fun AccountCard(
 /** Support and release notes. */
 internal const val COMMUNITY_TELEGRAM_URL = "https://t.me/WorkFluentlySupport"
 
-internal const val COMMUNITY_REDDIT_URL = "https://reddit.com/r/BitChordNext"
 
 internal fun openCommunityLink(context: Context, url: String) {
     runCatching {

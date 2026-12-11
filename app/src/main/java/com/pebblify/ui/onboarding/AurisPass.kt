@@ -212,13 +212,13 @@ private fun PassStub(name: () -> String) {
         PassMatrix(seed = serial, modifier = Modifier.size(56.dp))
         Spacer(Modifier.weight(1f))
         Text(
-            text = "auris.app",
+            text = "pebblify.app",
             color = Color.White.copy(alpha = 0.78f),
             fontSize = 8.sp,
             fontWeight = FontWeight.SemiBold,
         )
         Text(
-            text = "auris.app/pass",
+            text = "pebblify.app/pass",
             color = Color.White.copy(alpha = 0.38f),
             fontSize = 6.sp,
             letterSpacing = 0.04.em,
@@ -254,7 +254,7 @@ private fun PassBody(name: () -> String, since: Int) {
             }
             Spacer(Modifier.width(8.dp))
             Text(
-                text = "AURIS",
+                text = "PEBBLIFY",
                 color = Color.White.copy(alpha = 0.86f),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Black,

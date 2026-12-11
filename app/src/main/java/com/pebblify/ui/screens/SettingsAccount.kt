@@ -73,16 +73,5 @@ internal fun AccountSettings(
                 onClick = { openCommunityLink(context, COMMUNITY_TELEGRAM_URL) },
             )
         }
-        val redditTitle = stringResource(R.string.community_reddit)
-        row(redditTitle, "community", "subreddit", "forum") {
-            SettingsRow(
-                icon = PebblifyIcons.Forum,
-                // Reddit's orange, as the old community card drew it.
-                iconTint = Color(0xFFFF4500),
-                title = redditTitle,
-                subtitle = stringResource(R.string.community_reddit_subtitle),
-                onClick = { openCommunityLink(context, COMMUNITY_REDDIT_URL) },
-            )
-        }
     }
 }
