@@ -66,23 +66,3 @@ subprojects {
     }
 }
 
-/**
- * Let every Kotlin task read newer library metadata.
- *
- * innertubex 0.7.0 ships Kotlin 2.4 metadata and ktor 3.5.2 ships 2.3; this project
- * compiles with an older Kotlin and refuses anything above its own version by
- * default. The guard exists to catch API skew, not hard incompatibility — these are
- * libraries the app already runs, and without this the build stops on a dozen
- * "incompatible metadata" errors that are not errors.
- *
- * [KotlinCompilationTask] rather than [KotlinCompile]: the latter is the JVM task
- * type and does not match the Android ones, which is why the first version of this
- * block was in place and the build still failed on `compileDebugKotlinAndroid`.
- * This is the base every Kotlin compilation extends, so Android, JVM and JS all get
- * it.
- */
-subprojects {
-    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().configureEach {
-        compilerOptions.freeCompilerArgs.add("-Xskip-metadata-version-check")
-    }
-}
