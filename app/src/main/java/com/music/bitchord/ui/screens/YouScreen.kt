@@ -33,13 +33,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.music.bitchord.data.model.Song
+import com.pebblify.data.model.Song
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.clickable
-import com.music.bitchord.ui.pebble.pebble
-import com.music.bitchord.ui.pebble.PebbleDim
-import com.music.bitchord.ui.pebble.PebbleType
+import com.pebblify.ui.pebble.pebble
+import com.pebblify.ui.pebble.PebbleDim
+import com.pebblify.ui.pebble.PebbleType
 import androidx.compose.foundation.border
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.alpha
@@ -501,7 +501,13 @@ private fun StatPage(
         StatDetail.Favourites -> favourites.map { Triple(it, 0, it.thumbnailUrl) }
         StatDetail.Artists -> stats.topArtists.map { (name, count, cover) ->
             Triple(
-                Song(videoId = name, title = name, artist = "$count plays"),
+                Song(
+                    videoId = name,
+                    title = name,
+                    artist = "$count plays",
+                    thumbnailUrl = cover,
+                    fromAutoplay = false,
+                ),
                 count,
                 cover,
             )
