@@ -215,7 +215,9 @@ internal fun BoxScope.PortraitLyricsPane(
         // everything around it stays ours.
         val useApple by PlayerSettings.appleLyrics.collectAsStateWithLifecycle()
         if (useApple) {
-            val appleLines = remember(lyrics.orEmpty()) { lyrics.orEmpty().toAppleLines() }
+            val appleLines = remember(lyrics, lyricsTranslation.subLines) {
+                lyrics.orEmpty().toAppleLines(lyricsTranslation.subLines)
+            }
 
             // The engine's own clock, scaled to this recording.
             //
@@ -243,6 +245,9 @@ internal fun BoxScope.PortraitLyricsPane(
                     // slowed remix rather than an offset that cannot follow one.
                     playbackRate = engineRate,
                 ),
+                // Our own switches, not the engine's defaults.
+                showTranslation = lyricsTranslation.showingTranslation,
+                showRomanization = lyricsTranslation.showingRomanization,
                 onLineClick = { line -> onSeekToLine(line.startTime) },
             )
             return@LyricsTranslationMotion
