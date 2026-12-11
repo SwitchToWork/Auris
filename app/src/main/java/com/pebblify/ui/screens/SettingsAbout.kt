@@ -88,6 +88,8 @@ internal fun AboutAppPage() {
                 label = "Install count",
                 // Only a number that was actually fetched. Never a guess.
                 value = when {
+                    // Honest first: nothing is sent, so there is nothing to count.
+                    !com.pebblify.data.InstallCounter.configured -> "Not set up"
                     !com.pebblify.data.InstallCounter.optIn -> "Off"
                     counted == null -> "Counting\u2026"
                     else -> "$counted installs"

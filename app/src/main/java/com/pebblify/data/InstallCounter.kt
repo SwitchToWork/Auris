@@ -39,6 +39,9 @@ object InstallCounter {
      */
     private const val ENDPOINT = ""
 
+    /** False until a service is chosen. The row says so rather than counting forever. */
+    val configured: Boolean get() = ENDPOINT.isNotBlank()
+
     private const val FILE = "install_counter"
     private const val KEY_ID = "id"
     private const val KEY_SENT = "sent"
