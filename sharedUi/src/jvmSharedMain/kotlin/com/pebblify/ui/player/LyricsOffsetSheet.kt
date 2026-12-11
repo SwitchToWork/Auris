@@ -65,7 +65,6 @@ import java.util.Locale
 import kotlin.math.roundToInt
 import com.pebblify.ui.pebble.PebbleType
 import com.pebblify.ui.pebble.PebbleDim
-import androidx.compose.foundation.layout.Alignment
 import androidx.compose.material3.TextButton
 
 private val ControlShape = RoundedCornerShape(22.dp)
