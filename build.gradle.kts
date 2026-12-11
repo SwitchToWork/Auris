@@ -69,30 +69,20 @@ subprojects {
 /**
  * Let every Kotlin task read newer library metadata.
  *
- * innertubex 0.7.0 ships Kotlin 2.4 metadata and ktor 3.5.2 ships 2.3; this
- * project compiles with 2.3.20 and refuses anything above its own version by
- * default. The guard exists to catch API skew, not hard incompatibility — these
- * are libraries the app already runs.
+ * innertubex 0.7.0 ships Kotlin 2.4 metadata and ktor 3.5.2 ships 2.3; this project
+ * compiles with an older Kotlin and refuses anything above its own version by
+ * default. The guard exists to catch API skew, not hard incompatibility — these are
+ * libraries the app already runs, and without this the build stops on a dozen
+ * "incompatible metadata" errors that are not errors.
  *
- * Set here rather than in each module because setting it in four of five is
- * what produced a build that succeeded while printing fifty `e:` lines, and a
- * log that cries wolf is worse than one that is quiet. This catches every
- * module, every variant and every task, including ones added later.
+ * [KotlinCompilationTask] rather than [KotlinCompile]: the latter is the JVM task
+ * type and does not match the Android ones, which is why the first version of this
+ * block was in place and the build still failed on `compileDebugKotlinAndroid`.
+ * This is the base every Kotlin compilation extends, so Android, JVM and JS all get
+ * it.
  */
 subprojects {
-    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
-        compilerOptions {
-            freeCompilerArgs.add("-Xskip-metadata-version-check")
-        }
-    }
-    tasks.withType<org.jetbrains.kotlin.gradle.tasks.Kotlin2JsCompile>().configureEach {
-        // Inside compilerOptions, like the block above.
-        //
-        // Called straight on the task it does not resolve — freeCompilerArgs lives
-        // on the task's compiler options, not on the task — and the whole build
-        // file failed on it, so nothing on this branch could compile at all.
-        compilerOptions {
-            freeCompilerArgs.add("-Xskip-metadata-version-check")
-        }
+    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().configureEach {
+        compilerOptions.freeCompilerArgs.add("-Xskip-metadata-version-check")
     }
 }
