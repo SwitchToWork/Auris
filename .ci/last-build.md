@@ -1,9 +1,21 @@
 # Last build
 
-Run 295 · commit 51935ac · status **cancelled**
+Run 297 · commit db1aff9 · status **failure**
 
-Stopped before it finished (status cancelled).
+## Errors
 
-A cancelled run means a newer commit was pushed while this one
-was building — only the newest is built. Nothing is wrong with
-the code; there is simply no APK from this run.
+```
+```
+
+## Gradle said
+
+```
+* What went wrong:
+Execution failed for task ':app:checkDevReleaseDuplicateClasses'.
+> Could not resolve all files for configuration ':app:devReleaseRuntimeClasspath'.
+   > Could not find top.met6:applemusic-like-lyrics:0.1.0.
+     Required by:
+         project :app > project :sharedUi
+
+* Try:
+```
