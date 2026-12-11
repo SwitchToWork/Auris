@@ -246,9 +246,17 @@ internal class SleeveGeometry(
         // player where every other surface is a rounded card. The fade stays,
         // because it is what makes the banner's edge-to-edge picture have no
         // corners — only the size of the corner changed.
-        val corner = 22.dp * (1f - sleeveShown())
+        //
+        // Docked, the corner is the mini art's, NOT this one.
+        //
+        // The expression below goes to zero as the sleeve is shown, and when the
+        // player is closed the sleeve counts as fully shown — so the artwork
+        // settled square, a second after starting rounded. That is the shape that
+        // kept coming back: rounded while it flew, square once it landed.
+        val d = dock ?: return 22.dp * (1f - sleeveShown())
         val t = dockT()
-        return if (dock == null || t >= 1f) corner else lerp(dock.miniArtCorner(), corner, t)
+        if (t >= 1f) return d.miniArtCorner()
+        return lerp(d.miniArtCorner(), 22.dp * (1f - sleeveShown()), t)
     }
 }
 
