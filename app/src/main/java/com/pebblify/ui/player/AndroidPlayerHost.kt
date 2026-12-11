@@ -81,6 +81,7 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         override val textGlow get() = AppSettings.textGlow
         override val lyricsOffsetMs get() = AppSettings.lyricsOffsetMs
         override val lyricsSpeed get() = AppSettings.lyricsSpeed
+        override val appleLyrics get() = AppSettings.appleLyrics
         override fun setLyricsSpeed(value: Float) = AppSettings.setLyricsSpeed(value)
         override fun loadLyricsOffsetForTrack(trackId: String) =
             AppSettings.loadLyricsOffsetForTrack(trackId)

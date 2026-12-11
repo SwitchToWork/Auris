@@ -213,7 +213,8 @@ internal fun BoxScope.PortraitLyricsPane(
         // carries this app's translation, offset, picking and controls, and replacing
         // it wholesale to gain a renderer would lose all of them. The engine draws;
         // everything around it stays ours.
-        if (com.pebblify.data.settings.AppSettings.appleLyrics.value) {
+        val useApple by PlayerSettings.appleLyrics.collectAsStateWithLifecycle()
+        if (useApple) {
             val appleLines = remember(lyrics.orEmpty()) { lyrics.orEmpty().toAppleLines() }
 
             // The engine's own clock, scaled to this recording.
@@ -222,8 +223,7 @@ internal fun BoxScope.PortraitLyricsPane(
             // the tempo differs, so the error is a rate and it grows every second. The
             // engine takes a playbackRate for exactly this; an offset cannot correct a
             // rate, which is why five earlier attempts at this did not help.
-            val manualSpeed by com.pebblify.data.settings.AppSettings.lyricsSpeed
-                .collectAsStateWithLifecycle()
+            val manualSpeed by PlayerSettings.lyricsSpeed.collectAsStateWithLifecycle()
             val engineRate = remember(lyrics, song.durationText, manualSpeed) {
                 lyricRate(
                     audioDurationMs = durationTextMs(song.durationText),
