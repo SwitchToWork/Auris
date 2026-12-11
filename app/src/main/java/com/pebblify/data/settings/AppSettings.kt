@@ -933,6 +933,15 @@ object AppSettings {
      * is only as good as the metadata. This is the multiplier on top: 0.8 for a
      * slowed version, 1.25 for nightcore, 1 when the automatic guess is right.
      */
+    /**
+     * Draw lyrics with Apple Music's engine instead of this app's own renderer.
+     *
+     * On by default: it is the engine the look and the timing were both modelled on,
+     * and it fills the frames between position readings, which is the part this app's
+     * own renderer never managed.
+     */
+    val appleLyrics = MutableStateFlow(true)
+
     val lyricsSpeed = MutableStateFlow(1f)
 
     val lyricsOffsetMs = MutableStateFlow(0)
@@ -3702,6 +3711,7 @@ object AppSettings {
     private const val KEY_AUTO_TRANSLATE = "auto_translate_lyrics"
     private const val KEY_ICON_CHOICE = "icon_choice_alias"
     private const val KEY_LYRICS_SPEED = "lyrics_speed"
+    private const val KEY_APPLE_LYRICS = "apple_lyrics"
     private const val KEY_LYRICS_SPEED_TRACK = "lyrics_speed_track_"
     private const val KEY_LYRICS_OFFSET_TRACK = "lyrics_offset_track_"
     private const val KEY_ADAPTIVE_THEME = "adaptive_theme"
