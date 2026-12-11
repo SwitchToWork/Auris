@@ -500,6 +500,32 @@ internal fun NowPlayingSettings(
                 bitChordLyrics -> "BitChord"
                 else -> "Pebblify"
             }
+            // The new renderer, off until it is turned on.
+            //
+            // The old panel is what this app has always drawn — its own style, its own
+            // engine, its picking and its translation. None of that changes. This
+            // switch is the only thing that decides which one draws.
+            val appleLyrics by AppSettings.appleLyrics.collectAsStateWithLifecycle()
+            val rendererTitle = "Apple Music lyrics"
+            row(rendererTitle, "lyrics", "apple", "renderer", "engine", "style", "new") {
+                SettingsRow(
+                    icon = PebblifyIcons.Album,
+                    title = rendererTitle,
+                    subtitle = if (appleLyrics) {
+                        "Word by word, frame-interpolated — off returns the old style"
+                    } else {
+                        "The old lyrics panel"
+                    },
+                    trailing = {
+                        SettingsSwitch(
+                            checked = appleLyrics,
+                            onCheckedChange = AppSettings::setAppleLyrics,
+                        )
+                    },
+                    onClick = { AppSettings.setAppleLyrics(!appleLyrics) },
+                )
+            }
+
             row(clockTitle, "lyrics", "sync", "engine", "timing", "drift", "archivetune") {
                 SettingsRow(
                     icon = PebblifyIcons.Palette,

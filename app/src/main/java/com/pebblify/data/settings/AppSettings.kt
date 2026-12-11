@@ -936,11 +936,12 @@ object AppSettings {
     /**
      * Draw lyrics with Apple Music's engine instead of this app's own renderer.
      *
-     * On by default: it is the engine the look and the timing were both modelled on,
-     * and it fills the frames between position readings, which is the part this app's
-     * own renderer never managed.
+     * Off by default: the old panel is what this app has always drawn, and a listener
+     * who is used to it should not have it change under them. The switch is in
+     * Settings, beside the lyric timing engine, so the new one is something you turn
+     * on rather than something that arrives.
      */
-    val appleLyrics = MutableStateFlow(true)
+    val appleLyrics = MutableStateFlow(false)
 
     val lyricsSpeed = MutableStateFlow(1f)
 
@@ -2855,6 +2856,11 @@ object AppSettings {
         prefs.edit()
             .putInt(KEY_LYRICS_OFFSET_TRACK + trackId, lyricsOffsetMs.value)
             .apply()
+    }
+
+    fun setAppleLyrics(value: Boolean) {
+        appleLyrics.value = value
+        prefs.edit().putBoolean(KEY_APPLE_LYRICS, value).apply()
     }
 
     fun setLyricsSpeed(value: Float) {
