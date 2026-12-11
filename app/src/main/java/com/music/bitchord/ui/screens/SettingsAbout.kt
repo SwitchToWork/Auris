@@ -19,7 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.music.bitchord.BuildConfig
+import com.pebblify.BuildConfig
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleType
@@ -61,7 +61,7 @@ internal fun AboutAppPage() {
         }
         var showHof by remember { mutableStateOf(false) }
         if (showHof && hof != null) {
-            com.music.bitchord.ui.screens.HallOfFameScreen(hof = hof, onBack = { showHof = false })
+            com.pebblify.ui.screens.HallOfFameScreen(hof = hof, onBack = { showHof = false })
             return
         }
 
@@ -75,19 +75,19 @@ internal fun AboutAppPage() {
         }
 
         SettingsGroup(header = "Community") {
-            val counted = com.pebblify.data.InstallCounter.count
+            val counted = com.music.bitchord.data.InstallCounter.count
             AboutLine(
                 icon = PebblifyIcons.Person,
                 label = "Install count",
                 // Only a number that was actually fetched. Never a guess.
                 value = when {
-                    !com.pebblify.data.InstallCounter.optIn -> "Off"
+                    !com.music.bitchord.data.InstallCounter.optIn -> "Off"
                     counted == null -> "Counting\u2026"
                     else -> "$counted installs"
                 },
                 modifier = Modifier.clickable {
-                    com.pebblify.data.InstallCounter.setOptIn(
-                        !com.pebblify.data.InstallCounter.optIn,
+                    com.music.bitchord.data.InstallCounter.setEnabled(
+                        !com.music.bitchord.data.InstallCounter.optIn,
                     )
                 },
             )
