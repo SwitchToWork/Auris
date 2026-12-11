@@ -99,8 +99,16 @@ android {
         // strings still said 3.0.29 — so an APK built from here was
         // indistinguishable from one cut months ago. A version number that does
         // not move is a version number that cannot tell you what you installed.
-        versionCode = 135
-        versionName = "3.3.0"
+        // Back to 1.0.0: this is a new product with a new name, not the
+        // continuation of the app it was forked from.
+        //
+        // The versionCode keeps climbing rather than restarting. Android refuses
+        // to install a build whose versionCode is lower than the one already on
+        // the phone, so restarting it at 1 would mean every existing install had
+        // to be uninstalled first — and the name is the only thing that needed to
+        // start again.
+        versionCode = 136
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
