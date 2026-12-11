@@ -587,9 +587,20 @@ internal class LyricPlayhead(
      * put the sweep in front of the voice.
      */
     private val leadMs: Long = 0L,
+    /**
+     * How fast the sheet runs compared to the audio.
+     *
+     * A sheet timed against the studio release cannot follow a slowed remix: the
+     * tempo is different, so the error is not a shift but a rate, and it grows every
+     * second. No offset corrects it — only scaling the sheet's own clock does.
+     *
+     * 1 is a sheet that already matches. Below 1 the sheet runs fast and is pulled
+     * back; above 1 it runs slow and is pushed on.
+     */
+    private val rate: Float = 1f,
 ) {
     val positionMs: Long
-        get() = adjustedLyricsPosition(position.positionMs, offsetMs.value) + leadMs
+        get() = (adjustedLyricsPosition(position.positionMs, offsetMs.value) * rate).toLong() + leadMs
 
     val sampledAtNanos: Long get() = position.sampledAtNanos
 
@@ -606,11 +617,34 @@ internal class LyricPlayhead(
 internal fun rememberLyricPlayhead(
     position: PlaybackPosition,
     lineSynced: Boolean = false,
+    rate: Float = 1f,
 ): LyricPlayhead {
     val offset = PlayerSettings.lyricsOffsetMs.collectAsStateWithLifecycle()
     val lead = if (lineSynced) LRC_LEAD_MS else 0L
-    return remember(position, offset, lead) { LyricPlayhead(position, offset, lead) }
+    return remember(position, offset, lead, rate) {
+        LyricPlayhead(position, offset, lead, rate)
+    }
 }
+
+/**
+ * How far the sheet's clock is from the audio's.
+ *
+ * Taken from the two durations: the audio says how long the track is, the sheet says
+ * where its last line lands. If the sheet ends at 3:10 and the track is 3:52, the
+ * sheet is running fast and every line after the first drifts further ahead.
+ *
+ * Clamped hard, because a sheet whose last line is an instrumental outro, or a track
+ * whose duration the player has not reported yet, would otherwise produce a ratio
+ * that throws the words across the screen.
+ */
+internal fun lyricRate(audioDurationMs: Long, sheetLastMs: Long): Float {
+    if (audioDurationMs <= 0L || sheetLastMs <= 0L) return 1f
+    val ratio = audioDurationMs.toFloat() / sheetLastMs.toFloat()
+    return ratio.coerceIn(MIN_LYRIC_RATE, MAX_LYRIC_RATE)
+}
+
+private const val MIN_LYRIC_RATE = 0.6f
+private const val MAX_LYRIC_RATE = 1.6f
 
 /**
  * ArchiveTune's lead for line-synced sheets, in milliseconds.
