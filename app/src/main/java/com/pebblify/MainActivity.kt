@@ -1566,6 +1566,7 @@ internal fun BitChordApp(
             TAB_LIBRARY to BottomTab(libraryLabel, PebblifyIcons.LibraryFilled),
             TAB_SEARCH to BottomTab(searchLabel, PebblifyIcons.SearchFilled),
             TAB_YOU to BottomTab("You", PebblifyIcons.Person),
+            TAB_HOF to BottomTab("Hall", PebblifyIcons.StarFilled),
         )
     }
     val visibleTabDefs = tabDefs
@@ -6191,6 +6192,14 @@ private fun RootPage(
             pullState = scroll.explorePull,
             contentPadding = listPadding,
         )
+        TAB_HOF -> com.pebblify.ui.screens.HallOfFameScreen(
+            hof = remember {
+                com.pebblify.data.halloffame.HallOfFame(
+                    context.applicationContext as android.app.Application,
+                )
+            },
+            onBack = { nav.selectedTab = TAB_YOU },
+        )
         TAB_YOU -> YouScreen(
             // Plays per day for the last seven days, oldest first — the chart at
             // the head of the tab.
@@ -8869,6 +8878,9 @@ private const val TAB_RADIO = 2
 internal const val TAB_LIBRARY = 3
 private const val TAB_SEARCH = 4
 private const val TAB_YOU = 5
+
+/** The Hall of Fame: the people who built this. */
+private const val TAB_HOF = 6
 
 /**
  * What a tab's key is prefixed with in the content switcher above.

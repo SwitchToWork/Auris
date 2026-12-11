@@ -50,36 +50,11 @@ internal fun AboutAppPage() {
         // on and which commit it came from. That is the list a maintainer asks
         // for, and asking a listener to find it is how reports arrive without
         // it.
-        // Seven taps on the version opens the Hall of Fame editor.
-        //
-        // The unlock is deliberately quiet: it keeps a curious listener out of the
-        // editor without putting a lock icon on a screen that is otherwise just
-        // facts about the build. From the fourth tap the row says how many are
-        // left, so it does not feel broken.
-        var taps by remember { mutableStateOf(0) }
-        val hof = remember(context) {
-            com.pebblify.data.halloffame.HallOfFame(
-                context.applicationContext as android.app.Application,
-            )
-        }
-        var showHof by remember { mutableStateOf(false) }
-        if (showHof) {
-            com.pebblify.ui.screens.HallOfFameScreen(hof = hof, onBack = { showHof = false })
-            return
-        }
-
         SettingsGroup(header = "This build") {
             AboutLine(
                 icon = PebblifyIcons.Album,
-                label = if (taps in 1..6) "Version — ${7 - taps} more taps" else "Version",
+                label = "Version",
                 value = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
-                modifier = Modifier.clickable {
-                    taps += 1
-                    if (taps >= 7) {
-                        taps = 0
-                        showHof = true
-                    }
-                },
             )
             RowDivider()
             AboutLine(
