@@ -36,7 +36,7 @@ import java.util.Locale
  * Whether a stream started under this ceiling may be served by [kind].
  *
  * Asked per stream rather than written into
- * [SourceConfig.enabled][com.music.bitchord.data.sources.SourceConfig.enabled],
+ * [SourceConfig.enabled][com.pebblify.data.sources.SourceConfig.enabled],
  * which is what this used to do — an `applyQualityPreset` call flipped the
  * module and JioSaavn switches the moment a rung was picked. Two things
  * were wrong with that and both were reported together: picking a rung for
@@ -116,7 +116,7 @@ enum class OutputPcmMode(val label: String) {
  *
  * The rungs themselves differ too. On the YouTube fallback path a download is
  * Opus-in-WebM (see
- * [StreamResolver.resolveForDownload][com.music.bitchord.data.innertube.StreamResolver.resolveForDownload]),
+ * [StreamResolver.resolveForDownload][com.pebblify.data.innertube.StreamResolver.resolveForDownload]),
  * while configured sources can supply their own AAC or lossless copy. And
  * [LOSSLESS] has no streaming counterpart at all: it is the only rung that lets
  * a configured source's bit-exact file end up as a file on disk.
@@ -329,7 +329,7 @@ object AppSettings {
     // the Sources screen. It is gone: sources are asked for their best and each
     // degrades on its own terms, so the switch's only real effect was to ask a
     // module for a worse file than it was holding. See
-    // [SourceResolver.requestForNow][com.music.bitchord.data.sources.SourceResolver.requestForNow],
+    // [SourceResolver.requestForNow][com.pebblify.data.sources.SourceResolver.requestForNow],
     // which now reads [effectiveAudioQuality] and nothing else.
 
     val crossfadeSeconds = MutableStateFlow(0)
@@ -342,7 +342,7 @@ object AppSettings {
      * still being analysed. Off by default: analysis costs a background
      * decode per track.
      *
-     * See [com.music.bitchord.playback.smart.TransitionPlanner].
+     * See [com.pebblify.playback.smart.TransitionPlanner].
      */
     val smartFadeEnabled = MutableStateFlow(false)
 
@@ -433,7 +433,7 @@ object AppSettings {
      * volume attenuates nothing: the gain the mixer would have applied is
      * exactly what a bit-perfect route gives up, so the bar would move and the
      * sound would not. The app cuts the sound itself instead, on the samples
-     * on their way out; see [com.music.bitchord.playback.audio.PrecisionAudioSink].
+     * on their way out; see [com.pebblify.playback.audio.PrecisionAudioSink].
      *
      * Remembered on disk, because the system volume is no longer always the
      * truth: Android pins the media stream at maximum when a USB DAC
@@ -467,7 +467,7 @@ object AppSettings {
      * The face the whole app is set in.
      *
      * The default is the one Apple Music itself is set in. The rest are the
-     * listener's to pick — see [com.music.bitchord.ui.theme.AppFonts].
+     * listener's to pick — see [com.pebblify.ui.theme.AppFonts].
      */
     val appFont = MutableStateFlow(KEY_APP_FONT_DEFAULT)
 
@@ -496,7 +496,7 @@ object AppSettings {
     /**
      * Level every track to the same loudness, using YouTube's own
      * normalization figure for it — see
-     * [com.music.bitchord.playback.PlaybackService.setupLoudnessEnhancer].
+     * [com.pebblify.playback.PlaybackService.setupLoudnessEnhancer].
      *
      * On by default, which is the one genuinely contentious thing about it.
      * The case for it: a queue drawn from several sources is a queue of
@@ -542,7 +542,7 @@ object AppSettings {
         get() = effectiveAudioQuality == AudioQuality.DOLBY
 
     /**
-     * Widens stereo output via [com.music.bitchord.playback.SpatialAudioProcessor],
+     * Widens stereo output via [com.pebblify.playback.SpatialAudioProcessor],
      * a stereo widening + cross-feed effect running inside ExoPlayer's own
      * pipeline. Not true object-based spatial audio — YouTube only ever hands
      * us a stereo stream, so there's no Atmos-style source to render.
@@ -560,7 +560,7 @@ object AppSettings {
      * so the bar is there everywhere but inside the player and nowhere in
      * both at once. The bar is taken off the player's own window rather than
      * the activity's — see
-     * [com.music.bitchord.ui.theme.HideStatusBar] — so nothing outside the
+     * [com.pebblify.ui.theme.HideStatusBar] — so nothing outside the
      * player re-lays out when it comes and goes.
      */
     val hideStatusBarInPlayer = MutableStateFlow(false)
@@ -593,7 +593,7 @@ object AppSettings {
      * Apple Music Sing equivalent: how much of the center-mixed lead vocal to
      * remove, 0..1. 0 is off (bit-exact passthrough); 1 is a full
      * band-limited vocal cut. Applied inside ExoPlayer's pipeline by
-     * [com.music.bitchord.playback.VocalCutProcessor], first in the chain so
+     * [com.pebblify.playback.VocalCutProcessor], first in the chain so
      * the widening, EQ and levelling stages shape what's left rather than
      * fighting the removal.
      */
@@ -854,7 +854,7 @@ object AppSettings {
      * How strong the [liquidGlass] material is,
      * [MIN_LIQUID_GLASS_INTENSITY]..[MAX_LIQUID_GLASS_INTENSITY], multiplied
      * onto the glass engine's blur, refraction and vibrancy where the config
-     * is provided (see [com.music.bitchord.MainActivity]). 1 is the engine's
+     * is provided (see [com.pebblify.MainActivity]). 1 is the engine's
      * own look; the floor is above zero because a zeroed blur and lens is
      * not subtle glass but the flat fill turning [liquidGlass] off already
      * paints. Also the performance lever: blur, lens and vibrancy are what a
@@ -926,6 +926,25 @@ object AppSettings {
     val showHiResBadge = MutableStateFlow(true)
 
     /** Positive values delay synced lyrics; negative values bring them forward. */
+    /**
+     * A hand correction on the lyrics' clock.
+     *
+     * The automatic ratio comes from the sheet's length against the track's, and it
+     * is only as good as the metadata. This is the multiplier on top: 0.8 for a
+     * slowed version, 1.25 for nightcore, 1 when the automatic guess is right.
+     */
+    /**
+     * Draw lyrics with Apple Music's engine instead of this app's own renderer.
+     *
+     * Off by default: the old panel is what this app has always drawn, and a listener
+     * who is used to it should not have it change under them. The switch is in
+     * Settings, beside the lyric timing engine, so the new one is something you turn
+     * on rather than something that arrives.
+     */
+    val appleLyrics = MutableStateFlow(false)
+
+    val lyricsSpeed = MutableStateFlow(1f)
+
     val lyricsOffsetMs = MutableStateFlow(0)
 
     /**
@@ -965,6 +984,14 @@ object AppSettings {
      */
     val bitChordLyrics = MutableStateFlow(false)
 
+    /**
+     * The direct clock: the player's own position, advanced at 1×.
+     *
+     * This is how ArchiveTune times its lyrics — no rate estimate, no
+     * extrapolation. It cannot run fast or slow because it predicts nothing.
+     */
+    val directLyrics = MutableStateFlow(true)
+
     val fullAdaptiveColor = MutableStateFlow(false)
 
     val adaptiveTheme = MutableStateFlow(false)
@@ -987,7 +1014,7 @@ object AppSettings {
      * Costs a video stream on top of the audio one and reaches three
      * services that have nothing to do with playback, so it stays a switch —
      * but it is the better default, and most tracks resolve to no canvas at
-     * all. See [CanvasRepository][com.music.bitchord.data.canvas.CanvasRepository].
+     * all. See [CanvasRepository][com.pebblify.data.canvas.CanvasRepository].
      */
     val animatedCanvas = MutableStateFlow(true)
 
@@ -998,7 +1025,7 @@ object AppSettings {
      *
      * Off by default. A canvas clip loops for as long as its track plays,
      * and every loop past the first re-fetches the same few seconds of video
-     * — see [CanvasCache][com.music.bitchord.data.canvas.CanvasCache] for why
+     * — see [CanvasCache][com.pebblify.data.canvas.CanvasCache] for why
      * that costs network at all rather than being answered from a buffer —
      * so a few-second clip behind a four-minute track on cellular is not a
      * flat video cost, it is that cost repeated dozens of times per song.
@@ -1031,7 +1058,7 @@ object AppSettings {
      * Off restores the card: the sleeve keeps its corners, its shadow and its
      * shrink-while-paused, and only a clip goes full-bleed. Phones only either
      * way — see the hero notes in
-     * [NowPlayingScreen][com.music.bitchord.ui.player.NowPlayingScreen].
+     * [NowPlayingScreen][com.pebblify.ui.player.NowPlayingScreen].
      *
      * Defaults on, as it always did: the banner is this app's own layout and
      * the one its owner asked to keep — the sleeve experiment that briefly
@@ -1061,10 +1088,10 @@ object AppSettings {
      * the sleeve's bottom edge.
      *
      * Off by default, because the current backdrop replaced it for two reasons
-     * that have not gone away — see [ArtworkMesh][com.music.bitchord.ui.player.ArtworkMesh]
+     * that have not gone away — see [ArtworkMesh][com.pebblify.ui.player.ArtworkMesh]
      * for the colour one (a cover that is nine-tenths black with a red stripe
      * comes back from the quantiser as a red screen) and
-     * [ArtworkMeshBackdrop][com.music.bitchord.ui.player.ArtworkMeshBackdrop]
+     * [ArtworkMeshBackdrop][com.pebblify.ui.player.ArtworkMeshBackdrop]
      * for the cost one (blobs that drift are a full-screen blur redrawn while
      * they move, where a mesh is drawn once per track and then composited).
      * Kept as a switch because people asked for the old look back, and neither
@@ -1088,7 +1115,7 @@ object AppSettings {
     val lyricsSources = MutableStateFlow(LyricsSource.offered.toSet())
 
     /**
-     * The order [lyricsSources] are asked in — see [LyricsRepository][com.music.bitchord.data.lyrics.LyricsRepository]:
+     * The order [lyricsSources] are asked in — see [LyricsRepository][com.pebblify.data.lyrics.LyricsRepository]:
      * every enabled source is asked at once, but a higher-priority one still
      * pending is never preempted by a lower one that happened to answer first.
      * Reordered from Settings, so this is a full permutation of
@@ -1111,7 +1138,7 @@ object AppSettings {
     val paxSenixApiKey = MutableStateFlow("")
 
     /**
-     * Disk budget for cached audio. [AudioCache][com.music.bitchord.playback.AudioCache] evicts past it.
+     * Disk budget for cached audio. [AudioCache][com.pebblify.playback.AudioCache] evicts past it.
      * [UNLIMITED_CACHE_LIMIT_BYTES] means no ceiling of the app's own.
      */
     val audioCacheLimitBytes = MutableStateFlow(DEFAULT_CACHE_LIMIT_BYTES)
@@ -1132,7 +1159,7 @@ object AppSettings {
      * Its own switch because it is the one part of Replay that isn't purely
      * local: everything else on that page is counted on this device and never
      * leaves it, while a genre has to be looked up by artist name — see
-     * [ArtistFacts][com.music.bitchord.data.stats.ArtistFacts]. On by default,
+     * [ArtistFacts][com.pebblify.data.stats.ArtistFacts]. On by default,
      * since it sends a name and nothing else and the answer is what makes a
      * quarter of the page exist; off, the genre chart simply isn't drawn.
      */
@@ -1301,8 +1328,8 @@ object AppSettings {
 
     /** True when the track, or any act credited on it, is known to be AI. */
     fun isSongAi(song: Song): Boolean {
-        if (song.genAi == com.music.bitchord.data.model.GenAiDisclosure.FULLY ||
-            song.genAi == com.music.bitchord.data.model.GenAiDisclosure.PARTLY
+        if (song.genAi == com.pebblify.data.model.GenAiDisclosure.FULLY ||
+            song.genAi == com.pebblify.data.model.GenAiDisclosure.PARTLY
         ) return true
         if (aiArtists.value.isEmpty()) return false
         if (isArtistAi(song.artistId, song.artist)) return true
@@ -1420,7 +1447,7 @@ object AppSettings {
 
     /**
      * The connected Discord account's token, mirrored out of [AuthStore] so
-     * [PlaybackService][com.music.bitchord.playback.PlaybackService] can pick
+     * [PlaybackService][com.pebblify.playback.PlaybackService] can pick
      * up a login without polling for one. Empty means not connected.
      *
      * Only the mirror is here — the persisted copy is encrypted, because unlike
@@ -1656,16 +1683,16 @@ object AppSettings {
         }.getOrDefault(false)
         offlineModeFlow.value =
             runCatching { prefs.getBoolean(KEY_OFFLINE_MODE, false) }.getOrDefault(false)
-        com.music.bitchord.data.spotify.LocalPlaylistStore.init(context)
+        com.pebblify.data.spotify.LocalPlaylistStore.init(context)
         // The listener's own Automix choices, kept with the songs. Initialized
         // here because this is the first point at which the app has a place to
         // keep files, and a choice that forgets itself when the app closes is
         // not a choice.
-        com.music.bitchord.playback.AutomixProfiles.init(context.filesDir)
+        com.pebblify.playback.AutomixProfiles.init(context.filesDir)
         readAll()
         watchConnection(context)
         // The offline verdict, published to the one place every request in the
-        // app goes through — see [com.music.bitchord.data.NetworkPolicy].
+        // app goes through — see [com.pebblify.data.NetworkPolicy].
         //
         // This is what makes offline mode mean *zero* internet access rather
         // than "the subsystems that remembered to check": the switch is on, or
@@ -1674,7 +1701,7 @@ object AppSettings {
         // provider's, not the scrobbler's.
         networkScope.launch {
             effectiveOffline.collect { offline ->
-                com.music.bitchord.data.NetworkPolicy.offline = offline
+                com.pebblify.data.NetworkPolicy.offline = offline
             }
         }
     }
@@ -1682,7 +1709,7 @@ object AppSettings {
     /**
      * Re-reads every setting off disk.
      *
-     * The one caller is an import ([Backup][com.music.bitchord.data.stats.Backup]),
+     * The one caller is an import ([Backup][com.pebblify.data.stats.Backup]),
      * which writes the whole preference file underneath these flows. Nothing
      * else in the app changes a preference without going through the setter
      * beside it, so nothing else has a reason to ask.
@@ -1865,6 +1892,7 @@ object AppSettings {
         adaptiveTheme.value = prefs.getBoolean(KEY_ADAPTIVE_THEME, false)
         fullAdaptiveColor.value = prefs.getBoolean(KEY_FULL_ADAPTIVE, false)
         bitChordLyrics.value = prefs.getBoolean(KEY_BITCHORD_LYRICS, false)
+        directLyrics.value = prefs.getBoolean(KEY_DIRECT_LYRICS, true)
         if (highPerformanceMode.value) {
             reduceAnimation.value = false
             reduceDynamicBlur.value = false
@@ -1887,7 +1915,7 @@ object AppSettings {
         lyricsSourceOrder.value = readLyricsSourceOrder()
         prioritizeSyllableSync.value = prefs.getBoolean(KEY_PRIORITIZE_SYLLABLE_SYNC, false)
         paxSenixApiKey.value = prefs.getString(KEY_PAXSENIX_API_KEY, "").orEmpty()
-        com.music.bitchord.data.lyrics.PaxSenix.setApiKey(paxSenixApiKey.value)
+        com.pebblify.data.lyrics.PaxSenix.setApiKey(paxSenixApiKey.value)
         audioCacheLimitBytes.value = clampCacheLimit(prefs.getLong(KEY_CACHE_LIMIT, DEFAULT_CACHE_LIMIT_BYTES))
         concurrentDownloads.value = prefs.getInt(KEY_CONCURRENT_DOWNLOADS, DEFAULT_CONCURRENT_DOWNLOADS)
             .coerceIn(MIN_CONCURRENT_DOWNLOADS, MAX_CONCURRENT_DOWNLOADS)
@@ -1944,23 +1972,23 @@ object AppSettings {
         smbBasePath.value = prefs.getString(KEY_SMB_BASE_PATH, "").orEmpty()
         smbUsername.value = prefs.getString(KEY_SMB_USERNAME, "").orEmpty()
         smbPassword.value = authStore.smbPassword.orEmpty()
-        com.music.bitchord.data.smb.SmbAuth.update(
+        com.pebblify.data.smb.SmbAuth.update(
             smbHost.value,
             smbShare.value,
             smbBasePath.value,
             smbUsername.value,
             smbPassword.value,
         )
-        com.music.bitchord.data.webdav.WebDavAuth.update(
+        com.pebblify.data.webdav.WebDavAuth.update(
             webdavUrl.value,
             webdavUsername.value,
             webdavPassword.value,
         )
         // The listener's own storage is not the internet: offline mode takes
         // the internet away, not the files that live on a server they set up
-        // themselves. See [com.music.bitchord.data.NetworkPolicy].
-        com.music.bitchord.data.NetworkPolicy.setLocalHost(
-            com.music.bitchord.data.webdav.WebDavConfig.hostOf(webdavUrl.value),
+        // themselves. See [com.pebblify.data.NetworkPolicy].
+        com.pebblify.data.NetworkPolicy.setLocalHost(
+            com.pebblify.data.webdav.WebDavConfig.hostOf(webdavUrl.value),
         )
         pinnedPlaylists.value = readPinnedPlaylists()
         discordToken.value = authStore.discordToken.orEmpty()
@@ -1990,7 +2018,7 @@ object AppSettings {
      * the very first call seeds the stored value from [currentVersionCode]
      * rather than reporting an update.
      *
-     * BitChord ships sideloaded (see [com.music.bitchord.data.AppUpdateChecker]),
+     * BitChord ships sideloaded (see [com.pebblify.data.AppUpdateChecker]),
      * so installing a new APK over the old one is the only "update" there is —
      * app data, this pref included, survives it exactly like a Play Store
      * update. Call once per process start, before anything reads a cache that
@@ -2288,7 +2316,7 @@ object AppSettings {
      * Records the selected content provider.
      *
      * The restart that makes the change take effect is the caller's — see
-     * [com.music.bitchord.util.AppRelaunch] — because a settings write has no
+     * [com.pebblify.util.AppRelaunch] — because a settings write has no
      * business killing the process behind the screen that called it.
      */
     fun setHomeProvider(value: HomeProvider) {
@@ -2571,8 +2599,8 @@ object AppSettings {
             // Off: the picker's choice goes back on, or the theme's alias stays
             // enabled and the switch looks like it did nothing.
             if (::appContext.isInitialized) {
-                com.music.bitchord.ui.LauncherIcon.choiceFor(iconChoice.value)
-                    ?.let { com.music.bitchord.ui.LauncherIcon.applyChoice(appContext, it) }
+                com.pebblify.ui.LauncherIcon.choiceFor(iconChoice.value)
+                    ?.let { com.pebblify.ui.LauncherIcon.applyChoice(appContext, it) }
             }
         }
     }
@@ -2588,8 +2616,8 @@ object AppSettings {
         val night = (appContext.resources.configuration.uiMode and
             android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
             android.content.res.Configuration.UI_MODE_NIGHT_YES
-        com.music.bitchord.ui.LauncherIcon.refreshLauncher(appContext)
-        com.music.bitchord.ui.LauncherIcon.apply(
+        com.pebblify.ui.LauncherIcon.refreshLauncher(appContext)
+        com.pebblify.ui.LauncherIcon.apply(
             context = appContext,
             mode = themeMode.value,
             accent = accentPreset.value,
@@ -2797,6 +2825,23 @@ object AppSettings {
         if (trackId.isBlank()) 0
         else prefs.getInt(KEY_LYRICS_OFFSET_TRACK + trackId, lyricsOffsetMs.value)
 
+    /**
+     * How fast a track's lyrics should run, as a multiplier.
+     *
+     * The automatic ratio comes from the sheet's length against the track's, which is
+     * only as good as the metadata — and a sheet with no length at all cannot be
+     * measured. This is the hand correction on top: 0.8 for a slowed version, 1.25 for
+     * nightcore, 1 when the automatic guess is right.
+     */
+    fun lyricsSpeedForTrack(trackId: String): Float =
+        if (trackId.isBlank()) 1f
+        else prefs.getFloat(KEY_LYRICS_SPEED_TRACK + trackId, 1f)
+
+    fun saveLyricsSpeedForTrack(trackId: String, speed: Float) {
+        if (trackId.isBlank()) return
+        prefs.edit().putFloat(KEY_LYRICS_SPEED_TRACK + trackId, speed).apply()
+    }
+
     /** Load a track's saved offset into the live value, so the sheet shows it. */
     fun loadLyricsOffsetForTrack(trackId: String) {
         if (trackId.isBlank()) return
@@ -2813,6 +2858,17 @@ object AppSettings {
             .apply()
     }
 
+    fun setAppleLyrics(value: Boolean) {
+        appleLyrics.value = value
+        prefs.edit().putBoolean(KEY_APPLE_LYRICS, value).apply()
+    }
+
+    fun setLyricsSpeed(value: Float) {
+        val clamped = value.coerceIn(0.5f, 2f)
+        lyricsSpeed.value = clamped
+        prefs.edit().putFloat(KEY_LYRICS_SPEED, clamped).apply()
+    }
+
     fun setLyricsOffsetMs(value: Int) {
         val normalized = value.coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
         if (lyricsOffsetMs.value == normalized) return
@@ -2820,7 +2876,21 @@ object AppSettings {
         prefs.edit().putInt(KEY_LYRICS_OFFSET_MS, normalized).apply()
     }
 
+    fun setDirectLyrics(value: Boolean) {
+        if (value) {
+            bitChordLyrics.value = false
+            prefs.edit().putBoolean(KEY_BITCHORD_LYRICS, false).apply()
+        }
+        directLyrics.value = value
+        prefs.edit().putBoolean(KEY_DIRECT_LYRICS, value).apply()
+    }
+
     fun setBitChordLyrics(value: Boolean) {
+        // One engine at a time: choosing another turns the direct clock off.
+        if (value) {
+            directLyrics.value = false
+            prefs.edit().putBoolean(KEY_DIRECT_LYRICS, false).apply()
+        }
         bitChordLyrics.value = value
         prefs.edit().putBoolean(KEY_BITCHORD_LYRICS, value).apply()
     }
@@ -2937,10 +3007,10 @@ object AppSettings {
     }
 
     fun setPaxSenixApiKey(value: String) {
-        val normalized = com.music.bitchord.data.lyrics.normalizePaxSenixApiKey(value)
+        val normalized = com.pebblify.data.lyrics.normalizePaxSenixApiKey(value)
         paxSenixApiKey.value = normalized
         prefs.edit().putString(KEY_PAXSENIX_API_KEY, normalized).apply()
-        com.music.bitchord.data.lyrics.PaxSenix.setApiKey(normalized)
+        com.pebblify.data.lyrics.PaxSenix.setApiKey(normalized)
     }
 
     /**
@@ -3404,7 +3474,7 @@ object AppSettings {
 
     private fun publishSmbAuth() {
         if (!this::prefs.isInitialized || !this::authStore.isInitialized) return
-        com.music.bitchord.data.smb.SmbAuth.update(
+        com.pebblify.data.smb.SmbAuth.update(
             smbHost.value,
             smbShare.value,
             smbBasePath.value,
@@ -3415,15 +3485,15 @@ object AppSettings {
 
     private fun publishWebDavAuth() {
         if (!this::prefs.isInitialized || !this::authStore.isInitialized) return
-        com.music.bitchord.data.webdav.WebDavAuth.update(
+        com.pebblify.data.webdav.WebDavAuth.update(
             webdavUrl.value,
             webdavUsername.value,
             webdavPassword.value,
         )
         // The host is the listener's own storage, so it keeps working while
-        // the internet is off — see [com.music.bitchord.data.NetworkPolicy].
-        com.music.bitchord.data.NetworkPolicy.setLocalHost(
-            com.music.bitchord.data.webdav.WebDavConfig.hostOf(webdavUrl.value),
+        // the internet is off — see [com.pebblify.data.NetworkPolicy].
+        com.pebblify.data.NetworkPolicy.setLocalHost(
+            com.pebblify.data.webdav.WebDavConfig.hostOf(webdavUrl.value),
         )
     }
 
@@ -3550,7 +3620,7 @@ object AppSettings {
      * Preferences that describe *this device* rather than this configuration,
      * and so are neither exported nor overwritten by an import.
      *
-     * [Downloads][com.music.bitchord.download.Downloads] keeps its record of
+     * [Downloads][com.pebblify.download.Downloads] keeps its record of
      * what is saved in this same preference file, and that record is a list of
      * files on this phone's storage. Carrying it into a backup would restore a
      * folder full of tracks that are not here; clearing it on import would leave
@@ -3646,10 +3716,14 @@ object AppSettings {
     private const val KEY_ICON_FOLLOWS_THEME = "icon_follows_theme"
     private const val KEY_AUTO_TRANSLATE = "auto_translate_lyrics"
     private const val KEY_ICON_CHOICE = "icon_choice_alias"
+    private const val KEY_LYRICS_SPEED = "lyrics_speed"
+    private const val KEY_APPLE_LYRICS = "apple_lyrics"
+    private const val KEY_LYRICS_SPEED_TRACK = "lyrics_speed_track_"
     private const val KEY_LYRICS_OFFSET_TRACK = "lyrics_offset_track_"
     private const val KEY_ADAPTIVE_THEME = "adaptive_theme"
     private const val KEY_FULL_ADAPTIVE = "full_adaptive_color"
     private const val KEY_BITCHORD_LYRICS = "bitchord_lyrics"
+    private const val KEY_DIRECT_LYRICS = "direct_lyrics"
     private const val KEY_WAVY_PROGRESS = "wavy_progress"
     private const val KEY_LOCAL_FAVOURITES = "local_favourites"
     private const val KEY_LOCAL_FAVOURITES_LEGACY = "local_favourites_ids"

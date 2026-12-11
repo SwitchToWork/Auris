@@ -50,6 +50,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.music.bitchord.ui.pebble.PebbleType
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.RadioButton
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
 
 /** The Now Playing category: the player's look, its artwork and its lyrics. */
 @Composable
@@ -245,7 +254,7 @@ internal fun NowPlayingSettings(
         if (perfMonitor) {
             // Collected only while the monitor is on: with it off the reading
             // is a constant zero and the row it feeds is not shown.
-            val perfCpu by com.music.bitchord.perf.PerfMonitor.cpuPercent.collectAsStateWithLifecycle()
+            val perfCpu by com.pebblify.perf.PerfMonitor.cpuPercent.collectAsStateWithLifecycle()
             row(
                 stringResource(R.string.perf_save_log),
                 "performance",
@@ -270,7 +279,7 @@ internal fun NowPlayingSettings(
                         saveScope.launch {
                             val message = try {
                                 withContext(Dispatchers.IO) {
-                                    com.music.bitchord.perf.PerfMonitor.save(context)
+                                    com.pebblify.perf.PerfMonitor.save(context)
                                 }.absolutePath
                             } catch (e: IOException) {
                                 context.getString(
@@ -477,24 +486,91 @@ internal fun NowPlayingSettings(
                 )
             }
             // Which lyric clock the panel runs on.
+            //
+            // A dialog, not a switch: a control that changes on tap gives no sign
+            // of what the choices are, and the one being looked for — ArchiveTune —
+            // could not be found at all because the row only ever named the engine
+            // already running.
             val bitChordLyrics by AppSettings.bitChordLyrics.collectAsStateWithLifecycle()
+            val directLyrics by AppSettings.directLyrics.collectAsStateWithLifecycle()
+            var engineDialog by remember { mutableStateOf(false) }
             val clockTitle = "Lyric timing engine"
-            row(clockTitle, "lyrics", "sync", "engine") {
+            val currentEngine = when {
+                directLyrics -> "ArchiveTune"
+                bitChordLyrics -> "BitChord"
+                else -> "Pebblify"
+            }
+            // The new renderer, off until it is turned on.
+            //
+            // The old panel is what this app has always drawn — its own style, its own
+            // engine, its picking and its translation. None of that changes. This
+            // switch is the only thing that decides which one draws.
+            val appleLyrics by AppSettings.appleLyrics.collectAsStateWithLifecycle()
+            val rendererTitle = "Apple Music lyrics"
+            row(rendererTitle, "lyrics", "apple", "renderer", "engine", "style", "new") {
                 SettingsRow(
-                    icon = PebblifyIcons.Palette,
-                    title = clockTitle,
-                    subtitle = if (bitChordLyrics) {
-                        "BitChord — told the transport state on every reading"
+                    icon = PebblifyIcons.Album,
+                    title = rendererTitle,
+                    subtitle = if (appleLyrics) {
+                        "Word by word, frame-interpolated — off returns the old style"
                     } else {
-                        "Pebblify — reads the transport from the readings"
+                        "The old lyrics panel"
                     },
                     trailing = {
                         SettingsSwitch(
-                            checked = bitChordLyrics,
-                            onCheckedChange = { AppSettings.setBitChordLyrics(it) },
+                            checked = appleLyrics,
+                            onCheckedChange = AppSettings::setAppleLyrics,
                         )
                     },
-                    onClick = { AppSettings.setBitChordLyrics(!bitChordLyrics) },
+                    onClick = { AppSettings.setAppleLyrics(!appleLyrics) },
+                )
+            }
+
+            row(clockTitle, "lyrics", "sync", "engine", "timing", "drift", "archivetune") {
+                SettingsRow(
+                    icon = PebblifyIcons.Palette,
+                    title = clockTitle,
+                    subtitle = "$currentEngine — tap to change",
+                    onClick = { engineDialog = true },
+                )
+            }
+            if (engineDialog) {
+                androidx.compose.material3.AlertDialog(
+                    onDismissRequest = { engineDialog = false },
+                    title = { Text("Lyric timing engine") },
+                    text = {
+                        Column {
+                            LyricEngineOption(
+                                name = "ArchiveTune",
+                                detail = "The player's position, 300ms ahead. No prediction — cannot drift.",
+                                selected = directLyrics,
+                                onPick = {
+                                    AppSettings.setDirectLyrics(true)
+                                    engineDialog = false
+                                },
+                            )
+                            LyricEngineOption(
+                                name = "BitChord",
+                                detail = "Told the transport state on every reading.",
+                                selected = bitChordLyrics,
+                                onPick = {
+                                    AppSettings.setBitChordLyrics(true)
+                                    engineDialog = false
+                                },
+                            )
+                            LyricEngineOption(
+                                name = "Pebblify",
+                                detail = "Estimates the rate between readings.",
+                                selected = !directLyrics && !bitChordLyrics,
+                                onPick = {
+                                    AppSettings.setDirectLyrics(false)
+                                    AppSettings.setBitChordLyrics(false)
+                                    engineDialog = false
+                                },
+                            )
+                        }
+                    },
+                    confirmButton = {},
                 )
             }
 
@@ -544,6 +620,41 @@ internal fun NowPlayingSettings(
                     )
                 },
                 onClick = { AppSettings.setHideSongStatus(!hideSongStatus) },
+            )
+        }
+    }
+}
+
+/**
+ * One engine in the picker.
+ *
+ * A row per engine with its trade-off spelled out, rather than a switch: the whole
+ * reason this became a dialog is that a control which changes on tap tells you
+ * nothing about what the alternatives are.
+ */
+@Composable
+private fun LyricEngineOption(
+    name: String,
+    detail: String,
+    selected: Boolean,
+    onPick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .clickable(onClick = onPick)
+            .padding(vertical = 12.dp, horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected = selected, onClick = onPick)
+        Spacer(Modifier.width(10.dp))
+        Column {
+            Text(name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+            Text(
+                detail,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
