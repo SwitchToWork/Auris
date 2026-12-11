@@ -206,6 +206,32 @@ internal fun BoxScope.PortraitLyricsPane(
             // there was what made the collapse stutter.
             .graphicsLayer { alpha = if (visible) fade() else 0f },
     ) { particleProgress ->
+        // Apple Music's engine, when it is on.
+        //
+        // A branch at the call site rather than a rewrite of the panel: the panel
+        // carries this app's translation, offset, picking and controls, and replacing
+        // it wholesale to gain a renderer would lose all of them. The engine draws;
+        // everything around it stays ours.
+        if (com.music.bitchord.data.settings.AppSettings.appleLyrics.value) {
+            val appleLines = remember(lyrics.orEmpty()) { lyrics.orEmpty().toAppleLines() }
+            top.met6.amll.AppleMusicLyricPlayer(
+                lyricLines = appleLines,
+                currentTimeMs = lyricsPlayhead.positionMs,
+                modifier = Modifier.fillMaxSize(),
+                isPlaying = isPlaying && position.advancing,
+                style = top.met6.amll.AppleMusicLyricPlayerStyle(
+                    // Fills the frames between position readings — the stepping no
+                    // clock in this app managed to hide.
+                    enableFrameInterpolation = true,
+                    // Scales the lyric clock, which is the correct answer for a
+                    // slowed remix rather than an offset that cannot follow one.
+                    playbackRate = 1f,
+                ),
+                onLineClick = { line -> onSeekToLine(line.startTime) },
+            )
+            return@LyricsTranslationMotion
+        }
+
         LyricsPanel(
             lines = remember(lyrics.orEmpty()) { lyrics.orEmpty().withSyntheticWords() },
             subLines = lyricsTranslation.subLines,
