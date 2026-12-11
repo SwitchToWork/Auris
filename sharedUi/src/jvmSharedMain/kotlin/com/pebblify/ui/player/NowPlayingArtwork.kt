@@ -251,7 +251,7 @@ internal class SleeveGeometry(
      * A share of the size is the same roundness at every size, which is why there
      * is nothing left to interpolate — and why the two ends cannot disagree.
      */
-    fun sleeveCornerShape(): androidx.compose.ui.graphics.Shape = SleeveCorner
+    fun sleeveCornerShape(): androidx.compose.ui.graphics.Shape = RoundedCornerShape(SleeveCorner)
 }
 
 /**
