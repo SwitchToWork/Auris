@@ -44,6 +44,10 @@ import androidx.compose.foundation.border
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.heightIn
 
 /**
  * You: what this listener has actually done, on this device.
@@ -61,9 +65,15 @@ fun YouScreen(
     isPlaying: Boolean,
     onSongClick: (List<Song>, Int) -> Unit,
     contentPadding: PaddingValues,
+    /** Plays per day for the last seven days, oldest first. */
+    weeklyPlays: List<Int> = emptyList(),
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
+
+    // Which card was tapped, if any. Each one is a question — "81 songs" is not
+    // useful on its own; the answer is which songs.
+    var detail by remember { mutableStateOf<StatDetail?>(null) }
 
     // Counted once per change of the two lists rather than on every frame.
     val stats = remember(history, favourites) { buildStats(history, favourites) }
@@ -117,14 +127,41 @@ fun YouScreen(
                 )
                 Spacer(Modifier.height(18.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    StatTile("${stats.played}", "songs played", Modifier.weight(1f))
-                    StatTile("${favourites.size}", "favourites", Modifier.weight(1f))
+                    StatTile(
+                        value = "${stats.played}",
+                        label = "songs played",
+                        modifier = Modifier.weight(1f),
+                        onClick = { detail = StatDetail.Played },
+                    )
+                    StatTile(
+                        value = "${favourites.size}",
+                        label = "favourites",
+                        modifier = Modifier.weight(1f),
+                        onClick = { detail = StatDetail.Favourites },
+                    )
                 }
                 Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    StatTile("${stats.artists}", "artists", Modifier.weight(1f))
-                    StatTile("${stats.unique}", "different songs", Modifier.weight(1f))
+                    StatTile(
+                        value = "${stats.artists}",
+                        label = "artists",
+                        modifier = Modifier.weight(1f),
+                        onClick = { detail = StatDetail.Artists },
+                    )
+                    StatTile(
+                        value = "${stats.unique}",
+                        label = "different songs",
+                        modifier = Modifier.weight(1f),
+                        onClick = { detail = StatDetail.Unique },
+                    )
                 }
+            }
+        }
+
+        // The week, as bars.
+        if (weeklyPlays.any { it > 0 }) {
+            item(key = "you:week") {
+                WeekChart(weeklyPlays)
             }
         }
 
@@ -216,6 +253,102 @@ fun YouScreen(
         item(key = "you:tail") { Spacer(Modifier.height(24.dp)) }
     }
     }
+
+    // The list behind whichever card was tapped.
+    val open = detail
+    if (open != null) {
+        val songs = when (open) {
+            StatDetail.Played, StatDetail.Unique -> history.distinctBy { it.videoId }
+            StatDetail.Favourites -> favourites
+            StatDetail.Artists -> history
+        }
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { detail = null },
+            title = { Text(open.title) },
+            text = {
+                androidx.compose.foundation.lazy.LazyColumn(
+                    modifier = Modifier.heightIn(max = 360.dp),
+                ) {
+                    if (open == StatDetail.Artists) {
+                        items(stats.topArtists, key = { it.first }) { (name, count, _) ->
+                            Text(
+                                "$name — $count plays",
+                                style = PebbleType.row,
+                                color = pebble.ink,
+                                modifier = Modifier.padding(vertical = 6.dp),
+                            )
+                        }
+                    } else {
+                        items(songs, key = { it.videoId }) { song ->
+                            Text(
+                                "${song.title} — ${song.artist}",
+                                style = PebbleType.row,
+                                color = pebble.ink,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(vertical = 6.dp),
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = { detail = null }) { Text("Close") }
+            },
+        )
+    }
+}
+
+/** The four cards, as the questions they stand for. */
+private enum class StatDetail(val title: String) {
+    Played("Songs played"),
+    Favourites("Favourites"),
+    Artists("Artists"),
+    Unique("Different songs"),
+}
+
+/**
+ * The last seven days, as bars.
+ *
+ * Height is relative to the busiest day rather than to a fixed scale: a week of
+ * two plays and a week of two hundred both want to show their shape, and an
+ * absolute axis would draw the first as a flat line.
+ */
+@Composable
+private fun WeekChart(plays: List<Int>) {
+    val peak = plays.maxOrNull()?.coerceAtLeast(1) ?: 1
+    val days = listOf("M", "T", "W", "T", "F", "S", "S")
+    Column(Modifier.padding(horizontal = PebbleDim.gutter, vertical = 8.dp)) {
+        Text("This week", style = PebbleType.section, color = pebble.ink)
+        Spacer(Modifier.height(10.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth().height(96.dp),
+            verticalAlignment = Alignment.Bottom,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            plays.forEachIndexed { index, count ->
+                Column(
+                    modifier = Modifier.weight(1f),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Bottom,
+                ) {
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .height((72 * (count.toFloat() / peak)).dp.coerceAtLeast(3.dp))
+                            .clip(RoundedCornerShape(PebbleDim.tile))
+                            .background(if (count > 0) pebble.accent else pebble.panel),
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        days[index % days.size],
+                        style = PebbleType.caption,
+                        color = pebble.muted,
+                    )
+                }
+            }
+        }
+    }
 }
 
 private data class YouStats(
@@ -251,10 +384,16 @@ private fun buildStats(history: List<Song>, favourites: List<Song>): YouStats {
 }
 
 @Composable
-private fun StatTile(value: String, label: String, modifier: Modifier = Modifier) {
+private fun StatTile(
+    value: String,
+    label: String,
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+) {
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(PebbleDim.panel))
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .background(pebble.card)
             .border(1.dp, pebble.hair, RoundedCornerShape(PebbleDim.panel))
             .padding(horizontal = PebbleDim.cardPad, vertical = 16.dp),

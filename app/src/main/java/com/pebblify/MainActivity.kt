@@ -6192,6 +6192,17 @@ private fun RootPage(
             contentPadding = listPadding,
         )
         TAB_YOU -> YouScreen(
+            // Plays per day for the last seven days, oldest first — the chart at
+            // the head of the tab.
+            weeklyPlays = run {
+                val entries = AppSettings.listeningLog.value
+                val day = 24L * 60 * 60 * 1000
+                val today = System.currentTimeMillis() / day
+                (6 downTo 0).map { back ->
+                    val d = today - back
+                    entries.count { it.atMs / day == d }
+                }
+            },
             // Asked for on arrival, not on the History page's arrival.
             //
             // The history is fetched when something opens it, and nothing opened
