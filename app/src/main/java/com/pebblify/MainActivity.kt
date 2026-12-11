@@ -6418,6 +6418,7 @@ private fun RootPage(
             signedIn = signedIn,
             state = libraryState,
             listState = scroll.library,
+            currentSong = player.song,
             // The segment is the caller's, so opening a playlist
             // over this page and coming back finds it where it
             // was left.

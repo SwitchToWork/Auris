@@ -116,6 +116,7 @@ import com.pebblify.ui.player.MeshGradientBackground
 import com.pebblify.ui.player.MeshPalette
 import com.pebblify.ui.player.PlayerSettings
 import com.pebblify.ui.player.rememberFlowVideo
+import com.pebblify.ui.pebble.PebbleWash
 
 /** How far the Listen now heading and feed sit above the shared top inset. */
 private val HOME_TITLE_LIFT = 28.dp
@@ -235,130 +236,136 @@ fun HomeScreen(
         state = pullState,
         modifier = modifier,
     ) {
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.fillMaxSize(),
-            // The heading sits higher than the other tabs' first row: pull the
-            // whole feed up by [HOME_TITLE_LIFT] with it.
-            contentPadding = if (title != null) {
-                PaddingValues(
-                    top = (contentPadding.calculateTopPadding() - HOME_TITLE_LIFT).coerceAtLeast(0.dp),
-                    bottom = contentPadding.calculateBottomPadding(),
-                )
-            } else {
-                contentPadding
-            },
-        ) {
-            // The provider's own greeting replaces the page's heading when it
-            // has one: Spotify's home opens with "Good evening", and putting
-            // "Listen now" above that would be two headings for one page.
-            val greeting = header?.greeting?.takeIf { it.isNotBlank() }
-            if (greeting != null) {
-                item(key = "home:greeting", contentType = LazyContent.HEADER) { HomeGreeting(greeting) }
-            } else if (title != null) {
-                item(key = "home:title", contentType = LazyContent.HEADER) { HomeTitle(title) }
-            }
-            if (!signedIn && onSignIn != null && !signInBannerDismissed) {
-                item(key = "home:sign-in", contentType = LazyContent.MESSAGE) {
-                    SignInBanner(
-                        onSignIn = onSignIn,
-                        onDismiss = onDismissSignInBanner,
-                        modifier = Modifier.padding(bottom = 8.dp),
+        // The same wash the You tab wears: the playing cover, blurred, behind
+        // the header.
+        PebbleWash(cover = currentSong?.thumbnailUrl) {
+
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                // The heading sits higher than the other tabs' first row: pull the
+                // whole feed up by [HOME_TITLE_LIFT] with it.
+                contentPadding = if (title != null) {
+                    PaddingValues(
+                        top = (contentPadding.calculateTopPadding() - HOME_TITLE_LIFT).coerceAtLeast(0.dp),
+                        bottom = contentPadding.calculateBottomPadding(),
                     )
+                } else {
+                    contentPadding
+                },
+            ) {
+                // The provider's own greeting replaces the page's heading when it
+                // has one: Spotify's home opens with "Good evening", and putting
+                // "Listen now" above that would be two headings for one page.
+                val greeting = header?.greeting?.takeIf { it.isNotBlank() }
+                if (greeting != null) {
+                    item(key = "home:greeting", contentType = LazyContent.HEADER) { HomeGreeting(greeting) }
+                } else if (title != null) {
+                    item(key = "home:title", contentType = LazyContent.HEADER) { HomeTitle(title) }
                 }
-            }
-            // The chips stay on screen while the page behind them reloads, and
-            // after a failure: they are the way back to the whole feed, and a
-            // page that hides them on an error leaves the listener stuck.
-            val pageHeader = header
-            if (pageHeader != null && (pageHeader.chips.isNotEmpty() || pageHeader.chip.isNotBlank())) {
-                item(key = "home:chips") {
-                    HomeChipRow(
-                        chips = pageHeader.chips,
-                        selected = pageHeader.chip,
-                        onSelect = onChipSelected,
-                    )
-                }
-            }
-            when (state) {
-                is UiState.Loading -> {
-                    if (recentlyPlayedLoading) {
-                        recentlyPlayedSkeleton(listLayout = recentsViewType == LibraryViewType.LIST)
-                        // Recents owns the leading layout while its request is
-                        // pending, so the feed behind it starts with ordinary
-                        // shelf placeholders rather than another hero card.
-                        feedSkeleton(firstIsHero = false)
-                    } else {
-                        feedSkeleton(firstIsHero = leadHero)
+                if (!signedIn && onSignIn != null && !signInBannerDismissed) {
+                    item(key = "home:sign-in", contentType = LazyContent.MESSAGE) {
+                        SignInBanner(
+                            onSignIn = onSignIn,
+                            onDismiss = onDismissSignInBanner,
+                            modifier = Modifier.padding(bottom = 8.dp),
+                        )
                     }
                 }
-                is UiState.Error -> item(key = "home:error", contentType = LazyContent.MESSAGE) {
-                    MessageState(state.message, actionLabel = stringResource(Res.string.retry), onAction = onRetry)
-                }
-                is UiState.Success -> {
-                    if (recentlyPlayedLoading) {
-                        recentlyPlayedSkeleton(listLayout = recentsViewType == LibraryViewType.LIST)
+                // The chips stay on screen while the page behind them reloads, and
+                // after a failure: they are the way back to the whole feed, and a
+                // page that hides them on an error leaves the listener stuck.
+                val pageHeader = header
+                if (pageHeader != null && (pageHeader.chips.isNotEmpty() || pageHeader.chip.isNotBlank())) {
+                    item(key = "home:chips") {
+                        HomeChipRow(
+                            chips = pageHeader.chips,
+                            selected = pageHeader.chip,
+                            onSelect = onChipSelected,
+                        )
                     }
-                    // The quick-access grid: the little square tiles above the
-                    // shelves, the way Spotify's own home opens. A grid rather
-                    // than a row, and not a shelf — a shelf would put a heading
-                    // over it and a carousel would stretch two tiles across a
-                    // phone screen.
-                    //
-                    // On Spotify's home Replay and Flow are two more of these
-                    // tiles, after the shortcuts: the grid is the page's top,
-                    // and cards of another size under it never lined up.
-                    val shortcuts = header?.shortcuts.orEmpty()
-                    val replayTile = if (leadingCardsAsTiles) onOpenReplay else null
-                    val flowTile = if (leadingCardsAsTiles) flowItem else null
-                    if (shortcuts.isNotEmpty() || replayTile != null || flowTile != null) {
-                        item(key = "home:shortcuts") {
-                            HomeShortcutGrid(
-                                shortcuts = shortcuts,
-                                onItemClick = { item -> onItemClick(item, SHORTCUT_SHELF_TITLE) },
-                                onItemLongPress = onItemLongPress,
-                                onOpenReplay = replayTile,
-                                flowItem = flowTile,
-                                onFlowClick = {
-                                    if (flowTile != null) {
-                                        onFlowClick?.invoke() ?: onItemClick(flowTile, FlowRules.FLOW_SHELF_TITLE)
-                                    }
-                                },
-                            )
+                }
+                when (state) {
+                    is UiState.Loading -> {
+                        if (recentlyPlayedLoading) {
+                            recentlyPlayedSkeleton(listLayout = recentsViewType == LibraryViewType.LIST)
+                            // Recents owns the leading layout while its request is
+                            // pending, so the feed behind it starts with ordinary
+                            // shelf placeholders rather than another hero card.
+                            feedSkeleton(firstIsHero = false)
+                        } else {
+                            feedSkeleton(firstIsHero = leadHero)
                         }
                     }
-                    // The loading skeleton already owns the hero slot. Until
-                    // Recently Played lands, every real shelf must retain its
-                    // compact-card layout instead of briefly becoming a hero.
-                    itemsIndexedShelves(
-                        shelves = state.data,
-                        onItemClick = onItemClick,
-                        onItemLongPress = onItemLongPress,
-                        currentSong = currentSong,
-                        isPlaying = isPlaying,
-                        // Already in the grid as tiles, so not drawn again as cards.
-                        flowItem = if (leadingCardsAsTiles) null else flowItem,
-                        onFlowClick = onFlowClick,
-                        onOpenReplay = if (leadingCardsAsTiles) null else onOpenReplay,
-                        onOpenQuickPicks = onOpenQuickPicks,
-                        // Pebble has no full-bleed hero. Every shelf is the same
-                        // row of cards, one size, so the page reads as a list of
-                        // things rather than as a poster followed by some rows.
-                        firstIsHero = false,
-                        recentsViewType = recentsViewType,
-                        onRecentsViewTypeToggle = {
-                            AppUi.host.setHomeRecentsViewType(
-                                if (recentsViewType == LibraryViewType.LIST) {
-                                    LibraryViewType.GRID
-                                } else {
-                                    LibraryViewType.LIST
-                                },
-                            )
-                        },
-                    )
-                    if (loadingMore) feedMoreSkeleton()
+                    is UiState.Error -> item(key = "home:error", contentType = LazyContent.MESSAGE) {
+                        MessageState(state.message, actionLabel = stringResource(Res.string.retry), onAction = onRetry)
+                    }
+                    is UiState.Success -> {
+                        if (recentlyPlayedLoading) {
+                            recentlyPlayedSkeleton(listLayout = recentsViewType == LibraryViewType.LIST)
+                        }
+                        // The quick-access grid: the little square tiles above the
+                        // shelves, the way Spotify's own home opens. A grid rather
+                        // than a row, and not a shelf — a shelf would put a heading
+                        // over it and a carousel would stretch two tiles across a
+                        // phone screen.
+                        //
+                        // On Spotify's home Replay and Flow are two more of these
+                        // tiles, after the shortcuts: the grid is the page's top,
+                        // and cards of another size under it never lined up.
+                        val shortcuts = header?.shortcuts.orEmpty()
+                        val replayTile = if (leadingCardsAsTiles) onOpenReplay else null
+                        val flowTile = if (leadingCardsAsTiles) flowItem else null
+                        if (shortcuts.isNotEmpty() || replayTile != null || flowTile != null) {
+                            item(key = "home:shortcuts") {
+                                HomeShortcutGrid(
+                                    shortcuts = shortcuts,
+                                    onItemClick = { item -> onItemClick(item, SHORTCUT_SHELF_TITLE) },
+                                    onItemLongPress = onItemLongPress,
+                                    onOpenReplay = replayTile,
+                                    flowItem = flowTile,
+                                    onFlowClick = {
+                                        if (flowTile != null) {
+                                            onFlowClick?.invoke() ?: onItemClick(flowTile, FlowRules.FLOW_SHELF_TITLE)
+                                        }
+                                    },
+                                )
+                            }
+                        }
+                        // The loading skeleton already owns the hero slot. Until
+                        // Recently Played lands, every real shelf must retain its
+                        // compact-card layout instead of briefly becoming a hero.
+                        itemsIndexedShelves(
+                            shelves = state.data,
+                            onItemClick = onItemClick,
+                            onItemLongPress = onItemLongPress,
+                            currentSong = currentSong,
+                            isPlaying = isPlaying,
+                            // Already in the grid as tiles, so not drawn again as cards.
+                            flowItem = if (leadingCardsAsTiles) null else flowItem,
+                            onFlowClick = onFlowClick,
+                            onOpenReplay = if (leadingCardsAsTiles) null else onOpenReplay,
+                            onOpenQuickPicks = onOpenQuickPicks,
+                            // Pebble has no full-bleed hero. Every shelf is the same
+                            // row of cards, one size, so the page reads as a list of
+                            // things rather than as a poster followed by some rows.
+                            firstIsHero = false,
+                            recentsViewType = recentsViewType,
+                            onRecentsViewTypeToggle = {
+                                AppUi.host.setHomeRecentsViewType(
+                                    if (recentsViewType == LibraryViewType.LIST) {
+                                        LibraryViewType.GRID
+                                    } else {
+                                        LibraryViewType.LIST
+                                    },
+                                )
+                            },
+                        )
+                        if (loadingMore) feedMoreSkeleton()
+                    }
                 }
             }
+    
         }
     }
 
