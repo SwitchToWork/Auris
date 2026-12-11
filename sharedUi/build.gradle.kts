@@ -77,17 +77,20 @@ kotlin {
             api("org.jetbrains.compose.components:components-resources:$cmp")
             api("org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose:2.8.4")
             api("io.coil-kt.coil3:coil-compose:3.0.4")
-            // Apple Music's lyric engine, MIT-licensed.
+            // Apple Music's lyric engine — NOT on Maven Central.
             //
-            // The thing the earlier attempt lacked: a TTML parser for Apple Music's
-            // own format, word-by-word gradient fill, spring scroll, scale, blur and
-            // glow — and two settings that matter more than any of those.
+            // applemusic-like-lyrics_kotlin is MIT and is the right engine: TTML
+            // parsing, word-by-word fill, spring scroll, frame interpolation and a
+            // playbackRate that scales the clock for slowed tracks.
             //
-            // `enableFrameInterpolation` fills the frames between position readings,
-            // which is what makes the words move with the voice rather than stepping
-            // twice a second. `playbackRate` scales the whole lyric clock, which is
-            // the only correct answer for a slowed or sped-up remix.
-            api("top.met6:applemusic-like-lyrics:0.1.0")
+            // The coordinate in its README does not resolve. It is consumed as a
+            // source module through includeBuild, and the published artifact is not in
+            // any repository this project reaches. Taking it means vendoring the
+            // `lyrics` module into this tree, which is a real piece of work rather
+            // than a line in a build file.
+            //
+            // Left here as a note, not as a dependency: an unresolved coordinate fails
+            // :app:checkDevReleaseDuplicateClasses and takes the whole build with it.
             api("dev.chrisbanes.haze:haze:1.3.1")
             api("dev.chrisbanes.haze:haze-materials:1.3.1")
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
