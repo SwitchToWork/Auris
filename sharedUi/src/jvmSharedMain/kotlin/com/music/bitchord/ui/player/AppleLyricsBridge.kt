@@ -19,7 +19,10 @@ import top.met6.amll.LyricWord as AppleWord
  * A line's end comes from the next line's start, because the engine needs an end and
  * our model usually does not carry one.
  */
-internal fun List<OurLine>.toAppleLines(): List<AppleLine> {
+internal fun List<OurLine>.toAppleLines(
+    /** The translation strip, when one is showing. Same order, same length. */
+    subLines: List<OurLine>? = null,
+): List<AppleLine> {
     val timed = withSyntheticWords()
     return timed.mapIndexedNotNull { index, line ->
         if (line.isGap) return@mapIndexedNotNull null
@@ -40,7 +43,9 @@ internal fun List<OurLine>.toAppleLines(): List<AppleLine> {
 
         AppleLine(
             words = words,
-            translatedLyric = "",
+            // The engine draws a translation under its own line, so ours goes in
+            // rather than being lost with the panel it used to live in.
+            translatedLyric = subLines?.getOrNull(index)?.text?.takeIf { it.isNotBlank() }.orEmpty(),
             romanLyric = "",
             startTime = start,
             endTime = end,
