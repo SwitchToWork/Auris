@@ -251,7 +251,7 @@ internal class SleeveGeometry(
      * A share of the size is the same roundness at every size, which is why there
      * is nothing left to interpolate — and why the two ends cannot disagree.
      */
-    fun sleeveCornerShape(): androidx.compose.ui.graphics.Shape = RoundedCornerShape(SleeveCorner)
+    fun sleeveCornerShape(): androidx.compose.ui.graphics.Shape = RoundedCornerShape(SLEEVE_CORNER)
 }
 
 /**
@@ -959,22 +959,5 @@ internal fun bannerDissolveRamp(startY: Float, endY: Float): Brush {
     return Brush.verticalGradient(colorStops = colorStops, startY = startY, endY = endY)
 }
 
-/**
- * The artwork's corner: the panel radius, as it was.
- *
- * Back to a fixed 22dp. The share-of-size experiment was right in principle — the
- * thumbnail's roundness is 30% of its width — but every version of it made the open
- * player's cover rounder than this app draws anything, and 30dp was still a capsule
- * on a full-width picture.
- *
- * 22dp is the panel radius: the same corner the player's own card takes, which is
- * what this artwork sits inside.
- */
+/** The artwork's corner: the panel radius, the same corner the player's card takes. */
 private val SLEEVE_CORNER = 22.dp
-
-private object SleeveCorner : androidx.compose.ui.graphics.CornerSize {
-    override fun toPx(
-        shapeSize: androidx.compose.ui.geometry.Size,
-        density: androidx.compose.ui.unit.Density,
-    ): Float = with(density) { SLEEVE_CORNER.toPx() }
-}
