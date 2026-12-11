@@ -1,6 +1,8 @@
 # Last build
 
-Run 284 · commit dd08788 · status **failure**
+Run 285 · commit 20931b6 · status **success**
+
+Gradle took 10m 24s.
 
 ## Errors
 
@@ -58,18 +60,9 @@ e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/k
 e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
 e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib-jdk7.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
 e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/build/tmp/kotlin-classes/release/META-INF/sharedUi_release.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/ui/onboarding/AurisPass.kt:114:37 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/ui/onboarding/AurisPass.kt:123:37 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/ui/onboarding/AurisPass.kt:143:25 @Composable invocations can only happen from the context of a @Composable function
 ```
 
 ## Gradle said
 
 ```
-* What went wrong:
-Execution failed for task ':app:compileDevReleaseKotlin'.
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Compilation error. See log for more details
-
-* Try:
 ```
