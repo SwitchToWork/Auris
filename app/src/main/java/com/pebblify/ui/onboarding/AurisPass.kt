@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.pebblify.R
 import java.util.Calendar
+import com.pebblify.ui.pebble.pebble
 
 /**
  * The Pebblify Pass: the listener's name on the one card this app ever prints.
@@ -98,7 +99,7 @@ internal fun AurisPass(
             .clip(shape)
             .background(
                 Brush.linearGradient(
-                    colors = listOf(Color(0xFF3A1B6D), Color(0xFF1B1030), Color(0xFF120C1F)),
+                    colors = listOf(pebble.accentDeep, pebble.accent, pebble.card),
                     start = Offset.Zero,
                     end = Offset(900f, 620f),
                 ),
@@ -110,7 +111,7 @@ internal fun AurisPass(
         Canvas(Modifier.fillMaxSize()) {
             drawCircle(
                 brush = Brush.radialGradient(
-                    colors = listOf(Color(0xFFB04CFF).copy(alpha = 0.48f), Color.Transparent),
+                    colors = listOf(pebble.accent.copy(alpha = 0.48f), Color.Transparent),
                     center = Offset(size.width * 0.72f, size.height * 0.42f),
                     radius = size.width * 0.55f,
                 ),
@@ -119,7 +120,7 @@ internal fun AurisPass(
             )
             drawCircle(
                 brush = Brush.radialGradient(
-                    colors = listOf(Color(0xFF4CE0D2).copy(alpha = 0.22f), Color.Transparent),
+                    colors = listOf(pebble.hair.copy(alpha = 0.30f), Color.Transparent),
                     center = Offset(size.width * 0.18f, size.height * 0.86f),
                     radius = size.width * 0.35f,
                 ),
@@ -139,7 +140,7 @@ internal fun AurisPass(
                 )
             }
             drawCircle(
-                color = Color(0xFF9C7BFF).copy(alpha = 0.85f),
+                color = pebble.onAccent.copy(alpha = 0.85f),
                 radius = 3.4f * density,
                 center = Offset(orbit.x + ring * 0.62f, orbit.y - ring * 0.78f),
             )
@@ -193,7 +194,7 @@ private fun PassStub(name: () -> String) {
             .width(92.dp)
             .background(
                 Brush.verticalGradient(
-                    colors = listOf(Color(0xFF2A1450).copy(alpha = 0.92f), Color(0xFF170D2A)),
+                    colors = listOf(pebble.card.copy(alpha = 0.92f), pebble.panel),
                 ),
             )
             .padding(horizontal = 10.dp, vertical = 12.dp),
@@ -247,7 +248,7 @@ private fun PassBody(name: () -> String, since: Int) {
             ) {
                 Text(
                     text = "A",
-                    color = Color(0xFF1B1030),
+                    color = pebble.ink,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Black,
                 )
