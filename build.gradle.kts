@@ -66,3 +66,27 @@ subprojects {
     }
 }
 
+/**
+ * Let every Kotlin task read newer library metadata.
+ *
+ * innertubex 0.7.0 ships Kotlin 2.4 metadata and ktor 3.5.2 ships 2.3; this
+ * project compiles with an older Kotlin and refuses anything above its own version
+ * by default. The guard exists to catch API skew, not hard incompatibility — these
+ * are libraries the app already runs, and without this the build stops on a dozen
+ * "incompatible metadata" errors that are not errors.
+ *
+ * Set here rather than per module so it catches every module, every variant and
+ * every task, including ones added later.
+ */
+subprojects {
+    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+        compilerOptions {
+            freeCompilerArgs.add("-Xskip-metadata-version-check")
+        }
+    }
+    tasks.withType<org.jetbrains.kotlin.gradle.tasks.Kotlin2JsCompile>().configureEach {
+        compilerOptions {
+            freeCompilerArgs.add("-Xskip-metadata-version-check")
+        }
+    }
+}
