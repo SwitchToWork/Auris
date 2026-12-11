@@ -26,6 +26,11 @@ import com.pebblify.ui.pebble.PebbleType
 import com.pebblify.ui.pebble.pebble
 import android.os.Build
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.clickable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 /**
  * Who made this, and what they changed.
@@ -45,11 +50,36 @@ internal fun AboutAppPage() {
         // on and which commit it came from. That is the list a maintainer asks
         // for, and asking a listener to find it is how reports arrive without
         // it.
+        // Seven taps on the version opens the Hall of Fame editor.
+        //
+        // The unlock is deliberately quiet: it keeps a curious listener out of the
+        // editor without putting a lock icon on a screen that is otherwise just
+        // facts about the build. From the fourth tap the row says how many are
+        // left, so it does not feel broken.
+        var taps by remember { mutableStateOf(0) }
+        val hof = remember(context) {
+            com.pebblify.data.halloffame.HallOfFame(
+                context.applicationContext as android.app.Application,
+            )
+        }
+        var showHof by remember { mutableStateOf(false) }
+        if (showHof) {
+            com.pebblify.ui.screens.HallOfFameScreen(hof = hof, onBack = { showHof = false })
+            return
+        }
+
         SettingsGroup(header = "This build") {
             AboutLine(
                 icon = PebblifyIcons.Album,
-                label = "Version",
+                label = if (taps in 1..6) "Version — ${7 - taps} more taps" else "Version",
                 value = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                modifier = Modifier.clickable {
+                    taps += 1
+                    if (taps >= 7) {
+                        taps = 0
+                        showHof = true
+                    }
+                },
             )
             RowDivider()
             AboutLine(
@@ -151,9 +181,10 @@ private fun AboutLine(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     label: String,
     value: String,
+    modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 18.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
