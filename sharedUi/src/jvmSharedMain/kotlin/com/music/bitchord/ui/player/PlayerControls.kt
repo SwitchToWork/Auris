@@ -11,7 +11,7 @@ import androidx.compose.ui.draw.drawWithContent
 import com.music.bitchord.data.model.ArtistCredit
 import com.music.bitchord.data.model.CreditSegment
 import com.music.bitchord.data.model.creditSegments
-import com.music.bitchord.sharedui.resources.*
+import com.pebblify.sharedui.resources.*
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.Crossfade

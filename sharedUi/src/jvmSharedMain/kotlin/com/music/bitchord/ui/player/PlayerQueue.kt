@@ -1,6 +1,6 @@
 package com.music.bitchord.ui.player
 
-import com.music.bitchord.sharedui.resources.*
+import com.pebblify.sharedui.resources.*
 import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.components.ExplicitSongTitle
 

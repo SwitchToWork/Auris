@@ -60,7 +60,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.playback.QueueSuggestion
-import com.music.bitchord.sharedui.resources.*
+import com.pebblify.sharedui.resources.*
 import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.components.ExplicitSongTitle
 import com.music.bitchord.ui.components.thumbnailBorder

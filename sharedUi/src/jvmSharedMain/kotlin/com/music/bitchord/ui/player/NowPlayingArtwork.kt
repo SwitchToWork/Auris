@@ -65,7 +65,7 @@ import androidx.compose.ui.util.lerp as lerpFloat
 import coil3.compose.AsyncImage
 import com.music.bitchord.data.canvas.CanvasArtwork
 import com.music.bitchord.data.model.Song
-import com.music.bitchord.sharedui.resources.*
+import com.pebblify.sharedui.resources.*
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.Haptics
 import dev.chrisbanes.haze.HazeState

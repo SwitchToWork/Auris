@@ -9,7 +9,7 @@ import com.music.bitchord.ui.components.menu.LocalConfirmation
 import com.music.bitchord.ui.LocalPullToRefreshEnabled
 import com.music.bitchord.ui.AppUiHost
 import com.music.bitchord.ui.AppUi
-import com.music.bitchord.sharedui.resources.*
+import com.pebblify.sharedui.resources.*
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background

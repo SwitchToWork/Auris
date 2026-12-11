@@ -6,7 +6,7 @@ import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.pebble.pebble
 import com.music.bitchord.ui.components.contextClick
 import com.music.bitchord.ui.AppUi
-import com.music.bitchord.sharedui.resources.*
+import com.pebblify.sharedui.resources.*
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.DrawableResource
 import androidx.compose.foundation.Image

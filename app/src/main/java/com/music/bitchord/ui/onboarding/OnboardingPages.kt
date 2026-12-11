@@ -88,8 +88,8 @@ import com.music.bitchord.data.settings.AudioQuality
 import com.music.bitchord.data.settings.DownloadQuality
 import com.music.bitchord.data.settings.HomeProvider
 import com.music.bitchord.data.settings.ThemeMode
-import com.music.bitchord.sharedui.resources.Res
-import com.music.bitchord.sharedui.resources.spotify_logo
+import com.pebblify.sharedui.resources.Res
+import com.pebblify.sharedui.resources.spotify_logo
 import com.music.bitchord.ui.components.isGlassAllowed
 import com.music.bitchord.ui.pebble.PebblePalette
 import com.music.bitchord.ui.pebble.PebblifyIcons

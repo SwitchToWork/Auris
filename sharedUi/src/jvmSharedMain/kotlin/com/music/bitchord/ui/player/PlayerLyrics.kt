@@ -120,7 +120,7 @@ import com.music.bitchord.playback.PlaybackPosition
 import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.components.forText
 import com.music.bitchord.ui.components.isRtlText
-import com.music.bitchord.sharedui.resources.*
+import com.pebblify.sharedui.resources.*
 import com.music.bitchord.data.lyrics.CharGrowth
 import com.music.bitchord.data.lyrics.isGeniusSectionHeader
 import com.music.bitchord.data.lyrics.GrowingWord

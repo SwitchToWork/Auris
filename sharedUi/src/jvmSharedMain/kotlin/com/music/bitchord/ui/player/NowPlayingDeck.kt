@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.offset
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.playback.PlaybackPosition
-import com.music.bitchord.sharedui.resources.*
+import com.pebblify.sharedui.resources.*
 import kotlinx.coroutines.delay
 
 /**

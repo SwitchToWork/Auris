@@ -7,7 +7,7 @@ import com.music.bitchord.ui.pebble.PebbleType
 import com.music.bitchord.ui.pebble.pebble
 import com.music.bitchord.ui.components.contextClick
 import androidx.compose.ui.unit.Dp
-import com.music.bitchord.sharedui.resources.*
+import com.pebblify.sharedui.resources.*
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically

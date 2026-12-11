@@ -68,7 +68,7 @@ import com.music.bitchord.playback.smart.MIN_TRANSITION_BARS
 import com.music.bitchord.playback.smart.TransitionEqShape
 import com.music.bitchord.playback.smart.TransitionStyle
 import com.music.bitchord.playback.smart.TransitionVolumeShape
-import com.music.bitchord.sharedui.resources.*
+import com.pebblify.sharedui.resources.*
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import dev.chrisbanes.haze.HazeState

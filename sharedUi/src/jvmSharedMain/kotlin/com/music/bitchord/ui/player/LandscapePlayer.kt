@@ -1,6 +1,6 @@
 package com.music.bitchord.ui.player
 
-import com.music.bitchord.sharedui.resources.*
+import com.pebblify.sharedui.resources.*
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.AnimatedContent

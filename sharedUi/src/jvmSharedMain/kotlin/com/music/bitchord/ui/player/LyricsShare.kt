@@ -34,10 +34,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.model.Song
-import com.music.bitchord.sharedui.resources.Res
-import com.music.bitchord.sharedui.resources.cancel
-import com.music.bitchord.sharedui.resources.lyrics_share_pick_limit
-import com.music.bitchord.sharedui.resources.share
+import com.pebblify.sharedui.resources.Res
+import com.pebblify.sharedui.resources.cancel
+import com.pebblify.sharedui.resources.lyrics_share_pick_limit
+import com.pebblify.sharedui.resources.share
 import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.Haptics
