@@ -971,7 +971,7 @@ object AppSettings {
      * This is how ArchiveTune times its lyrics — no rate estimate, no
      * extrapolation. It cannot run fast or slow because it predicts nothing.
      */
-    val directLyrics = MutableStateFlow(false)
+    val directLyrics = MutableStateFlow(true)
 
     val fullAdaptiveColor = MutableStateFlow(false)
 
@@ -1873,7 +1873,7 @@ object AppSettings {
         adaptiveTheme.value = prefs.getBoolean(KEY_ADAPTIVE_THEME, false)
         fullAdaptiveColor.value = prefs.getBoolean(KEY_FULL_ADAPTIVE, false)
         bitChordLyrics.value = prefs.getBoolean(KEY_BITCHORD_LYRICS, false)
-        directLyrics.value = prefs.getBoolean(KEY_DIRECT_LYRICS, false)
+        directLyrics.value = prefs.getBoolean(KEY_DIRECT_LYRICS, true)
         if (highPerformanceMode.value) {
             reduceAnimation.value = false
             reduceDynamicBlur.value = false
@@ -2830,11 +2830,20 @@ object AppSettings {
     }
 
     fun setDirectLyrics(value: Boolean) {
+        if (value) {
+            bitChordLyrics.value = false
+            prefs.edit().putBoolean(KEY_BITCHORD_LYRICS, false).apply()
+        }
         directLyrics.value = value
         prefs.edit().putBoolean(KEY_DIRECT_LYRICS, value).apply()
     }
 
     fun setBitChordLyrics(value: Boolean) {
+        // One engine at a time: choosing another turns the direct clock off.
+        if (value) {
+            directLyrics.value = false
+            prefs.edit().putBoolean(KEY_DIRECT_LYRICS, false).apply()
+        }
         bitChordLyrics.value = value
         prefs.edit().putBoolean(KEY_BITCHORD_LYRICS, value).apply()
     }
