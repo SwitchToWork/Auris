@@ -86,6 +86,7 @@ import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.ui.components.SongRow
 import androidx.compose.ui.graphics.Brush
+import com.music.bitchord.ui.pebble.PebbleWash
 
 /**
  * The signed-in library: the saved collections, as shelves of cards.
@@ -141,6 +142,8 @@ fun LibraryScreen(
     signedIn: Boolean,
     state: UiState<LibraryPage>,
     listState: LazyListState,
+    /** The track playing now — its cover is the wash behind the header. */
+    currentSong: Song? = null,
     onShelfItemClick: (ShelfItem) -> Unit,
     onShelfItemLongPress: (ShelfItem) -> Unit,
     onNewPlaylist: () -> Unit,
@@ -252,253 +255,259 @@ fun LibraryScreen(
         state = pullState,
         modifier = modifier,
     ) {
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = contentPadding,
-        ) {
-            if (showTitle) {
-                item(key = "title", contentType = LazyContent.HEADER) {
-                    // Pebble's page head: the collection named in a quiet line,
-                    // the page named under it. The eyebrow is what makes two
-                    // pages with similar names — Library, Local files —
-                    // distinguishable at a glance.
-                    Column(
-                        Modifier.padding(
-                            start = PebbleDim.gutter,
-                            end = PebbleDim.gutter,
-                            top = 4.dp,
-                            bottom = 10.dp,
-                        ),
-                    ) {
-                        Text(
-                            text = stringResource(Res.string.on_device),
-                            style = PebbleType.eyebrow,
-                            color = pebble.muted,
-                        )
-                        Text(
-                            text = stringResource(Res.string.library),
-                            style = PebbleType.title,
-                            color = pebble.ink,
-                        )
-                    }
-                }
-            }
-            item(key = "replay") { replay() }
-            item(key = "segments") {
-                LibrarySegmentBar(
-                    selected = currentSegment,
-                    onSelect = { setSegment(it) },
-                    onCreate = onNewFolder,
-                    modifier = Modifier.padding(horizontal = PebbleDim.gutter, vertical = 6.dp),
-                )
-            }
-            item(key = "search") {
-                SearchField(
-                    query = query,
-                    onQueryChange = setQuery,
-                    onSubmit = {},
-                    placeholder = stringResource(Res.string.library_search_hint),
-                    modifier = Modifier.padding(horizontal = PebbleDim.gutter, vertical = 6.dp),
-                )
-            }
+        // The same wash the You tab wears: the playing cover, blurred, behind
+        // the header.
+        PebbleWash(cover = currentSong?.thumbnailUrl) {
 
-            val shelves = (state as? UiState.Success)?.data?.shelves.orEmpty()
-            fun shelfNamed(title: String): HomeShelf? =
-                shelves.firstOrNull { it.title.equals(title, ignoreCase = true) }
-            // The filter is the segment's own search: a card whose title does
-            // not carry what was typed is not in this segment any more.
-            fun filtered(shelf: HomeShelf): HomeShelf =
-                if (query.isBlank()) shelf else shelf.copy(
-                    items = shelf.items.filter { it.title.contains(query.trim(), ignoreCase = true) },
-                )
-
-            when (currentSegment) {
-                LibrarySegment.Device -> {
-                    if (links.isNotEmpty()) {
-                        item(key = "links") { LibraryLinkList(links = links, onClick = onShelfItemClick) }
-                    }
-                    if (folders.isNotEmpty()) {
-                        item(key = "shelf:folders", contentType = LazyContent.SHELF) {
-                            val folderShelf = HomeShelf(
-                                title = stringResource(Res.string.folders),
-                                items = filtered(
-                                    HomeShelf(title = stringResource(Res.string.folders), items = folders),
-                                ).items,
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = contentPadding,
+            ) {
+                if (showTitle) {
+                    item(key = "title", contentType = LazyContent.HEADER) {
+                        // Pebble's page head: the collection named in a quiet line,
+                        // the page named under it. The eyebrow is what makes two
+                        // pages with similar names — Library, Local files —
+                        // distinguishable at a glance.
+                        Column(
+                            Modifier.padding(
+                                start = PebbleDim.gutter,
+                                end = PebbleDim.gutter,
+                                top = 4.dp,
+                                bottom = 10.dp,
+                            ),
+                        ) {
+                            Text(
+                                text = stringResource(Res.string.on_device),
+                                style = PebbleType.eyebrow,
+                                color = pebble.muted,
                             )
-                            LibraryGridShelf(
-                                shelf = folderShelf,
-                                onItemClick = onShelfItemClick,
-                                onItemLongPress = onShelfItemLongPress,
-                                onShowAll = { onShowAll(folderShelf) },
+                            Text(
+                                text = stringResource(Res.string.library),
+                                style = PebbleType.title,
+                                color = pebble.ink,
                             )
                         }
                     }
-                    if (deviceItems.isNotEmpty()) {
-                        item(key = "shelf:$onDevice", contentType = LazyContent.SHELF) {
-                            val onDeviceShelf = HomeShelf(title = onDevice, items = deviceItems)
-                            LibraryGridShelf(
-                                shelf = filtered(onDeviceShelf),
-                                onItemClick = onShelfItemClick,
-                                onItemLongPress = onShelfItemLongPress,
-                                onShowAll = { onShowAll(onDeviceShelf) },
-                            )
-                        }
-                    } else if (links.isEmpty() && folders.isEmpty()) {
-                        item(key = "empty:device", contentType = LazyContent.MESSAGE) { LibraryEmptySegment() }
-                    }
                 }
-
-                LibrarySegment.Playlists -> {
-                    val accountPlaylists = shelfNamed(PLAYLISTS)
-                    // The device's own first: a listener with no account has
-                    // nothing else on this shelf, and one with an account can
-                    // still tell which of theirs is local.
-                    val playlists = HomeShelf(
-                        title = PLAYLISTS,
-                        items = localPlaylists + accountPlaylists?.items.orEmpty(),
+                item(key = "replay") { replay() }
+                item(key = "segments") {
+                    LibrarySegmentBar(
+                        selected = currentSegment,
+                        onSelect = { setSegment(it) },
+                        onCreate = onNewFolder,
+                        modifier = Modifier.padding(horizontal = PebbleDim.gutter, vertical = 6.dp),
                     )
-                    if (playlists.items.isNotEmpty() || !signedIn) {
-                        item(key = "shelf:$PLAYLISTS", contentType = LazyContent.SHELF) {
-                            val shelf = filtered(playlists)
-                            PlaylistShelf(
-                                shelf = shelf,
-                                onItemClick = onShelfItemClick,
-                                onItemLongPress = onShelfItemLongPress,
-                                onNewPlaylist = onNewPlaylist,
-                                onShowAll = { onShowAll(shelf) },
-                                pinnedPlaylists = pinnedPlaylists,
-                            )
-                        }
-                    }
-                    // The account's saved podcasts are saved things, and they
-                    // are shelves of the same kind as the playlists.
-                    shelfNamed(PODCASTS)?.let { podcasts ->
-                        item(key = "shelf:$PODCASTS", contentType = LazyContent.SHELF) {
-                            LibraryGridShelf(
-                                shelf = filtered(podcasts),
-                                onItemClick = onShelfItemClick,
-                                onItemLongPress = onShelfItemLongPress,
-                                onShowAll = { onShowAll(podcasts) },
-                            )
-                        }
-                    }
-                    if (playlists == null && signedIn && shelfNamed(PODCASTS) == null) {
-                        item(key = "empty:playlists", contentType = LazyContent.MESSAGE) { LibraryEmptySegment() }
-                    }
+                }
+                item(key = "search") {
+                    SearchField(
+                        query = query,
+                        onQueryChange = setQuery,
+                        onSubmit = {},
+                        placeholder = stringResource(Res.string.library_search_hint),
+                        modifier = Modifier.padding(horizontal = PebbleDim.gutter, vertical = 6.dp),
+                    )
                 }
 
-                LibrarySegment.Artists -> {
-                    val artists = shelfNamed(ARTISTS)
-                    val subscriptions = shelfNamed(SUBSCRIPTIONS)
-                    if (artists != null) {
-                        item(key = "shelf:$ARTISTS", contentType = LazyContent.SHELF) {
-                            LibraryGridShelf(
-                                shelf = filtered(artists),
-                                onItemClick = onShelfItemClick,
-                                onItemLongPress = onShelfItemLongPress,
-                                onShowAll = { onShowAll(artists) },
-                            )
-                        }
-                    }
-                    if (subscriptions != null) {
-                        item(key = "shelf:$SUBSCRIPTIONS", contentType = LazyContent.SHELF) {
-                            LibraryGridShelf(
-                                shelf = filtered(subscriptions),
-                                onItemClick = onShelfItemClick,
-                                onItemLongPress = onShelfItemLongPress,
-                                onShowAll = { onShowAll(subscriptions) },
-                            )
-                        }
-                    }
-                    if (artists == null && subscriptions == null) {
-                        item(key = "empty:artists", contentType = LazyContent.MESSAGE) { LibraryEmptySegment() }
-                    }
-                }
+                val shelves = (state as? UiState.Success)?.data?.shelves.orEmpty()
+                fun shelfNamed(title: String): HomeShelf? =
+                    shelves.firstOrNull { it.title.equals(title, ignoreCase = true) }
+                // The filter is the segment's own search: a card whose title does
+                // not carry what was typed is not in this segment any more.
+                fun filtered(shelf: HomeShelf): HomeShelf =
+                    if (query.isBlank()) shelf else shelf.copy(
+                        items = shelf.items.filter { it.title.contains(query.trim(), ignoreCase = true) },
+                    )
 
-                LibrarySegment.Albums -> {
-                    val albums = shelfNamed(ALBUMS)
-                    if (albums != null) {
-                        item(key = "shelf:$ALBUMS", contentType = LazyContent.SHELF) {
-                            LibraryGridShelf(
-                                shelf = filtered(albums),
-                                onItemClick = onShelfItemClick,
-                                onItemLongPress = onShelfItemLongPress,
-                                onShowAll = { onShowAll(albums) },
-                            )
+                when (currentSegment) {
+                    LibrarySegment.Device -> {
+                        if (links.isNotEmpty()) {
+                            item(key = "links") { LibraryLinkList(links = links, onClick = onShelfItemClick) }
                         }
-                    } else {
-                        item(key = "empty:albums", contentType = LazyContent.MESSAGE) { LibraryEmptySegment() }
-                    }
-                }
-
-                LibrarySegment.Favourites -> {
-                    if (favourites.isEmpty()) {
-                        item(key = "favourites:empty", contentType = LazyContent.MESSAGE) {
-                            LibraryEmptySegment()
-                        }
-                    } else {
-                        // The favourites list, played as a playlist.
-                        //
-                        // Starring a song has always put it here; what was
-                        // missing was a way to listen to the whole set without
-                        // tapping the first row and hoping. The list is the
-                        // playlist — nothing is copied, so it is never out of
-                        // step with what is starred.
-                        item(key = "favourites:play", contentType = LazyContent.MESSAGE) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = PebbleDim.gutter, vertical = 10.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(
-                                    text = favourites.size.toString() + " songs",
-                                    style = PebbleType.caption,
-                                    color = pebble.muted,
-                                    modifier = Modifier.weight(1f),
+                        if (folders.isNotEmpty()) {
+                            item(key = "shelf:folders", contentType = LazyContent.SHELF) {
+                                val folderShelf = HomeShelf(
+                                    title = stringResource(Res.string.folders),
+                                    items = filtered(
+                                        HomeShelf(title = stringResource(Res.string.folders), items = folders),
+                                    ).items,
                                 )
-                                PebblePill(
-                                    text = "Play all",
-                                    selected = true,
-                                    onClick = onPlayFavourites,
+                                LibraryGridShelf(
+                                    shelf = folderShelf,
+                                    onItemClick = onShelfItemClick,
+                                    onItemLongPress = onShelfItemLongPress,
+                                    onShowAll = { onShowAll(folderShelf) },
                                 )
                             }
                         }
-                        items(favourites, key = { "favourite:${it.videoId}" }) { song ->
-                            SongRow(
-                                song = song,
-                                onClick = { onFavouriteClick(song) },
-                                onLongPress = { onFavouriteLongPress(song) },
-                            )
+                        if (deviceItems.isNotEmpty()) {
+                            item(key = "shelf:$onDevice", contentType = LazyContent.SHELF) {
+                                val onDeviceShelf = HomeShelf(title = onDevice, items = deviceItems)
+                                LibraryGridShelf(
+                                    shelf = filtered(onDeviceShelf),
+                                    onItemClick = onShelfItemClick,
+                                    onItemLongPress = onShelfItemLongPress,
+                                    onShowAll = { onShowAll(onDeviceShelf) },
+                                )
+                            }
+                        } else if (links.isEmpty() && folders.isEmpty()) {
+                            item(key = "empty:device", contentType = LazyContent.MESSAGE) { LibraryEmptySegment() }
+                        }
+                    }
+
+                    LibrarySegment.Playlists -> {
+                        val accountPlaylists = shelfNamed(PLAYLISTS)
+                        // The device's own first: a listener with no account has
+                        // nothing else on this shelf, and one with an account can
+                        // still tell which of theirs is local.
+                        val playlists = HomeShelf(
+                            title = PLAYLISTS,
+                            items = localPlaylists + accountPlaylists?.items.orEmpty(),
+                        )
+                        if (playlists.items.isNotEmpty() || !signedIn) {
+                            item(key = "shelf:$PLAYLISTS", contentType = LazyContent.SHELF) {
+                                val shelf = filtered(playlists)
+                                PlaylistShelf(
+                                    shelf = shelf,
+                                    onItemClick = onShelfItemClick,
+                                    onItemLongPress = onShelfItemLongPress,
+                                    onNewPlaylist = onNewPlaylist,
+                                    onShowAll = { onShowAll(shelf) },
+                                    pinnedPlaylists = pinnedPlaylists,
+                                )
+                            }
+                        }
+                        // The account's saved podcasts are saved things, and they
+                        // are shelves of the same kind as the playlists.
+                        shelfNamed(PODCASTS)?.let { podcasts ->
+                            item(key = "shelf:$PODCASTS", contentType = LazyContent.SHELF) {
+                                LibraryGridShelf(
+                                    shelf = filtered(podcasts),
+                                    onItemClick = onShelfItemClick,
+                                    onItemLongPress = onShelfItemLongPress,
+                                    onShowAll = { onShowAll(podcasts) },
+                                )
+                            }
+                        }
+                        if (playlists == null && signedIn && shelfNamed(PODCASTS) == null) {
+                            item(key = "empty:playlists", contentType = LazyContent.MESSAGE) { LibraryEmptySegment() }
+                        }
+                    }
+
+                    LibrarySegment.Artists -> {
+                        val artists = shelfNamed(ARTISTS)
+                        val subscriptions = shelfNamed(SUBSCRIPTIONS)
+                        if (artists != null) {
+                            item(key = "shelf:$ARTISTS", contentType = LazyContent.SHELF) {
+                                LibraryGridShelf(
+                                    shelf = filtered(artists),
+                                    onItemClick = onShelfItemClick,
+                                    onItemLongPress = onShelfItemLongPress,
+                                    onShowAll = { onShowAll(artists) },
+                                )
+                            }
+                        }
+                        if (subscriptions != null) {
+                            item(key = "shelf:$SUBSCRIPTIONS", contentType = LazyContent.SHELF) {
+                                LibraryGridShelf(
+                                    shelf = filtered(subscriptions),
+                                    onItemClick = onShelfItemClick,
+                                    onItemLongPress = onShelfItemLongPress,
+                                    onShowAll = { onShowAll(subscriptions) },
+                                )
+                            }
+                        }
+                        if (artists == null && subscriptions == null) {
+                            item(key = "empty:artists", contentType = LazyContent.MESSAGE) { LibraryEmptySegment() }
+                        }
+                    }
+
+                    LibrarySegment.Albums -> {
+                        val albums = shelfNamed(ALBUMS)
+                        if (albums != null) {
+                            item(key = "shelf:$ALBUMS", contentType = LazyContent.SHELF) {
+                                LibraryGridShelf(
+                                    shelf = filtered(albums),
+                                    onItemClick = onShelfItemClick,
+                                    onItemLongPress = onShelfItemLongPress,
+                                    onShowAll = { onShowAll(albums) },
+                                )
+                            }
+                        } else {
+                            item(key = "empty:albums", contentType = LazyContent.MESSAGE) { LibraryEmptySegment() }
+                        }
+                    }
+
+                    LibrarySegment.Favourites -> {
+                        if (favourites.isEmpty()) {
+                            item(key = "favourites:empty", contentType = LazyContent.MESSAGE) {
+                                LibraryEmptySegment()
+                            }
+                        } else {
+                            // The favourites list, played as a playlist.
+                            //
+                            // Starring a song has always put it here; what was
+                            // missing was a way to listen to the whole set without
+                            // tapping the first row and hoping. The list is the
+                            // playlist — nothing is copied, so it is never out of
+                            // step with what is starred.
+                            item(key = "favourites:play", contentType = LazyContent.MESSAGE) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = PebbleDim.gutter, vertical = 10.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Text(
+                                        text = favourites.size.toString() + " songs",
+                                        style = PebbleType.caption,
+                                        color = pebble.muted,
+                                        modifier = Modifier.weight(1f),
+                                    )
+                                    PebblePill(
+                                        text = "Play all",
+                                        selected = true,
+                                        onClick = onPlayFavourites,
+                                    )
+                                }
+                            }
+                            items(favourites, key = { "favourite:${it.videoId}" }) { song ->
+                                SongRow(
+                                    song = song,
+                                    onClick = { onFavouriteClick(song) },
+                                    onLongPress = { onFavouriteLongPress(song) },
+                                )
+                            }
                         }
                     }
                 }
-            }
 
-            if (!signedIn) {
-                item {
-                    MessageState(
-                        message = stringResource(Res.string.library_sign_in_description),
-                        actionLabel = stringResource(Res.string.sign_in),
-                        onAction = onSignIn,
-                    )
+                if (!signedIn) {
+                    item {
+                        MessageState(
+                            message = stringResource(Res.string.library_sign_in_description),
+                            actionLabel = stringResource(Res.string.sign_in),
+                            onAction = onSignIn,
+                        )
+                    }
+                }
+                when (state) {
+                    is UiState.Loading -> if (showsLibrarySkeleton(signedIn, state)) librarySkeleton()
+                    is UiState.Error -> item {
+                        MessageState(state.message, actionLabel = stringResource(Res.string.retry), onAction = onRetry)
+                    }
+                    else -> Unit
+                }
+                // Podcast shelves sit at the very bottom of the Library, below all
+                // segments (On device / Playlists / Artists / Albums).
+                podcastShelves.forEach { shelf ->
+                    item(key = "podcast:${shelf.title}", contentType = LazyContent.SHELF) {
+                        Shelf(shelf = shelf, onItemClick = onShelfItemClick, onItemLongPress = onShelfItemLongPress)
+                    }
                 }
             }
-            when (state) {
-                is UiState.Loading -> if (showsLibrarySkeleton(signedIn, state)) librarySkeleton()
-                is UiState.Error -> item {
-                    MessageState(state.message, actionLabel = stringResource(Res.string.retry), onAction = onRetry)
-                }
-                else -> Unit
-            }
-            // Podcast shelves sit at the very bottom of the Library, below all
-            // segments (On device / Playlists / Artists / Albums).
-            podcastShelves.forEach { shelf ->
-                item(key = "podcast:${shelf.title}", contentType = LazyContent.SHELF) {
-                    Shelf(shelf = shelf, onItemClick = onShelfItemClick, onItemLongPress = onShelfItemLongPress)
-                }
-            }
+    
         }
     }
 }
