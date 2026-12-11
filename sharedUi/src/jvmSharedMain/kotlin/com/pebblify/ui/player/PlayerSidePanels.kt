@@ -50,7 +50,10 @@ fun LyricsSidePanel(
 ) {
     val haptics = rememberHaptics()
     val lyricsOffsetMs by PlayerSettings.lyricsOffsetMs.collectAsStateWithLifecycle()
-    val lyricsPlayhead = rememberLyricPlayhead(position)
+    // A sheet with word timings needs no lead; a line-synced one gets ArchiveTune's
+    // 300ms so the line turns just before the singer starts.
+    val lineSynced = remember(lyrics) { lyrics.orEmpty().none { it.words.isNotEmpty() } }
+    val lyricsPlayhead = rememberLyricPlayhead(position, lineSynced = lineSynced)
     val seekToLyric: (Long) -> Unit = { lineTimeMs ->
         onSeek(adjustedLyricsSeekTarget(lineTimeMs, lyricsOffsetMs))
     }

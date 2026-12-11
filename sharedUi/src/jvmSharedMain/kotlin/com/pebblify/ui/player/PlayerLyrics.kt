@@ -577,8 +577,19 @@ internal fun CurrentLyricStrip(
 internal class LyricPlayhead(
     private val position: PlaybackPosition,
     private val offsetMs: State<Int>,
+    /**
+     * How far ahead of the audio the lyrics are drawn.
+     *
+     * ArchiveTune runs line-synced sheets 300ms early, and that is most of why its
+     * lyrics feel in time: a line changes just before the singer starts, which is
+     * what the eye expects when it is reading ahead of the ear. Word-synced sheets
+     * get none — their timings are per-word and already precise, and a lead would
+     * put the sweep in front of the voice.
+     */
+    private val leadMs: Long = 0L,
 ) {
-    val positionMs: Long get() = adjustedLyricsPosition(position.positionMs, offsetMs.value)
+    val positionMs: Long
+        get() = adjustedLyricsPosition(position.positionMs, offsetMs.value) + leadMs
 
     val sampledAtNanos: Long get() = position.sampledAtNanos
 
@@ -592,10 +603,22 @@ internal class LyricPlayhead(
 }
 
 @Composable
-internal fun rememberLyricPlayhead(position: PlaybackPosition): LyricPlayhead {
+internal fun rememberLyricPlayhead(
+    position: PlaybackPosition,
+    lineSynced: Boolean = false,
+): LyricPlayhead {
     val offset = PlayerSettings.lyricsOffsetMs.collectAsStateWithLifecycle()
-    return remember(position, offset) { LyricPlayhead(position, offset) }
+    val lead = if (lineSynced) LRC_LEAD_MS else 0L
+    return remember(position, offset, lead) { LyricPlayhead(position, offset, lead) }
 }
+
+/**
+ * ArchiveTune's lead for line-synced sheets, in milliseconds.
+ *
+ * Same number it uses. A different value would be a different feel, and the point
+ * of copying its engine is that this is the value that feels right.
+ */
+private const val LRC_LEAD_MS = 300L
 
 private fun nanosToMs(nanos: Long): Double = nanos / 1_000_000.0
 
