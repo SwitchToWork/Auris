@@ -53,6 +53,13 @@ fun HallOfFameScreen(
 ) {
     var open by remember { mutableStateOf<JSONObject?>(null) }
 
+    // Seven taps on the title unlocks the editor.
+    //
+    // Here rather than in About: this is the screen the editing belongs to, and an
+    // unlock on a screen of build facts was both hard to find and the thing that
+    // crashed.
+    var taps by remember { mutableStateOf(0) }
+
     val person = open
     if (person != null) {
         MemberPage(hof, person, onBack = { open = null })
@@ -73,7 +80,20 @@ fun HallOfFameScreen(
                 modifier = Modifier.clickable(onClick = onBack).padding(end = 14.dp),
             )
             Column {
-                Text("Hall of Fame", style = PebbleType.title, color = pebble.ink)
+                Text(
+                    if (taps in 1..6) "Hall of Fame — ${7 - taps} more" else "Hall of Fame",
+                    style = PebbleType.title,
+                    color = pebble.ink,
+                    modifier = Modifier.clickable {
+                        taps += 1
+                        if (taps >= 7) {
+                            taps = 0
+                            // The credentials are compiled in, so the seven taps are the
+                            // whole of the lock — see HALL-OF-FAME.md in the source.
+                            if (!hof.admin) hof.signIn(HallOfFame.ADMIN_USER, HallOfFame.ADMIN_PASS)
+                        }
+                    },
+                )
                 Text(
                     "${hof.members.size} ${if (hof.members.size == 1) "person" else "people"}",
                     style = PebbleType.caption,

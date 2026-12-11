@@ -1,11 +1,11 @@
 package com.music.bitchord
 
-import com.music.bitchord.ui.player.LocalDrawerHost
-import com.music.bitchord.ui.player.DrawerHostState
-import com.music.bitchord.ui.player.DrawerHostOverlay
+import com.pebblify.ui.player.LocalDrawerHost
+import com.pebblify.ui.player.DrawerHostState
+import com.pebblify.ui.player.DrawerHostOverlay
 import com.music.bitchord.ui.pebble.PebblifyIcons
-import com.music.bitchord.ui.components.AppConfirmation
-import com.music.bitchord.ui.components.menu.LocalConfirmation
+import com.pebblify.ui.components.AppConfirmation
+import com.pebblify.ui.components.menu.LocalConfirmation
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -95,7 +95,7 @@ import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material.icons.rounded.Sort
 import androidx.compose.material.icons.rounded.Upgrade
-import com.music.bitchord.data.listentogether.ServerConnectionState
+import com.pebblify.data.listentogether.ServerConnectionState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -108,7 +108,7 @@ import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import com.music.bitchord.ui.LocalPageHidden
+import com.pebblify.ui.LocalPageHidden
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -158,54 +158,54 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.music.bitchord.auth.DiscordLoginScreen
-import com.music.bitchord.auth.GoogleAccountSession
-import com.music.bitchord.auth.WebSessionMode
-import com.music.bitchord.auth.YtMusicLoginScreen
-import com.music.bitchord.data.AppAnnouncements
-import com.music.bitchord.data.AppUpdateChecker
-import com.music.bitchord.data.LocalMediaRepository
-import com.music.bitchord.data.sources.mornye.InstalledSflx
-import com.music.bitchord.data.sources.mornye.SflxCatalog
-import com.music.bitchord.data.listentogether.JamInviteLink
-import com.music.bitchord.data.listentogether.ListenTogether
-import com.music.bitchord.data.listentogether.partyQueueIndexOf
-import com.music.bitchord.data.NerdStats
-import com.music.bitchord.data.TrackLog
-import com.music.bitchord.data.innertube.InnertubeParser
-import com.music.bitchord.data.model.BrowseType
-import com.music.bitchord.data.model.HomeShelf
-import com.music.bitchord.data.model.LikeStatus
-import com.music.bitchord.data.model.PlaybackSourceType
-import com.music.bitchord.data.model.SearchFilter
-import com.music.bitchord.data.model.SearchResult
-import com.music.bitchord.data.model.ShelfItem
-import com.music.bitchord.data.model.DetailPage
-import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.model.asSpotifyQueueRow
-import com.music.bitchord.data.model.asSpotifyQueueRows
-import com.music.bitchord.data.model.isUnresolvedSpotify
-import com.music.bitchord.data.model.UiState
-import com.music.bitchord.data.model.UserPlaylist
-import com.music.bitchord.data.model.EntityType
-import com.music.bitchord.data.model.SearchHistoryEntity
-import com.music.bitchord.ui.onboarding.OnboardingState
-import com.music.bitchord.ui.onboarding.SetupWizard
+import com.pebblify.auth.DiscordLoginScreen
+import com.pebblify.auth.GoogleAccountSession
+import com.pebblify.auth.WebSessionMode
+import com.pebblify.auth.YtMusicLoginScreen
+import com.pebblify.data.AppAnnouncements
+import com.pebblify.data.AppUpdateChecker
+import com.pebblify.data.LocalMediaRepository
+import com.pebblify.data.sources.mornye.InstalledSflx
+import com.pebblify.data.sources.mornye.SflxCatalog
+import com.pebblify.data.listentogether.JamInviteLink
+import com.pebblify.data.listentogether.ListenTogether
+import com.pebblify.data.listentogether.partyQueueIndexOf
+import com.pebblify.data.NerdStats
+import com.pebblify.data.TrackLog
+import com.pebblify.data.innertube.InnertubeParser
+import com.pebblify.data.model.BrowseType
+import com.pebblify.data.model.HomeShelf
+import com.pebblify.data.model.LikeStatus
+import com.pebblify.data.model.PlaybackSourceType
+import com.pebblify.data.model.SearchFilter
+import com.pebblify.data.model.SearchResult
+import com.pebblify.data.model.ShelfItem
+import com.pebblify.data.model.DetailPage
+import com.pebblify.data.model.Song
+import com.pebblify.data.model.asSpotifyQueueRow
+import com.pebblify.data.model.asSpotifyQueueRows
+import com.pebblify.data.model.isUnresolvedSpotify
+import com.pebblify.data.model.UiState
+import com.pebblify.data.model.UserPlaylist
+import com.pebblify.data.model.EntityType
+import com.pebblify.data.model.SearchHistoryEntity
+import com.pebblify.ui.onboarding.OnboardingState
+import com.pebblify.ui.onboarding.SetupWizard
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import com.music.bitchord.data.model.durationMillis
-import com.music.bitchord.data.scrobbling.LastFM
-import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.data.settings.HomeProvider
-import com.music.bitchord.ui.components.ArtworkFlightLayer
-import com.music.bitchord.ui.components.SflxInstallDialog
-import com.music.bitchord.ui.components.SflxSettingsDialog
-import com.music.bitchord.ui.components.SingSheet
-import com.music.bitchord.ui.components.cancelArtworkFlight
-import com.music.bitchord.data.settings.LibrarySort
-import com.music.bitchord.data.settings.ThemeMode
-import com.music.bitchord.ui.components.AccountMenu
-import com.music.bitchord.ui.components.SpotifyImportAlert
+import com.pebblify.data.model.durationMillis
+import com.pebblify.data.scrobbling.LastFM
+import com.pebblify.data.settings.AppSettings
+import com.pebblify.data.settings.HomeProvider
+import com.pebblify.ui.components.ArtworkFlightLayer
+import com.pebblify.ui.components.SflxInstallDialog
+import com.pebblify.ui.components.SflxSettingsDialog
+import com.pebblify.ui.components.SingSheet
+import com.pebblify.ui.components.cancelArtworkFlight
+import com.pebblify.data.settings.LibrarySort
+import com.pebblify.data.settings.ThemeMode
+import com.pebblify.ui.components.AccountMenu
+import com.pebblify.ui.components.SpotifyImportAlert
 import com.music.bitchord.ui.screens.AccountAndScrobblingScreen
 import com.music.bitchord.ui.screens.DiscordDialog
 import com.music.bitchord.ui.screens.DiscordDialogHost
@@ -220,164 +220,164 @@ import com.music.bitchord.ui.screens.libraryLinks
 import com.music.bitchord.ui.screens.CACHE_FOLDER_BROWSE_ID
 import com.music.bitchord.ui.screens.ListenTogetherScreen
 import com.music.bitchord.ui.screens.PartyServerEditor
-import com.music.bitchord.data.audiobook.Audiobook
-import com.music.bitchord.data.audiobook.AudiobookChapter
+import com.pebblify.data.audiobook.Audiobook
+import com.pebblify.data.audiobook.AudiobookChapter
 import com.music.bitchord.ui.screens.QuickPicksScreen
 import com.music.bitchord.ui.screens.ContinueListeningScreen
 import com.music.bitchord.ui.screens.SettingsScreen
 import com.music.bitchord.ui.screens.SourceEditorAlert
 import com.music.bitchord.ui.screens.SourcesScreen
-import com.music.bitchord.data.sources.TrackMatcher
-import com.music.bitchord.auth.SpotifyLoginScreen
+import com.pebblify.data.sources.TrackMatcher
+import com.pebblify.auth.SpotifyLoginScreen
 import com.music.bitchord.ui.screens.SpotifyCanvasAuthScreen
 import com.music.bitchord.ui.screens.SpotifyLibraryScreen
-import com.music.bitchord.data.spotify.SPOTIFY_PAGE_PREFIX
-import com.music.bitchord.playback.AudioCache
-import com.music.bitchord.playback.LinkRequest
-import com.music.bitchord.playback.MusicLink
-import com.music.bitchord.playback.OriginalVersion
-import com.music.bitchord.playback.PlayerDeepLink
-import com.music.bitchord.playback.QueueBuilder
-import com.music.bitchord.playback.QueueCoordinator
-import com.music.bitchord.playback.QueueCoordinator.asQueueEntry
-import com.music.bitchord.playback.QueueShuffle
-import com.music.bitchord.playback.QueueSource
-import com.music.bitchord.playback.cast.CastController
-import com.music.bitchord.data.model.QueueTier
-import com.music.bitchord.playback.autoplayEnabledFor
-import com.music.bitchord.playback.autoplaySectionStart
-import com.music.bitchord.playback.beginRadioQueue
-import com.music.bitchord.playback.claimedDurationMs
-import com.music.bitchord.playback.commitRadioQueue
-import com.music.bitchord.playback.fromAutoplay
-import com.music.bitchord.playback.hasYouTubeOriginal
-import com.music.bitchord.playback.loadAutoplayTracks
-import com.music.bitchord.playback.playSongs
-import com.music.bitchord.playback.toMediaItem
-import com.music.bitchord.playback.toSong
-import com.music.bitchord.playback.toDirectYouTubeMediaItem
-import com.music.bitchord.playback.toggleAutoplay
-import com.music.bitchord.playback.toggleShuffle
-import com.music.bitchord.playback.UpgradeOutcome
-import com.music.bitchord.playback.upgradeQuality
-import com.music.bitchord.playback.revertToOriginal
-import com.music.bitchord.playback.swapToVersion
-import com.music.bitchord.playback.smart.VersionAudioAligner
-import com.music.bitchord.download.DownloadSession
-import com.music.bitchord.download.DownloadStore
-import com.music.bitchord.download.MediaTagger
-import com.music.bitchord.download.DownloadTarget
-import com.music.bitchord.download.Downloads
-import com.music.bitchord.ui.components.BrowseActionsSheet
-import com.music.bitchord.ui.components.BrowseTarget
-import com.music.bitchord.ui.components.LocalCollectionActions
-import com.music.bitchord.ui.components.ConfirmationAlert
-import com.music.bitchord.ui.components.DownloadManagerSheet
-import com.music.bitchord.ui.components.PlaylistPickerSheet
-import com.music.bitchord.ui.components.PodcastEpisodeSheet
-import com.music.bitchord.ui.components.FolderPickerSheet
-import com.music.bitchord.ui.components.ReorderPlaylistSheet
-import com.music.bitchord.ui.components.LongPressOrigin
-import com.music.bitchord.ui.components.MenuOrigin
+import com.pebblify.data.spotify.SPOTIFY_PAGE_PREFIX
+import com.pebblify.playback.AudioCache
+import com.pebblify.playback.LinkRequest
+import com.pebblify.playback.MusicLink
+import com.pebblify.playback.OriginalVersion
+import com.pebblify.playback.PlayerDeepLink
+import com.pebblify.playback.QueueBuilder
+import com.pebblify.playback.QueueCoordinator
+import com.pebblify.playback.QueueCoordinator.asQueueEntry
+import com.pebblify.playback.QueueShuffle
+import com.pebblify.playback.QueueSource
+import com.pebblify.playback.cast.CastController
+import com.pebblify.data.model.QueueTier
+import com.pebblify.playback.autoplayEnabledFor
+import com.pebblify.playback.autoplaySectionStart
+import com.pebblify.playback.beginRadioQueue
+import com.pebblify.playback.claimedDurationMs
+import com.pebblify.playback.commitRadioQueue
+import com.pebblify.playback.fromAutoplay
+import com.pebblify.playback.hasYouTubeOriginal
+import com.pebblify.playback.loadAutoplayTracks
+import com.pebblify.playback.playSongs
+import com.pebblify.playback.toMediaItem
+import com.pebblify.playback.toSong
+import com.pebblify.playback.toDirectYouTubeMediaItem
+import com.pebblify.playback.toggleAutoplay
+import com.pebblify.playback.toggleShuffle
+import com.pebblify.playback.UpgradeOutcome
+import com.pebblify.playback.upgradeQuality
+import com.pebblify.playback.revertToOriginal
+import com.pebblify.playback.swapToVersion
+import com.pebblify.playback.smart.VersionAudioAligner
+import com.pebblify.download.DownloadSession
+import com.pebblify.download.DownloadStore
+import com.pebblify.download.MediaTagger
+import com.pebblify.download.DownloadTarget
+import com.pebblify.download.Downloads
+import com.pebblify.ui.components.BrowseActionsSheet
+import com.pebblify.ui.components.BrowseTarget
+import com.pebblify.ui.components.LocalCollectionActions
+import com.pebblify.ui.components.ConfirmationAlert
+import com.pebblify.ui.components.DownloadManagerSheet
+import com.pebblify.ui.components.PlaylistPickerSheet
+import com.pebblify.ui.components.PodcastEpisodeSheet
+import com.pebblify.ui.components.FolderPickerSheet
+import com.pebblify.ui.components.ReorderPlaylistSheet
+import com.pebblify.ui.components.LongPressOrigin
+import com.pebblify.ui.components.MenuOrigin
 import androidx.compose.ui.text.font.FontWeight
-import com.music.bitchord.ui.components.menu.MenuTokens
-import com.music.bitchord.ui.components.menu.LocalMenuInteractive
-import com.music.bitchord.ui.components.menuOriginOf
-import com.music.bitchord.ui.components.rememberMenuButtonOrigin
-import com.music.bitchord.ui.components.menu.MenuChoiceRow
-import com.music.bitchord.ui.components.menu.AnchoredItemMenu
-import com.music.bitchord.ui.components.menu.AppSheet
-import com.music.bitchord.ui.components.menu.LocalMenuHost
-import com.music.bitchord.ui.components.menu.MenuHostOverlay
-import com.music.bitchord.ui.components.menu.MenuHostState
-import com.music.bitchord.ui.components.menu.LocalSheetHost
-import com.music.bitchord.ui.components.menu.SheetHostOverlay
-import com.music.bitchord.ui.components.menu.SheetHostState
-import com.music.bitchord.ui.components.menu.DialogHostOverlay
-import com.music.bitchord.ui.components.menu.DialogHostState
-import com.music.bitchord.ui.components.menu.LocalDialogHost
-import com.music.bitchord.ui.components.menu.MenuHeader
+import com.pebblify.ui.components.menu.MenuTokens
+import com.pebblify.ui.components.menu.LocalMenuInteractive
+import com.pebblify.ui.components.menuOriginOf
+import com.pebblify.ui.components.rememberMenuButtonOrigin
+import com.pebblify.ui.components.menu.MenuChoiceRow
+import com.pebblify.ui.components.menu.AnchoredItemMenu
+import com.pebblify.ui.components.menu.AppSheet
+import com.pebblify.ui.components.menu.LocalMenuHost
+import com.pebblify.ui.components.menu.MenuHostOverlay
+import com.pebblify.ui.components.menu.MenuHostState
+import com.pebblify.ui.components.menu.LocalSheetHost
+import com.pebblify.ui.components.menu.SheetHostOverlay
+import com.pebblify.ui.components.menu.SheetHostState
+import com.pebblify.ui.components.menu.DialogHostOverlay
+import com.pebblify.ui.components.menu.DialogHostState
+import com.pebblify.ui.components.menu.LocalDialogHost
+import com.pebblify.ui.components.menu.MenuHeader
 import androidx.compose.ui.geometry.Rect
-import com.music.bitchord.ui.components.SongActionsPresentation
-import com.music.bitchord.ui.components.SongActionsSheet
-import com.music.bitchord.ui.components.HeldContextMenu
-import com.music.bitchord.ui.components.HeldItem
+import com.pebblify.ui.components.SongActionsPresentation
+import com.pebblify.ui.components.SongActionsSheet
+import com.pebblify.ui.components.HeldContextMenu
+import com.pebblify.ui.components.HeldItem
 import androidx.media3.session.MediaController
-import com.music.bitchord.playback.QualityUpgrade
-import com.music.bitchord.playback.StreamChoice
-import com.music.bitchord.playback.rememberMediaController
-import com.music.bitchord.playback.rememberPlayerReads
-import com.music.bitchord.playback.setQueueDragActive
-import com.music.bitchord.ui.MainViewModel
-import com.music.bitchord.ui.SearchSource
-import com.music.bitchord.ui.components.BottomFadeScrim
-import com.music.bitchord.ui.components.FloatingBarsTapGuard
-import com.music.bitchord.ui.components.BottomTab
-import com.music.bitchord.ui.components.FLOATING_BAR_MAX_WIDTH
-import com.music.bitchord.ui.components.FloatingBottomBar
-import com.music.bitchord.ui.components.GlassFoldingNavBar
-import com.music.bitchord.ui.components.GlassNavBar
-import com.music.bitchord.ui.components.NavSearchState
-import com.music.bitchord.ui.components.floatingtabbar.FloatingTabBarScrollConnection
-import com.music.bitchord.ui.components.floatingtabbar.rememberFloatingTabBarScrollConnection
-import com.music.bitchord.ui.components.FrostedTopBar
-import com.music.bitchord.ui.components.LastfmLoginAlert
-import com.music.bitchord.ui.components.GlassMotion
-import com.music.bitchord.ui.components.LocalAppBackdrop
-import com.music.bitchord.ui.components.LocalAppBackdropFrozen
-import com.music.bitchord.ui.components.LocalLiquidGlassEnabled
-import com.music.bitchord.ui.components.GlassEffectConfig
-import com.music.bitchord.ui.components.GlassStyle
-import com.music.bitchord.ui.components.LocalGlassEffectConfig
-import com.music.bitchord.ui.components.backdrop.backdrops.LayerBackdrop
-import com.music.bitchord.ui.components.backdrop.backdrops.layerBackdrop
-import com.music.bitchord.ui.components.backdrop.backdrops.rememberLayerBackdrop
-import com.music.bitchord.ui.components.isGlassAllowed
-import com.music.bitchord.ui.components.isGlassSupported
-import com.music.bitchord.data.sources.SourceConfig
-import com.music.bitchord.data.sources.SourceKind
-import com.music.bitchord.data.sources.SourceRegistry
-import com.music.bitchord.ui.components.ListenBrainzTokenAlert
-import com.music.bitchord.ui.components.MiniPlayer
-import com.music.bitchord.ui.components.QueueActionNotice
-import com.music.bitchord.ui.components.QueueActionNoticeHost
-import com.music.bitchord.ui.components.TopBarAccountButton
+import com.pebblify.playback.QualityUpgrade
+import com.pebblify.playback.StreamChoice
+import com.pebblify.playback.rememberMediaController
+import com.pebblify.playback.rememberPlayerReads
+import com.pebblify.playback.setQueueDragActive
+import com.pebblify.ui.MainViewModel
+import com.pebblify.ui.SearchSource
+import com.pebblify.ui.components.BottomFadeScrim
+import com.pebblify.ui.components.FloatingBarsTapGuard
+import com.pebblify.ui.components.BottomTab
+import com.pebblify.ui.components.FLOATING_BAR_MAX_WIDTH
+import com.pebblify.ui.components.FloatingBottomBar
+import com.pebblify.ui.components.GlassFoldingNavBar
+import com.pebblify.ui.components.GlassNavBar
+import com.pebblify.ui.components.NavSearchState
+import com.pebblify.ui.components.floatingtabbar.FloatingTabBarScrollConnection
+import com.pebblify.ui.components.floatingtabbar.rememberFloatingTabBarScrollConnection
+import com.pebblify.ui.components.FrostedTopBar
+import com.pebblify.ui.components.LastfmLoginAlert
+import com.pebblify.ui.components.GlassMotion
+import com.pebblify.ui.components.LocalAppBackdrop
+import com.pebblify.ui.components.LocalAppBackdropFrozen
+import com.pebblify.ui.components.LocalLiquidGlassEnabled
+import com.pebblify.ui.components.GlassEffectConfig
+import com.pebblify.ui.components.GlassStyle
+import com.pebblify.ui.components.LocalGlassEffectConfig
+import com.pebblify.ui.components.backdrop.backdrops.LayerBackdrop
+import com.pebblify.ui.components.backdrop.backdrops.layerBackdrop
+import com.pebblify.ui.components.backdrop.backdrops.rememberLayerBackdrop
+import com.pebblify.ui.components.isGlassAllowed
+import com.pebblify.ui.components.isGlassSupported
+import com.pebblify.data.sources.SourceConfig
+import com.pebblify.data.sources.SourceKind
+import com.pebblify.data.sources.SourceRegistry
+import com.pebblify.ui.components.ListenBrainzTokenAlert
+import com.pebblify.ui.components.MiniPlayer
+import com.pebblify.ui.components.QueueActionNotice
+import com.pebblify.ui.components.QueueActionNoticeHost
+import com.pebblify.ui.components.TopBarAccountButton
 import com.music.bitchord.ui.screens.SegmentedControl
-import com.music.bitchord.ui.components.SearchField
+import com.pebblify.ui.components.SearchField
 import com.pebblify.sharedui.resources.Res as SharedRes
 import com.pebblify.sharedui.resources.podcasts
 import com.pebblify.sharedui.resources.search_hint
 import com.pebblify.sharedui.resources.search_library_hint
-import com.music.bitchord.ui.components.TopBarDownloadButton
-import com.music.bitchord.ui.components.topBarContentPadding
-import com.music.bitchord.ui.components.AppLanguageDialog
-import com.music.bitchord.ui.components.TranslationLanguageDialog
-import com.music.bitchord.ui.components.LyricsSourcesDialog
-import com.music.bitchord.ui.components.ServerEditorHost
-import com.music.bitchord.ui.components.AnnouncementDialog
-import com.music.bitchord.ui.components.UpdateAvailableDialog
-import com.music.bitchord.ui.components.WebDavConflictAlert
-import com.music.bitchord.ui.components.FieldConfig
-import com.music.bitchord.ui.icons.BitChordIcons
+import com.pebblify.ui.components.TopBarDownloadButton
+import com.pebblify.ui.components.topBarContentPadding
+import com.pebblify.ui.components.AppLanguageDialog
+import com.pebblify.ui.components.TranslationLanguageDialog
+import com.pebblify.ui.components.LyricsSourcesDialog
+import com.pebblify.ui.components.ServerEditorHost
+import com.pebblify.ui.components.AnnouncementDialog
+import com.pebblify.ui.components.UpdateAvailableDialog
+import com.pebblify.ui.components.WebDavConflictAlert
+import com.pebblify.ui.components.FieldConfig
+import com.pebblify.ui.icons.BitChordIcons
 import androidx.media3.common.Player
-import com.music.bitchord.data.YtMusicRepository
-import com.music.bitchord.ui.player.HardwareVolume
-import com.music.bitchord.ui.player.ListenTogetherMembersSheet
-import com.music.bitchord.ui.player.NowPlayingScreen
-import com.music.bitchord.ui.player.PlayerPlatform
-import com.music.bitchord.ui.components.VolumeHud
-import com.music.bitchord.ui.components.VolumeHudOverlay
-import com.music.bitchord.ui.player.PlayerSheetMotion
-import com.music.bitchord.ui.player.PlayerPanelHost
+import com.pebblify.data.YtMusicRepository
+import com.pebblify.ui.player.HardwareVolume
+import com.pebblify.ui.player.ListenTogetherMembersSheet
+import com.pebblify.ui.player.NowPlayingScreen
+import com.pebblify.ui.player.PlayerPlatform
+import com.pebblify.ui.components.VolumeHud
+import com.pebblify.ui.components.VolumeHudOverlay
+import com.pebblify.ui.player.PlayerSheetMotion
+import com.pebblify.ui.player.PlayerPanelHost
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.foundation.layout.offset
-import com.music.bitchord.ui.components.MiniPlayerPull
+import com.pebblify.ui.components.MiniPlayerPull
 import androidx.compose.ui.layout.onSizeChanged
-import com.music.bitchord.ui.player.PlayerDock
+import com.pebblify.ui.player.PlayerDock
 import com.music.bitchord.ui.screens.DetailScreen
 import com.music.bitchord.ui.screens.AudiobookScreen
 import com.music.bitchord.ui.screens.AudiobooksScreen
@@ -392,26 +392,26 @@ import com.music.bitchord.ui.screens.LibrarySegment
 import com.music.bitchord.ui.screens.MoodGenrePlaylistsScreen
 import com.music.bitchord.ui.screens.RadioScreen
 import com.music.bitchord.ui.screens.SearchScreen
-import com.music.bitchord.data.settings.SongSort
-import com.music.bitchord.ui.replay.ReplayScreen
-import com.music.bitchord.ui.replay.cards
-import com.music.bitchord.ui.replay.ReplayShareSheet
-import com.music.bitchord.ui.replay.ReplayStories
-import com.music.bitchord.ui.replay.ReplayStoryPage
-import com.music.bitchord.ui.replay.rememberReplayState
-import com.music.bitchord.ui.theme.BitChordTheme
-import com.music.bitchord.ui.theme.rememberArtworkPalette
-import com.music.bitchord.data.canvas.AppleArtistArtRepository
-import com.music.bitchord.data.canvas.keyColors
-import com.music.bitchord.ui.theme.SystemBarIcons
-import com.music.bitchord.ui.utils.rememberIosOverscrollFactory
-import com.music.bitchord.ui.performance.resolvePerformanceRefreshRate
+import com.pebblify.data.settings.SongSort
+import com.pebblify.ui.replay.ReplayScreen
+import com.pebblify.ui.replay.cards
+import com.pebblify.ui.replay.ReplayShareSheet
+import com.pebblify.ui.replay.ReplayStories
+import com.pebblify.ui.replay.ReplayStoryPage
+import com.pebblify.ui.replay.rememberReplayState
+import com.pebblify.ui.theme.BitChordTheme
+import com.pebblify.ui.theme.rememberArtworkPalette
+import com.pebblify.data.canvas.AppleArtistArtRepository
+import com.pebblify.data.canvas.keyColors
+import com.pebblify.ui.theme.SystemBarIcons
+import com.pebblify.ui.utils.rememberIosOverscrollFactory
+import com.pebblify.ui.performance.resolvePerformanceRefreshRate
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import java.util.Locale
-import com.music.bitchord.data.settings.AccentPreset
+import com.pebblify.data.settings.AccentPreset
 
 /** A full first screen of a native YouTube Music radio before AutoPlay tops it up. */
 /** How much of an artist page's header scrolls away before the top fade begins. */
@@ -530,7 +530,7 @@ class MainActivity : AppCompatActivity() {
             // The status bar is the player's business and nobody else's: it is
             // taken off the player's own window while the player is up, and
             // put back when the player leaves — see
-            // [com.music.bitchord.ui.theme.HideStatusBar]. The activity's
+            // [com.pebblify.ui.theme.HideStatusBar]. The activity's
             // window is never touched, so nothing outside the player re-lays
             // out when the bar comes and goes.
             val darkTheme = when (theme) {
@@ -545,7 +545,7 @@ class MainActivity : AppCompatActivity() {
             // running on every recomposition of the root, which is every frame
             // the app is doing anything at all.
             val accentColor = remember(accentPreset, customAccent) {
-                com.music.bitchord.ui.pebble.PebblePalette.hex(
+                com.pebblify.ui.pebble.PebblePalette.hex(
                     if (accentPreset == AccentPreset.CUSTOM) customAccent else accentPreset.hex,
                 )
             }
@@ -561,7 +561,7 @@ class MainActivity : AppCompatActivity() {
                 // Running it unconditionally is what kept resetting the icon
                 // they had chosen from the picker.
                 if (!iconFollowsTheme) return@LaunchedEffect
-                com.music.bitchord.ui.LauncherIcon.apply(
+                com.pebblify.ui.LauncherIcon.apply(
                     context = iconContext,
                     mode = theme,
                     accent = accentPreset,
@@ -575,7 +575,7 @@ class MainActivity : AppCompatActivity() {
             // a band where text stays legible, which is the whole reason it is
             // not simply the dominant pixel.
             val adaptiveTheme by AppSettings.adaptiveTheme.collectAsStateWithLifecycle()
-            val sampledAccent = com.music.bitchord.ui.theme.AdaptiveAccent.color.value
+            val sampledAccent = com.pebblify.ui.theme.AdaptiveAccent.color.value
             val themedAccent = if (adaptiveTheme && sampledAccent != null) {
                 sampledAccent
             } else {
@@ -1087,7 +1087,7 @@ internal fun BitChordApp(
             subtitle = "Your personal soundtrack · endless",
             thumbnailUrl = flowArt,
             videoId = null,
-            browseId = com.music.bitchord.data.flow.FlowRules.FLOW_BROWSE_ID,
+            browseId = com.pebblify.data.flow.FlowRules.FLOW_BROWSE_ID,
         )
     } else {
         null
@@ -1256,7 +1256,7 @@ internal fun BitChordApp(
     }
     // Playlists imported without (or instead of) a YouTube Music account live
     // in the app's own store, and sit on the same shelf as the downloaded ones.
-    val localPlaylists by com.music.bitchord.data.spotify.LocalPlaylistStore.playlists.collectAsStateWithLifecycle()
+    val localPlaylists by com.pebblify.data.spotify.LocalPlaylistStore.playlists.collectAsStateWithLifecycle()
     // A folder is a local playlist with a flag on it, so it must not also sit
     // on the On Device shelf — it has a shelf of its own.
     //
@@ -1311,7 +1311,7 @@ internal fun BitChordApp(
             // that play nothing.
             if (openPage.songs !is UiState.Loading &&
                 (open == "local:downloads" || open == CACHE_FOLDER_BROWSE_ID || Downloads.recordIdOf(open) != null ||
-                    com.music.bitchord.data.spotify.LocalPlaylistStore.getPlaylist(open) != null)
+                    com.pebblify.data.spotify.LocalPlaylistStore.getPlaylist(open) != null)
             ) {
                 viewModel.reloadLocalDetail(open)
             }
@@ -1323,13 +1323,13 @@ internal fun BitChordApp(
         }
     }
     LaunchedEffect(webdavUrl) {
-        if (detail?.browseId == com.music.bitchord.data.webdav.WebDavConfig.BROWSE_ID) {
-            viewModel.reloadLocalDetail(com.music.bitchord.data.webdav.WebDavConfig.BROWSE_ID)
+        if (detail?.browseId == com.pebblify.data.webdav.WebDavConfig.BROWSE_ID) {
+            viewModel.reloadLocalDetail(com.pebblify.data.webdav.WebDavConfig.BROWSE_ID)
         }
     }
     LaunchedEffect(smbHost) {
-        if (detail?.browseId == com.music.bitchord.data.smb.SmbConfig.BROWSE_ID) {
-            viewModel.reloadLocalDetail(com.music.bitchord.data.smb.SmbConfig.BROWSE_ID)
+        if (detail?.browseId == com.pebblify.data.smb.SmbConfig.BROWSE_ID) {
+            viewModel.reloadLocalDetail(com.pebblify.data.smb.SmbConfig.BROWSE_ID)
         }
     }
     val controller = rememberMediaController()
@@ -1566,6 +1566,7 @@ internal fun BitChordApp(
             TAB_LIBRARY to BottomTab(libraryLabel, PebblifyIcons.LibraryFilled),
             TAB_SEARCH to BottomTab(searchLabel, PebblifyIcons.SearchFilled),
             TAB_YOU to BottomTab("You", PebblifyIcons.Person),
+            TAB_HOF to BottomTab("Hall", PebblifyIcons.StarFilled),
         )
     }
     val visibleTabDefs = tabDefs
@@ -1577,7 +1578,7 @@ internal fun BitChordApp(
     // above answers it, so this needs nothing more than the summary.
     fun uploadToWebDav(songs: List<Song>) {
         scope.launch {
-            val summary = com.music.bitchord.data.webdav.WebDavUploads.upload(context, songs)
+            val summary = com.pebblify.data.webdav.WebDavUploads.upload(context, songs)
             if (summary.total > 0) {
                 showQueueNotice(
                     context.getString(
@@ -1589,9 +1590,9 @@ internal fun BitChordApp(
                 )
             }
             if (summary.uploaded > 0 &&
-                detail?.browseId == com.music.bitchord.data.webdav.WebDavConfig.BROWSE_ID
+                detail?.browseId == com.pebblify.data.webdav.WebDavConfig.BROWSE_ID
             ) {
-                viewModel.reloadLocalDetail(com.music.bitchord.data.webdav.WebDavConfig.BROWSE_ID)
+                viewModel.reloadLocalDetail(com.pebblify.data.webdav.WebDavConfig.BROWSE_ID)
             }
         }
     }
@@ -1878,8 +1879,8 @@ internal fun BitChordApp(
      val playWithResume: (List<Song>, Int) -> Unit = { songs, index ->
          val song = songs.getOrNull(index)
          play(songs, index)
-         val pos = song?.let { com.music.bitchord.data.settings.MediaProgress.positionMs(it.videoId) } ?: 0L
-         if (song != null && pos > 0L && !com.music.bitchord.data.settings.MediaProgress.isListened(song.videoId)) {
+         val pos = song?.let { com.pebblify.data.settings.MediaProgress.positionMs(it.videoId) } ?: 0L
+         if (song != null && pos > 0L && !com.pebblify.data.settings.MediaProgress.isListened(song.videoId)) {
              scope.launch {
                  delay(1200)
                  // Only if this episode is still the one playing: another item
@@ -2578,12 +2579,12 @@ internal fun BitChordApp(
         val showId = nav.itunesPodcastId
         val sameShow = anchor == null ||
             loaded.any { it.videoId == anchor.videoId } ||
-            (showId != null && com.music.bitchord.data.settings.PodcastLibrary.recentEpisodes()
+            (showId != null && com.pebblify.data.settings.PodcastLibrary.recentEpisodes()
                 .any { it.optString("url") == anchor.videoId && it.optString("collectionId") == showId })
         val feed = if (sameShow) loaded else emptyList()
         val played = if (sameShow) showId?.let { viewModel.playedEpisodes(it) }.orEmpty() else emptyList()
         val seed = if (anchor != null) listOf(anchor) + played else played
-        val picked = com.music.bitchord.data.podcast.PodcastSmartDownload.select(feed, seed)
+        val picked = com.pebblify.data.podcast.PodcastSmartDownload.select(feed, seed)
         if (picked.isEmpty()) return
         Downloads.enqueueAll(context, picked, "Podcast")
         Toast.makeText(
@@ -3162,7 +3163,7 @@ internal fun BitChordApp(
         NowPlayingScreen(
             song = displayedSong,
             playedBy = playedBy,
-            colors = com.music.bitchord.ui.player.PlayerColorOverrides(
+            colors = com.pebblify.ui.player.PlayerColorOverrides(
                 accent = playerAccentColor?.let { Color(it) },
                 seekbar = playerSeekbarColor?.let { Color(it) },
                 text = playerTextColor?.let { Color(it) },
@@ -3205,7 +3206,7 @@ internal fun BitChordApp(
                     // leaves the timeline at C.TIME_UNSET, and scaling a
                     // tap by "unknown" is why the scrubber stopped
                     // responding on those sources. See
-                    // [com.music.bitchord.playback.claimedDurationMs].
+                    // [com.pebblify.playback.claimedDurationMs].
                     val duration = player.duration.takeIf { it > 0L }
                         ?: player.currentMediaItem?.claimedDurationMs()
                         ?: 0L
@@ -3406,7 +3407,7 @@ internal fun BitChordApp(
                         nav.replayLandingPage = ReplayStoryPage.INTRO
                         nav.showReplay = true
                     }
-                    PlaybackSourceType.EXPLORE -> if (sourceId == com.music.bitchord.data.flow.FlowRules.FLOW_BROWSE_ID) {
+                    PlaybackSourceType.EXPLORE -> if (sourceId == com.pebblify.data.flow.FlowRules.FLOW_BROWSE_ID) {
                         sheets.showFlow = true
                     } else {
                         nav.showGenres = true
@@ -3684,7 +3685,7 @@ internal fun BitChordApp(
         // The Classipod shell replaces tabs, bars and player sheets wholesale:
         // same viewModel, same controller, same stores — only the chrome
         // differs. Switching back lives in both shells' settings.
-        val appUi by com.music.bitchord.data.settings.AppSettings.appUi.collectAsStateWithLifecycle()
+        val appUi by com.pebblify.data.settings.AppSettings.appUi.collectAsStateWithLifecycle()
         // ---- The track menu ----
         // One body for all three faces of the track menu: the sheet a row's
         // ⋮ opens, the popup a held row lifts into, and the glass menu the
@@ -3704,7 +3705,7 @@ internal fun BitChordApp(
             val share: () -> Unit = {
                 val sendIntent = Intent(Intent.ACTION_SEND).apply {
                     type = "text/plain"
-                    putExtra(Intent.EXTRA_TEXT, com.music.bitchord.data.spotify.SpotifyHomeSource.shareUrl(song.videoId))
+                    putExtra(Intent.EXTRA_TEXT, com.pebblify.data.spotify.SpotifyHomeSource.shareUrl(song.videoId))
                 }
                 context.startActivity(Intent.createChooser(sendIntent, song.title))
                 sheets.songMenu.song = null
@@ -3826,7 +3827,7 @@ internal fun BitChordApp(
             // The folder this page is, when it is one. A track on a folder's
             // page can be taken back out of it; a track anywhere else cannot.
             val openFolder = detail?.browseId
-                ?.let { com.music.bitchord.data.spotify.LocalPlaylistStore.getPlaylist(it) }
+                ?.let { com.pebblify.data.spotify.LocalPlaylistStore.getPlaylist(it) }
                 ?.takeIf { it.isFolder && !fromPlayer }
             // Asked of the cache's index off the main thread as the menu opens,
             // so "Remove from cache" is only offered for a track it holds.
@@ -3870,8 +3871,8 @@ internal fun BitChordApp(
                 // server. Closed first, unlike a download — progress and
                 // the summary notice live outside the sheet.
                 onUploadToWebDav =
-                    if (com.music.bitchord.data.webdav.WebDavConfig.isConfigured(webdavUrlState.value) &&
-                        com.music.bitchord.data.webdav.WebDavUploads.isUploadable(song)
+                    if (com.pebblify.data.webdav.WebDavConfig.isConfigured(webdavUrlState.value) &&
+                        com.pebblify.data.webdav.WebDavUploads.isUploadable(song)
                     ) {
                         {
                             sheets.songMenu.song = null
@@ -3937,7 +3938,7 @@ internal fun BitChordApp(
                 onRemoveFromFolder = openFolder?.let { folder ->
                     {
                         sheets.songMenu.song = null
-                        com.music.bitchord.data.spotify.LocalPlaylistStore.removeFromFolder(folder.id, song)
+                        com.pebblify.data.spotify.LocalPlaylistStore.removeFromFolder(folder.id, song)
                         viewModel.reloadLocalDetail(folder.browseId)
                     }
                 },
@@ -4060,7 +4061,7 @@ internal fun BitChordApp(
                 onSaveArtwork = {
                     sheets.songMenu.song = null
                     scope.launch {
-                        com.music.bitchord.data.artwork.ArtworkDownload.save(context, song).fold(
+                        com.pebblify.data.artwork.ArtworkDownload.save(context, song).fold(
                             onSuccess = { name ->
                                 Toast.makeText(
                                     context,
@@ -4095,7 +4096,7 @@ internal fun BitChordApp(
                             // dozen lines, and it is the difference between a
                             // log and an answer.
                             val full = text + "\n" +
-                                com.music.bitchord.perf.PerfMonitor.report(context) + "\n"
+                                com.pebblify.perf.PerfMonitor.report(context) + "\n"
                             clipboard.setText(AnnotatedString(full))
                             // The line count, not just "copied": it is the
                             // one thing the system's own paste confirmation
@@ -4175,8 +4176,8 @@ internal fun BitChordApp(
                 },
             )
         }
-        if (appUi == com.music.bitchord.data.settings.AppUi.CLASSIPOD) {
-            com.music.bitchord.ui.classipod.ClassipodHost(
+        if (appUi == com.pebblify.data.settings.AppUi.CLASSIPOD) {
+            com.pebblify.ui.classipod.ClassipodHost(
                 darkTheme = darkTheme,
                 viewModel = viewModel,
                 // The iPod shell takes the whole snapshot, as it always has.
@@ -4558,11 +4559,11 @@ internal fun BitChordApp(
                         .graphicsLayer { alpha = topFadeAlpha },
                 )
 
-                com.music.bitchord.ui.components.OfflineBanner(
+                com.pebblify.ui.components.OfflineBanner(
                     visible = offlineActiveState.value,
                     modifier = Modifier
                         .align(Alignment.TopCenter)
-                        .padding(top = com.music.bitchord.ui.components.topBarHeight()),
+                        .padding(top = com.pebblify.ui.components.topBarHeight()),
                 )
 
                 FrostedTopBar(
@@ -5039,7 +5040,7 @@ internal fun BitChordApp(
                         // whether or not an account is signed in.
                         LaunchedEffect(player.song?.videoId) {
                             player.song?.let { s ->
-                                com.music.bitchord.data.settings.ListeningLog.record(
+                                com.pebblify.data.settings.ListeningLog.record(
                                     id = s.videoId,
                                     title = s.title,
                                     artist = s.artist,
@@ -5048,7 +5049,7 @@ internal fun BitChordApp(
                             }
                         }
                         val adaptiveOn by AppSettings.adaptiveTheme.collectAsStateWithLifecycle()
-                        com.music.bitchord.ui.theme.RememberAdaptiveAccent(
+                        com.pebblify.ui.theme.RememberAdaptiveAccent(
                             enabled = adaptiveOn,
                             imageUrl = player.song?.thumbnailUrl,
                         )
@@ -5277,9 +5278,9 @@ private fun RootPage(
     val homeShelfTitles by viewModel.homeShelfTitles.collectAsStateWithLifecycle()
     val flowLoading by viewModel.flowLoading.collectAsStateWithLifecycle()
     val flowSaved by viewModel.flowSaved.collectAsStateWithLifecycle()
-    val flowMood by com.music.bitchord.data.flow.FlowStore.mood.collectAsStateWithLifecycle()
-    val flowTuner by com.music.bitchord.data.flow.FlowStore.tuner.collectAsStateWithLifecycle()
-    val flowBanned by com.music.bitchord.data.flow.FlowStore.bannedIds.collectAsStateWithLifecycle()
+    val flowMood by com.pebblify.data.flow.FlowStore.mood.collectAsStateWithLifecycle()
+    val flowTuner by com.pebblify.data.flow.FlowStore.tuner.collectAsStateWithLifecycle()
+    val flowBanned by com.pebblify.data.flow.FlowStore.bannedIds.collectAsStateWithLifecycle()
     val results by viewModel.results.collectAsStateWithLifecycle()
     val exploreState by viewModel.explore.collectAsStateWithLifecycle()
     val podcastsState by viewModel.podcasts.collectAsStateWithLifecycle()
@@ -5368,7 +5369,7 @@ private fun RootPage(
                 likeStatuses[it.videoId] == LikeStatus.LIKE
             } == true,
             onSave = {
-                sheets.flowSaveName = if (flowMood == com.music.bitchord.data.flow.FlowMood.FLOW) {
+                sheets.flowSaveName = if (flowMood == com.pebblify.data.flow.FlowMood.FLOW) {
                     "My Flow"
                 } else {
                     "Flow · ${flowMood.label}"
@@ -5776,7 +5777,7 @@ private fun RootPage(
         // running order and nothing to tab through, so it falls to the
         // release page below.
         val localState = page.songs
-        val localSongs = (localState as? com.music.bitchord.data.model.UiState.Success)
+        val localSongs = (localState as? com.pebblify.data.model.UiState.Success)
             ?.data.orEmpty()
         // Only the Downloads folder has releases behind it: Local
         // Music is files this app never asked for, so there is
@@ -5803,7 +5804,7 @@ private fun RootPage(
                 }
             },
             onUploadToWebDav =
-                if (com.music.bitchord.data.webdav.WebDavConfig.isConfigured(webdavUrl)) {
+                if (com.pebblify.data.webdav.WebDavConfig.isConfigured(webdavUrl)) {
                     { selected -> pageActions.uploadToWebDav(selected) }
                 } else {
                     null
@@ -5825,7 +5826,7 @@ private fun RootPage(
                     QueueSource(page.title, PlaybackSourceType.BROWSE, page.browseId),
                 )
             },
-            emptyMessage = (localState as? com.music.bitchord.data.model.UiState.Error)
+            emptyMessage = (localState as? com.pebblify.data.model.UiState.Error)
                 ?.message,
             // An album or artist here is a grouping of rows rather than
             // a page, so the menu is handed the rows themselves — there
@@ -6013,7 +6014,7 @@ private fun RootPage(
                 // property declared in another module.
                 val browseId = item.browseId
                 when {
-                    browseId == com.music.bitchord.data.flow.FlowRules.FLOW_BROWSE_ID -> {
+                    browseId == com.pebblify.data.flow.FlowRules.FLOW_BROWSE_ID -> {
                         // Flow tap only opens the page — never
                         // rebuilds, never plays. BACK + tap
                         // returns to this same mix; Play and
@@ -6191,7 +6192,27 @@ private fun RootPage(
             pullState = scroll.explorePull,
             contentPadding = listPadding,
         )
+        TAB_HOF -> com.music.bitchord.ui.screens.HallOfFameScreen(
+            hof = remember {
+                com.music.bitchord.data.halloffame.HallOfFame(
+                    context.applicationContext as android.app.Application,
+                )
+            },
+            onBack = { nav.selectedTab = TAB_YOU },
+        )
         TAB_YOU -> YouScreen(
+            // Plays per day for the last seven days, oldest first — the chart at
+            // the head of the tab.
+            dailyPlays = run {
+                val entries = AppSettings.listeningLog.value
+                val day = 24L * 60 * 60 * 1000
+                val today = System.currentTimeMillis() / day
+                // Fifteen weeks: the grid draws one column per week.
+                (104 downTo 0).map { back ->
+                    val d = today - back
+                    entries.count { it.atMs / day == d }
+                }
+            },
             // Asked for on arrival, not on the History page's arrival.
             //
             // The history is fetched when something opens it, and nothing opened
@@ -6247,13 +6268,13 @@ private fun RootPage(
                 // shows, so a pill for either would be a pill
                 // that answers from somewhere else.
                 searchSource == SearchSource.SPOTIFY ->
-                    com.music.bitchord.data.model.SearchFilter.entries.filter {
-                        it != com.music.bitchord.data.model.SearchFilter.VIDEOS &&
-                            it != com.music.bitchord.data.model.SearchFilter.PODCASTS
+                    com.pebblify.data.model.SearchFilter.entries.filter {
+                        it != com.pebblify.data.model.SearchFilter.VIDEOS &&
+                            it != com.pebblify.data.model.SearchFilter.PODCASTS
                     }
-                podcastsEnabled -> com.music.bitchord.data.model.SearchFilter.entries
-                else -> com.music.bitchord.data.model.SearchFilter.entries
-                    .filter { it != com.music.bitchord.data.model.SearchFilter.PODCASTS }
+                podcastsEnabled -> com.pebblify.data.model.SearchFilter.entries
+                else -> com.pebblify.data.model.SearchFilter.entries
+                    .filter { it != com.pebblify.data.model.SearchFilter.PODCASTS }
             },
             results = results,
             loadingMore = searchLoadingMore,
@@ -6359,7 +6380,7 @@ private fun RootPage(
                     EntityType.TRACK -> {
                         // Play the track by its video id
                         pageActions.playRadio(
-                            com.music.bitchord.data.model.Song(
+                            com.pebblify.data.model.Song(
                                 videoId = entity.id,
                                 title = entity.title,
                                 artist = entity.subtitle,
@@ -6418,6 +6439,7 @@ private fun RootPage(
             signedIn = signedIn,
             state = libraryState,
             listState = scroll.library,
+            currentSong = player.song,
             // The segment is the caller's, so opening a playlist
             // over this page and coming back finds it where it
             // was left.
@@ -6621,14 +6643,14 @@ private data class PageInputs(
     val scroll: PageScrollStates,
     val viewModel: MainViewModel,
     val scope: kotlinx.coroutines.CoroutineScope,
-    val player: com.music.bitchord.playback.PlayerReads,
+    val player: com.pebblify.playback.PlayerReads,
     val nav: RootNav,
     val sheets: RootSheets,
     val podcastUi: PodcastUiState,
-    val replay: com.music.bitchord.ui.replay.ReplayState,
+    val replay: com.pebblify.ui.replay.ReplayState,
     val pageActions: PageActions,
     val detailListStates: DetailListStates,
-    val downloadedReleasesState: androidx.compose.runtime.State<List<com.music.bitchord.download.SavedCollection>>,
+    val downloadedReleasesState: androidx.compose.runtime.State<List<com.pebblify.download.SavedCollection>>,
     val flowTile: ShelfItem?,
     val folderItems: List<ShelfItem>,
     val localFavourites: List<AppSettings.LocalFavourite>,
@@ -6637,27 +6659,27 @@ private data class PageInputs(
     val localPlaylistItems: List<ShelfItem>,
     val quickPicksSongsState: androidx.compose.runtime.State<List<Song>>,
     val radioSeeds: List<ShelfItem>,
-    val replayCards: List<com.music.bitchord.ui.replay.ReplayHeroCard>,
+    val replayCards: List<com.pebblify.ui.replay.ReplayHeroCard>,
     val songSort: SongSort,
     val windowWidth: Dp,
     val quickPicksLabel: String,
     val searchLabel: String,
-    val accountState: androidx.compose.runtime.State<com.music.bitchord.data.model.Account?>,
+    val accountState: androidx.compose.runtime.State<com.pebblify.data.model.Account?>,
     val audiobooksState: androidx.compose.runtime.State<UiState<List<Audiobook>>>,
     val detailStackState: androidx.compose.runtime.State<List<DetailPage>>,
-    val filterState: androidx.compose.runtime.State<com.music.bitchord.data.model.SearchFilter>,
+    val filterState: androidx.compose.runtime.State<com.pebblify.data.model.SearchFilter>,
     val flowQueueState: androidx.compose.runtime.State<UiState<List<Song>>>,
-    val flowStatusState: androidx.compose.runtime.State<com.music.bitchord.data.flow.FlowStatus>,
+    val flowStatusState: androidx.compose.runtime.State<com.pebblify.data.flow.FlowStatus>,
     val itunesEpisodesState: androidx.compose.runtime.State<UiState<List<Song>>>,
     val libraryReplayVisibleState: androidx.compose.runtime.State<Boolean>,
-    val likeStatusesState: androidx.compose.runtime.State<Map<String, com.music.bitchord.data.model.LikeStatus>>,
+    val likeStatusesState: androidx.compose.runtime.State<Map<String, com.pebblify.data.model.LikeStatus>>,
     val offlineActiveState: androidx.compose.runtime.State<Boolean>,
     val podcastsEnabledState: androidx.compose.runtime.State<Boolean>,
     val queryState: androidx.compose.runtime.State<String>,
     val refreshingState: androidx.compose.runtime.State<Set<MainViewModel.Feed>>,
-    val savedCollectionsState: androidx.compose.runtime.State<Map<String, com.music.bitchord.download.SavedCollection>>,
+    val savedCollectionsState: androidx.compose.runtime.State<Map<String, com.pebblify.download.SavedCollection>>,
     val searchSourceState: androidx.compose.runtime.State<SearchSource>,
-    val selectedMoodGenreState: androidx.compose.runtime.State<com.music.bitchord.data.model.MoodGenre?>,
+    val selectedMoodGenreState: androidx.compose.runtime.State<com.pebblify.data.model.MoodGenre?>,
     val signedInState: androidx.compose.runtime.State<Boolean>,
     val webdavUrlState: androidx.compose.runtime.State<String>,
     val homeWithFlowState: androidx.compose.runtime.State<UiState<List<HomeShelf>>>,
@@ -6734,7 +6756,7 @@ private data class PageActions(
     val downloadIdFor: (String?) -> String?,
     val showQueueNotice: (String) -> Unit,
     val onSearchSourceChange: (SearchSource) -> Unit,
-    val setReplayPeriod: (com.music.bitchord.data.stats.ReplayPeriod) -> Unit,
+    val setReplayPeriod: (com.pebblify.data.stats.ReplayPeriod) -> Unit,
     val openByName: (browseId: String?, name: String, subtitle: String?, type: BrowseType, artwork: String?) -> Unit,
     val smartDownloadPodcast: (anchor: Song?) -> Unit,
     val uploadToWebDav: (songs: List<Song>) -> Unit,
@@ -6785,8 +6807,8 @@ private fun RootOverlays(
     songSort: SongSort,
     signedIn: () -> Boolean,
     updateNotice: AppUpdateChecker.UpdateInfo?,
-    announcement: com.music.bitchord.data.AppAnnouncements.Announcement?,
-    localPlaylists: List<com.music.bitchord.data.spotify.LocalPlaylist>,
+    announcement: com.pebblify.data.AppAnnouncements.Announcement?,
+    localPlaylists: List<com.pebblify.data.spotify.LocalPlaylist>,
     showListenTogetherMembers: Boolean,
     onDismissListenTogetherMembers: () -> Unit,
     onManageListenTogether: () -> Unit,
@@ -6855,7 +6877,7 @@ private fun RootOverlays(
         val newName = name.trim()
         val changed = newName.isNotEmpty() && newName != request.current
         BackHandler(onBack = close)
-        com.music.bitchord.ui.components.TextValueAlert(
+        com.pebblify.ui.components.TextValueAlert(
             hazeState = hazeState,
             title = request.heading,
             message = "",
@@ -7020,7 +7042,7 @@ private fun RootOverlays(
                 // reaching it from this sheet, so a listener with no account
                 // could fill a playlist and never start one.
                 if (!signedIn()) {
-                    com.music.bitchord.data.spotify.LocalPlaylistStore.savePlaylist(
+                    com.pebblify.data.spotify.LocalPlaylistStore.savePlaylist(
                         title = title,
                         songs = target,
                     )
@@ -7070,7 +7092,7 @@ private fun RootOverlays(
                     var alreadyThere = 0
                     var firstName = ""
                     picked.forEach { folder ->
-                        if (com.music.bitchord.data.spotify.LocalPlaylistStore.addToFolder(folder.id, song)) {
+                        if (com.pebblify.data.spotify.LocalPlaylistStore.addToFolder(folder.id, song)) {
                             added++
                             if (firstName.isEmpty()) firstName = folder.title
                         } else {
@@ -7093,9 +7115,9 @@ private fun RootOverlays(
             },
             onCreate = onCreate@{ title ->
                 if (!stillOpen()) return@onCreate
-                val folder = com.music.bitchord.data.spotify.LocalPlaylistStore.createFolder(title)
+                val folder = com.pebblify.data.spotify.LocalPlaylistStore.createFolder(title)
                 target?.let { song ->
-                    com.music.bitchord.data.spotify.LocalPlaylistStore.addToFolder(folder.id, song)
+                    com.pebblify.data.spotify.LocalPlaylistStore.addToFolder(folder.id, song)
                 }
                 showQueueNotice(context.getString(R.string.folder_created))
                 dismiss()
@@ -7174,23 +7196,23 @@ private fun RootOverlays(
         // A folder of the listener's own: renamed and deleted here, on the
         // device, rather than on an account that may not exist.
         val localFolder = target.browseId
-            ?.let { com.music.bitchord.data.spotify.LocalPlaylistStore.getPlaylist(it) }
+            ?.let { com.pebblify.data.spotify.LocalPlaylistStore.getPlaylist(it) }
             ?.takeIf { it.isFolder }
         BrowseActionsSheet(
             // The live answer, not the one the target was built with.
             target = target.copy(playlist = playlist),
             localCollection = localFolder?.let { folder ->
-                com.music.bitchord.ui.components.LocalCollectionActions(
+                com.pebblify.ui.components.LocalCollectionActions(
                     title = folder.title,
                     onRename = { name ->
                         sheets.browseMenu.target = null
-                        com.music.bitchord.data.spotify.LocalPlaylistStore.renamePlaylist(folder.id, name)
+                        com.pebblify.data.spotify.LocalPlaylistStore.renamePlaylist(folder.id, name)
                         // The open page carries the old name in its header.
                         viewModel.renameLocalCollection(folder.browseId, name)
                     },
                     onDelete = {
                         sheets.browseMenu.target = null
-                        com.music.bitchord.data.spotify.LocalPlaylistStore.deletePlaylist(folder.id)
+                        com.pebblify.data.spotify.LocalPlaylistStore.deletePlaylist(folder.id)
                         viewModel.closeLocalCollection(folder.browseId)
                     },
                 )
@@ -7633,7 +7655,7 @@ private fun RootOverlays(
             canSubmit = { it[0].isNotBlank() },
             testFailedRes = R.string.webdav_test_failed,
             onTest = { (url, username, password) ->
-                com.music.bitchord.data.webdav.WebDavRepository.testConnection(
+                com.pebblify.data.webdav.WebDavRepository.testConnection(
                     url.trim(),
                     username.trim(),
                     password,
@@ -7687,7 +7709,7 @@ private fun RootOverlays(
             canSubmit = { it[0].isNotBlank() && it[1].isNotBlank() },
             testFailedRes = R.string.smb_test_failed,
             onTest = { (host, share, folder, username, password) ->
-                com.music.bitchord.data.smb.SmbRepository.testConnection(
+                com.pebblify.data.smb.SmbRepository.testConnection(
                     host.trim(),
                     share.trim(),
                     folder.trim(),
@@ -7711,25 +7733,25 @@ private fun RootOverlays(
     // and mini player like every other alert. Backing out is a skip —
     // leaving the batch suspended on a dismissed dialog would hang the
     // upload with no way to reach the question again.
-    val uploadConflict by com.music.bitchord.data.webdav.WebDavUploads.conflict.collectAsStateWithLifecycle()
+    val uploadConflict by com.pebblify.data.webdav.WebDavUploads.conflict.collectAsStateWithLifecycle()
     uploadConflict?.let { req ->
         var applyToAll by remember(req) { mutableStateOf(false) }
-        val answer: (com.music.bitchord.data.webdav.WebDavUploads.Choice) -> Unit = { choice ->
+        val answer: (com.pebblify.data.webdav.WebDavUploads.Choice) -> Unit = { choice ->
             req.answer.complete(
-                com.music.bitchord.data.webdav.WebDavUploads.Resolution(choice, applyToAll),
+                com.pebblify.data.webdav.WebDavUploads.Resolution(choice, applyToAll),
             )
         }
-        BackHandler { answer(com.music.bitchord.data.webdav.WebDavUploads.Choice.SKIP) }
+        BackHandler { answer(com.pebblify.data.webdav.WebDavUploads.Choice.SKIP) }
         WebDavConflictAlert(
             hazeState = hazeState,
             fileName = req.fileName,
             showApplyToAll = req.remaining > 0,
             applyToAll = applyToAll,
             onApplyToAllChange = { applyToAll = it },
-            onOverwrite = { answer(com.music.bitchord.data.webdav.WebDavUploads.Choice.OVERWRITE) },
-            onKeepBoth = { answer(com.music.bitchord.data.webdav.WebDavUploads.Choice.KEEP_BOTH) },
-            onSkip = { answer(com.music.bitchord.data.webdav.WebDavUploads.Choice.SKIP) },
-            onDismiss = { answer(com.music.bitchord.data.webdav.WebDavUploads.Choice.SKIP) },
+            onOverwrite = { answer(com.pebblify.data.webdav.WebDavUploads.Choice.OVERWRITE) },
+            onKeepBoth = { answer(com.pebblify.data.webdav.WebDavUploads.Choice.KEEP_BOTH) },
+            onSkip = { answer(com.pebblify.data.webdav.WebDavUploads.Choice.SKIP) },
+            onDismiss = { answer(com.pebblify.data.webdav.WebDavUploads.Choice.SKIP) },
         )
     }
 
@@ -8300,13 +8322,13 @@ internal class RootSheets {
      */
     var webSession by mutableStateOf<WebSessionMode?>(null)
     /** The audiobook whose page is open; see [RootNav.replayDepth] for [audiobookDepth]. */
-    var openAudiobook: com.music.bitchord.data.audiobook.Audiobook?
+    var openAudiobook: com.pebblify.data.audiobook.Audiobook?
         get() = audiobook
         set(value) {
             if (value != null) audiobookDepth = stackDepth()
             audiobook = value
         }
-    private var audiobook by mutableStateOf<com.music.bitchord.data.audiobook.Audiobook?>(null)
+    private var audiobook by mutableStateOf<com.pebblify.data.audiobook.Audiobook?>(null)
     var audiobookDepth by mutableIntStateOf(Int.MAX_VALUE)
     /** As [RootNav.stackDepth]. */
     var stackDepth: () -> Int = { Int.MAX_VALUE }
@@ -8352,7 +8374,7 @@ internal class RootSheets {
      * Whether the download manager is open.
      *
      * Not [rememberSaveable]: the list behind it does not survive the process
-     * either (see [com.music.bitchord.download.DownloadSession]), and a sheet
+     * either (see [com.pebblify.download.DownloadSession]), and a sheet
      * restored over an empty one would be a manager with nothing to manage.
      */
     var showDownloadManager by mutableStateOf(false)
@@ -8856,6 +8878,9 @@ private const val TAB_RADIO = 2
 internal const val TAB_LIBRARY = 3
 private const val TAB_SEARCH = 4
 private const val TAB_YOU = 5
+
+/** The Hall of Fame: the people who built this. */
+private const val TAB_HOF = 6
 
 /**
  * What a tab's key is prefixed with in the content switcher above.
