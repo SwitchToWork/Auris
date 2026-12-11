@@ -50,17 +50,25 @@ internal fun AboutAppPage() {
     // already been drawn is what left two screens composed at once the last time
     // this was wired, and it is what crashed.
     var showHof by remember { mutableStateOf(false) }
-    if (showHof) {
-        val app = context.applicationContext
-        if (app is android.app.Application) {
-            com.pebblify.ui.screens.HallOfFameScreen(
-                hof = remember(app) {
-                    com.pebblify.data.halloffame.HallOfFame(app)
-                },
-                onBack = { showHof = false },
-            )
-            return
-        }
+
+    // Created unconditionally.
+    //
+    // This was inside the `if`, next to a `return` — so on the first frame the
+    // composition had no `remember` there and on the next it did. Compose keys its
+    // state by call order, and a slot that appears partway through a function is not
+    // a different value, it is a different shape: that is the crash on the seventh
+    // tap.
+    val appContext = context.applicationContext
+    val hof = remember(appContext) {
+        (appContext as? android.app.Application)
+            ?.let { com.pebblify.data.halloffame.HallOfFame(it) }
+    }
+    if (showHof && hof != null) {
+        com.pebblify.ui.screens.HallOfFameScreen(
+            hof = hof,
+            onBack = { showHof = false },
+        )
+        return
     }
 
     Column(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {

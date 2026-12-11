@@ -48,6 +48,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.statusBarsPadding
 
 /**
  * You: what this listener has actually done, on this device.
@@ -526,7 +527,16 @@ private fun StatPage(
         }
     }
 
-    Column(Modifier.fillMaxSize()) {
+    Column(
+        Modifier
+            .fillMaxSize()
+            // Clear of the status bar.
+            //
+            // This page replaces the tab rather than sitting inside its padded list,
+            // so nothing above it reserved the inset — the title drew under the clock
+            // and the two collided.
+            .statusBarsPadding(),
+    ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
