@@ -50,6 +50,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.pebblify.ui.pebble.PebbleType
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.RadioButton
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
 
 /** The Now Playing category: the player's look, its artwork and its lyrics. */
 @Composable
@@ -476,34 +485,66 @@ internal fun NowPlayingSettings(
                     onClick = { AppSettings.setAutoTranslateLyrics(!autoTranslate) },
                 )
             }
-            // Which lyric clock the panel runs on. Three, because they fail in
-            // different ways and only the ear can say which suits a recording.
+            // Which lyric clock the panel runs on.
+            //
+            // A dialog, not a switch: a control that changes on tap gives no sign
+            // of what the choices are, and the one being looked for — ArchiveTune —
+            // could not be found at all because the row only ever named the engine
+            // already running.
             val bitChordLyrics by AppSettings.bitChordLyrics.collectAsStateWithLifecycle()
             val directLyrics by AppSettings.directLyrics.collectAsStateWithLifecycle()
+            var engineDialog by remember { mutableStateOf(false) }
             val clockTitle = "Lyric timing engine"
-            row(clockTitle, "lyrics", "sync", "engine", "timing", "drift") {
+            val currentEngine = when {
+                directLyrics -> "ArchiveTune"
+                bitChordLyrics -> "BitChord"
+                else -> "Pebblify"
+            }
+            row(clockTitle, "lyrics", "sync", "engine", "timing", "drift", "archivetune") {
                 SettingsRow(
                     icon = PebblifyIcons.Palette,
                     title = clockTitle,
-                    subtitle = when {
-                        directLyrics -> "Direct — the player's own position, no prediction"
-                        bitChordLyrics -> "BitChord — told the transport state on every reading"
-                        else -> "Pebblify — estimates the rate between readings"
-                    },
-                    onClick = {
-                        // Cycles: Pebblify → BitChord → Direct → Pebblify.
-                        when {
-                            directLyrics -> {
-                                AppSettings.setDirectLyrics(false)
-                                AppSettings.setBitChordLyrics(false)
-                            }
-                            bitChordLyrics -> {
-                                AppSettings.setBitChordLyrics(false)
-                                AppSettings.setDirectLyrics(true)
-                            }
-                            else -> AppSettings.setBitChordLyrics(true)
+                    subtitle = "$currentEngine — tap to change",
+                    onClick = { engineDialog = true },
+                )
+            }
+            if (engineDialog) {
+                androidx.compose.material3.AlertDialog(
+                    onDismissRequest = { engineDialog = false },
+                    title = { Text("Lyric timing engine") },
+                    text = {
+                        Column {
+                            LyricEngineOption(
+                                name = "ArchiveTune",
+                                detail = "The player's position, 300ms ahead. No prediction — cannot drift.",
+                                selected = directLyrics,
+                                onPick = {
+                                    AppSettings.setDirectLyrics(true)
+                                    engineDialog = false
+                                },
+                            )
+                            LyricEngineOption(
+                                name = "BitChord",
+                                detail = "Told the transport state on every reading.",
+                                selected = bitChordLyrics,
+                                onPick = {
+                                    AppSettings.setBitChordLyrics(true)
+                                    engineDialog = false
+                                },
+                            )
+                            LyricEngineOption(
+                                name = "Pebblify",
+                                detail = "Estimates the rate between readings.",
+                                selected = !directLyrics && !bitChordLyrics,
+                                onPick = {
+                                    AppSettings.setDirectLyrics(false)
+                                    AppSettings.setBitChordLyrics(false)
+                                    engineDialog = false
+                                },
+                            )
                         }
                     },
+                    confirmButton = {},
                 )
             }
 
@@ -553,6 +594,41 @@ internal fun NowPlayingSettings(
                     )
                 },
                 onClick = { AppSettings.setHideSongStatus(!hideSongStatus) },
+            )
+        }
+    }
+}
+
+/**
+ * One engine in the picker.
+ *
+ * A row per engine with its trade-off spelled out, rather than a switch: the whole
+ * reason this became a dialog is that a control which changes on tap tells you
+ * nothing about what the alternatives are.
+ */
+@Composable
+private fun LyricEngineOption(
+    name: String,
+    detail: String,
+    selected: Boolean,
+    onPick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .clickable(onClick = onPick)
+            .padding(vertical = 12.dp, horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected = selected, onClick = onPick)
+        Spacer(Modifier.width(10.dp))
+        Column {
+            Text(name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+            Text(
+                detail,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
