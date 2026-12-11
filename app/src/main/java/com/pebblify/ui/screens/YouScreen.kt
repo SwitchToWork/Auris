@@ -65,8 +65,8 @@ fun YouScreen(
     isPlaying: Boolean,
     onSongClick: (List<Song>, Int) -> Unit,
     contentPadding: PaddingValues,
-    /** Plays per day for the last seven days, oldest first. */
-    weeklyPlays: List<Int> = emptyList(),
+    /** Plays per day, oldest first — the last seven drive the week chart, the rest the grid. */
+    dailyPlays: List<Int> = emptyList(),
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
@@ -159,9 +159,16 @@ fun YouScreen(
         }
 
         // The week, as bars.
-        if (weeklyPlays.any { it > 0 }) {
+        if (dailyPlays.any { it > 0 }) {
             item(key = "you:week") {
-                WeekChart(weeklyPlays)
+                WeekChart(dailyPlays.takeLast(7)) { detail = StatDetail.Unique }
+            }
+        }
+
+        // A year of listening, as a grid of days.
+        if (dailyPlays.any { it > 0 }) {
+            item(key = "you:grid") {
+                ActivityGrid(dailyPlays) { detail = StatDetail.Unique }
             }
         }
 
@@ -254,48 +261,17 @@ fun YouScreen(
     }
     }
 
-    // The list behind whichever card was tapped.
+    // A card opens a page, not a pop-up.
     val open = detail
     if (open != null) {
-        val songs = when (open) {
-            StatDetail.Played, StatDetail.Unique -> history.distinctBy { it.videoId }
-            StatDetail.Favourites -> favourites
-            StatDetail.Artists -> history
-        }
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { detail = null },
-            title = { Text(open.title) },
-            text = {
-                androidx.compose.foundation.lazy.LazyColumn(
-                    modifier = Modifier.heightIn(max = 360.dp),
-                ) {
-                    if (open == StatDetail.Artists) {
-                        items(stats.topArtists, key = { it.first }) { (name, count, _) ->
-                            Text(
-                                "$name — $count plays",
-                                style = PebbleType.row,
-                                color = pebble.ink,
-                                modifier = Modifier.padding(vertical = 6.dp),
-                            )
-                        }
-                    } else {
-                        items(songs, key = { it.videoId }) { song ->
-                            Text(
-                                "${song.title} — ${song.artist}",
-                                style = PebbleType.row,
-                                color = pebble.ink,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.padding(vertical = 6.dp),
-                            )
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                androidx.compose.material3.TextButton(onClick = { detail = null }) { Text("Close") }
-            },
+        StatPage(
+            detail = open,
+            stats = stats,
+            history = history,
+            favourites = favourites,
+            onBack = { detail = null },
         )
+        return
     }
 }
 
@@ -315,10 +291,16 @@ private enum class StatDetail(val title: String) {
  * absolute axis would draw the first as a flat line.
  */
 @Composable
-private fun WeekChart(plays: List<Int>) {
+private fun WeekChart(plays: List<Int>, onTap: () -> Unit) {
     val peak = plays.maxOrNull()?.coerceAtLeast(1) ?: 1
     val days = listOf("M", "T", "W", "T", "F", "S", "S")
-    Column(Modifier.padding(horizontal = PebbleDim.gutter, vertical = 8.dp)) {
+    Column(
+        Modifier
+            .padding(horizontal = PebbleDim.gutter, vertical = 8.dp)
+            .clip(RoundedCornerShape(PebbleDim.card))
+            .clickable(onClick = onTap)
+            .padding(PebbleDim.cardPad),
+    ) {
         Text("This week", style = PebbleType.section, color = pebble.ink)
         Spacer(Modifier.height(10.dp))
         Row(
@@ -495,6 +477,166 @@ private fun SongStatRow(
                 style = PebbleType.caption,
                 color = pebble.muted,
             )
+        }
+    }
+}
+
+/**
+ * The page a card opens.
+ *
+ * A page rather than a dialog: the list behind a number is a list you read, scroll
+ * and pick from, and a pop-up over the tab cannot do any of that. Cards with the
+ * artwork, because a row of titles is not a library — the cover is how a track is
+ * recognised at a glance.
+ */
+@Composable
+private fun StatPage(
+    detail: StatDetail,
+    stats: YouStats,
+    history: List<Song>,
+    favourites: List<Song>,
+    onBack: () -> Unit,
+) {
+    val rows: List<Triple<Song, Int, String?>> = when (detail) {
+        StatDetail.Favourites -> favourites.map { Triple(it, 0, it.thumbnailUrl) }
+        StatDetail.Artists -> stats.topArtists.map { (name, count, cover) ->
+            Triple(
+                Song(videoId = name, title = name, artist = "$count plays"),
+                count,
+                cover,
+            )
+        }
+        StatDetail.Played, StatDetail.Unique -> {
+            val counts = history.groupingBy { it.videoId }.eachCount()
+            history.distinctBy { it.videoId }
+                .map { Triple(it, counts[it.videoId] ?: 1, it.thumbnailUrl) }
+                .sortedByDescending { it.second }
+        }
+    }
+
+    Column(Modifier.fillMaxSize()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = PebbleDim.gutter, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "\u2190",
+                style = PebbleType.title,
+                color = pebble.ink,
+                modifier = Modifier.clickable(onClick = onBack).padding(end = 14.dp),
+            )
+            Column {
+                Text(detail.title, style = PebbleType.title, color = pebble.ink)
+                Text(
+                    "${rows.size} ${if (rows.size == 1) "track" else "tracks"}",
+                    style = PebbleType.caption,
+                    color = pebble.muted,
+                )
+            }
+        }
+        androidx.compose.foundation.lazy.LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(bottom = 24.dp),
+        ) {
+            items(rows, key = { it.first.videoId }) { (song, count, cover) ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = PebbleDim.gutter, vertical = 6.dp)
+                        .clip(RoundedCornerShape(PebbleDim.panel))
+                        .background(pebble.card)
+                        .padding(10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(
+                        Modifier
+                            .size(52.dp)
+                            .clip(RoundedCornerShape(PebbleDim.tile))
+                            .background(pebble.panel),
+                    ) {
+                        if (cover != null) {
+                            coil3.compose.AsyncImage(
+                                model = cover,
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                        }
+                    }
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            song.title,
+                            style = PebbleType.row,
+                            color = pebble.ink,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            song.artist,
+                            style = PebbleType.caption,
+                            color = pebble.muted,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    if (count > 0 && detail != StatDetail.Favourites) {
+                        Text(
+                            "${count}x",
+                            style = PebbleType.caption,
+                            color = pebble.muted,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * A year of listening, as GitHub draws a year of commits.
+ *
+ * One rounded square per day, darker with more plays. Weeks run down the columns,
+ * days across the rows, newest on the right. It answers a question the totals
+ * cannot: whether the listening is steady or a burst, and how long the gaps are.
+ */
+@Composable
+private fun ActivityGrid(days: List<Int>, onTap: () -> Unit) {
+    val weeks = days.chunked(7).takeLast(15)
+    val peak = days.maxOrNull()?.coerceAtLeast(1) ?: 1
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = PebbleDim.gutter, vertical = 10.dp)
+            .clip(RoundedCornerShape(PebbleDim.card))
+            .background(pebble.card)
+            .clickable(onClick = onTap)
+            .padding(PebbleDim.cardPad),
+    ) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("Listening activity", style = PebbleType.section, color = pebble.ink)
+            Text("${days.count { it > 0 }} active days", style = PebbleType.caption, color = pebble.muted)
+        }
+        Spacer(Modifier.height(12.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            weeks.forEach { week ->
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    week.forEach { count ->
+                        val t = (count.toFloat() / peak).coerceIn(0f, 1f)
+                        Box(
+                            Modifier
+                                .size(15.dp)
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(
+                                    if (count == 0) pebble.panel
+                                    else pebble.accent.copy(alpha = 0.30f + 0.70f * t),
+                                ),
+                        )
+                    }
+                }
+            }
         }
     }
 }

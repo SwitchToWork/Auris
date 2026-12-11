@@ -6194,11 +6194,12 @@ private fun RootPage(
         TAB_YOU -> YouScreen(
             // Plays per day for the last seven days, oldest first — the chart at
             // the head of the tab.
-            weeklyPlays = run {
+            dailyPlays = run {
                 val entries = AppSettings.listeningLog.value
                 val day = 24L * 60 * 60 * 1000
                 val today = System.currentTimeMillis() / day
-                (6 downTo 0).map { back ->
+                // Fifteen weeks: the grid draws one column per week.
+                (104 downTo 0).map { back ->
                     val d = today - back
                     entries.count { it.atMs / day == d }
                 }
