@@ -19,7 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.pebblify.BuildConfig
+import com.music.bitchord.BuildConfig
 import com.music.bitchord.ui.pebble.PebbleDim
 import com.music.bitchord.ui.pebble.PebblifyIcons
 import com.music.bitchord.ui.pebble.PebbleType
@@ -51,20 +51,43 @@ internal fun AboutAppPage() {
         // on and which commit it came from. That is the list a maintainer asks
         // for, and asking a listener to find it is how reports arrive without
         // it.
+        // Created here, once, before anything branches on it — the conditional
+        // remember is what broke the first version.
+        val appContext = context.applicationContext
+        val hof = remember(appContext) {
+            (appContext as? android.app.Application)?.let {
+                com.music.bitchord.data.halloffame.HallOfFame(it)
+            }
+        }
+        var showHof by remember { mutableStateOf(false) }
+        if (showHof && hof != null) {
+            com.music.bitchord.ui.screens.HallOfFameScreen(hof = hof, onBack = { showHof = false })
+            return
+        }
+
         SettingsGroup(header = "Community") {
-            val counted = com.music.bitchord.data.InstallCounter.count
+            AboutLine(
+                icon = PebblifyIcons.Person,
+                label = "Hall of Fame",
+                value = "The people who built this",
+                modifier = Modifier.clickable { if (hof != null) showHof = true },
+            )
+        }
+
+        SettingsGroup(header = "Community") {
+            val counted = com.pebblify.data.InstallCounter.count
             AboutLine(
                 icon = PebblifyIcons.Person,
                 label = "Install count",
                 // Only a number that was actually fetched. Never a guess.
                 value = when {
-                    !com.music.bitchord.data.InstallCounter.optIn -> "Off"
+                    !com.pebblify.data.InstallCounter.optIn -> "Off"
                     counted == null -> "Counting\u2026"
                     else -> "$counted installs"
                 },
                 modifier = Modifier.clickable {
-                    com.music.bitchord.data.InstallCounter.setOptIn(
-                        !com.music.bitchord.data.InstallCounter.optIn,
+                    com.pebblify.data.InstallCounter.setOptIn(
+                        !com.pebblify.data.InstallCounter.optIn,
                     )
                 },
             )
