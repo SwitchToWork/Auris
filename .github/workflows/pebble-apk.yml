@@ -73,7 +73,15 @@ concurrency:
   # removed — so grouping by ref is enough, and a stuck run on one ref can no
   # longer block another.
   group: pebble-apk-${{ github.ref }}
-  cancel-in-progress: true
+  # A running build finishes.
+  #
+  # This was true, so every push killed the build already running on that branch —
+  # and with each change going to two branches, one edit cancelled two builds. That is
+  # why so many runs end as "cancelled" and why an APK kept never arriving: the code
+  # was fine, the build was being shot in the head before it could produce one.
+  #
+  # GitHub still keeps only one waiting run per group, so nothing queues up.
+  cancel-in-progress: false
 
 jobs:
   apk:
@@ -89,7 +97,18 @@ jobs:
         with:
           java-version: "21"
           distribution: "temurin"
-          cache: gradle
+
+      # Gradle's own action, not setup-java's `cache: gradle`.
+      #
+      # That cache only holds downloaded dependencies — the jars and poms. It
+      # does not hold compiled classes, so every run recompiled all ~1,100 Kotlin
+      # files and re-ran R8 from zero. This action caches the build cache as
+      # well, which is where the compiled outputs live, so a run that changes two
+      # files stops rebuilding the other twenty modules.
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
 
       - name: Make the wrapper executable
         run: chmod +x gradlew
@@ -116,7 +135,9 @@ jobs:
       - name: Build the debug APK
         run: |
           set -o pipefail
-          ./gradlew :app:assembleDevRelease --stacktrace --no-daemon 2>&1 | tee build.log
+          start=$(date +%s)
+          ./gradlew :app:assembleDevRelease --stacktrace 2>&1 | tee build.log
+          echo "BUILD_SECONDS=$(( $(date +%s) - start ))" >> "$GITHUB_ENV"
 
       # A failed first build is the expected outcome for code that has never
       # been through a compiler. Printing the errors into the run summary means
@@ -130,6 +151,10 @@ jobs:
             echo "# Last build"
             echo ""
             echo "Run $GITHUB_RUN_NUMBER · commit ${GITHUB_SHA:0:7} · status **${{ job.status }}**"
+            if [ -n "$BUILD_SECONDS" ]; then
+              echo ""
+              echo "Gradle took $(( BUILD_SECONDS / 60 ))m $(( BUILD_SECONDS % 60 ))s."
+            fi
             echo ""
             if grep -qE "^e: |error:|FAILURE:" build.log 2>/dev/null; then
               echo "## Errors"
