@@ -501,7 +501,13 @@ private fun StatPage(
         StatDetail.Favourites -> favourites.map { Triple(it, 0, it.thumbnailUrl) }
         StatDetail.Artists -> stats.topArtists.map { (name, count, cover) ->
             Triple(
-                Song(videoId = name, title = name, artist = "$count plays"),
+                Song(
+                    videoId = name,
+                    title = name,
+                    artist = "$count plays",
+                    thumbnailUrl = cover,
+                    fromAutoplay = false,
+                ),
                 count,
                 cover,
             )
