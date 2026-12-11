@@ -261,7 +261,15 @@ class PlayerDock {
         val pill = miniPillInWindow() ?: return 0f
         if (pill.top <= 1f) return 0f
         val progress = panelProgress(pill)
-        val pillCorner = pill.height / 2f * (1f - progress)
+        // Never rounder than the sheet's own corner.
+        //
+        // This was pill.height / 2 at rest, which is a full pill — so the whole
+        // panel went completely round as it closed and then squared off a moment
+        // later. The pill's radius belongs to the mini player's bar, which is a
+        // different surface; the panel is a sheet and keeps a sheet's corner at
+        // every point of the way down.
+        val pillCorner = (pill.height / 2f * (1f - progress))
+            .coerceAtMost(sheetCornerPx.takeIf { it > 0f } ?: (pill.height / 2f))
         // The top corners stay rounded while the panel rises, as a sheet's
         // do, and square off only as it covers the whole screen.
         val sheetCorner = sheetCornerPx *
