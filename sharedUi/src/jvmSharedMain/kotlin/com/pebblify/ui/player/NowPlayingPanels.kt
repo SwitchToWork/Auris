@@ -31,6 +31,7 @@ import com.pebblify.data.model.Song
 import com.pebblify.playback.PlaybackPosition
 import com.pebblify.data.settings.LastPlayerScreen
 import com.pebblify.data.lyrics.withSyntheticWords
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 /**
  * Which surface the portrait player is showing — the sleeve, the lyrics or the
@@ -212,8 +213,25 @@ internal fun BoxScope.PortraitLyricsPane(
         // carries this app's translation, offset, picking and controls, and replacing
         // it wholesale to gain a renderer would lose all of them. The engine draws;
         // everything around it stays ours.
-        if (com.pebblify.data.settings.AppSettings.appleLyrics.value) {
-            val appleLines = remember(lyrics.orEmpty()) { lyrics.orEmpty().toAppleLines() }
+        val useApple by PlayerSettings.appleLyrics.collectAsStateWithLifecycle()
+        if (useApple) {
+            val appleLines = remember(lyrics, lyricsTranslation.subLines) {
+                lyrics.orEmpty().toAppleLines(lyricsTranslation.subLines)
+            }
+
+            // The engine's own clock, scaled to this recording.
+            //
+            // A sheet timed against the studio release cannot follow a slowed remix —
+            // the tempo differs, so the error is a rate and it grows every second. The
+            // engine takes a playbackRate for exactly this; an offset cannot correct a
+            // rate, which is why five earlier attempts at this did not help.
+            val manualSpeed by PlayerSettings.lyricsSpeed.collectAsStateWithLifecycle()
+            val engineRate = remember(lyrics, song.durationText, manualSpeed) {
+                lyricRate(
+                    audioDurationMs = durationTextMs(song.durationText),
+                    sheetLastMs = lyrics.orEmpty().lastOrNull()?.timeMs ?: 0L,
+                ) * manualSpeed
+            }
             top.met6.amll.AppleMusicLyricPlayer(
                 lyricLines = appleLines,
                 currentTimeMs = lyricsPlayhead.positionMs,
@@ -225,8 +243,11 @@ internal fun BoxScope.PortraitLyricsPane(
                     enableFrameInterpolation = true,
                     // Scales the lyric clock, which is the correct answer for a
                     // slowed remix rather than an offset that cannot follow one.
-                    playbackRate = 1f,
+                    playbackRate = engineRate,
                 ),
+                // Our own switches, not the engine's defaults.
+                showTranslation = lyricsTranslation.showingTranslation,
+                showRomanization = lyricsTranslation.showingRomanization,
                 onLineClick = { line -> onSeekToLine(line.startTime) },
             )
             return@LyricsTranslationMotion

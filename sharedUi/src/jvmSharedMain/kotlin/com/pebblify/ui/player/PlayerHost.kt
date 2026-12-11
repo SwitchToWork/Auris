@@ -221,6 +221,9 @@ interface PlayerSettingsSource {
     /** The hand correction on the lyrics' clock; 1 is none. */
     val lyricsSpeed: StateFlow<Float>
 
+    /** Draw with Apple Music's engine rather than this app's own renderer. */
+    val appleLyrics: StateFlow<Boolean>
+
     fun setLyricsSpeed(value: Float)
     val lyricsSourceOrder: StateFlow<List<LyricsSource>>
     val meteredConnection: StateFlow<Boolean?>
