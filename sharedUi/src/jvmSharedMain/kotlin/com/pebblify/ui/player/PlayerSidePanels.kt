@@ -59,11 +59,14 @@ fun LyricsSidePanel(
     // A slowed remix plays the same song slower, and a sheet timed against the studio
     // release therefore drifts further out every second. Scaling is the only thing
     // that corrects a rate; an offset corrects a shift.
-    val lyricRate = remember(lyrics, song.durationText) {
+    // The hand correction multiplies the automatic one, so a sheet that is right on
+    // its own is untouched at 1.
+    val manualSpeed by PlayerSettings.lyricsSpeed.collectAsStateWithLifecycle()
+    val lyricRate = remember(lyrics, song.durationText, manualSpeed) {
         lyricRate(
             audioDurationMs = durationTextMs(song.durationText),
             sheetLastMs = lyrics.orEmpty().lastOrNull()?.timeMs ?: 0L,
-        )
+        ) * manualSpeed
     }
     val lyricsPlayhead = rememberLyricPlayhead(position, lineSynced = lineSynced, rate = lyricRate)
     val seekToLyric: (Long) -> Unit = { lineTimeMs ->

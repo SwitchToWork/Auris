@@ -4,18 +4,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.unit.IntSize
-import com.music.bitchord.data.canvas.CanvasArtwork
-import com.music.bitchord.data.listentogether.PartyMember
-import com.music.bitchord.data.lyrics.LyricLine
-import com.music.bitchord.data.lyrics.LyricsSource
-import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.settings.AudioQuality
-import com.music.bitchord.data.settings.AutomixPanelState
-import com.music.bitchord.data.settings.LastPlayerScreen
-import com.music.bitchord.data.settings.SmartAnalysis
-import com.music.bitchord.data.settings.MixBlend
-import com.music.bitchord.data.settings.TransitionWindow
-import com.music.bitchord.playback.smart.AutomixOverride
+import com.pebblify.data.canvas.CanvasArtwork
+import com.pebblify.data.listentogether.PartyMember
+import com.pebblify.data.lyrics.LyricLine
+import com.pebblify.data.lyrics.LyricsSource
+import com.pebblify.data.model.Song
+import com.pebblify.data.settings.AudioQuality
+import com.pebblify.data.settings.AutomixPanelState
+import com.pebblify.data.settings.LastPlayerScreen
+import com.pebblify.data.settings.SmartAnalysis
+import com.pebblify.data.settings.MixBlend
+import com.pebblify.data.settings.TransitionWindow
+import com.pebblify.playback.smart.AutomixOverride
 import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -134,7 +134,7 @@ interface PlayerHost {
      * One list, two sources: the catalogue's answer and the device's own
      * songs, with the device's copy first where both have one — a song the
      * listener downloaded is a song they can hear without a network. The
-     * platform reads both; [QueueSearch][com.music.bitchord.playback.QueueSearch]
+     * platform reads both; [QueueSearch][com.pebblify.playback.QueueSearch]
      * decides what the two lists mean together, so the rule is one rule.
      *
      * A platform with no catalogue answers with the device's songs and
@@ -152,7 +152,7 @@ interface PlayerHost {
      */
     suspend fun queueSuggestions(
         song: Song,
-        mode: com.music.bitchord.playback.QueueSuggestion,
+        mode: com.pebblify.playback.QueueSuggestion,
     ): List<Song> = emptyList()
 }
 
@@ -217,6 +217,11 @@ interface PlayerSettingsSource {
     val liveBlur: StateFlow<Boolean>
     val textGlow: StateFlow<Boolean>
     val lyricsOffsetMs: StateFlow<Int>
+
+    /** The hand correction on the lyrics' clock; 1 is none. */
+    val lyricsSpeed: StateFlow<Float>
+
+    fun setLyricsSpeed(value: Float)
     val lyricsSourceOrder: StateFlow<List<LyricsSource>>
     val meteredConnection: StateFlow<Boolean?>
     val preferUsbDac: StateFlow<Boolean>

@@ -53,18 +53,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.sharedui.resources.*
-import com.music.bitchord.ui.utils.containSheetGestures
-import com.music.bitchord.ui.components.liveMenuFrost
-import com.music.bitchord.ui.components.optimizedHazeEffect
-import com.music.bitchord.ui.haptics.Haptic
-import com.music.bitchord.ui.haptics.rememberHaptics
+import com.pebblify.ui.utils.containSheetGestures
+import com.pebblify.ui.components.liveMenuFrost
+import com.pebblify.ui.components.optimizedHazeEffect
+import com.pebblify.ui.haptics.Haptic
+import com.pebblify.ui.haptics.rememberHaptics
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials
 import java.util.Locale
 import kotlin.math.roundToInt
-import com.music.bitchord.ui.pebble.PebbleType
-import com.music.bitchord.ui.pebble.PebbleDim
+import com.pebblify.ui.pebble.PebbleType
+import com.pebblify.ui.pebble.PebbleDim
+import androidx.compose.foundation.layout.Alignment
+import androidx.compose.material3.TextButton
 
 private val ControlShape = RoundedCornerShape(22.dp)
 private const val StepMs = 100
@@ -106,6 +108,38 @@ internal fun LyricsOffsetSheet(
                 .fillMaxWidth()
                 .padding(start = 4.dp, top = 3.dp, bottom = 14.dp),
         )
+
+        // How fast the sheet runs, next to how far it is shifted.
+        //
+        // Two different errors: an offset moves every line by the same amount, and a
+        // speed changes how fast they advance. A slowed remix needs the second, and
+        // the automatic ratio cannot always tell — a sheet with no length has nothing
+        // to measure.
+        val speed by PlayerSettings.lyricsSpeed.collectAsStateWithLifecycle()
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 4.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                "Lyrics speed",
+                style = PebbleType.caption,
+                color = Color.White.copy(alpha = 0.55f),
+                modifier = Modifier.weight(1f),
+            )
+            TextButton(onClick = { PlayerSettings.setLyricsSpeed(speed - 0.05f) }) {
+                Text("\u2212")
+            }
+            Text(
+                String.format("%.2f\u00d7", speed),
+                style = PebbleType.row,
+                color = Color.White,
+            )
+            TextButton(onClick = { PlayerSettings.setLyricsSpeed(speed + 0.05f) }) {
+                Text("+")
+            }
+        }
 
         Column(
             modifier = Modifier

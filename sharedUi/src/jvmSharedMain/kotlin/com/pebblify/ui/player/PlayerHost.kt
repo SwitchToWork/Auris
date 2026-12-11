@@ -217,6 +217,11 @@ interface PlayerSettingsSource {
     val liveBlur: StateFlow<Boolean>
     val textGlow: StateFlow<Boolean>
     val lyricsOffsetMs: StateFlow<Int>
+
+    /** The hand correction on the lyrics' clock; 1 is none. */
+    val lyricsSpeed: StateFlow<Float>
+
+    fun setLyricsSpeed(value: Float)
     val lyricsSourceOrder: StateFlow<List<LyricsSource>>
     val meteredConnection: StateFlow<Boolean?>
     val preferUsbDac: StateFlow<Boolean>

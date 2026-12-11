@@ -9,18 +9,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.bitchord.data.lyrics.LyricLine
-import com.music.bitchord.data.lyrics.LyricsSource
-import com.music.bitchord.data.model.Song
-import com.music.bitchord.playback.PlaybackPosition
+import com.pebblify.data.lyrics.LyricLine
+import com.pebblify.data.lyrics.LyricsSource
+import com.pebblify.data.model.Song
+import com.pebblify.playback.PlaybackPosition
 import com.pebblify.sharedui.resources.*
-import com.music.bitchord.ui.LyricsProviderState
-import com.music.bitchord.ui.haptics.rememberHaptics
+import com.pebblify.ui.LyricsProviderState
+import com.pebblify.ui.haptics.rememberHaptics
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
-import com.music.bitchord.data.lyrics.withSyntheticWords
+import com.pebblify.data.lyrics.withSyntheticWords
 
 // The player's lyrics and queue, standing on their own outside it: what a
 // window shows in a column beside the page, the way Apple Music's sidebar
@@ -53,7 +53,22 @@ fun LyricsSidePanel(
     // A sheet with word timings needs no lead; a line-synced one gets ArchiveTune's
     // 300ms so the line turns just before the singer starts.
     val lineSynced = remember(lyrics) { lyrics.orEmpty().none { it.words.isNotEmpty() } }
-    val lyricsPlayhead = rememberLyricPlayhead(position, lineSynced = lineSynced)
+
+    // The sheet's own clock, scaled to the audio's.
+    //
+    // A slowed remix plays the same song slower, and a sheet timed against the studio
+    // release therefore drifts further out every second. Scaling is the only thing
+    // that corrects a rate; an offset corrects a shift.
+    // The hand correction multiplies the automatic one, so a sheet that is right on
+    // its own is untouched at 1.
+    val manualSpeed by PlayerSettings.lyricsSpeed.collectAsStateWithLifecycle()
+    val lyricRate = remember(lyrics, song.durationText, manualSpeed) {
+        lyricRate(
+            audioDurationMs = durationTextMs(song.durationText),
+            sheetLastMs = lyrics.orEmpty().lastOrNull()?.timeMs ?: 0L,
+        ) * manualSpeed
+    }
+    val lyricsPlayhead = rememberLyricPlayhead(position, lineSynced = lineSynced, rate = lyricRate)
     val seekToLyric: (Long) -> Unit = { lineTimeMs ->
         onSeek(adjustedLyricsSeekTarget(lineTimeMs, lyricsOffsetMs))
     }
@@ -161,4 +176,21 @@ fun QueueSidePanel(
         onClear = onClear,
         modifier = modifier,
     )
+}
+
+/**
+ * A duration written as "m:ss" or "h:mm:ss", in milliseconds.
+ *
+ * The player does not report a duration on the position it publishes, and the row
+ * that carried this song does. Zero means unknown, which [lyricRate] treats as "no
+ * scaling".
+ */
+private fun durationTextMs(text: String?): Long {
+    val parts = text?.trim()?.split(':') ?: return 0L
+    if (parts.size !in 2..3) return 0L
+    val numbers = parts.map { it.toLongOrNull() ?: return 0L }
+    return when (numbers.size) {
+        2 -> (numbers[0] * 60 + numbers[1]) * 1_000
+        else -> (numbers[0] * 3_600 + numbers[1] * 60 + numbers[2]) * 1_000
+    }
 }
