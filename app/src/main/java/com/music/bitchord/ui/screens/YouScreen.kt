@@ -78,6 +78,24 @@ fun YouScreen(
     // Counted once per change of the two lists rather than on every frame.
     val stats = remember(history, favourites) { buildStats(history, favourites) }
 
+    // A card opens a page, not a pop-up.
+    //
+    // Checked before the list, not after it. Returning at the end of the function
+    // left the tab's own list already emitted, so the detail page was drawn over
+    // the You tab instead of in place of it — two screens at once, which is the
+    // glitching that was visible during the transition.
+    val open = detail
+    if (open != null) {
+        StatPage(
+            detail = open,
+            stats = stats,
+            history = history,
+            favourites = favourites,
+            onBack = { detail = null },
+        )
+        return
+    }
+
     // The wash is the screen's background, not the first row's.
     //
     // Inside the list it began where the list began — below the status bar — and
@@ -261,18 +279,6 @@ fun YouScreen(
     }
     }
 
-    // A card opens a page, not a pop-up.
-    val open = detail
-    if (open != null) {
-        StatPage(
-            detail = open,
-            stats = stats,
-            history = history,
-            favourites = favourites,
-            onBack = { detail = null },
-        )
-        return
-    }
 }
 
 /** The four cards, as the questions they stand for. */
