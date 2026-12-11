@@ -239,29 +239,19 @@ internal class SleeveGeometry(
     // The banner's dissolve, firmed up into the cover's hard edge as
     // it docks.
     fun sleeveShown(): Float = bannerShown() * dockT()
-    fun sleeveCorner(): Dp {
-        // Pebble's panel radius, and it stays there.
-        //
-        // Two different mistakes lived in this one expression. The corner was
-        // multiplied by (1 - sleeveShown()), so it faded to zero as the sleeve
-        // came in — which squared the artwork off when the player was CLOSED,
-        // because closed counts as fully shown. That is fixed by returning the
-        // mini art's corner when docked.
-        //
-        // It was still wrong when OPEN: fully expanded, the sleeve is fully shown,
-        // so the same factor drove the corner to zero again and the big cover sat
-        // there with square corners in a player where every other surface is a
-        // rounded card — and squarer than the thumbnail it grew out of.
-        //
-        // The fade had a reason: the banner's picture is edge to edge, and corners
-        // on a full-bleed image look like a mistake. But the artwork here is a card
-        // with a margin, not a bleed, and a card has corners. One radius at both
-        // ends of the flight, and nothing that goes to zero.
-        val d = dock ?: return SLEEVE_CORNER
-        val t = dockT()
-        if (t >= 1f) return d.miniArtCorner()
-        return lerp(d.miniArtCorner(), SLEEVE_CORNER, t)
-    }
+    /**
+     * The artwork's corner, as a share of its own size.
+     *
+     * This is what makes the flight seamless. The mini player's art is rounded by
+     * 30% of its width — a 48dp thumbnail with a 14dp corner. The full player's
+     * was a fixed 22dp, which on a 300dp cover is 7%: the same number of
+     * millimetres and a completely different shape, so the artwork visibly squared
+     * off as it grew.
+     *
+     * A share of the size is the same roundness at every size, which is why there
+     * is nothing left to interpolate — and why the two ends cannot disagree.
+     */
+    fun sleeveCornerFraction(): Float = SLEEVE_CORNER_FRACTION
 }
 
 /**
@@ -401,7 +391,7 @@ internal fun BoxScope.PortraitSleeve(
                 } else {
                     0f
                 }
-                shape = dockFrame.cornerShape(geometry.sleeveCorner())
+                shape = RoundedCornerShape(percent = (geometry.sleeveCornerFraction() * 100).roundToInt())
                 // What `.shadow` did: it clips only when it casts.
                 clip = art.loaded
             }
@@ -409,7 +399,7 @@ internal fun BoxScope.PortraitSleeve(
                 // Clipped a second time, as `.shadow` and then
                 // `.clip` always did: a card's anti-aliased corners
                 // come out as they did before the banner moved in.
-                shape = dockFrame.cornerShape(geometry.sleeveCorner())
+                shape = RoundedCornerShape(percent = (geometry.sleeveCornerFraction() * 100).roundToInt())
                 clip = true
                 // The mask below erases part of what this layer
                 // drew, which it can only do in a buffer of its own.
@@ -639,9 +629,12 @@ internal fun BoxScope.PortraitSleeve(
                     // A scale of zero would divide into nothing and
                     // leave the radius infinite, which is not a
                     // shape anything can draw.
-                    val radius = geometry.sleeveCorner()
-                    if (cardZoom < 0.999f && radius > 0.dp && scale > 0.01f) {
-                        shape = RoundedCornerShape(radius / scale)
+                    // The same share of the size as everywhere else, so the
+                    // zoom cannot change how round the corners look.
+                    if (cardZoom < 0.999f && scale > 0.01f) {
+                        shape = RoundedCornerShape(
+                            percent = (geometry.sleeveCornerFraction() * 100).roundToInt(),
+                        )
                         clip = true
                     }
                     // Cropped, the crop grows at the bottom rather
@@ -963,5 +956,11 @@ internal fun bannerDissolveRamp(startY: Float, endY: Float): Brush {
     return Brush.verticalGradient(colorStops = colorStops, startY = startY, endY = endY)
 }
 
-/** The artwork's corner in the open player — the panel's radius. */
-private val SLEEVE_CORNER = 22.dp
+/**
+ * The artwork's corner, as a share of its own width.
+ *
+ * Taken from the mini player, which rounds its thumbnail by 30% — the roundness
+ * that was reported as correct. Anything else makes the artwork change shape as it
+ * flies between the two, which is what the transition was showing.
+ */
+private const val SLEEVE_CORNER_FRACTION = 0.30f
