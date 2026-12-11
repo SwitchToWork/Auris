@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.Alignment
 
 /**
  * The cover, blurred, behind a screen's header.
@@ -56,6 +57,39 @@ fun PebbleWash(
                 .background(
                     Brush.verticalGradient(
                         listOf(Color.Transparent, pebble.bg.copy(alpha = 0.65f), pebble.bg),
+                    ),
+                ),
+        )
+        // The same light from below.
+        //
+        // The page has a wash at the top and nothing at the bottom, so it reads as
+        // lit from one side. This mirrors it: the cover again, blurred, sitting
+        // under the mini player and fading up into the page.
+        //
+        // A quarter rather than two fifths, and a little fainter — the bottom of
+        // the screen already carries the mini player and the navigation, and a wash
+        // as strong as the header's takes contrast away from both.
+        if (cover != null) {
+            coil3.compose.AsyncImage(
+                model = cover,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .align(androidx.compose.ui.Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .fillMaxHeight(0.28f)
+                    .blur(48.dp)
+                    .alpha(0.22f),
+            )
+        }
+        Box(
+            Modifier
+                .align(androidx.compose.ui.Alignment.BottomCenter)
+                .fillMaxWidth()
+                .fillMaxHeight(0.28f)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(pebble.bg, pebble.bg.copy(alpha = 0.65f), Color.Transparent),
                     ),
                 ),
         )
