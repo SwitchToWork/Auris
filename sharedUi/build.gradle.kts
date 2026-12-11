@@ -77,6 +77,17 @@ kotlin {
             api("org.jetbrains.compose.components:components-resources:$cmp")
             api("org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose:2.8.4")
             api("io.coil-kt.coil3:coil-compose:3.0.4")
+            // Apple Music's lyric engine, MIT-licensed.
+            //
+            // The thing the earlier attempt lacked: a TTML parser for Apple Music's
+            // own format, word-by-word gradient fill, spring scroll, scale, blur and
+            // glow — and two settings that matter more than any of those.
+            //
+            // `enableFrameInterpolation` fills the frames between position readings,
+            // which is what makes the words move with the voice rather than stepping
+            // twice a second. `playbackRate` scales the whole lyric clock, which is
+            // the only correct answer for a slowed or sped-up remix.
+            api("top.met6:applemusic-like-lyrics:0.1.0")
             api("dev.chrisbanes.haze:haze:1.3.1")
             api("dev.chrisbanes.haze:haze-materials:1.3.1")
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
