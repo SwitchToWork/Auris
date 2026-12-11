@@ -474,10 +474,17 @@ internal fun BoxScope.PortraitSleeve(
                     scaleX = scale
                     scaleY = scale
                     translationX = trackMotion.offset() * (1f - p()) * share * t
-                    // Its own corners only once it is smaller than
-                    // the sleeve; as the whole card it takes the
-                    // sleeve's clip, as it always did.
-                    shape = TileShape
+                    // Its own corners only once it is smaller than the
+                    // sleeve; as the whole card it takes the sleeve's clip.
+                    //
+                    // The same share of its size as the sleeve, not
+                    // [TileShape]'s fixed 12dp. A fixed radius is a different
+                    // roundness at every size, so during the flight the picture
+                    // was rounder or squarer than both ends it travels between —
+                    // which is the change of shape that was still visible.
+                    shape = RoundedCornerShape(
+                        percent = (geometry.sleeveCornerFraction() * 100).roundToInt(),
+                    )
                     clip = share > 0f
                 }
                 .background(Color.Black.copy(alpha = 0.18f)),
