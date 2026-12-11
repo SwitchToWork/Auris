@@ -251,7 +251,7 @@ internal class SleeveGeometry(
      * A share of the size is the same roundness at every size, which is why there
      * is nothing left to interpolate — and why the two ends cannot disagree.
      */
-    fun sleeveCornerFraction(): Float = SLEEVE_CORNER_FRACTION
+    fun sleeveCornerShape(): androidx.compose.ui.graphics.Shape = SleeveCorner
 }
 
 /**
@@ -391,7 +391,7 @@ internal fun BoxScope.PortraitSleeve(
                 } else {
                     0f
                 }
-                shape = RoundedCornerShape(percent = (geometry.sleeveCornerFraction() * 100).roundToInt())
+                shape = geometry.sleeveCornerShape()
                 // What `.shadow` did: it clips only when it casts.
                 clip = art.loaded
             }
@@ -399,7 +399,7 @@ internal fun BoxScope.PortraitSleeve(
                 // Clipped a second time, as `.shadow` and then
                 // `.clip` always did: a card's anti-aliased corners
                 // come out as they did before the banner moved in.
-                shape = RoundedCornerShape(percent = (geometry.sleeveCornerFraction() * 100).roundToInt())
+                shape = geometry.sleeveCornerShape()
                 clip = true
                 // The mask below erases part of what this layer
                 // drew, which it can only do in a buffer of its own.
@@ -482,9 +482,7 @@ internal fun BoxScope.PortraitSleeve(
                     // roundness at every size, so during the flight the picture
                     // was rounder or squarer than both ends it travels between —
                     // which is the change of shape that was still visible.
-                    shape = RoundedCornerShape(
-                        percent = (geometry.sleeveCornerFraction() * 100).roundToInt(),
-                    )
+                    shape = geometry.sleeveCornerShape()
                     clip = share > 0f
                 }
                 .background(Color.Black.copy(alpha = 0.18f)),
@@ -639,9 +637,7 @@ internal fun BoxScope.PortraitSleeve(
                     // The same share of the size as everywhere else, so the
                     // zoom cannot change how round the corners look.
                     if (cardZoom < 0.999f && scale > 0.01f) {
-                        shape = RoundedCornerShape(
-                            percent = (geometry.sleeveCornerFraction() * 100).roundToInt(),
-                        )
+                        shape = geometry.sleeveCornerShape()
                         clip = true
                     }
                     // Cropped, the crop grows at the bottom rather
@@ -964,10 +960,24 @@ internal fun bannerDissolveRamp(startY: Float, endY: Float): Brush {
 }
 
 /**
- * The artwork's corner, as a share of its own width.
+ * The artwork's corner: a share of its own size, capped.
  *
- * Taken from the mini player, which rounds its thumbnail by 30% — the roundness
- * that was reported as correct. Anything else makes the artwork change shape as it
- * flies between the two, which is what the transition was showing.
+ * The share alone was wrong at full size. 30% is right on a 48dp thumbnail — the
+ * roundness reported as correct — but the open player's cover is over 300dp wide,
+ * so the same share became a radius of more than 100dp and the artwork read as an
+ * oval rather than a card.
+ *
+ * A cap keeps the two ends agreeing while the artwork is small, and stops the big
+ * one becoming a capsule. [SLEEVE_CORNER_MAX] is the most a card in this app rounds.
  */
+private object SleeveCorner : androidx.compose.ui.graphics.CornerSize {
+    override fun toPx(shapeSize: androidx.compose.ui.geometry.Size, density: androidx.compose.ui.unit.Density): Float =
+        (shapeSize.minDimension * SLEEVE_CORNER_FRACTION)
+            .coerceAtMost(with(density) { SLEEVE_CORNER_MAX.toPx() })
+}
+
+/** The share the mini player rounds its thumbnail by. */
 private const val SLEEVE_CORNER_FRACTION = 0.30f
+
+/** The most the artwork rounds, however large it gets. */
+private val SLEEVE_CORNER_MAX = 30.dp
