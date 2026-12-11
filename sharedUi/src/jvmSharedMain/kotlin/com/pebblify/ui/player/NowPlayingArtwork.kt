@@ -386,7 +386,14 @@ internal fun BoxScope.PortraitSleeve(
                 // collapse, once the dissolve has all but gone. Let
                 // go of on the way to the mini player, whose cover
                 // sits flat in its bar.
-                shadowElevation = if (art.loaded) {
+                // Gated on the panel actually being open, like the rim.
+                //
+                // The expression below fades the shadow out as the sleeve comes in,
+                // but it does not reach zero until the sleeve is fully shown — so a
+                // collapsed player still cast 10dp over its own pill, and the shadow
+                // appeared on landing and then vanished. That is the edge you see
+                // come and go.
+                shadowElevation = if (art.loaded && dockT() < 0.999f) {
                     10.dp.toPx() * (1f - 2f * shown).coerceAtLeast(0f) * dockT()
                 } else {
                     0f
