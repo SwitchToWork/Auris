@@ -10,7 +10,7 @@ import coil3.disk.DiskCache
 import coil3.disk.directory
 import coil3.memory.MemoryCache
 import coil3.request.crossfade
-import com.music.bitchord.auth.AuthStore
+import com.pebblify.auth.AuthStore
 import com.music.bitchord.data.CrashLog
 import com.music.bitchord.data.sources.mornye.SflxCatalog
 import com.music.bitchord.data.DebugLog
@@ -20,18 +20,18 @@ import com.music.bitchord.data.lyrics.LyricsTranslation
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.ui.ComposeUiFlags
 import androidx.compose.ui.ExperimentalComposeUiApi
-import com.music.bitchord.ui.components.backdrop.GlassShaderWarmup
-import com.music.bitchord.ui.components.isLowRamDevice
-import com.music.bitchord.ui.player.AndroidPlayerHost
-import com.music.bitchord.ui.player.PlayerPlatform
+import com.pebblify.ui.components.backdrop.GlassShaderWarmup
+import com.pebblify.ui.components.isLowRamDevice
+import com.pebblify.ui.player.AndroidPlayerHost
+import com.pebblify.ui.player.PlayerPlatform
 import com.music.bitchord.data.canvas.CanvasCache
 import com.music.bitchord.data.smb.SmbCoverFetcher
 import com.music.bitchord.data.webdav.WebDavCoilAuth
 import com.music.bitchord.data.canvas.SpotifyToken
-import com.music.bitchord.playback.AudioCache
-import com.music.bitchord.playback.FallbackArtwork
-import com.music.bitchord.playback.LastPlayed
-import com.music.bitchord.playback.OriginalVersion
+import com.pebblify.playback.AudioCache
+import com.pebblify.playback.FallbackArtwork
+import com.pebblify.playback.LastPlayed
+import com.pebblify.playback.OriginalVersion
 import com.music.bitchord.data.innertube.Innertube
 import com.music.bitchord.data.innertube.AndroidStreamHooks
 import com.music.bitchord.data.listentogether.ListenTogether
@@ -41,8 +41,8 @@ import com.music.bitchord.data.settings.SearchHistory
 import com.music.bitchord.data.sources.SourceRegistry
 import com.music.bitchord.data.stats.ArtistFacts
 import com.music.bitchord.data.stats.ListeningStats
-import com.music.bitchord.download.Downloads
-import com.music.bitchord.util.AppRelaunch
+import com.pebblify.download.Downloads
+import com.pebblify.util.AppRelaunch
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -96,8 +96,8 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory {
         thread(name = "auth-store-open", block = authStoreOpen::run)
         // The performance monitor. Idle unless its switch is on: it collects
         // the setting and starts a two-second sampler only while it is.
-        com.music.bitchord.perf.PerfMonitor.start(this)
-        com.music.bitchord.perf.AppAwake.install(this)
+        com.pebblify.perf.PerfMonitor.start(this)
+        com.pebblify.perf.AppAwake.install(this)
         // One system-service probe needs a context; answered once, cached for
         // the process. See DeviceCodecs for what it is and is not.
         com.music.bitchord.data.sources.DeviceCodecs.init(this)
@@ -109,7 +109,7 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory {
         // underneath — settings, the Canvas decoder, outputs, the party.
         AndroidStreamHooks.installEarly()
         PlayerPlatform.install(AndroidPlayerHost(this))
-        com.music.bitchord.ui.AppUi.install(com.music.bitchord.ui.AndroidAppUiHost)
+        com.pebblify.ui.AppUi.install(com.pebblify.ui.AndroidAppUiHost)
         // The shared data layer (lyrics, the YouTube Music client) logs to
         // logcat on debug builds only, as the app's own DebugLog always has.
         if (BuildConfig.DEBUG) {
@@ -267,10 +267,13 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory {
         // read, a moment before it draws.
         com.music.bitchord.data.settings.MediaProgress.init(this)
         com.music.bitchord.data.settings.ListeningLog.init(this)
+
+        // Off unless the listener turns it on, and it sends nothing until then.
+        runCatching { com.music.bitchord.data.InstallCounter.init(this) }
         com.music.bitchord.data.settings.PodcastLibrary.init(this)
         // Before anything resolves a track: an addon with `checkValidLossless`
         // is gated on this, and the gate reads "no" until it has looked.
-        com.music.bitchord.playback.audio.LosslessOutput.init(this)
+        com.pebblify.playback.audio.LosslessOutput.init(this)
         // Restores a party this device is still a member of, so a process death
         // mid-session is something the rest of the party never sees. The socket
         // and the clock offset are not restored — both are re-established on
@@ -278,7 +281,7 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory {
         ListenTogether.init(this)
         SearchHistory.init(this)
         LastPlayed.init(this)
-        com.music.bitchord.playback.PartyPersonalQueueStash.init(this)
+        com.pebblify.playback.PartyPersonalQueueStash.init(this)
         // Which tracks the listener has reverted to YouTube's own upload. Read
         // by [Song.toMediaItem], so it has to be open before the restart
         // snapshot below is turned back into queue items.
@@ -290,7 +293,7 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory {
         // songs added to it since are downloaded too. See
         // [DownloadedPlaylistSync] — it throttles itself and never runs
         // offline.
-        com.music.bitchord.download.DownloadedPlaylistSync.schedule(this)
+        com.pebblify.download.DownloadedPlaylistSync.schedule(this)
         // Flow's mix, mood, tuner and bans. Missing this call was the whole
         // "Flow deletes on restart" bug: every save and restore silently
         // no-ops until prefs are opened, and nothing opened them.
@@ -338,7 +341,7 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory {
         // The public "apps open right now" count; see Presence.
         com.music.bitchord.data.presence.AndroidPresence.install(this)
         // The app's own caches let go when the system asks; see MemoryPressure.
-        com.music.bitchord.util.MemoryPressure.install(this)
+        com.pebblify.util.MemoryPressure.install(this)
     }
 
     /**
@@ -396,6 +399,10 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory {
                 // Covers filed on the SMB share; anything else falls
                 // through to Coil's own fetchers. See SmbCoverFetcher.
                 add(SmbCoverFetcher.Factory())
+                // A cover asked for at a size the upload does not have answers
+                // 404, and the tile went blank where it is drawn largest. This
+                // asks for the one size every video has instead.
+                add(com.music.bitchord.data.YouTubeThumbnailFallback())
             }
             .memoryCache {
                 // A fifth of the heap, as before, except on a phone that calls
