@@ -476,25 +476,34 @@ internal fun NowPlayingSettings(
                     onClick = { AppSettings.setAutoTranslateLyrics(!autoTranslate) },
                 )
             }
-            // Which lyric clock the panel runs on.
+            // Which lyric clock the panel runs on. Three, because they fail in
+            // different ways and only the ear can say which suits a recording.
             val bitChordLyrics by AppSettings.bitChordLyrics.collectAsStateWithLifecycle()
+            val directLyrics by AppSettings.directLyrics.collectAsStateWithLifecycle()
             val clockTitle = "Lyric timing engine"
-            row(clockTitle, "lyrics", "sync", "engine") {
+            row(clockTitle, "lyrics", "sync", "engine", "timing", "drift") {
                 SettingsRow(
                     icon = PebblifyIcons.Palette,
                     title = clockTitle,
-                    subtitle = if (bitChordLyrics) {
-                        "BitChord — told the transport state on every reading"
-                    } else {
-                        "Pebblify — reads the transport from the readings"
+                    subtitle = when {
+                        directLyrics -> "Direct — the player's own position, no prediction"
+                        bitChordLyrics -> "BitChord — told the transport state on every reading"
+                        else -> "Pebblify — estimates the rate between readings"
                     },
-                    trailing = {
-                        SettingsSwitch(
-                            checked = bitChordLyrics,
-                            onCheckedChange = { AppSettings.setBitChordLyrics(it) },
-                        )
+                    onClick = {
+                        // Cycles: Pebblify → BitChord → Direct → Pebblify.
+                        when {
+                            directLyrics -> {
+                                AppSettings.setDirectLyrics(false)
+                                AppSettings.setBitChordLyrics(false)
+                            }
+                            bitChordLyrics -> {
+                                AppSettings.setBitChordLyrics(false)
+                                AppSettings.setDirectLyrics(true)
+                            }
+                            else -> AppSettings.setBitChordLyrics(true)
+                        }
                     },
-                    onClick = { AppSettings.setBitChordLyrics(!bitChordLyrics) },
                 )
             }
 

@@ -107,6 +107,7 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         override val showNowPlayingLyrics get() = AppSettings.showNowPlayingLyrics
         override val translationLanguage get() = AppSettings.translationLanguage
         override val bitChordLyrics get() = AppSettings.bitChordLyrics
+        override val directLyrics get() = AppSettings.directLyrics
         override val autoTranslateLyrics get() = AppSettings.autoTranslateLyrics
         override val versionAlignmentInProgress get() = AppSettings.versionAlignmentInProgress
 

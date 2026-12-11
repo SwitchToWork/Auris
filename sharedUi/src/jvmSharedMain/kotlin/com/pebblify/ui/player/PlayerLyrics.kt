@@ -623,8 +623,13 @@ private fun rememberLyricClock(
     }
     // Two clocks, one panel. See [LyricClockEngine].
     val useBitChord by PlayerSettings.bitChordLyrics.collectAsStateWithLifecycle()
-    val engine: LyricClockEngine = remember(trackKey, useBitChord) {
-        if (useBitChord) BitChordLyricClock(clock.longValue) else LyricClock(clock.longValue)
+    val useDirect by PlayerSettings.directLyrics.collectAsStateWithLifecycle()
+    val engine: LyricClockEngine = remember(trackKey, useBitChord, useDirect) {
+        when {
+            useDirect -> DirectLyricClock(clock.longValue)
+            useBitChord -> BitChordLyricClock(clock.longValue)
+            else -> LyricClock(clock.longValue)
+        }
     }
 
     // Not moving: each reading is the truth, including a seek made while paused.

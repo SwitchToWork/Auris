@@ -965,6 +965,14 @@ object AppSettings {
      */
     val bitChordLyrics = MutableStateFlow(false)
 
+    /**
+     * The direct clock: the player's own position, advanced at 1×.
+     *
+     * This is how ArchiveTune times its lyrics — no rate estimate, no
+     * extrapolation. It cannot run fast or slow because it predicts nothing.
+     */
+    val directLyrics = MutableStateFlow(false)
+
     val fullAdaptiveColor = MutableStateFlow(false)
 
     val adaptiveTheme = MutableStateFlow(false)
@@ -1865,6 +1873,7 @@ object AppSettings {
         adaptiveTheme.value = prefs.getBoolean(KEY_ADAPTIVE_THEME, false)
         fullAdaptiveColor.value = prefs.getBoolean(KEY_FULL_ADAPTIVE, false)
         bitChordLyrics.value = prefs.getBoolean(KEY_BITCHORD_LYRICS, false)
+        directLyrics.value = prefs.getBoolean(KEY_DIRECT_LYRICS, false)
         if (highPerformanceMode.value) {
             reduceAnimation.value = false
             reduceDynamicBlur.value = false
@@ -2820,6 +2829,11 @@ object AppSettings {
         prefs.edit().putInt(KEY_LYRICS_OFFSET_MS, normalized).apply()
     }
 
+    fun setDirectLyrics(value: Boolean) {
+        directLyrics.value = value
+        prefs.edit().putBoolean(KEY_DIRECT_LYRICS, value).apply()
+    }
+
     fun setBitChordLyrics(value: Boolean) {
         bitChordLyrics.value = value
         prefs.edit().putBoolean(KEY_BITCHORD_LYRICS, value).apply()
@@ -3650,6 +3664,7 @@ object AppSettings {
     private const val KEY_ADAPTIVE_THEME = "adaptive_theme"
     private const val KEY_FULL_ADAPTIVE = "full_adaptive_color"
     private const val KEY_BITCHORD_LYRICS = "bitchord_lyrics"
+    private const val KEY_DIRECT_LYRICS = "direct_lyrics"
     private const val KEY_WAVY_PROGRESS = "wavy_progress"
     private const val KEY_LOCAL_FAVOURITES = "local_favourites"
     private const val KEY_LOCAL_FAVOURITES_LEGACY = "local_favourites_ids"
