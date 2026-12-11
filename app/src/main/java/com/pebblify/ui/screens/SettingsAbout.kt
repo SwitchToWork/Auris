@@ -51,6 +51,25 @@ internal fun AboutAppPage() {
         // on and which commit it came from. That is the list a maintainer asks
         // for, and asking a listener to find it is how reports arrive without
         // it.
+        SettingsGroup(header = "Community") {
+            val counted = com.pebblify.data.InstallCounter.count
+            AboutLine(
+                icon = PebblifyIcons.Person,
+                label = "Install count",
+                // Only a number that was actually fetched. Never a guess.
+                value = when {
+                    !com.pebblify.data.InstallCounter.optIn -> "Off"
+                    counted == null -> "Counting\u2026"
+                    else -> "$counted installs"
+                },
+                modifier = Modifier.clickable {
+                    com.pebblify.data.InstallCounter.setOptIn(
+                        !com.pebblify.data.InstallCounter.optIn,
+                    )
+                },
+            )
+        }
+
         SettingsGroup(header = "This build") {
             AboutLine(
                 icon = PebblifyIcons.Album,
