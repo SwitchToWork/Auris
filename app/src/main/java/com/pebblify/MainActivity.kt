@@ -587,7 +587,13 @@ class MainActivity : AppCompatActivity() {
             val effectiveDark = if (adaptiveTheme && albumDark != null) albumDark else darkTheme
             BitChordTheme(
                 darkTheme = effectiveDark,
-                pitchBlack = !adaptiveTheme && theme == ThemeMode.PITCH_BLACK,
+                // Pitch black is not the album's to overrule.
+                //
+                // I made it conditional on adaptive being off, which meant choosing
+                // pitch black and turning adaptive on silently gave a dark grey page
+                // instead of black. It is an explicit choice for a black screen, and
+                // it wins.
+                pitchBlack = theme == ThemeMode.PITCH_BLACK,
                 accent = themedAccent,
             ) {
                 // The glass surfaces sample this layer, and a layer records only
