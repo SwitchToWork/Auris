@@ -32,6 +32,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
 
 /**
  * Who made this, and what they changed.
@@ -46,6 +54,12 @@ internal fun AboutAppPage() {
     val context = LocalContext.current
 
     Column(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+        // Who made this, as a card at the top — the same shape as everything else in
+        // the app, with the picture, the role and the way to reach them.
+        SettingsGroup(header = "Creator") {
+            CreatorRow(onClick = { openTelegram(context) })
+        }
+
         // ── This build ────────────────────────────────────────────
         //
         // Written for someone reporting a bug: version, build type, what it runs
@@ -202,5 +216,66 @@ private fun Change(title: String, detail: String) {
     ) {
         Text(text = title, style = PebbleType.row, color = pebble.ink)
         Text(text = detail, style = PebbleType.caption, color = pebble.muted)
+    }
+}
+
+/** Opens the creator's Telegram, or does nothing when there is no app for it. */
+private fun openTelegram(context: android.content.Context) {
+    runCatching {
+        context.startActivity(
+            android.content.Intent(
+                android.content.Intent.ACTION_VIEW,
+                android.net.Uri.parse(CREATOR_URL),
+            ),
+        )
+    }
+}
+
+private const val CREATOR_URL = "https://t.me/WorkFluentlySupport"
+
+/**
+ * The creator, as a card.
+ *
+ * Picture, name, what they do, and the mark of the place the row opens. The role line is
+ * the source's own wording, because it is a description of a person rather than of the
+ * app and should not be reworded.
+ */
+@Composable
+private fun CreatorRow(onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = PebbleDim.gutter, vertical = 5.dp)
+            .clip(RoundedCornerShape(PebbleDim.panel))
+            .clickable(onClick = onClick)
+            .background(pebble.card)
+            .border(1.dp, pebble.hair, RoundedCornerShape(PebbleDim.panel))
+            .padding(horizontal = PebbleDim.cardPad, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        androidx.compose.foundation.Image(
+            painter = androidx.compose.ui.res.painterResource(R.drawable.dev_avatar),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .size(56.dp)
+                .clip(CircleShape),
+        )
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text("CREATOR", style = PebbleType.caption, color = pebble.muted)
+            Text(
+                "BonkerUnkil (Bonki)",
+                style = PebbleType.row,
+                fontWeight = FontWeight.SemiBold,
+                color = pebble.ink,
+            )
+            Text(
+                "Age 20 \u00b7 Prompt Engineering \u00b7 Android Debugging \u00b7 UI/UX Designer",
+                style = PebbleType.caption,
+                color = pebble.muted,
+            )
+        }
+        Icon(PebblifyIcons.Forum, contentDescription = null, tint = pebble.accent)
     }
 }
