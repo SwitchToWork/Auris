@@ -45,6 +45,10 @@ class HallOfFame(context: Context) {
     private val prefs = context.applicationContext
         .getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
+    /** Where cached pictures live. */
+    private val dir = java.io.File(context.applicationContext.filesDir, "hall_of_fame")
+        .apply { mkdirs() }
+
     /** Never null. An unreadable store falls back to the default rather than throwing. */
     var members by mutableStateOf(read())
         private set
@@ -208,7 +212,9 @@ class HallOfFame(context: Context) {
                             (member.name.isBlank() || member.name.equals(handle, true))
                         ) name else member.name,
                         about = if (bio.isNotBlank() && member.about.isBlank()) bio else member.about,
-                        picture = avatar.ifBlank { member.picture },
+                        picture = avatar.takeIf { it.isNotBlank() }
+                            ?.let { cachePicture(it, handle) ?: it }
+                            ?: member.picture,
                     )
                 }.getOrDefault(member)
             }
@@ -230,6 +236,23 @@ class HallOfFame(context: Context) {
         val json = JSONObject(raw)
         json.keys().asSequence().associateWith { json.optLong(it) }.toMutableMap()
     }.getOrDefault(mutableMapOf())
+
+    /**
+     * Saves a picture to this device and returns the file path.
+     *
+     * The source does this because a Hall of Fame is read on a train as often as on
+     * wifi, and because the same avatar was being downloaded on every open. The file is
+     * named after the login, so a refresh overwrites rather than accumulates.
+     */
+    private fun cachePicture(url: String, key: String): String? = runCatching {
+        val safe = key.replace(Regex("[^A-Za-z0-9._-]"), "_").take(60).ifBlank { "member" }
+        val file = java.io.File(dir, "$safe.img")
+        if (file.exists() && file.length() > 0) return@runCatching file.absolutePath
+        val bytes = java.net.URL(url).openStream().use { it.readBytes() }
+        if (bytes.isEmpty()) return@runCatching null
+        file.writeBytes(bytes)
+        file.absolutePath
+    }.getOrNull()
 
     private fun persistFetched() {
         runCatching {

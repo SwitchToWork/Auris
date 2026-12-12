@@ -73,6 +73,17 @@ fun HallOfFameScreen(
 
     val open = openId?.let { id -> hof.members.firstOrNull { it.id == id } }
 
+    // A pass a minute while the page is open, as the source does.
+    //
+    // Stopped when the page closes — a poll that outlives the screen is a background
+    // network client nobody asked for.
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        while (true) {
+            kotlinx.coroutines.delay(60_000)
+            runCatching { hof.refresh() }
+        }
+    }
+
     androidx.compose.ui.window.Dialog(
         onDismissRequest = onBack,
         properties = androidx.compose.ui.window.DialogProperties(
@@ -383,10 +394,18 @@ private fun MemberPage(member: HofMember) {
             Tile { Text("No handles yet.", style = PebbleType.row, color = pebble.muted) }
         } else {
             if (member.telegram.isNotBlank()) {
-                HandleRow("@" + member.telegram, "Telegram")
+                HandleRow(
+                    handle = "@" + member.telegram,
+                    kind = "Telegram",
+                    url = "https://t.me/" + member.telegram,
+                )
             }
             if (member.login.isNotBlank()) {
-                HandleRow("@" + member.login, "GitHub")
+                HandleRow(
+                    handle = "@" + member.login,
+                    kind = "GitHub",
+                    url = "https://github.com/" + member.login,
+                )
             }
         }
 
@@ -435,12 +454,24 @@ private fun Section(text: String) {
 }
 
 @Composable
-private fun HandleRow(handle: String, kind: String) {
+private fun HandleRow(handle: String, kind: String, url: String) {
+    val context = androidx.compose.ui.platform.LocalContext.current
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(bottom = 8.dp)
             .clip(RoundedCornerShape(PebbleDim.panel))
+            .clickable {
+                // The source opens the profile; so does this.
+                runCatching {
+                    context.startActivity(
+                        android.content.Intent(
+                            android.content.Intent.ACTION_VIEW,
+                            android.net.Uri.parse(url),
+                        ),
+                    )
+                }
+            }
             .background(pebble.card)
             .border(1.dp, pebble.hair, RoundedCornerShape(PebbleDim.panel))
             .padding(horizontal = PebbleDim.cardPad, vertical = 12.dp),
