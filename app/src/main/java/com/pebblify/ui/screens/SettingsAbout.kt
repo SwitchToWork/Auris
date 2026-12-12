@@ -55,35 +55,12 @@ internal fun AboutAppPage() {
         SettingsGroup(header = "This build") {
             // Seven taps here opens the Hall of Fame and asks for the password.
             //
-            // This is where a listener looks for a build number, so it is where the
-            // gesture belongs. From the fourth tap it counts down rather than staying
-            // silent, so it does not feel broken.
+            // A plain build number. The seven taps that used to open the Hall of Fame
+            // went with it.
             AboutLine(
                 icon = PebblifyIcons.Album,
-                label = if (versionTaps in 1..6) {
-                    "Version \u2014 ${7 - versionTaps} more"
-                } else {
-                    "Version"
-                },
+                label = "Version",
                 value = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
-                modifier = Modifier.clickable {
-                    // Taps more than 2.5s apart start the count again.
-                    //
-                    // The source has this and I did not. Without it a slow, deliberate
-                    // seven taps — which is how anyone actually taps a build number —
-                    // never reaches seven, because the count keeps restarting from one.
-                    val now = System.currentTimeMillis()
-                    if (now - lastTapAt > 2500) versionTaps = 0
-                    lastTapAt = now
-                    versionTaps += 1
-                    if (versionTaps >= 7) {
-                        versionTaps = 0
-                        if (hof != null) {
-                            showHof = true
-                            askAdmin = true
-                        }
-                    }
-                },
             )
             RowDivider()
             AboutLine(

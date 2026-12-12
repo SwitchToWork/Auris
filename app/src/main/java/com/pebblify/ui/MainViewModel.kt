@@ -1587,14 +1587,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val local = com.pebblify.data.spotify.LocalPlaylistStore.playlists.value
             .filterNot { it.isFolder }
             .map { p ->
-                com.pebblify.data.model.ShelfItem(
+                com.pebblify.data.model.UserPlaylist(
+                    playlistId = p.browseId,
                     title = p.title,
                     subtitle = "${p.songs.size} ${
                         if (p.songs.size == 1) "song" else "songs"
                     }",
                     thumbnailUrl = p.songs.firstOrNull()?.thumbnailUrl,
-                    videoId = null,
-                    browseId = p.browseId,
                 )
             }
         if (local.isNotEmpty()) _playlists.value = local
