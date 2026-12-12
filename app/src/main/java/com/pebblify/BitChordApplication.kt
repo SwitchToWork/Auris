@@ -273,8 +273,7 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory {
         // the album's.
         runCatching { com.pebblify.ui.theme.AdaptiveAccent.restore(this) }
 
-        // Off unless the listener turns it on, and it sends nothing until then.
-        runCatching { com.pebblify.data.InstallCounter.init(this) }
+
         com.pebblify.data.settings.PodcastLibrary.init(this)
         // Before anything resolves a track: an addon with `checkValidLossless`
         // is gated on this, and the gate reads "no" until it has looked.
