@@ -138,6 +138,26 @@ fun HallOfFameScreen(
                                 }
                                 if (hof.admin) {
                                     Spacer(Modifier.height(14.dp))
+                                    Action(
+                                        when {
+                                            hof.syncing -> "Working\u2026"
+                                            else -> "Publish this list"
+                                        },
+                                    ) { hof.publish() }
+                                    Spacer(Modifier.height(8.dp))
+                                    Action("Refresh from the channel") { hof.refresh() }
+                                    hof.syncError?.let { message ->
+                                        Spacer(Modifier.height(8.dp))
+                                        Text(
+                                            message,
+                                            style = PebbleType.caption,
+                                            color = pebble.danger,
+                                            modifier = Modifier.padding(
+                                                horizontal = PebbleDim.gutter,
+                                            ),
+                                        )
+                                    }
+                                    Spacer(Modifier.height(8.dp))
                                     Action("Add a person") {
                                         hof.add(
                                             HofMember(

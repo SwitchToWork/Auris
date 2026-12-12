@@ -97,6 +97,127 @@ class HallOfFame(context: Context) {
 
     fun remove(id: String) = save(members.filterNot { it.id == id })
 
+    // ---------------------------------------------------------------- the server
+
+    var syncing by mutableStateOf(false)
+        private set
+
+    /** What went wrong last time, or null. */
+    var syncError by mutableStateOf<String?>(null)
+        private set
+
+    private val io = java.util.concurrent.Executors.newSingleThreadExecutor()
+
+    /**
+     * Posts the list to the shared channel.
+     *
+     * The same two headers the source sends: `X-Cache` so the message is kept for
+     * reading back, and `X-Title` so it is identifiable in the topic.
+     */
+    fun publish() {
+        if (!admin || syncing) return
+        syncing = true
+        syncError = null
+        val body = encode(members)
+        io.execute {
+            runCatching {
+                val conn = (java.net.URL("https://ntfy.sh/$TOPIC").openConnection()
+                    as java.net.HttpURLConnection).apply {
+                    requestMethod = "POST"
+                    doOutput = true
+                    connectTimeout = 15_000
+                    readTimeout = 20_000
+                    setRequestProperty("Content-Type", "text/plain; charset=utf-8")
+                    setRequestProperty("X-Cache", "yes")
+                    setRequestProperty("X-Title", "Pebblify")
+                }
+                conn.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
+                val code = conn.responseCode
+                conn.inputStream?.close()
+                conn.disconnect()
+                if (code !in 200..299) error("Server answered $code")
+            }.onFailure { syncError = it.message }
+            syncing = false
+        }
+    }
+
+    /**
+     * Reads the newest list on the channel.
+     *
+     * `/raw?poll=1&since=24h` first, then the whole cache, then whatever is cached —
+     * the source tries the three for the same reason: a quiet topic answers the narrow
+     * query with nothing at all.
+     */
+    fun refresh() {
+        if (syncing) return
+        syncing = true
+        syncError = null
+        io.execute {
+            runCatching {
+                val text = listOf(
+                    "/raw?poll=1&since=24h",
+                    "/raw?poll=1&since=all",
+                    "/raw?poll=1",
+                ).firstNotNullOfOrNull { path ->
+                    runCatching { fetch("https://ntfy.sh/$TOPIC$path") }.getOrNull()
+                        ?.lineSequence()
+                        ?.map { it.trim() }
+                        ?.lastOrNull { it.startsWith("{") }
+                } ?: error("Nothing on the channel yet")
+
+                val list = decode(text)
+                if (list.isNotEmpty()) save(list)
+            }.onFailure { syncError = it.message }
+            syncing = false
+        }
+    }
+
+    private fun fetch(url: String): String {
+        val conn = (java.net.URL(url).openConnection() as java.net.HttpURLConnection).apply {
+            connectTimeout = 15_000
+            readTimeout = 20_000
+            setRequestProperty("Accept", "text/plain")
+        }
+        val body = conn.inputStream.bufferedReader().use { it.readText() }
+        conn.disconnect()
+        return body
+    }
+
+    private fun encode(list: List<HofMember>): String {
+        val array = JSONArray()
+        list.forEach { m ->
+            array.put(
+                JSONObject()
+                    .put("id", m.id)
+                    .put("name", m.name)
+                    .put("handle", m.handle)
+                    .put("about", m.about)
+                    .put("helped", JSONArray(m.helped))
+                    .put("picture", m.picture ?: ""),
+            )
+        }
+        return array.toString()
+    }
+
+    private fun decode(raw: String): List<HofMember> = runCatching {
+        val array = JSONArray(raw)
+        (0 until array.length()).mapNotNull { index ->
+            val o = array.optJSONObject(index) ?: return@mapNotNull null
+            val name = o.optString("name")
+            if (name.isBlank()) return@mapNotNull null
+            HofMember(
+                id = o.optString("id").ifBlank { UUID.randomUUID().toString() },
+                name = name,
+                handle = o.optString("handle"),
+                about = o.optString("about"),
+                helped = o.optJSONArray("helped")?.let { list ->
+                    (0 until list.length()).map { list.optString(it) }.filter { it.isNotBlank() }
+                }.orEmpty(),
+                picture = o.optString("picture").ifBlank { null },
+            )
+        }
+    }.getOrDefault(emptyList())
+
     fun unlock() {
         admin = true
         prefs.edit().putBoolean(KEY_ADMIN, true).apply()
@@ -106,6 +227,15 @@ class HallOfFame(context: Context) {
         admin = false
         prefs.edit().putBoolean(KEY_ADMIN, false).apply()
     }
+
+    /**
+     * The shared channel, ported from the source.
+     *
+     * ntfy.sh, no account and no key, nothing of ours to run. The topic is this app's
+     * own rather than the source's — publishing a different app's list into its channel
+     * would be writing to someone else's room.
+     */
+    private val TOPIC = "pebblify_hof_4b7c2e91a3"
 
     companion object {
         /** The same credentials as the Pebble source this came from. */
