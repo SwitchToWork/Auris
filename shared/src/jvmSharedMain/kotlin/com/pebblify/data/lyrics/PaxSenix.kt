@@ -26,6 +26,16 @@ object PaxSenix {
     private val tokenMutex = Mutex()
     private val cachedAppleToken = AtomicReference<String?>(null)
 
+    /**
+     * Apple track ids already looked up, by the query that found them.
+     *
+     * Two sources now need the id — this one, and every provider that asks
+     * Apple's catalogue or the AMLL archive by it — and the lookup costs a
+     * token scrape plus a search. Kept for the session, the way the ISRC of a
+     * recording is: a track played twice pays for it once.
+     */
+    private val appleTrackIds = java.util.concurrent.ConcurrentHashMap<String, String>()
+
     @Volatile
     private var apiKey: String = ""
 
@@ -40,7 +50,7 @@ object PaxSenix {
         durationMs: Long,
         album: String? = null,
     ): List<LyricLine>? = withContext(Dispatchers.IO) {
-        val id = searchPublicAppleTrackId(title, artist, durationMs)
+        val id = searchAppleTrackId(title, artist, durationMs)
             ?: return@withContext null
         val url = publicUrl("apple-music/lyrics")
             .addQueryParameter("id", id)
@@ -77,11 +87,22 @@ object PaxSenix {
             ?: genericAuthenticatedLyrics(title, artist, durationMs)
     }
 
-    private suspend fun searchPublicAppleTrackId(
+    /**
+     * The Apple Music id for a track, or null.
+     *
+     * Shared rather than private: [AppleMusicLyrics] asks Apple's own lyric
+     * endpoints by this id, and [AmllTtmlDb] files its archive by it, so the
+     * three of them settle on one recording instead of each searching for
+     * itself — and a track that has already been looked up costs no request at
+     * all.
+     */
+    internal suspend fun searchAppleTrackId(
         title: String,
         artist: String,
         durationMs: Long,
     ): String? {
+        val cacheKey = "$title|$artist|$durationMs"
+        appleTrackIds[cacheKey]?.let { return it }
         val token = appleToken() ?: return null
         val url = APPLE_SEARCH.toHttpUrl().newBuilder()
             .addQueryParameter("term", "$title $artist")
@@ -93,9 +114,11 @@ object PaxSenix {
             ?.let { runCatching { lyricsJson.parseToJsonElement(it) }.getOrNull() }
             ?: return null
         return bestCandidate(root, title, artist, durationMs)?.id
+            ?.also { appleTrackIds[cacheKey] = it }
     }
 
-    private suspend fun appleToken(): String? = cachedAppleToken.get() ?: tokenMutex.withLock {
+    /** Apple's own developer token, scraped from the web player; cached for the session. */
+    internal suspend fun appleToken(): String? = cachedAppleToken.get() ?: tokenMutex.withLock {
         cachedAppleToken.get() ?: scrapeAppleToken()?.also(cachedAppleToken::set)
     }
 

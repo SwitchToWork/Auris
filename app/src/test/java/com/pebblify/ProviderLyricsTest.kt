@@ -21,8 +21,10 @@ class ProviderLyricsTest {
 
     @Test
     fun `the imported providers are exposed`() {
-        assertEquals(18, LyricsSource.entries.size)
+        assertEquals(20, LyricsSource.entries.size)
         assertTrue(LyricsSource.offered.containsAll(listOf(
+            LyricsSource.APPLE_MUSIC,
+            LyricsSource.AMLL_TTML_DB,
             LyricsSource.BETTER_LYRICS_PORTATO,
             LyricsSource.PAXSENIX_SPOTIFY,
             LyricsSource.PAXSENIX_MUSIXMATCH,
@@ -45,13 +47,20 @@ class ProviderLyricsTest {
         // the top, and the two now-hidden ones still in it. The extension
         // source is not in it — that source did not exist then, and a source
         // added by an upgrade lands beside the one it was declared behind
-        // rather than wherever the old list happened to be.
+        // rather than wherever the old list happened to be. Apple Music is
+        // declared between lrc.red and the extension, so the extension now
+        // lands one place further along than it used to.
         val saved = listOf(LyricsSource.LRCLIB) +
             (LyricsSource.entries - LyricsSource.LRC_RED - LyricsSource.LRCLIB - LyricsSource.EXTENSION)
         val ordered = LyricsSource.ordered(saved)
         assertEquals(
-            listOf(LyricsSource.LRC_RED, LyricsSource.EXTENSION, LyricsSource.LRCLIB),
-            ordered.take(3),
+            listOf(
+                LyricsSource.LRC_RED,
+                LyricsSource.LRCLIB,
+                LyricsSource.APPLE_MUSIC,
+                LyricsSource.EXTENSION,
+            ),
+            ordered.take(4),
         )
         assertEquals(LyricsSource.offered.toSet(), ordered.toSet())
         assertEquals(ordered.size, ordered.distinct().size)

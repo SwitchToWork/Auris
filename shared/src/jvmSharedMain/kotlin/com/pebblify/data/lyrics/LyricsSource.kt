@@ -45,6 +45,17 @@ enum class LyricsSource(
         baseDetail = "Apple timings by recording, syllable by syllable",
         wordSynced = true,
     ),
+    // Apple's own lyric service, asked directly. Every other Apple source in
+    // this list is a relay of documents that came out of it, and a relay is one
+    // more thing that can be down, stale, or simply not have the track. Behind
+    // [LRC_RED] rather than in front of it, because it needs a token scraped
+    // from Apple's web player, and a scrape is the least reliable part of any of
+    // this — a lookup should not wait on it to be told what lrc.red already had.
+    APPLE_MUSIC(
+        baseLabel = "Apple Music",
+        baseDetail = "Apple's own catalogue, asked directly — syllable by syllable",
+        wordSynced = true,
+    ),
     // An installed `.sflx` extension that can answer lyrics — Apple's own
     // timings, through the listener's own subscription. Ahead of the hosts
     // that ask Apple for the same timings without being asked, because it is
@@ -54,6 +65,16 @@ enum class LyricsSource(
     EXTENSION(
         baseLabel = "Mornye extension",
         baseDetail = "Apple timings from an installed .sflx extension",
+        wordSynced = true,
+    ),
+    // The community archive of Apple's own TTML files. The same timings as
+    // [APPLE_MUSIC] and none of its token: a file somebody saved is a file
+    // anybody can fetch. Behind the extension because it can only answer for a
+    // track already contributed, and in front of the name-matching hosts because
+    // when it does have the track, what it has is Apple's own document.
+    AMLL_TTML_DB(
+        baseLabel = "AMLL TTML DB",
+        baseDetail = "Apple's own TTML files, archived by the community",
         wordSynced = true,
     ),
     BINI_LYRICS(

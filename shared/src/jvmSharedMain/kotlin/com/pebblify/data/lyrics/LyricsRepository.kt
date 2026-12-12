@@ -19,8 +19,13 @@ import java.util.concurrent.ConcurrentHashMap
  *
  *  - [LrcRed] — Apple Music TTML filed by ISRC, and the catalogue
  *    [BiniLyrics] itself answers from.
+ *  - [AppleMusicLyrics] — Apple's own lyric service, asked directly: the
+ *    documents every other Apple source relays, without the relay.
  *  - [Extension][LyricsSource.EXTENSION] — an installed `.sflx` extension
  *    that can answer lyrics, asked through the host.
+ *  - [AmllTtmlDb] — the community archive of those same Apple documents,
+ *    keyed by Apple's id, which is the one Apple source that still answers
+ *    when the token scrape has stopped working.
  *  - [BetterLyrics], [PaxSenix] and [BiniLyrics] — Apple Music TTML,
  *    per-syllable, from three independent hosts so one having a bad day
  *    doesn't cost the timing.
@@ -195,6 +200,8 @@ object LyricsRepository {
     ): List<LyricLine>? {
         val found = when (source) {
             LyricsSource.LRC_RED -> LrcRed.lyrics(title, artist, durationMs, isrc, get)
+            LyricsSource.APPLE_MUSIC -> AppleMusicLyrics.lyrics(title, artist, durationMs, album)
+            LyricsSource.AMLL_TTML_DB -> AmllTtmlDb.lyrics(title, artist, durationMs)
             LyricsSource.BETTER_LYRICS -> BetterLyrics.lyrics(title, artist, durationMs, album)
             LyricsSource.BETTER_LYRICS_PORTATO -> BetterLyrics.portato(title, artist, durationMs, album)
             LyricsSource.LYRICS_PLUS -> LyricsPlus.lyrics(title, artist, durationMs, album, isrc)
