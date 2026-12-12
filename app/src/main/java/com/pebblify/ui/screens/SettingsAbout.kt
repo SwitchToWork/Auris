@@ -31,6 +31,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableLongStateOf
 
 /**
  * Who made this, and what they changed.
@@ -57,6 +58,7 @@ internal fun AboutAppPage() {
     }
     var showHof by remember { mutableStateOf(false) }
     var versionTaps by remember { mutableStateOf(0) }
+    var lastTapAt by remember { mutableLongStateOf(0L) }
     var askAdmin by remember { mutableStateOf(false) }
     if (showHof && hof != null) {
         com.pebblify.ui.screens.HallOfFameScreen(
@@ -120,6 +122,14 @@ internal fun AboutAppPage() {
                 },
                 value = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
                 modifier = Modifier.clickable {
+                    // Taps more than 2.5s apart start the count again.
+                    //
+                    // The source has this and I did not. Without it a slow, deliberate
+                    // seven taps — which is how anyone actually taps a build number —
+                    // never reaches seven, because the count keeps restarting from one.
+                    val now = System.currentTimeMillis()
+                    if (now - lastTapAt > 2500) versionTaps = 0
+                    lastTapAt = now
                     versionTaps += 1
                     if (versionTaps >= 7) {
                         versionTaps = 0
