@@ -66,6 +66,54 @@ internal fun AboutAppPage() {
         // on and which commit it came from. That is the list a maintainer asks
         // for, and asking a listener to find it is how reports arrive without
         // it.
+        // Contact and legal, as the source lays them out: every way to reach the
+        // project, then what it is built on. One row each, opening in the browser.
+        SettingsGroup(header = "Contact") {
+            AboutLine(
+                icon = PebblifyIcons.Forum,
+                label = "Telegram",
+                value = "@WorkFluentlySupport",
+                modifier = Modifier.clickable { openLink(context, TELEGRAM_URL) },
+            )
+            RowDivider()
+            AboutLine(
+                icon = PebblifyIcons.Person,
+                label = "Owned by",
+                value = "MockUpToAlive",
+                modifier = Modifier.clickable { openLink(context, GITHUB_URL) },
+            )
+            RowDivider()
+            AboutLine(
+                icon = PebblifyIcons.Globe,
+                label = "Website",
+                value = "github.com/SwitchToWork/Pebblify",
+                modifier = Modifier.clickable { openLink(context, GITHUB_URL) },
+            )
+            RowDivider()
+            AboutLine(
+                icon = PebblifyIcons.Build,
+                label = "GitHub",
+                value = "Source code & Issues",
+                modifier = Modifier.clickable { openLink(context, GITHUB_URL) },
+            )
+        }
+
+        SettingsGroup(header = "Legal") {
+            AboutLine(
+                icon = PebblifyIcons.Album,
+                label = "Licence",
+                value = "GNU GPL v3",
+                modifier = Modifier.clickable { openLink(context, LICENSE_URL) },
+            )
+            RowDivider()
+            AboutLine(
+                icon = PebblifyIcons.PlaylistAdd,
+                label = "NewPipeExtractor",
+                value = "github.com/TeamNewPipe",
+                modifier = Modifier.clickable { openLink(context, NEWPIPE_URL) },
+            )
+        }
+
         SettingsGroup(header = "This build") {
             // Seven taps here opens the Hall of Fame and asks for the password.
             //
@@ -232,6 +280,19 @@ private fun openTelegram(context: android.content.Context) {
 }
 
 private const val CREATOR_URL = "https://t.me/WorkFluentlySupport"
+private const val TELEGRAM_URL = "https://t.me/WorkFluentlySupport"
+private const val GITHUB_URL = "https://github.com/SwitchToWork/Pebblify"
+private const val LICENSE_URL = "https://github.com/SwitchToWork/Pebblify/blob/main/License"
+private const val NEWPIPE_URL = "https://github.com/TeamNewPipe/NewPipeExtractor"
+
+/** Opens a link, or does nothing when no app can take it. */
+private fun openLink(context: android.content.Context, url: String) {
+    runCatching {
+        context.startActivity(
+            android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)),
+        )
+    }
+}
 
 /**
  * The creator, as a card.
