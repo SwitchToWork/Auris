@@ -583,10 +583,13 @@ class MainActivity : AppCompatActivity() {
             // mode is not either: the sampled colour's own lightness picks the room.
             // Only when adaptive is off do the listener's choices apply.
             val themedAccent = if (adaptiveTheme) sampledAccent else accentColor
-            val albumDark = com.pebblify.ui.theme.AdaptiveAccent.isDark
-            val effectiveDark = if (adaptiveTheme && albumDark != null) albumDark else darkTheme
+            // The light/dark choice is always the listener's.
+            //
+            // I let the album pick it while adaptive was on, which meant switching to
+            // the light theme did nothing — the cover still decided. The album decides
+            // the colour; it does not decide whether you want a light page.
             BitChordTheme(
-                darkTheme = effectiveDark,
+                darkTheme = darkTheme,
                 // Pitch black is not the album's to overrule.
                 //
                 // I made it conditional on adaptive being off, which meant choosing
