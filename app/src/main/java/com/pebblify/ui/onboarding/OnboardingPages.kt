@@ -1178,6 +1178,44 @@ internal fun DoneStep(
             fontSize = 13.sp,
             lineHeight = 18.sp,
         )
+
+        // Who made it, at the end of setup.
+        //
+        // The source shows the developer on the last page of onboarding, so somebody
+        // finishing the flow knows whose work they are holding before they start. The
+        // same picture and the same words as the About page.
+        Spacer(Modifier.height(22.dp))
+        OnbCard(Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                androidx.compose.foundation.Image(
+                    painter = androidx.compose.ui.res.painterResource(com.pebblify.R.drawable.dev_avatar),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(androidx.compose.foundation.shape.CircleShape),
+                )
+                Spacer(Modifier.width(13.dp))
+                Column {
+                    Text("CREATOR", color = Onb.Faint, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(
+                        "BonkerUnkil (Bonki)",
+                        color = Onb.Title,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        "Age 20 \u00b7 Prompt Engineering \u00b7 Android Debugging \u00b7 UI/UX Designer",
+                        color = Onb.Subtitle,
+                        fontSize = 12.sp,
+                        lineHeight = 16.sp,
+                    )
+                }
+            }
+        }
     }
 }
 

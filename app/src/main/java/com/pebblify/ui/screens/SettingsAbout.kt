@@ -40,6 +40,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.layout.Box
 
 /**
  * Who made this, and what they changed.
@@ -66,6 +67,52 @@ internal fun AboutAppPage() {
         // on and which commit it came from. That is the list a maintainer asks
         // for, and asking a listener to find it is how reports arrive without
         // it.
+        // The support channel, as a card with its own Join — the source has this at
+        // the top of About, and it is the one row most likely to be wanted.
+        //
+        // Without a member count. The source shows "22 members, 8 online", which is a
+        // live number from a bot; printing one here would be inventing it, and a stale
+        // number on a support card is worse than none.
+        SettingsGroup(header = "Support") {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { openLink(context, TELEGRAM_URL) }
+                    .padding(horizontal = PebbleDim.gutter, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    Modifier
+                        .size(46.dp)
+                        .clip(CircleShape)
+                        .background(pebble.accent),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(PebblifyIcons.Forum, contentDescription = null, tint = pebble.onAccent)
+                }
+                Spacer(Modifier.width(14.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        "MockUpToAlive Support",
+                        style = PebbleType.row,
+                        fontWeight = FontWeight.SemiBold,
+                        color = pebble.ink,
+                    )
+                    Text(
+                        "Ask a question or report a bug",
+                        style = PebbleType.caption,
+                        color = pebble.muted,
+                    )
+                }
+                Text(
+                    "Join",
+                    style = PebbleType.row,
+                    fontWeight = FontWeight.SemiBold,
+                    color = pebble.accent,
+                )
+            }
+        }
+
         // Contact and legal, as the source lays them out: every way to reach the
         // project, then what it is built on. One row each, opening in the browser.
         SettingsGroup(header = "Contact") {
