@@ -105,6 +105,8 @@ import com.pebblify.ui.theme.rememberArtworkPalette
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.Locale
+import androidx.compose.foundation.border
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * Long-press menu for a track, in the shape music apps normally use.
@@ -954,12 +956,21 @@ internal fun ActionRow(
     }
     val foreground = MaterialTheme.colorScheme.onBackground
     val alpha = if (enabled) 1f else 0.4f
+    // A Pebble card, not a bare row.
+    //
+    // Every list in this app draws its items as cards — card fill, one hairline, panel
+    // radius. This sheet was a flat column of text on the album art, which is why it
+    // read as a menu from another app rather than as part of this one.
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .padding(horizontal = 14.dp, vertical = 4.dp)
+            .clip(RoundedCornerShape(PebbleDim.panel))
             // A sheet on its way out stops answering — see AppSheet.
             .clickable(enabled = enabled && LocalMenuInteractive.current, onClick = onClick)
-            .padding(horizontal = MenuTokens.SheetRowPaddingH, vertical = MenuTokens.SheetRowPaddingV),
+            .background(com.pebblify.ui.pebble.pebble.card)
+            .border(1.dp, com.pebblify.ui.pebble.pebble.hair, RoundedCornerShape(PebbleDim.panel))
+            .padding(horizontal = 14.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(

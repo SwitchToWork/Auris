@@ -27,6 +27,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pebblify.ui.pebble.PebblifyIcons
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
+import com.pebblify.ui.pebble.PebbleDim
+import com.pebblify.ui.pebble.pebble
 
 /** Which surface a [MenuRow] sits on: the compact anchored menu, or a sheet's roomier list. */
 enum class MenuDensity { Menu, Sheet }
@@ -71,7 +77,19 @@ fun MenuRow(
                         .heightIn(min = MenuTokens.MenuRowMinHeight)
                         .padding(horizontal = MenuTokens.MenuRowPaddingH, vertical = MenuTokens.MenuRowPaddingV)
                 } else {
-                    Modifier.padding(horizontal = MenuTokens.SheetRowPaddingH, vertical = MenuTokens.SheetRowPaddingV)
+                    // In a sheet, a card — the way every list in this app draws an
+                    // item. The account menu keeps its flat rows: that one is a list of
+                    // settings, and carding it too would make two different things look
+                    // identical.
+                    Modifier
+                        .padding(horizontal = 14.dp, vertical = 4.dp)
+                        .clip(RoundedCornerShape(PebbleDim.panel))
+                        .background(pebble.card)
+                        .border(1.dp, pebble.hair, RoundedCornerShape(PebbleDim.panel))
+                        .padding(
+                            horizontal = MenuTokens.SheetRowPaddingH,
+                            vertical = MenuTokens.SheetRowPaddingV,
+                        )
                 },
             ),
         verticalAlignment = Alignment.CenterVertically,
