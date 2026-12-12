@@ -623,12 +623,20 @@ fun MiniPlayer(
                         color = MaterialTheme.colorScheme.onBackground,
                     )
                 }
+                // Full width, always.
+                //
+                // Without this the line was measured against whatever width was left
+                // during the handover, and for a frame or two that was almost nothing —
+                // the artist name collapsed to a letter and a pair of dots before
+                // springing back. A Text that is told to fill its column cannot be
+                // squeezed by a sibling that is still animating.
                 Text(
                     text = song.artist,
                     style = PebbleType.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
             if (isLoading) {
