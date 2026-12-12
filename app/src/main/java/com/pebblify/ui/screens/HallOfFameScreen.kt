@@ -70,6 +70,39 @@ fun HallOfFameScreen(
     var openId by remember { mutableStateOf<String?>(null) }
     var taps by remember { mutableStateOf(0) }
     var signingIn by remember { mutableStateOf(startSigningIn && !hof.admin) }
+    var editing by remember { mutableStateOf<HofMember?>(null) }
+
+    editing?.let { person ->
+        val exists = hof.members.any { it.id == person.id }
+        EditSheet(
+            member = person,
+            isNew = !exists,
+            onChange = { editing = it },
+            onRemove = if (exists) {
+                {
+                    hof.remove(person.id)
+                    editing = null
+                    openId = null
+                    hof.publish()
+                }
+            } else {
+                null
+            },
+            onSave = {
+                val list = if (exists) {
+                    hof.members.map { if (it.id == person.id) person else it }
+                } else {
+                    hof.members + person
+                }
+                hof.save(list)
+                editing = null
+                // Save publishes, as the source's does.
+                hof.publish()
+            },
+            onClose = { editing = null },
+        )
+        return
+    }
 
     val open = openId?.let { id -> hof.members.firstOrNull { it.id == id } }
 
@@ -124,22 +157,10 @@ fun HallOfFameScreen(
                             )
 
                             if (open != null) {
+                                MemberPage(open)
                                 if (hof.admin) {
-                                    // The fields are inputs, not labels — the source
-                                    // lets you edit a person where you are reading them.
-                                    EditPage(
-                                        member = open,
-                                        onChange = { edited -> hof.save(hof.members.map {
-                                            if (it.id == edited.id) edited else it
-                                        }) },
-                                    )
                                     Spacer(Modifier.height(14.dp))
-                                    Action("Remove ${open.name}", danger = true) {
-                                        hof.remove(open.id)
-                                        openId = null
-                                    }
-                                } else {
-                                    MemberPage(open)
+                                    Action("Edit person") { editing = open }
                                 }
                             } else {
                                 hof.members.forEach { member ->
@@ -172,12 +193,9 @@ fun HallOfFameScreen(
                                     }
                                     Spacer(Modifier.height(8.dp))
                                     Action("Add a person") {
-                                        hof.add(
-                                            HofMember(
-                                                id = UUID.randomUUID().toString(),
-                                                name = "New person",
-                                                about = "Tap to edit",
-                                            ),
+                                        editing = HofMember(
+                                            id = UUID.randomUUID().toString(),
+                                            name = "",
                                         )
                                     }
                                 }
@@ -282,77 +300,113 @@ private fun MemberCard(member: HofMember, onClick: () -> Unit) {
 }
 
 /**
- * A person, editable.
+ * The edit sheet, field for field from the source's fameEditSheet.
  *
- * Every change is written through on the keystroke, so there is no Save to forget and
- * nothing to lose by backing out.
+ * Its six fields in its order, with its placeholders, its Remove and its Save. Save
+ * publishes — the source's own behaviour, so an edit reaches everyone without a second
+ * button to remember.
+ *
+ * A sheet rather than fields on the page: that is where the source puts it, and it keeps
+ * the reading page a reading page.
  */
 @Composable
-private fun EditPage(member: HofMember, onChange: (HofMember) -> Unit) {
-    Column(Modifier.padding(horizontal = PebbleDim.gutter)) {
-        Tile {
-            Text("Name", style = PebbleType.caption, color = pebble.muted)
-            BasicTextField(
-                value = member.label,
-                onValueChange = { onChange(member.copy(name = it)) },
-                singleLine = true,
-                textStyle = PebbleType.title.copy(color = pebble.ink),
-                cursorBrush = SolidColor(pebble.accent),
-            )
-            Spacer(Modifier.height(14.dp))
-            Text("GitHub", style = PebbleType.caption, color = pebble.muted)
-            BasicTextField(
-                value = member.login,
-                onValueChange = { onChange(member.copy(login = it)) },
-                singleLine = true,
-                textStyle = PebbleType.row.copy(color = pebble.ink),
-                cursorBrush = SolidColor(pebble.accent),
-            )
-            Spacer(Modifier.height(14.dp))
-            Text("Telegram", style = PebbleType.caption, color = pebble.muted)
-            BasicTextField(
-                value = member.telegram,
-                onValueChange = { onChange(member.copy(telegram = it)) },
-                singleLine = true,
-                textStyle = PebbleType.row.copy(color = pebble.ink),
-                cursorBrush = SolidColor(pebble.accent),
-            )
-            Spacer(Modifier.height(14.dp))
-            Text("Contact", style = PebbleType.caption, color = pebble.muted)
-            BasicTextField(
-                value = member.contact,
-                onValueChange = { onChange(member.copy(contact = it)) },
-                singleLine = true,
-                textStyle = PebbleType.row.copy(color = pebble.ink),
-                cursorBrush = SolidColor(pebble.accent),
-            )
-            Spacer(Modifier.height(14.dp))
-            Text("Handle", style = PebbleType.caption, color = pebble.muted)
-            BasicTextField(
-                value = member.label,
-                onValueChange = { onChange(member.copy(name = it)) },
-                singleLine = true,
-                textStyle = PebbleType.row.copy(color = pebble.ink),
-                cursorBrush = SolidColor(pebble.accent),
-            )
-            Spacer(Modifier.height(14.dp))
-            Text("About", style = PebbleType.caption, color = pebble.muted)
-            BasicTextField(
-                value = member.about,
-                onValueChange = { onChange(member.copy(about = it)) },
-                textStyle = PebbleType.row.copy(color = pebble.ink),
-                cursorBrush = SolidColor(pebble.accent),
-            )
-            Spacer(Modifier.height(14.dp))
-            Text("What they did \u2014 one per line", style = PebbleType.caption, color = pebble.muted)
-            BasicTextField(
-                value = member.helped.joinToString("\n"),
-                onValueChange = { text ->
-                    onChange(member.copy(helped = text.split("\n")))
-                },
-                textStyle = PebbleType.row.copy(color = pebble.ink),
-                cursorBrush = SolidColor(pebble.accent),
-            )
+private fun EditSheet(
+    member: HofMember,
+    isNew: Boolean,
+    onChange: (HofMember) -> Unit,
+    onRemove: (() -> Unit)?,
+    onSave: () -> Unit,
+    onClose: () -> Unit,
+) {
+    var problem by remember { mutableStateOf<String?>(null) }
+
+    androidx.compose.ui.window.Dialog(
+        onDismissRequest = onClose,
+        properties = androidx.compose.ui.window.DialogProperties(
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false,
+        ),
+    ) {
+        androidx.compose.material3.Surface(color = pebble.bg) {
+            PebbleWash(cover = null, modifier = Modifier.fillMaxSize()) {
+                Column(
+                    Modifier
+                        .fillMaxSize()
+                        .statusBarsPadding()
+                        .verticalScroll(rememberScrollState())
+                        .padding(PebbleDim.gutter),
+                ) {
+                    Text(
+                        if (isNew) "Add to Hall of Fame" else "Edit person",
+                        style = PebbleType.title,
+                        fontWeight = FontWeight.SemiBold,
+                        color = pebble.ink,
+                    )
+                    Spacer(Modifier.height(16.dp))
+
+                    Field("GitHub username", member.login, "octocat") {
+                        onChange(member.copy(login = it))
+                        problem = null
+                    }
+                    Field("Telegram username", member.telegram, "username") {
+                        onChange(member.copy(telegram = it))
+                        problem = null
+                    }
+                    Field("Name", member.name, "") { onChange(member.copy(name = it)) }
+                    Field(
+                        "What did they contribute?",
+                        member.helped.joinToString("\n"),
+                        "",
+                        multiline = true,
+                    ) { onChange(member.copy(helped = it.split("\n"))) }
+                    Field("About", member.about, "", multiline = true) {
+                        onChange(member.copy(about = it))
+                    }
+                    Field("Contact", member.contact, "") { onChange(member.copy(contact = it)) }
+
+                    problem?.let {
+                        Spacer(Modifier.height(6.dp))
+                        Text(it, style = PebbleType.caption, color = pebble.danger)
+                    }
+
+                    Spacer(Modifier.height(20.dp))
+                    Row {
+                        onRemove?.let {
+                            Text(
+                                "Remove",
+                                style = PebbleType.row,
+                                fontWeight = FontWeight.SemiBold,
+                                color = pebble.danger,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(PebbleDim.panel))
+                                    .clickable(onClick = it)
+                                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                            )
+                            Spacer(Modifier.width(10.dp))
+                        }
+                        Text(
+                            "Save",
+                            style = PebbleType.row,
+                            fontWeight = FontWeight.SemiBold,
+                            color = pebble.accent,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(PebbleDim.panel))
+                                .clickable {
+                                    // The source's own rule.
+                                    if (member.login.isBlank() &&
+                                        member.telegram.isBlank() &&
+                                        member.name.isBlank()
+                                    ) {
+                                        problem = "A name or a handle is needed"
+                                    } else {
+                                        onSave()
+                                    }
+                                }
+                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                        )
+                    }
+                }
+            }
         }
     }
 }
@@ -596,6 +650,45 @@ private fun SignIn(onCancel: () -> Unit, onSignedIn: () -> Unit) {
                         if (HallOfFame.signIn(user.trim(), pass)) onSignedIn() else wrong = true
                     }
                     .padding(horizontal = 16.dp, vertical = 10.dp),
+            )
+        }
+    }
+}
+
+/** A labelled input. Placeholder and multiline, as the source's sheet has. */
+@Composable
+private fun Field(
+    label: String,
+    value: String,
+    placeholder: String = "",
+    multiline: Boolean = false,
+    onChange: (String) -> Unit,
+) {
+    Column(Modifier.padding(bottom = 10.dp)) {
+        Text(
+            label,
+            style = PebbleType.caption,
+            color = pebble.muted,
+            modifier = Modifier.padding(start = 4.dp, bottom = 4.dp),
+        )
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(PebbleDim.panel))
+                .background(pebble.card)
+                .border(1.dp, pebble.hair, RoundedCornerShape(PebbleDim.panel))
+                .padding(horizontal = PebbleDim.cardPad, vertical = 12.dp),
+        ) {
+            if (value.isEmpty() && placeholder.isNotEmpty()) {
+                Text(placeholder, style = PebbleType.row, color = pebble.muted.copy(alpha = 0.6f))
+            }
+            BasicTextField(
+                value = value,
+                onValueChange = onChange,
+                singleLine = !multiline,
+                textStyle = PebbleType.row.copy(color = pebble.ink),
+                cursorBrush = SolidColor(pebble.accent),
+                modifier = Modifier.fillMaxWidth(),
             )
         }
     }
