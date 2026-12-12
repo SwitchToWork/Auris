@@ -224,16 +224,14 @@ fun BitChordTheme(
     // visible symptom except the frame budget.
     val fullTint by AppSettings.fullAdaptiveColor.collectAsStateWithLifecycle()
     val pebblePal = remember(darkTheme, pitchBlack, accent, fullTint) {
-        // Pitch black is untouchable.
+        // Pitch black goes through the same path as everything else.
         //
-        // It was pure black before the adaptive theme existed, and it is pure black
-        // again: no accent mixed into the ground, no accent mixed into the cards. An
-        // adaptive theme cannot reach it, because a tinted black is not the thing
-        // anybody chose when they chose black.
-        if (pitchBlack) {
-            PebblePalette.sage(dark = true, pitchBlack = true)
-        } else if (accent == null) {
-            PebblePalette.sage(darkTheme, pitchBlack = false)
+        // I special-cased it twice — first letting the accent through, then blocking
+        // it — and both were wrong. In the builds where it worked, pitch black simply
+        // took the tinted palette like any other mode, with the black ground as its
+        // base. Restored to that.
+        if (accent == null) {
+            PebblePalette.sage(darkTheme || pitchBlack, pitchBlack)
         } else {
             // Full: the room follows the accent as hard as the controls do.
             // That only makes sense when the accent is the playing cover's
@@ -248,8 +246,7 @@ fun BitChordTheme(
     }
     val scheme = remember(darkTheme, pitchBlack, accent) {
         val base = if (pitchBlack) PitchColors else if (darkTheme) DarkColors else LightColors
-        // Pitch black keeps its own controls too — no cover colour anywhere.
-        if (accent == null || pitchBlack) {
+        if (accent == null) {
             base
         } else {
             base.copy(
