@@ -497,6 +497,7 @@ internal fun NowPlayingSettings(
             var engineDialog by remember { mutableStateOf(false) }
             val clockTitle = "Lyric timing engine"
             val currentEngine = when {
+                echoLyrics -> "Echo"
                 appleClockLyrics -> "Apple Music"
                 directLyrics -> "ArchiveTune"
                 bitChordLyrics -> "BitChord"
@@ -508,6 +509,7 @@ internal fun NowPlayingSettings(
             // engine, its picking and its translation. None of that changes. This
             // switch is the only thing that decides which one draws.
             val appleLyrics by AppSettings.appleLyrics.collectAsStateWithLifecycle()
+            val echoLyrics by AppSettings.echoLyrics.collectAsStateWithLifecycle()
             val rendererTitle = "Apple Music lyrics"
             row(rendererTitle, "lyrics", "apple", "renderer", "engine", "style", "new") {
                 SettingsRow(
@@ -543,11 +545,24 @@ internal fun NowPlayingSettings(
                     text = {
                         Column {
                             LyricEngineOption(
+                                name = "Echo",
+                                detail = "One line at a time, read off the player every " +
+                                    "frame. No clock of its own, so there is nothing to drift.",
+                                selected = echoLyrics,
+                                onPick = {
+                                    AppSettings.setEchoLyrics(true)
+                                    AppSettings.setAppleLyrics(false)
+                                    AppSettings.setAppleClockLyrics(false)
+                                    engineDialog = false
+                                },
+                            )
+                            LyricEngineOption(
                                 name = "Apple Music",
                                 detail = "Apple's own clock, drawn by Apple's own panel. " +
                                     "Fills the frames between readings and snaps to a seek.",
                                 selected = appleClockLyrics,
                                 onPick = {
+                                    AppSettings.setEchoLyrics(false)
                                     AppSettings.setAppleClockLyrics(true)
                                     // The engine and the panel it draws with are one choice:
                                     // Apple's clock on this app's panel, or Apple's panel on
@@ -562,6 +577,7 @@ internal fun NowPlayingSettings(
                                 detail = "The player's position, 300ms ahead. No prediction — cannot drift.",
                                 selected = directLyrics && !appleClockLyrics,
                                 onPick = {
+                                    AppSettings.setEchoLyrics(false)
                                     AppSettings.setDirectLyrics(true)
                                     AppSettings.setAppleLyrics(false)
                                     engineDialog = false
@@ -572,6 +588,7 @@ internal fun NowPlayingSettings(
                                 detail = "Told the transport state on every reading.",
                                 selected = bitChordLyrics && !appleClockLyrics,
                                 onPick = {
+                                    AppSettings.setEchoLyrics(false)
                                     AppSettings.setBitChordLyrics(true)
                                     AppSettings.setAppleLyrics(false)
                                     engineDialog = false
@@ -582,6 +599,7 @@ internal fun NowPlayingSettings(
                                 detail = "Estimates the rate between readings.",
                                 selected = !directLyrics && !bitChordLyrics && !appleClockLyrics,
                                 onPick = {
+                                    AppSettings.setEchoLyrics(false)
                                     AppSettings.setDirectLyrics(false)
                                     AppSettings.setBitChordLyrics(false)
                                     AppSettings.setAppleLyrics(false)
