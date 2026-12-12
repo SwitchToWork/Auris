@@ -157,8 +157,18 @@ fun RememberAdaptiveAccent(enabled: Boolean, imageUrl: String?, sizePx: Int = 20
     var loaded by remember(imageUrl) { mutableStateOf<ImageBitmap?>(null) }
     LaunchedEffect(imageUrl, enabled) {
         loaded = null
-        if (!enabled || imageUrl.isNullOrBlank()) {
+        if (!enabled) {
+            // The setting is off: the accent goes back to the listener's own.
             AdaptiveAccent.color.value = null
+            return@LaunchedEffect
+        }
+        if (imageUrl.isNullOrBlank()) {
+            // No artwork on this track — keep whatever was last read.
+            //
+            // This cleared the accent, so a track without a cover dropped the whole app
+            // back to sage green: the header still showed artwork from the wash, the
+            // controls went green, and the theme looked hard-coded. Nothing had failed;
+            // the colour had simply been thrown away.
             return@LaunchedEffect
         }
         val bitmap = runCatching {
