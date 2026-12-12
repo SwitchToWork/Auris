@@ -269,9 +269,6 @@ internal fun BoxScope.PortraitLyricsPane(
                     // The active line sits further down than the engine's default, so
                     // it clears the player's header instead of scrolling up into it.
                     alignPosition = 0.30f,
-                    // A little more air between a line and its translation — they were
-                    // touching, which made the pair read as one block of text.
-                    lineSpacing = 10.dp,
                     // Fills the frames between position readings — the stepping no
                     // clock in this app managed to hide.
                     enableFrameInterpolation = true,
