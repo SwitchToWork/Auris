@@ -268,6 +268,11 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory {
         com.pebblify.data.settings.MediaProgress.init(this)
         com.pebblify.data.settings.ListeningLog.init(this)
 
+        // The theme the app opens in. Restored before the first composition, so the
+        // listener's own chosen theme is not shown for a second and then swapped for
+        // the album's.
+        runCatching { com.pebblify.ui.theme.AdaptiveAccent.restore(this) }
+
         // Off unless the listener turns it on, and it sends nothing until then.
         runCatching { com.pebblify.data.InstallCounter.init(this) }
         com.pebblify.data.settings.PodcastLibrary.init(this)

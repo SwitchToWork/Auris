@@ -18,6 +18,7 @@ import com.pebblify.ui.graphics.toImageBitmap
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
+import androidx.compose.ui.graphics.toArgb
 
 /**
  * The accent the whole app wears, taken from the cover of what is playing.
@@ -30,8 +31,39 @@ import kotlin.math.min
  * legible text on top of it.
  */
 object AdaptiveAccent {
-    /** Null until a cover has been read; the app's own accent is used then. */
+    /**
+     * The last accent read, or null before the first cover.
+     *
+     * Remembered across launches. Without that, the app opened on the listener's own
+     * chosen theme and swapped to the album's a moment later — a visible flash on every
+     * start, and the chosen theme appearing when it had been superseded.
+     *
+     * It also means the theme is retained when the app is closed: whatever was playing
+     * last is the colour the app opens in, and it changes when the music does.
+     */
     val color = androidx.compose.runtime.mutableStateOf<Color?>(null)
+
+    private const val PREFS = "adaptive_accent"
+    private const val KEY = "last"
+
+    /** Read the remembered accent. Called once, before the first composition. */
+    fun restore(context: android.content.Context) {
+        if (color.value != null) return
+        val stored = context.applicationContext
+            .getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
+            .getInt(KEY, Int.MIN_VALUE)
+        if (stored != Int.MIN_VALUE) color.value = Color(stored)
+    }
+
+    /** Write the current accent back, so the next launch starts in it. */
+    fun remember(context: android.content.Context, value: Color?) {
+        if (value == null) return
+        context.applicationContext
+            .getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
+            .edit()
+            .putInt(KEY, value.toArgb())
+            .apply()
+    }
 
     /** The colour band an accent must sit in to carry text. */
     private const val MIN_LIGHTNESS = 0.45f
@@ -131,6 +163,10 @@ fun RememberAdaptiveAccent(enabled: Boolean, imageUrl: String?, sizePx: Int = 20
         loaded = bitmap
         val sampled = AdaptiveAccent.from(bitmap)
         AdaptiveAccent.color.value = sampled
+        // Written back so the next launch opens in this colour rather than flashing
+        // the chosen theme first.
+        // Qualified: an unqualified `remember` here is Compose's, not this one.
+        (context as? android.content.Context)?.let { AdaptiveAccent.remember(it, sampled) }
         // Said out loud, because "the accent did not change" has three causes —
         // no cover, a cover Coil could not fetch, and a colour that came out
         // grey — and they look identical from the outside.
