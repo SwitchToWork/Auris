@@ -254,7 +254,7 @@ private fun CreatorRow(onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         androidx.compose.foundation.Image(
-            painter = androidx.compose.ui.res.painterResource(R.drawable.dev_avatar),
+            painter = androidx.compose.ui.res.painterResource(com.pebblify.R.drawable.dev_avatar),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier
