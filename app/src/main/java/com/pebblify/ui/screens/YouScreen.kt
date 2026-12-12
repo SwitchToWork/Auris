@@ -49,6 +49,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
+import com.pebblify.ui.pebble.PebblifyIcons
 
 /**
  * You: what this listener has actually done, on this device.
@@ -424,14 +427,14 @@ private fun SongStatRow(
             // when they were touched — the tab looked broken because it was.
             .clip(RoundedCornerShape(PebbleDim.panel))
             .clickable(onClick = onClick)
-            .background(
-                if (playing) {
-                    pebble.panel
-                } else {
-                    Color.Transparent
-                },
-            )
-            .padding(6.dp),
+            // The app's own card, not a bare row.
+            //
+            // Every list in this app draws a song as a card — card fill, one hairline,
+            // panel radius. These were transparent, so the page read as a different
+            // list from every other one in the app even though the data was the same.
+            .background(if (playing) pebble.panel else pebble.card)
+            .border(1.dp, pebble.hair, RoundedCornerShape(PebbleDim.panel))
+            .padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // The cover, with the gradient behind it.
@@ -543,14 +546,27 @@ private fun StatPage(
                 .padding(horizontal = PebbleDim.gutter, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                text = "\u2190",
-                style = PebbleType.title,
-                color = pebble.ink,
-                modifier = Modifier.clickable(onClick = onBack).padding(end = 14.dp),
-            )
+            // The app's own back button: a 44dp circle with the glyph every other
+            // page uses. A text arrow is why this one looked like a different app's.
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(CircleShape)
+                    .clickable(onClick = onBack),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(PebblifyIcons.Back, contentDescription = null, tint = pebble.ink)
+            }
+            Spacer(Modifier.width(8.dp))
             Column {
-                Text(detail.title, style = PebbleType.title, color = pebble.ink)
+                // A page title, not a display heading. It used the tab's own title
+                // style, which is far larger than any other page's.
+                Text(
+                    detail.title,
+                    style = PebbleType.row,
+                    fontWeight = FontWeight.SemiBold,
+                    color = pebble.ink,
+                )
                 Text(
                     "${rows.size} ${if (rows.size == 1) "track" else "tracks"}",
                     style = PebbleType.caption,
