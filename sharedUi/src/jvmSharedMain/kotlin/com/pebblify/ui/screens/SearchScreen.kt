@@ -113,7 +113,14 @@ private val SEARCH_HEAD_LIFT = 28.dp
  * between them is the third piece. 160 is the three together with a little to
  * spare, so the last row clears them completely rather than by a pixel.
  */
-private val SEARCH_FLOAT_CLEARANCE = 160.dp
+/**
+ * How much room the list keeps clear at the bottom for the floating field.
+ *
+ * The field is 56, the chips under it are 52, and there is a gap either side of the
+ * pair — 160 left the last row half under them, which is the clipped row in the
+ * screenshot. 232 clears the field, the chips and the space they breathe in.
+ */
+private val SEARCH_FLOAT_CLEARANCE = 232.dp
 
 @Composable
 fun SearchScreen(
