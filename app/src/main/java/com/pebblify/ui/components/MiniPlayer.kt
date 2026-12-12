@@ -630,11 +630,18 @@ fun MiniPlayer(
                 // the artist name collapsed to a letter and a pair of dots before
                 // springing back. A Text that is told to fill its column cannot be
                 // squeezed by a sibling that is still animating.
+                // Fitted to the width it actually has.
+                //
+                // It was cut mid-word — "DJ D" with no ellipsis — because the line was
+                // measured before the row's other children had settled and then clipped
+                // rather than shortened. Filling its column and ellipsising means it can
+                // only ever end in a dot dot dot, never in half a name.
                 Text(
                     text = song.artist,
                     style = PebbleType.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
+                    softWrap = false,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.fillMaxWidth(),
                 )
