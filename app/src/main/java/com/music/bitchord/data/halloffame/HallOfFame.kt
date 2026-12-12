@@ -114,9 +114,10 @@ class HallOfFame(context: Context) {
 
         fun signIn(user: String, pass: String): Boolean =
             user == ADMIN_USER && pass == ADMIN_PASS
+
+        private const val FILE = "hall_of_fame"
+        private const val KEY_LIST = "members"
+        private const val KEY_ADMIN = "admin"
     }
 
-    private const val FILE = "hall_of_fame"
-    private const val KEY_LIST = "members"
-    private const val KEY_ADMIN = "admin"
 }
