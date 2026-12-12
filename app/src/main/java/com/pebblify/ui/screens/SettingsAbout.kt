@@ -41,6 +41,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.Box
+import androidx.compose.runtime.produceState
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.text.style.TextOverflow
 
 /**
  * Who made this, and what they changed.
@@ -74,10 +77,16 @@ internal fun AboutAppPage() {
         // live number from a bot; printing one here would be inventing it, and a stale
         // number on a support card is worse than none.
         SettingsGroup(header = "Support") {
+            // The channel's own page is the source of its name, picture and member line.
+            val channel by produceState<com.pebblify.data.TelegramChannel?>(null) {
+                value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    com.pebblify.data.fetchTelegramChannel()
+                }
+            }
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { openLink(context, TELEGRAM_URL) }
+                    .clickable { openLink(context, com.pebblify.data.TELEGRAM_CHANNEL_URL) }
                     .padding(horizontal = PebbleDim.gutter, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -85,21 +94,35 @@ internal fun AboutAppPage() {
                     Modifier
                         .size(46.dp)
                         .clip(CircleShape)
-                        .background(pebble.accent),
+                        .background(pebble.soft),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(PebblifyIcons.Forum, contentDescription = null, tint = pebble.onAccent)
+                    val photo = channel?.photoUrl
+                    if (photo != null) {
+                        coil3.compose.AsyncImage(
+                            model = photo,
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    } else {
+                        Icon(PebblifyIcons.Forum, contentDescription = null, tint = pebble.accentDeep)
+                    }
                 }
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
-                        "MockUpToAlive Support",
+                        channel?.title ?: "WorkFluentlySupport",
                         style = PebbleType.row,
                         fontWeight = FontWeight.SemiBold,
                         color = pebble.ink,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        "Ask a question or report a bug",
+                        // Telegram's own wording while it lasts; the handle until it
+                        // arrives, which needs no network at all.
+                        channel?.members ?: "Ask a question or report a bug",
                         style = PebbleType.caption,
                         color = pebble.muted,
                     )
