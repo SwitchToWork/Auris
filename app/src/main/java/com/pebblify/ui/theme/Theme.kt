@@ -260,6 +260,24 @@ fun BitChordTheme(
                 secondary = accent,
                 onSecondary = pebblePal.onAccent,
                 tertiary = accent,
+                // The surfaces too.
+                //
+                // Only the accent roles were being set, so every Material component
+                // that draws a panel read surfaceVariant — the base scheme's own
+                // colour, which is the olive in this app's dark base. That is the green
+                // banner behind the Sign in button: the button was red and the card
+                // holding it was sage, from two different palettes on one row.
+                background = pebblePal.bg,
+                onBackground = pebblePal.ink,
+                surface = pebblePal.card,
+                onSurface = pebblePal.ink,
+                surfaceVariant = pebblePal.panel,
+                onSurfaceVariant = pebblePal.muted,
+                surfaceContainer = pebblePal.panel,
+                surfaceContainerHigh = pebblePal.panel,
+                surfaceContainerLow = pebblePal.card,
+                outline = pebblePal.hair,
+                outlineVariant = pebblePal.hair,
             )
         }
     }
