@@ -19,12 +19,19 @@ data class HofMember(
     /** Stable, unique, never shown. The list is keyed by this and nothing else. */
     val id: String,
     val name: String,
-    val handle: String = "",
+    /** GitHub login. Cleaned the way the source cleans it — a pasted URL works too. */
+    val login: String = "",
+    /** Telegram username. */
+    val telegram: String = "",
     val about: String = "",
     /** One line per thing they did. */
     val helped: List<String> = emptyList(),
+    val contact: String = "",
     val picture: String? = null,
-)
+) {
+    /** What to put on the card: their name, or their handle if they have no name yet. */
+    val label: String get() = name.ifBlank { login.ifBlank { telegram.ifBlank { "Someone" } } }
+}
 
 /**
  * Everyone who helped, kept on this device.
@@ -55,8 +62,10 @@ class HallOfFame(context: Context) {
             HofMember(
                 id = o.optString("id").ifBlank { UUID.randomUUID().toString() },
                 name = name,
-                handle = o.optString("handle"),
+                login = cleanLogin(o.optString("login")),
+                telegram = cleanTelegram(o.optString("telegram")),
                 about = o.optString("about"),
+                contact = o.optString("contact"),
                 helped = o.optJSONArray("helped")?.let { list ->
                     (0 until list.length()).map { list.optString(it) }.filter { it.isNotBlank() }
                 }.orEmpty(),
@@ -64,6 +73,28 @@ class HallOfFame(context: Context) {
             )
         }.ifEmpty { default() }
     }.getOrDefault(default())
+
+    /**
+     * A login from whatever was pasted — a bare name, an @name, or a profile URL.
+     *
+     * Copied from the source's own cleaner, because the obvious input is a link and the
+     * API wants the last path segment.
+     */
+    private fun cleanLogin(raw: String): String = raw.trim()
+        .replace(Regex("^https?://(www\\.)?github\\.com/", RegexOption.IGNORE_CASE), "")
+        .replace(Regex("^(www\\.)?github\\.com/", RegexOption.IGNORE_CASE), "")
+        .removePrefix("@")
+        .trimEnd('/')
+        .substringBefore('/')
+        .substringBefore('?')
+        .substringBefore('#')
+
+    private fun cleanTelegram(raw: String): String = raw.trim()
+        .replace(Regex("^https?://(www\\.)?(t\\.me|telegram\\.me|telegram\\.dog)/", RegexOption.IGNORE_CASE), "")
+        .replace(Regex("^(www\\.)?(t\\.me|telegram\\.me)/", RegexOption.IGNORE_CASE), "")
+        .removePrefix("@")
+        .trimEnd('/')
+        .substringBefore('/')
 
     private fun default() = listOf(
         HofMember(
@@ -83,8 +114,10 @@ class HallOfFame(context: Context) {
                     JSONObject()
                         .put("id", m.id)
                         .put("name", m.name)
-                        .put("handle", m.handle)
+                        .put("login", m.login)
+                        .put("telegram", m.telegram)
                         .put("about", m.about)
+                        .put("contact", m.contact)
                         .put("helped", JSONArray(m.helped))
                         .put("picture", m.picture ?: ""),
                 )
@@ -157,7 +190,7 @@ class HallOfFame(context: Context) {
         syncError = null
         io.execute {
             val updated = members.map { member ->
-                val handle = member.handle.trim().removePrefix("@")
+                val handle = member.login
                 if (handle.isBlank()) return@map member
                 val fetchedAt = fetched[member.id] ?: 0L
                 if (!force && System.currentTimeMillis() - fetchedAt < DAY_MS && member.picture != null) {
@@ -255,8 +288,10 @@ class HallOfFame(context: Context) {
                 JSONObject()
                     .put("id", m.id)
                     .put("name", m.name)
-                    .put("handle", m.handle)
+                    .put("login", m.login)
+                    .put("telegram", m.telegram)
                     .put("about", m.about)
+                    .put("contact", m.contact)
                     .put("helped", JSONArray(m.helped))
                     .put("picture", m.picture ?: ""),
             )

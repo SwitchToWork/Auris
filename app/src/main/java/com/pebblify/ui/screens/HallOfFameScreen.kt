@@ -105,7 +105,7 @@ fun HallOfFameScreen(
                         ) {
                             Header(
                                 title = open?.name ?: "Hall of Fame",
-                                subtitle = open?.let { it.handle.ifBlank { "Supporter" } }
+                                subtitle = open?.let { it.login.ifBlank { "Supporter" } }
                                     ?: "${hof.members.size} ${
                                         if (hof.members.size == 1) "person" else "people"
                                     }",
@@ -250,7 +250,7 @@ private fun MemberCard(member: HofMember, onClick: () -> Unit) {
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                member.name,
+                member.label,
                 style = PebbleType.row,
                 fontWeight = FontWeight.SemiBold,
                 color = pebble.ink,
@@ -282,17 +282,44 @@ private fun EditPage(member: HofMember, onChange: (HofMember) -> Unit) {
         Tile {
             Text("Name", style = PebbleType.caption, color = pebble.muted)
             BasicTextField(
-                value = member.name,
+                value = member.label,
                 onValueChange = { onChange(member.copy(name = it)) },
                 singleLine = true,
                 textStyle = PebbleType.title.copy(color = pebble.ink),
                 cursorBrush = SolidColor(pebble.accent),
             )
             Spacer(Modifier.height(14.dp))
+            Text("GitHub", style = PebbleType.caption, color = pebble.muted)
+            BasicTextField(
+                value = member.login,
+                onValueChange = { onChange(member.copy(login = it)) },
+                singleLine = true,
+                textStyle = PebbleType.row.copy(color = pebble.ink),
+                cursorBrush = SolidColor(pebble.accent),
+            )
+            Spacer(Modifier.height(14.dp))
+            Text("Telegram", style = PebbleType.caption, color = pebble.muted)
+            BasicTextField(
+                value = member.telegram,
+                onValueChange = { onChange(member.copy(telegram = it)) },
+                singleLine = true,
+                textStyle = PebbleType.row.copy(color = pebble.ink),
+                cursorBrush = SolidColor(pebble.accent),
+            )
+            Spacer(Modifier.height(14.dp))
+            Text("Contact", style = PebbleType.caption, color = pebble.muted)
+            BasicTextField(
+                value = member.contact,
+                onValueChange = { onChange(member.copy(contact = it)) },
+                singleLine = true,
+                textStyle = PebbleType.row.copy(color = pebble.ink),
+                cursorBrush = SolidColor(pebble.accent),
+            )
+            Spacer(Modifier.height(14.dp))
             Text("Handle", style = PebbleType.caption, color = pebble.muted)
             BasicTextField(
-                value = member.handle,
-                onValueChange = { onChange(member.copy(handle = it)) },
+                value = member.label,
+                onValueChange = { onChange(member.copy(name = it)) },
                 singleLine = true,
                 textStyle = PebbleType.row.copy(color = pebble.ink),
                 cursorBrush = SolidColor(pebble.accent),
@@ -319,48 +346,111 @@ private fun EditPage(member: HofMember, onChange: (HofMember) -> Unit) {
     }
 }
 
+/**
+ * One person, the way the source draws them.
+ *
+ * Hero, then Handles, then the thank-you line and the contributions, then Contact.
+ * Every section is the source's; only the shapes are this app's.
+ */
 @Composable
 private fun MemberPage(member: HofMember) {
     Column(Modifier.padding(horizontal = PebbleDim.gutter)) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(PebbleDim.panel))
-                .background(pebble.card)
-                .border(1.dp, pebble.hair, RoundedCornerShape(PebbleDim.panel))
-                .padding(horizontal = PebbleDim.cardPad, vertical = 18.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        // Hero: the picture, the name, and what they do.
+        Column(
+            Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Face(member, 76.dp)
-            Spacer(Modifier.width(16.dp))
-            Column {
+            Face(member, 92.dp)
+            Spacer(Modifier.height(16.dp))
+            Text(
+                member.label,
+                style = PebbleType.title,
+                fontWeight = FontWeight.SemiBold,
+                color = pebble.ink,
+            )
+            if (member.about.isNotBlank()) {
+                Spacer(Modifier.height(9.dp))
                 Text(
-                    member.name,
-                    style = PebbleType.title,
-                    fontWeight = FontWeight.SemiBold,
-                    color = pebble.ink,
+                    member.about,
+                    style = PebbleType.caption,
+                    color = pebble.muted,
                 )
-                if (member.handle.isNotBlank()) {
-                    Text("@${member.handle}", style = PebbleType.caption, color = pebble.muted)
-                }
             }
         }
 
-        if (member.about.isNotBlank()) {
-            Spacer(Modifier.height(14.dp))
-            Tile { Text(member.about, style = PebbleType.row, color = pebble.ink) }
+        Section("Handles")
+        if (member.telegram.isBlank() && member.login.isBlank()) {
+            Tile { Text("No handles yet.", style = PebbleType.row, color = pebble.muted) }
+        } else {
+            if (member.telegram.isNotBlank()) {
+                HandleRow("@" + member.telegram, "Telegram")
+            }
+            if (member.login.isNotBlank()) {
+                HandleRow("@" + member.login, "GitHub")
+            }
         }
 
         if (member.helped.isNotEmpty()) {
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(18.dp))
+            Text(
+                "\u2665  Thank you for your contribution and your support.",
+                style = PebbleType.caption,
+                color = pebble.accent,
+                modifier = Modifier.padding(horizontal = 4.dp),
+            )
+            Spacer(Modifier.height(10.dp))
             Tile {
-                Text("What they did", style = PebbleType.section, color = pebble.ink)
-                Spacer(Modifier.height(8.dp))
-                member.helped.forEach { line ->
-                    Text("\u2022 $line", style = PebbleType.row, color = pebble.muted)
+                member.helped.filter { it.isNotBlank() }.forEach { line ->
+                    Row(Modifier.padding(vertical = 3.dp)) {
+                        Box(
+                            Modifier
+                                .padding(top = 8.dp)
+                                .size(5.dp)
+                                .clip(CircleShape)
+                                .background(pebble.accent),
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Text(line, style = PebbleType.row, color = pebble.ink)
+                    }
                 }
             }
         }
+
+        if (member.contact.isNotBlank()) {
+            Section("Contact")
+            Tile { Text(member.contact, style = PebbleType.row, color = pebble.muted) }
+        }
+    }
+}
+
+@Composable
+private fun Section(text: String) {
+    Text(
+        text.uppercase(),
+        style = PebbleType.caption,
+        fontWeight = FontWeight.SemiBold,
+        color = pebble.muted,
+        modifier = Modifier.padding(start = 4.dp, top = 18.dp, bottom = 8.dp),
+    )
+}
+
+@Composable
+private fun HandleRow(handle: String, kind: String) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 8.dp)
+            .clip(RoundedCornerShape(PebbleDim.panel))
+            .background(pebble.card)
+            .border(1.dp, pebble.hair, RoundedCornerShape(PebbleDim.panel))
+            .padding(horizontal = PebbleDim.cardPad, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(handle, style = PebbleType.row, color = pebble.ink)
+            Text(kind, style = PebbleType.caption, color = pebble.muted)
+        }
+        Text("\u203a", style = PebbleType.row, color = pebble.muted)
     }
 }
 
@@ -414,7 +504,7 @@ private fun Face(member: HofMember, size: Dp) {
             )
         } else {
             Text(
-                member.name.take(1).uppercase(),
+                member.label.take(1).uppercase(),
                 style = PebbleType.title,
                 color = pebble.accent,
                 modifier = Modifier.align(Alignment.Center),
