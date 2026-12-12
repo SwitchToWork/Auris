@@ -67,6 +67,9 @@ import com.pebblify.ui.player.edgeScrollSpeed
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials
+import androidx.compose.foundation.border
+import com.pebblify.ui.pebble.PebbleDim
+import com.pebblify.ui.pebble.pebble
 
 /**
  * Which lyric databases the player is allowed to ask.
@@ -446,6 +449,15 @@ private fun ReorderableSourceList(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
+                        // A Pebble card per provider, not a row in a Material list.
+                        //
+                        // Card fill, one hairline, panel radius — the same three things
+                        // every other list in this app uses. The sheet's own Material
+                        // dividers and surface were what made it read as a stock dialog.
+                        .padding(horizontal = 12.dp, vertical = 4.dp)
+                        .clip(RoundedCornerShape(PebbleDim.panel))
+                        .background(pebble.card)
+                        .border(1.dp, pebble.hair, RoundedCornerShape(PebbleDim.panel))
                         .zIndex(if (dragging) 1f else 0f)
                         .onSizeChanged { pitchPx = it.height.toFloat() }
                         .graphicsLayer {
@@ -465,7 +477,6 @@ private fun ReorderableSourceList(
                             }
                         },
                 ) {
-                    AlertRule()
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
