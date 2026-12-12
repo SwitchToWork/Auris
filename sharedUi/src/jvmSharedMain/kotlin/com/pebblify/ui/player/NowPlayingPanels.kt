@@ -236,18 +236,25 @@ internal fun BoxScope.PortraitLyricsPane(
             top.met6.amll.AppleMusicLyricPlayer(
                 lyricLines = appleLines,
                 currentTimeMs = lyricsPlayhead.positionMs,
+                // When that reading was taken. Without it the engine dated the
+                // reading by the frame it arrived on, which put the words a
+                // reporting interval behind the voice — the lag that stayed
+                // after every other part of the sync had been fixed.
+                currentTimeSampledAtNanos = position.sampledAtNanos,
                 modifier = Modifier.fillMaxSize(),
                 isPlaying = isPlaying && position.advancing,
                 style = top.met6.amll.AppleMusicLyricPlayerStyle(
-                    // Sized and spaced for sheets that cannot wrap.
+                    // Sized for a phone, now that a line can wrap.
                     //
-                    // This sheet is transliterated Kannada — single long words with no
-                    // spaces. A line has nowhere to break, so the only two things that
-                    // keep it on screen are the type size and the width it is allowed.
-                    // The engine's own 32sp at 80% width ran the longest line off the
-                    // right edge; 22sp at 98% fits it.
-                    fontSize = 22.sp,
-                    lineWidthFraction = 0.98f,
+                    // These were 22sp at 98% width only because a line had
+                    // nowhere to break: the sheet's words arrived with no
+                    // spaces between them, so every line was one unbreakable
+                    // block that had to be shrunk until it fit, and even then
+                    // ran off the right edge. The spaces are put back in the
+                    // bridge now, so the engine's own line breaker can do its
+                    // job and the type can be the size a lyric wants to be.
+                    fontSize = 24.sp,
+                    lineWidthFraction = 0.92f,
                     // The active line sits further down than the engine's default, so
                     // it clears the player's header instead of scrolling up into it.
                     alignPosition = 0.30f,
@@ -264,7 +271,12 @@ internal fun BoxScope.PortraitLyricsPane(
                     // after a seek it kept advancing from where it had been, and the
                     // words sat off by however much was skipped until something else
                     // corrected them. That is the sync that came and went.
-                    playbackDiscontinuityRevision = position.seeks.toLong(),
+                    //
+                    // The playhead's revision, not the player's: it changes for the
+                    // lyrics offset as well, so moving the slider lands the words at
+                    // once instead of walking them there a quarter of a frame at a
+                    // time.
+                    playbackDiscontinuityRevision = lyricsPlayhead.discontinuity,
                     // A line turns just before the singer starts, which is what the eye
                     // expects when it reads ahead of the ear.
                     lineTransitionLeadMs = 300L,

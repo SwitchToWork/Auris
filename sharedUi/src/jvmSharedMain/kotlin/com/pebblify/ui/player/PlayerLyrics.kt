@@ -678,11 +678,13 @@ private fun rememberLyricClock(
     val clock = remember(trackKey) {
         mutableLongStateOf(Snapshot.withoutReadObservation { playhead.positionMs })
     }
-    // Two clocks, one panel. See [LyricClockEngine].
+    // Four clocks, one panel. See [LyricClockEngine].
     val useBitChord by PlayerSettings.bitChordLyrics.collectAsStateWithLifecycle()
     val useDirect by PlayerSettings.directLyrics.collectAsStateWithLifecycle()
-    val engine: LyricClockEngine = remember(trackKey, useBitChord, useDirect) {
+    val useApple by PlayerSettings.appleClockLyrics.collectAsStateWithLifecycle()
+    val engine: LyricClockEngine = remember(trackKey, useBitChord, useDirect, useApple) {
         when {
+            useApple -> AppleMusicLyricClock(clock.longValue)
             useDirect -> DirectLyricClock(clock.longValue)
             useBitChord -> BitChordLyricClock(clock.longValue)
             else -> LyricClock(clock.longValue)

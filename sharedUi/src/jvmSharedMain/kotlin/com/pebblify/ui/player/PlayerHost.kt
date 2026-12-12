@@ -194,6 +194,9 @@ object PlayerPlatform {
     }
 }
 
+/** A platform with no Apple clock of its own; the phone overrides this. */
+private val NoAppleClock = MutableStateFlow(false)
+
 /** The settings the player reads, named and typed as the phone's AppSettings has them. */
 interface PlayerSettingsSource {
     val animatedCanvas: StateFlow<Boolean>
@@ -223,6 +226,10 @@ interface PlayerSettingsSource {
 
     /** Draw with Apple Music's engine rather than this app's own renderer. */
     val appleLyrics: StateFlow<Boolean>
+
+    /** Time the words with Apple Music's own clock; see [AppleMusicLyricClock]. */
+    val appleClockLyrics: StateFlow<Boolean>
+        get() = NoAppleClock
 
     fun setLyricsSpeed(value: Float)
     val lyricsSourceOrder: StateFlow<List<LyricsSource>>

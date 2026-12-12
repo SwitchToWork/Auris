@@ -493,9 +493,11 @@ internal fun NowPlayingSettings(
             // already running.
             val bitChordLyrics by AppSettings.bitChordLyrics.collectAsStateWithLifecycle()
             val directLyrics by AppSettings.directLyrics.collectAsStateWithLifecycle()
+            val appleClockLyrics by AppSettings.appleClockLyrics.collectAsStateWithLifecycle()
             var engineDialog by remember { mutableStateOf(false) }
             val clockTitle = "Lyric timing engine"
             val currentEngine = when {
+                appleClockLyrics -> "Apple Music"
                 directLyrics -> "ArchiveTune"
                 bitChordLyrics -> "BitChord"
                 else -> "Pebblify"
@@ -541,30 +543,48 @@ internal fun NowPlayingSettings(
                     text = {
                         Column {
                             LyricEngineOption(
+                                name = "Apple Music",
+                                detail = "Apple's own clock, drawn by Apple's own panel. " +
+                                    "Fills the frames between readings and snaps to a seek.",
+                                selected = appleClockLyrics,
+                                onPick = {
+                                    AppSettings.setAppleClockLyrics(true)
+                                    // The engine and the panel it draws with are one choice:
+                                    // Apple's clock on this app's panel, or Apple's panel on
+                                    // another clock, would be the mismatch this row exists
+                                    // to end.
+                                    AppSettings.setAppleLyrics(true)
+                                    engineDialog = false
+                                },
+                            )
+                            LyricEngineOption(
                                 name = "ArchiveTune",
                                 detail = "The player's position, 300ms ahead. No prediction — cannot drift.",
-                                selected = directLyrics,
+                                selected = directLyrics && !appleClockLyrics,
                                 onPick = {
                                     AppSettings.setDirectLyrics(true)
+                                    AppSettings.setAppleLyrics(false)
                                     engineDialog = false
                                 },
                             )
                             LyricEngineOption(
                                 name = "BitChord",
                                 detail = "Told the transport state on every reading.",
-                                selected = bitChordLyrics,
+                                selected = bitChordLyrics && !appleClockLyrics,
                                 onPick = {
                                     AppSettings.setBitChordLyrics(true)
+                                    AppSettings.setAppleLyrics(false)
                                     engineDialog = false
                                 },
                             )
                             LyricEngineOption(
                                 name = "Pebblify",
                                 detail = "Estimates the rate between readings.",
-                                selected = !directLyrics && !bitChordLyrics,
+                                selected = !directLyrics && !bitChordLyrics && !appleClockLyrics,
                                 onPick = {
                                     AppSettings.setDirectLyrics(false)
                                     AppSettings.setBitChordLyrics(false)
+                                    AppSettings.setAppleLyrics(false)
                                     engineDialog = false
                                 },
                             )

@@ -943,6 +943,16 @@ object AppSettings {
      */
     val appleLyrics = MutableStateFlow(false)
 
+    /**
+     * Time the lyrics with Apple Music's own clock.
+     *
+     * The fourth engine beside Pebblify's, BitChord's and ArchiveTune's, and the
+     * one Apple Music itself runs: the reading, carried forward on the frame clock
+     * and closed up gradually, with a seek snapped to at once. Off by default, like
+     * every other change to how the words move.
+     */
+    val appleClockLyrics = MutableStateFlow(false)
+
     val lyricsSpeed = MutableStateFlow(1f)
 
     val lyricsOffsetMs = MutableStateFlow(0)
@@ -1893,6 +1903,7 @@ object AppSettings {
         fullAdaptiveColor.value = prefs.getBoolean(KEY_FULL_ADAPTIVE, false)
         bitChordLyrics.value = prefs.getBoolean(KEY_BITCHORD_LYRICS, false)
         directLyrics.value = prefs.getBoolean(KEY_DIRECT_LYRICS, true)
+        appleClockLyrics.value = prefs.getBoolean(KEY_APPLE_CLOCK_LYRICS, false)
         if (highPerformanceMode.value) {
             reduceAnimation.value = false
             reduceDynamicBlur.value = false
@@ -2879,7 +2890,11 @@ object AppSettings {
     fun setDirectLyrics(value: Boolean) {
         if (value) {
             bitChordLyrics.value = false
-            prefs.edit().putBoolean(KEY_BITCHORD_LYRICS, false).apply()
+            appleClockLyrics.value = false
+            prefs.edit()
+                .putBoolean(KEY_BITCHORD_LYRICS, false)
+                .putBoolean(KEY_APPLE_CLOCK_LYRICS, false)
+                .apply()
         }
         directLyrics.value = value
         prefs.edit().putBoolean(KEY_DIRECT_LYRICS, value).apply()
@@ -2889,10 +2904,28 @@ object AppSettings {
         // One engine at a time: choosing another turns the direct clock off.
         if (value) {
             directLyrics.value = false
-            prefs.edit().putBoolean(KEY_DIRECT_LYRICS, false).apply()
+            appleClockLyrics.value = false
+            prefs.edit()
+                .putBoolean(KEY_DIRECT_LYRICS, false)
+                .putBoolean(KEY_APPLE_CLOCK_LYRICS, false)
+                .apply()
         }
         bitChordLyrics.value = value
         prefs.edit().putBoolean(KEY_BITCHORD_LYRICS, value).apply()
+    }
+
+    /** Apple Music's clock, chosen from the same picker as the other three. */
+    fun setAppleClockLyrics(value: Boolean) {
+        if (value) {
+            directLyrics.value = false
+            bitChordLyrics.value = false
+            prefs.edit()
+                .putBoolean(KEY_DIRECT_LYRICS, false)
+                .putBoolean(KEY_BITCHORD_LYRICS, false)
+                .apply()
+        }
+        appleClockLyrics.value = value
+        prefs.edit().putBoolean(KEY_APPLE_CLOCK_LYRICS, value).apply()
     }
 
     fun setFullAdaptiveColor(value: Boolean) {
@@ -3724,6 +3757,7 @@ object AppSettings {
     private const val KEY_FULL_ADAPTIVE = "full_adaptive_color"
     private const val KEY_BITCHORD_LYRICS = "bitchord_lyrics"
     private const val KEY_DIRECT_LYRICS = "direct_lyrics"
+    private const val KEY_APPLE_CLOCK_LYRICS = "apple_clock_lyrics"
     private const val KEY_WAVY_PROGRESS = "wavy_progress"
     private const val KEY_LOCAL_FAVOURITES = "local_favourites"
     private const val KEY_LOCAL_FAVOURITES_LEGACY = "local_favourites_ids"

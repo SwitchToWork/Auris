@@ -153,6 +153,17 @@ internal class LyricScrollMotion {
 fun AppleMusicLyricPlayer(
     lyricLines: List<LyricLine>,
     currentTimeMs: Long,
+    /**
+     * When [currentTimeMs] was read off the player, on [System.nanoTime]'s
+     * nanoseconds, or 0 where the caller has no stamp.
+     *
+     * The engine fills the frames between readings itself, and it can only do
+     * that honestly if it knows how old the reading already was when it arrived:
+     * taken as true on arrival, a reading that waited half a second put the
+     * words half a second behind the voice and kept them there. This is the one
+     * number that turns a lagging sheet into a synchronised one.
+     */
+    currentTimeSampledAtNanos: Long = 0L,
     modifier: Modifier = Modifier,
     isPlaying: Boolean = true,
     style: AppleMusicLyricPlayerStyle = AppleMusicLyricPlayerStyle(),
@@ -170,6 +181,7 @@ fun AppleMusicLyricPlayer(
         enabled = style.enableFrameInterpolation,
         playbackRate = style.playbackRate,
         discontinuityRevision = playbackDiscontinuityRevision,
+        sourceSampledAtNanos = currentTimeSampledAtNanos,
     )
     val processedLines = remember(lyricLines, optimizeOptions) { optimizeLyricLines(lyricLines, optimizeOptions) }
     val groups = remember(processedLines) { groupLyrics(processedLines) }

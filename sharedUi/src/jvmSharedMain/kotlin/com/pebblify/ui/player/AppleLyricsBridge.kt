@@ -34,10 +34,11 @@ internal fun List<OurLine>.toAppleLines(
         val words = if (line.words.isEmpty()) {
             listOf(AppleWord(startTime = start, endTime = end, word = line.text))
         } else {
-            line.words.map { w ->
+            val spaced = withSeparatingSpaces(line.words.map { it.text })
+            line.words.mapIndexed { index, w ->
                 val wordStart = w.startMs.coerceIn(start, end)
                 val wordEnd = w.endMs.coerceIn(wordStart + MIN_WORD_MS, end)
-                AppleWord(startTime = wordStart, endTime = wordEnd, word = w.text)
+                AppleWord(startTime = wordStart, endTime = wordEnd, word = spaced[index])
             }
         }
 
@@ -61,3 +62,27 @@ private const val MIN_WORD_MS = 60L
 /** What a line is assumed to take when neither the sheet nor a neighbour says. */
 private const val MIN_LINE_MS = 200L
 private const val DEFAULT_LINE_MS = 3_500L
+
+/**
+ * The words of a line, each carrying the space that follows it.
+ *
+ * Apple Music's engine splits every word into its letters and the whitespace
+ * between them, and its line breaker may only break at one of those spaces. Our
+ * sheet stores words and not the gaps between them: a line that came through
+ * [withSyntheticWords] is "O", "brown", "skin", and joined back with no
+ * separator it lays out as `Obrownskin` — one unbreakable block, wider than the
+ * phone, drawn off the right edge and over the words of the line beside it.
+ *
+ * The space is put back here rather than in the model, so the app's own
+ * renderer — which measures each word against the line's own text and already
+ * has the spaces in it — is left exactly as it was. A word that already carries
+ * whitespace is not given a second one.
+ */
+private fun withSeparatingSpaces(texts: List<String>): List<String> =
+    texts.mapIndexed { index, text ->
+        val next = texts.getOrNull(index + 1)
+        val needsSpace = index < texts.lastIndex &&
+            text.isNotEmpty() && !text.last().isWhitespace() &&
+            next != null && next.isNotEmpty() && !next.first().isWhitespace()
+        if (needsSpace) "$text " else text
+    }

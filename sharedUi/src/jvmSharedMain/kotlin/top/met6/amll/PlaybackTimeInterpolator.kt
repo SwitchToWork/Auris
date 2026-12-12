@@ -25,10 +25,23 @@ internal class PlaybackTimeInterpolator(initialSourceTimeMs: Long) {
     private var anchorFrameNanos = 0L
     private var observedSourceTimeMs = initialSourceTimeMs
     private var observedSourceFrameNanos = 0L
+    private var observedSampleNanos = 0L
 
     fun update(
         sourceTimeMs: Long,
         frameNanos: Long,
+        /**
+         * When [sourceTimeMs] was read off the player, on the frame clock's own
+         * nanoseconds, or 0 where nobody said.
+         *
+         * A media position is a value *and* a moment. Handed over without its
+         * moment, it is taken as true now, and the words are drawn as the song
+         * was one reporting interval ago — half a second behind the voice, and
+         * held there, because every new reading is taken the same way. Given
+         * the moment, the interpolator carries the reading forward to now and
+         * the words sit where the song actually is.
+         */
+        sampleNanos: Long = 0L,
         isPlaying: Boolean,
         playbackRate: Float = 1f,
     ): Long {
@@ -40,21 +53,40 @@ internal class PlaybackTimeInterpolator(initialSourceTimeMs: Long) {
 
         val previousFrameNanos = lastFrameNanos
         if (previousFrameNanos == null) {
-            reset(sourceTimeMs, frameNanos)
-            return sourceTimeMs
+            val start = correctedSourceMs(sourceTimeMs, frameNanos, sampleNanos, rate)
+            reset(start, frameNanos)
+            return start.roundToLong()
         }
 
         if (sourceTimeMs != observedSourceTimeMs) {
-            val elapsedSinceSampleMs = ((frameNanos - observedSourceFrameNanos).coerceAtLeast(0L) / 1_000_000.0)
-            val expectedSourceTimeMs = observedSourceTimeMs + elapsedSinceSampleMs * rate
+            // How old this reading already was when it reached us, and how far
+            // the song moved between this reading and the one before it.
+            //
+            // Both are only believed while they are plausible. A stamp from a
+            // clock other than the frame clock's — or one taken minutes ago on
+            // a screen that was left open — is not an age, and reading it as
+            // one would throw the words across the line. Outside the window the
+            // reading is taken at face value, which is what this did before it
+            // was given a stamp at all.
+            val intervalMs = if (sampleNanos > 0L && observedSampleNanos > 0L) {
+                ((sampleNanos - observedSampleNanos) / 1_000_000.0)
+                    .takeIf { it in 0.0..MAX_SAMPLE_AGE_MS }
+                    ?: (frameNanos - observedSourceFrameNanos).coerceAtLeast(0L) / 1_000_000.0
+            } else {
+                (frameNanos - observedSourceFrameNanos).coerceAtLeast(0L) / 1_000_000.0
+            }
+            val expectedSourceTimeMs = observedSourceTimeMs + intervalMs * rate
             val isDiscontinuity = abs(sourceTimeMs - expectedSourceTimeMs) > SEEK_DISCONTINUITY_MS
-            anchorSourceTimeMs = sourceTimeMs.toDouble()
+            // Where the song is *now*, not where it was when it was read.
+            val nowSourceTimeMs = correctedSourceMs(sourceTimeMs, frameNanos, sampleNanos, rate)
+            anchorSourceTimeMs = nowSourceTimeMs
             anchorFrameNanos = frameNanos
             observedSourceTimeMs = sourceTimeMs
             observedSourceFrameNanos = frameNanos
+            observedSampleNanos = sampleNanos
             if (isDiscontinuity) {
-                reset(sourceTimeMs, frameNanos)
-                return sourceTimeMs
+                reset(nowSourceTimeMs, frameNanos)
+                return nowSourceTimeMs.roundToLong()
             }
         }
 
@@ -73,13 +105,53 @@ internal class PlaybackTimeInterpolator(initialSourceTimeMs: Long) {
         return visualTimeMs.roundToLong()
     }
 
+    /**
+     * Start over from a reading: where the song is now, not where it was when
+     * the reading was taken.
+     *
+     * What a seek and a new run both need — the alternative is gliding into a
+     * jump the listener made on purpose, which reads as the words lagging for
+     * the half second it takes to catch up.
+     */
+    fun snapTo(sourceTimeMs: Long, frameNanos: Long, sampleNanos: Long = 0L): Long {
+        val start = correctedSourceMs(sourceTimeMs, frameNanos, sampleNanos, 1.0)
+        reset(start, frameNanos)
+        return start.roundToLong()
+    }
+
+    /**
+     * The reading, carried forward to [frameNanos] from the moment it was taken.
+     *
+     * Zero where there is no stamp, where the stamp is from another clock, or
+     * where it is older than [MAX_SAMPLE_AGE_MS] — an age that is not plausible
+     * is not an age.
+     */
+    private fun correctedSourceMs(
+        sourceTimeMs: Long,
+        frameNanos: Long,
+        sampleNanos: Long,
+        rate: Double,
+    ): Double {
+        val ageMs = if (sampleNanos > 0L) {
+            ((frameNanos - sampleNanos) / 1_000_000.0).takeIf { it in 0.0..MAX_SAMPLE_AGE_MS } ?: 0.0
+        } else {
+            0.0
+        }
+        return sourceTimeMs + ageMs * rate
+    }
+
     private fun reset(sourceTimeMs: Long, frameNanos: Long) {
-        visualTimeMs = sourceTimeMs.toDouble()
+        reset(sourceTimeMs.toDouble(), frameNanos)
+    }
+
+    private fun reset(sourceTimeMs: Double, frameNanos: Long) {
+        visualTimeMs = sourceTimeMs
         lastFrameNanos = frameNanos
-        anchorSourceTimeMs = sourceTimeMs.toDouble()
+        anchorSourceTimeMs = sourceTimeMs
         anchorFrameNanos = frameNanos
-        observedSourceTimeMs = sourceTimeMs
+        observedSourceTimeMs = sourceTimeMs.roundToLong()
         observedSourceFrameNanos = frameNanos
+        observedSampleNanos = 0L
     }
 
     private companion object {
@@ -88,6 +160,9 @@ internal class PlaybackTimeInterpolator(initialSourceTimeMs: Long) {
         const val MAX_CORRECTION_FRAME_MS = 64.0
         const val MIN_CORRECTION_MS = 0.25
         const val CORRECTION_RATIO = 0.25
+
+        /** The oldest a reading may be and still be carried forward from its own stamp. */
+        const val MAX_SAMPLE_AGE_MS = 3_000.0
     }
 }
 
@@ -98,9 +173,12 @@ internal fun rememberInterpolatedPlaybackTime(
     enabled: Boolean,
     playbackRate: Float,
     discontinuityRevision: Long,
+    /** When [sourceTimeMs] was read, or 0 where nobody said; see the interpolator. */
+    sourceSampledAtNanos: Long = 0L,
 ): Long {
     var visualTimeMs by remember(discontinuityRevision) { mutableLongStateOf(sourceTimeMs) }
     val latestSourceTimeMs by rememberUpdatedState(sourceTimeMs)
+    val latestSampledAtNanos by rememberUpdatedState(sourceSampledAtNanos)
 
     LaunchedEffect(sourceTimeMs, isPlaying, enabled, playbackRate, discontinuityRevision) {
         if (!enabled || !isPlaying || !playbackRate.isFinite() || playbackRate <= 0f) {
@@ -115,6 +193,7 @@ internal fun rememberInterpolatedPlaybackTime(
             val nextTimeMs = interpolator.update(
                 sourceTimeMs = latestSourceTimeMs,
                 frameNanos = frameNanos,
+                sampleNanos = latestSampledAtNanos,
                 isPlaying = true,
                 playbackRate = playbackRate,
             )
