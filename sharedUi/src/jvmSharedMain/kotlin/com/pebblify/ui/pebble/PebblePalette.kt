@@ -212,20 +212,18 @@ object PebblePalette {
         // Pebble's. At 0% the controls change and the room does not, which reads
         // as broken. Six is the value that does both: a blue accent makes a blue
         // room, and sage still looks like the app's own page.
-        // Both settings tint the room; full tints it further.
+        // The original values, restored.
         //
-        // The old numbers were 0.06 and 0.05 without full, which on a dark card is
-        // indistinguishable from the plain sage — so the page looked untinted and the
-        // switch looked broken. Twelve and sixteen are the values where the colour is
-        // actually visible without the surfaces turning into the album.
+        // I raised these twice chasing a green that was never coming from here — the
+        // accent was null, so the palette was falling back to sage whatever the mix
+        // said. Changing the strength could not have fixed it and only made the room
+        // drift from what it had been.
         val mix = when {
-            full && base.dark -> 0.20f
-            full -> 0.15f
-            base.dark -> 0.12f
-            else -> 0.10f
+            full && base.dark -> 0.12f
+            full -> 0.09f
+            base.dark -> 0.06f
+            else -> 0.05f
         }
-        // A ground with no hue of its own, so the accent is the only colour in it.
-        val neutralGround = if (base.dark) Color(0xFF15161A) else Color(0xFFF5F6F7)
         val surface = if (base.dark) {
             lerp(base.card, accent, mix)
         } else {
@@ -241,26 +239,12 @@ object PebblePalette {
             chip = lerp(base.chip, surface, 0.55f),
             seg = lerp(base.seg, surface, 0.55f),
             hair = lerp(base.hair, accent, mix * 1.4f),
-            // The page's own ground.
+            // The page's own ground, back to the share it had.
             //
-            // Two things were wrong here. It was tinted at two percent, so the cards
-            // took the accent and the page behind them did not — the screen still read
-            // as sage whatever was playing. And the colour it was mixed *from* is
-            // Pebble's olive ground, so even a strong mix stayed green.
-            //
-            // So the ground is built from a neutral instead, and the accent is what
-            // colours it. Pitch black is the exception and stays black: a tinted black
-            // is not black, and choosing that mode is a statement about the screen.
-            bg = if (pitchBlack) {
-                Color.Black
-            } else {
-                lerp(neutralGround, accent, mix * 0.55f)
-            },
-            bgTop = if (pitchBlack) {
-                Color.Black
-            } else {
-                lerp(neutralGround, accent, mix * 0.70f)
-            },
+            // Raising it did not remove the green either — the colour being mixed in
+            // was null. Restored so the page looks as it did.
+            bg = if (pitchBlack) Color.Black else lerp(base.bg, accent, 0.02f),
+            bgTop = if (pitchBlack) Color.Black else lerp(base.bgTop, accent, 0.03f),
         )
     }
 
