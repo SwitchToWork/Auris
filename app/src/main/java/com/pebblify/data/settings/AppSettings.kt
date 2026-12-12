@@ -1142,7 +1142,20 @@ object AppSettings {
      * which is why it defaults off rather than being how [LyricsRepository]
      * always behaved.
      */
-    val prioritizeSyllableSync = MutableStateFlow(false)
+    /**
+     * Wait for a word-timed sheet instead of settling for the first line-timed one.
+     *
+     * On by default, and it is the fix for "the Apple Music sources say not found".
+     * The fetch races every source and returns the moment any of them answers with
+     * timed lines — so the fastest host wins and the rest are cancelled mid-flight.
+     * LyricsPlus answers first; Apple's own service needs a token scrape and is slower,
+     * so it was being killed before it could reply and the picker recorded that as
+     * "not found".
+     *
+     * With this on, a line-timed result is held while the word-timed sources are still
+     * in the air, and used only if none of them answers.
+     */
+    val prioritizeSyllableSync = MutableStateFlow(true)
 
     /** User-issued credential required by api.paxsenix.org. */
     val paxSenixApiKey = MutableStateFlow("")
@@ -1924,7 +1937,7 @@ object AppSettings {
         syncedLyrics.value = prefs.getBoolean(KEY_SYNCED_LYRICS, true)
         lyricsSources.value = readLyricsSources()
         lyricsSourceOrder.value = readLyricsSourceOrder()
-        prioritizeSyllableSync.value = prefs.getBoolean(KEY_PRIORITIZE_SYLLABLE_SYNC, false)
+        prioritizeSyllableSync.value = prefs.getBoolean(KEY_PRIORITIZE_SYLLABLE_SYNC, true)
         paxSenixApiKey.value = prefs.getString(KEY_PAXSENIX_API_KEY, "").orEmpty()
         com.pebblify.data.lyrics.PaxSenix.setApiKey(paxSenixApiKey.value)
         audioCacheLimitBytes.value = clampCacheLimit(prefs.getLong(KEY_CACHE_LIMIT, DEFAULT_CACHE_LIMIT_BYTES))
