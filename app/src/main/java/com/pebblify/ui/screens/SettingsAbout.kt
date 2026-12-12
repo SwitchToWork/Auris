@@ -91,8 +91,9 @@ internal fun AboutAppPage() {
                     // Honest first: nothing is sent, so there is nothing to count.
                     !com.pebblify.data.InstallCounter.configured -> "Not set up"
                     !com.pebblify.data.InstallCounter.optIn -> "Off"
-                    counted == null -> "Counting\u2026"
-                    else -> "$counted installs"
+                    counted != null -> "$counted installs"
+                    com.pebblify.data.InstallCounter.unavailable -> "Unavailable"
+                    else -> "Counting\u2026"
                 },
                 modifier = Modifier.clickable {
                     com.pebblify.data.InstallCounter.setEnabled(

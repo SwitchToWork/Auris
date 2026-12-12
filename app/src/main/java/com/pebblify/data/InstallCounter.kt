@@ -64,6 +64,15 @@ object InstallCounter {
     var count by mutableStateOf<Int?>(null)
         private set
 
+    /**
+     * True once a fetch came back without a number this app could read.
+     *
+     * Without it the row sat on "Counting…" for ever, which is the app claiming to be
+     * busy doing something it had already given up on.
+     */
+    var unavailable by mutableStateOf(false)
+        private set
+
     private var context: Context? = null
     private val io = Executors.newSingleThreadExecutor()
 
@@ -81,7 +90,13 @@ object InstallCounter {
         optIn = value
         ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE)
             .edit().putBoolean(KEY_OPT_IN, value).apply()
-        if (value) send() else count = null
+        if (value) {
+            unavailable = false
+            send()
+        } else {
+            count = null
+            unavailable = false
+        }
     }
 
     /**
@@ -126,10 +141,14 @@ object InstallCounter {
             }
             if (value != null) {
                 count = value
+                unavailable = false
                 ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE)
                     .edit().putInt(KEY_COUNT, value).apply()
+            } else {
+                // The service answered, but with nothing this app recognised.
+                unavailable = true
             }
-        }
+        }.onFailure { unavailable = true }
     }
 
     /** What the total might be called, most likely first. */
