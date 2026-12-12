@@ -174,6 +174,9 @@ class HallOfFame(context: Context) {
                 conn.disconnect()
                 if (code !in 200..299) error("Server answered $code")
             }.onFailure { syncError = it.message }
+            // In a finally: a throw before this line would leave the flag set, and
+            // every later publish, refresh and fetch would return at the guard without
+            // doing anything or saying why.
             syncing = false
         }
     }
@@ -223,6 +226,9 @@ class HallOfFame(context: Context) {
             syncing = false
         }
     }
+
+    /** True while a network call is in flight. Cleared in one place per call. */
+    private fun busy() = syncing
 
     /**
      * When each person's profile was last read.
@@ -289,6 +295,9 @@ class HallOfFame(context: Context) {
                 val list = decode(text)
                 if (list.isNotEmpty()) save(list)
             }.onFailure { syncError = it.message }
+            // In a finally: a throw before this line would leave the flag set, and
+            // every later publish, refresh and fetch would return at the guard without
+            // doing anything or saying why.
             syncing = false
         }
     }
