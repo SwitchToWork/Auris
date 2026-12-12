@@ -142,6 +142,71 @@ class HallOfFame(context: Context) {
     }
 
     /**
+     * Fills in what a handle can tell us: name, bio and picture.
+     *
+     * The source's own approach — GitHub's API, which is a few hundred bytes instead of
+     * a whole page and carries the avatar too. A name the admin typed is never
+     * overwritten; only a blank one, or one that is just the handle again.
+     *
+     * Twenty-four hours, as the source has it: profiles do not change hourly, and
+     * refetching on every open is how a credits page becomes a network client.
+     */
+    fun hydrate(force: Boolean = false) {
+        if (syncing) return
+        syncing = true
+        syncError = null
+        io.execute {
+            val updated = members.map { member ->
+                val handle = member.handle.trim().removePrefix("@")
+                if (handle.isBlank()) return@map member
+                val fetchedAt = fetched[member.id] ?: 0L
+                if (!force && System.currentTimeMillis() - fetchedAt < DAY_MS && member.picture != null) {
+                    return@map member
+                }
+                runCatching {
+                    val body = fetch("https://api.github.com/users/$handle")
+                    val json = JSONObject(body)
+                    val name = json.optString("name")
+                    val bio = json.optString("bio")
+                    val avatar = json.optString("avatar_url")
+                    fetched[member.id] = System.currentTimeMillis()
+                    member.copy(
+                        name = if (name.isNotBlank() &&
+                            (member.name.isBlank() || member.name.equals(handle, true))
+                        ) name else member.name,
+                        about = if (bio.isNotBlank() && member.about.isBlank()) bio else member.about,
+                        picture = avatar.ifBlank { member.picture },
+                    )
+                }.getOrDefault(member)
+            }
+            persistFetched()
+            save(updated)
+            syncing = false
+        }
+    }
+
+    /**
+     * When each person's profile was last read.
+     *
+     * A field, not a getter. Read from preferences once, written back after a hydrate —
+     * a getter that rebuilt the map each time would take the writes and throw them away,
+     * and every open would refetch.
+     */
+    private val fetched: MutableMap<String, Long> = runCatching {
+        val raw = prefs.getString(KEY_FETCHED, null) ?: return@runCatching mutableMapOf()
+        val json = JSONObject(raw)
+        json.keys().asSequence().associateWith { json.optLong(it) }.toMutableMap()
+    }.getOrDefault(mutableMapOf())
+
+    private fun persistFetched() {
+        runCatching {
+            val json = JSONObject()
+            fetched.forEach { (id, at) -> json.put(id, at) }
+            prefs.edit().putString(KEY_FETCHED, json.toString()).apply()
+        }
+    }
+
+    /**
      * Reads the newest list on the channel.
      *
      * `/raw?poll=1&since=24h` first, then the whole cache, then whatever is cached —
@@ -248,6 +313,8 @@ class HallOfFame(context: Context) {
         private const val FILE = "hall_of_fame"
         private const val KEY_LIST = "members"
         private const val KEY_ADMIN = "admin"
+        private const val KEY_FETCHED = "fetched"
+        private const val DAY_MS = 24L * 3600 * 1000
     }
 
 }

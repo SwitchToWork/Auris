@@ -146,6 +146,8 @@ fun HallOfFameScreen(
                                     ) { hof.publish() }
                                     Spacer(Modifier.height(8.dp))
                                     Action("Refresh from the channel") { hof.refresh() }
+                                    Spacer(Modifier.height(8.dp))
+                                    Action("Fetch names and pictures") { hof.hydrate(force = true) }
                                     hof.syncError?.let { message ->
                                         Spacer(Modifier.height(8.dp))
                                         Text(
