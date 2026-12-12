@@ -19,6 +19,7 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.luminance
 
 /**
  * The accent the whole app wears, taken from the cover of what is playing.
@@ -42,6 +43,16 @@ object AdaptiveAccent {
      * last is the colour the app opens in, and it changes when the music does.
      */
     val color = androidx.compose.runtime.mutableStateOf<Color?>(null)
+
+    /**
+     * Whether the album asks for a dark room.
+     *
+     * Read from the sampled colour's own lightness, so an adaptive theme decides the
+     * light and the dark too — the listener's chosen mode is not consulted while it is
+     * on.
+     */
+    val isDark: Boolean?
+        get() = color.value?.let { it.luminance() < 0.5f }
 
     private const val PREFS = "adaptive_accent"
     private const val KEY = "last"

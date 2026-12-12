@@ -576,14 +576,18 @@ class MainActivity : AppCompatActivity() {
             // not simply the dominant pixel.
             val adaptiveTheme by AppSettings.adaptiveTheme.collectAsStateWithLifecycle()
             val sampledAccent = com.pebblify.ui.theme.AdaptiveAccent.color.value
-            val themedAccent = if (adaptiveTheme && sampledAccent != null) {
-                sampledAccent
-            } else {
-                accentColor
-            }
+            // Adaptive means adaptive: the album decides everything.
+            //
+            // While it is on, the chosen accent is not consulted at all — not even as a
+            // fallback while the first cover is being read — and the chosen light/dark
+            // mode is not either: the sampled colour's own lightness picks the room.
+            // Only when adaptive is off do the listener's choices apply.
+            val themedAccent = if (adaptiveTheme) sampledAccent else accentColor
+            val albumDark = com.pebblify.ui.theme.AdaptiveAccent.isDark
+            val effectiveDark = if (adaptiveTheme && albumDark != null) albumDark else darkTheme
             BitChordTheme(
-                darkTheme = darkTheme,
-                pitchBlack = theme == ThemeMode.PITCH_BLACK,
+                darkTheme = effectiveDark,
+                pitchBlack = !adaptiveTheme && theme == ThemeMode.PITCH_BLACK,
                 accent = themedAccent,
             ) {
                 // The glass surfaces sample this layer, and a layer records only
