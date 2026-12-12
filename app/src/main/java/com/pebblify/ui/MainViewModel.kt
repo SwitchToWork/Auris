@@ -1578,6 +1578,26 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Re-fetched rather than cached for the session: playlists are edited here. */
     fun loadPlaylists() {
+        // Local playlists, whether or not anyone is signed in.
+        //
+        // This returned immediately without a YouTube session, so the picker was always
+        // empty in local mode: choosing "Add to playlist" showed nothing, the only way
+        // forward was "create new", and the song went into a fresh playlist every time.
+        // The playlists were being saved — they were never being read back.
+        val local = com.pebblify.data.spotify.LocalPlaylistStore.playlists.value
+            .filterNot { it.isFolder }
+            .map { p ->
+                com.pebblify.data.model.ShelfItem(
+                    title = p.title,
+                    subtitle = "${p.songs.size} ${
+                        if (p.songs.size == 1) "song" else "songs"
+                    }",
+                    thumbnailUrl = p.songs.firstOrNull()?.thumbnailUrl,
+                    videoId = null,
+                    browseId = p.browseId,
+                )
+            }
+        if (local.isNotEmpty()) _playlists.value = local
         if (!_signedIn.value || _playlistsLoading.value) return
         val identity = listenerKey()
         _playlistsLoading.value = true
