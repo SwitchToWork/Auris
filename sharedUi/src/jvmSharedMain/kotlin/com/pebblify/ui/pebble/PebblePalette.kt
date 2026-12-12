@@ -224,6 +224,8 @@ object PebblePalette {
             base.dark -> 0.12f
             else -> 0.10f
         }
+        // A ground with no hue of its own, so the accent is the only colour in it.
+        val neutralGround = if (base.dark) Color(0xFF15161A) else Color(0xFFF5F6F7)
         val surface = if (base.dark) {
             lerp(base.card, accent, mix)
         } else {
@@ -239,13 +241,26 @@ object PebblePalette {
             chip = lerp(base.chip, surface, 0.55f),
             seg = lerp(base.seg, surface, 0.55f),
             hair = lerp(base.hair, accent, mix * 1.4f),
-            // The page's own ground, at a share of the same mix.
+            // The page's own ground.
             //
-            // It was two and three percent — so the cards took the accent and the
-            // page behind them did not, and the whole screen still read as sage. The
-            // ground is most of what you see, so it has to follow too.
-            bg = lerp(base.bg, accent, mix * 0.55f),
-            bgTop = lerp(base.bgTop, accent, mix * 0.70f),
+            // Two things were wrong here. It was tinted at two percent, so the cards
+            // took the accent and the page behind them did not — the screen still read
+            // as sage whatever was playing. And the colour it was mixed *from* is
+            // Pebble's olive ground, so even a strong mix stayed green.
+            //
+            // So the ground is built from a neutral instead, and the accent is what
+            // colours it. Pitch black is the exception and stays black: a tinted black
+            // is not black, and choosing that mode is a statement about the screen.
+            bg = if (pitchBlack) {
+                Color.Black
+            } else {
+                lerp(neutralGround, accent, mix * 0.55f)
+            },
+            bgTop = if (pitchBlack) {
+                Color.Black
+            } else {
+                lerp(neutralGround, accent, mix * 0.70f)
+            },
         )
     }
 
