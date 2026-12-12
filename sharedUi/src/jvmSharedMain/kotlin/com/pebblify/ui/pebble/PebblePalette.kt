@@ -239,8 +239,13 @@ object PebblePalette {
             chip = lerp(base.chip, surface, 0.55f),
             seg = lerp(base.seg, surface, 0.55f),
             hair = lerp(base.hair, accent, mix * 1.4f),
-            bg = lerp(base.bg, accent, 0.02f),
-            bgTop = lerp(base.bgTop, accent, 0.03f),
+            // The page's own ground, at a share of the same mix.
+            //
+            // It was two and three percent — so the cards took the accent and the
+            // page behind them did not, and the whole screen still read as sage. The
+            // ground is most of what you see, so it has to follow too.
+            bg = lerp(base.bg, accent, mix * 0.55f),
+            bgTop = lerp(base.bgTop, accent, mix * 0.70f),
         )
     }
 
