@@ -224,6 +224,8 @@ object PebblePalette {
             base.dark -> 0.06f
             else -> 0.05f
         }
+        // A step darker than the page, with no hue of its own.
+        val neutral = if (base.dark) Color(0xFF17181B) else Color(0xFFEDEFF0)
         val surface = if (base.dark) {
             lerp(base.card, accent, mix)
         } else {
@@ -235,9 +237,16 @@ object PebblePalette {
             onAccent = readableOn(accent),
             soft = soft,
             card = surface,
-            panel = lerp(base.panel, surface, 0.55f),
-            chip = lerp(base.chip, surface, 0.55f),
-            seg = lerp(base.seg, surface, 0.55f),
+            // Derived from the tinted surface and a neutral, not from the sage base.
+            //
+            // These were mixed 55% from base.panel — the olive — so a panel stayed
+            // green however strongly the card above it took the accent. Every Material
+            // component that draws surfaceVariant reads this, which is why the banner
+            // behind the Sign in button kept its green while the button itself was
+            // already following the album.
+            panel = lerp(neutral, surface, 0.62f),
+            chip = lerp(neutral, surface, 0.70f),
+            seg = lerp(neutral, surface, 0.78f),
             hair = lerp(base.hair, accent, mix * 1.4f),
             // The page's own ground, back to the share it had.
             //
