@@ -214,6 +214,20 @@ internal fun BoxScope.PortraitLyricsPane(
         // carries this app's translation, offset, picking and controls, and replacing
         // it wholesale to gain a renderer would lose all of them. The engine draws;
         // everything around it stays ours.
+        // Echo first: it needs no clock, so there is nothing to get wrong.
+        val useEcho by PlayerSettings.echoLyrics.collectAsStateWithLifecycle()
+        if (useEcho) {
+            EchoLyrics(
+                lines = lyrics.orEmpty(),
+                // Read straight off the player, every frame.
+                // The player's own reading, unmodified — that is the point. Any
+                // offset the listener set is applied to the sheet, not to the clock.
+                positionProvider = { position.positionMs },
+                modifier = Modifier.fillMaxSize(),
+            )
+            return@LyricsTranslationMotion
+        }
+
         val useApple by PlayerSettings.appleLyrics.collectAsStateWithLifecycle()
         if (useApple) {
             val appleLines = remember(lyrics, lyricsTranslation.subLines) {

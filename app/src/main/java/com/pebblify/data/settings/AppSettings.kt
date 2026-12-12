@@ -941,6 +941,15 @@ object AppSettings {
      * Settings, beside the lyric timing engine, so the new one is something you turn
      * on rather than something that arrives.
      */
+    /**
+     * One line at a time, read off the player every frame.
+     *
+     * Echo Music's approach, ported: no clock of this app's own, so there is nothing to
+     * drift. It is a different way to read lyrics — one large line instead of a
+     * scrolling column — so it is its own setting rather than a replacement.
+     */
+    val echoLyrics = MutableStateFlow(false)
+
     val appleLyrics = MutableStateFlow(false)
 
     /**
@@ -2882,6 +2891,11 @@ object AppSettings {
             .apply()
     }
 
+    fun setEchoLyrics(value: Boolean) {
+        echoLyrics.value = value
+        prefs.edit().putBoolean(KEY_ECHO_LYRICS, value).apply()
+    }
+
     fun setAppleLyrics(value: Boolean) {
         appleLyrics.value = value
         prefs.edit().putBoolean(KEY_APPLE_LYRICS, value).apply()
@@ -3764,6 +3778,7 @@ object AppSettings {
     private const val KEY_ICON_CHOICE = "icon_choice_alias"
     private const val KEY_LYRICS_SPEED = "lyrics_speed"
     private const val KEY_APPLE_LYRICS = "apple_lyrics"
+    private const val KEY_ECHO_LYRICS = "echo_lyrics"
     private const val KEY_LYRICS_SPEED_TRACK = "lyrics_speed_track_"
     private const val KEY_LYRICS_OFFSET_TRACK = "lyrics_offset_track_"
     private const val KEY_ADAPTIVE_THEME = "adaptive_theme"

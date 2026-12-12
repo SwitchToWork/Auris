@@ -227,6 +227,9 @@ interface PlayerSettingsSource {
     /** Draw with Apple Music's engine rather than this app's own renderer. */
     val appleLyrics: StateFlow<Boolean>
 
+    /** One line at a time, read off the player every frame — see [EchoLyrics]. */
+    val echoLyrics: StateFlow<Boolean>
+
     /** Time the words with Apple Music's own clock; see [AppleMusicLyricClock]. */
     val appleClockLyrics: StateFlow<Boolean>
         get() = NoAppleClock
