@@ -5337,12 +5337,28 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * mix takes from both either way.
      */
     val flowStatus: StateFlow<FlowStatus> =
-        combine(_library, likeStatuses, AppSettings.spotifySpdcToken) { library, likes, token ->
+        combine(
+            _library,
+            likeStatuses,
+            AppSettings.spotifySpdcToken,
+            _history,
+        ) { library, likes, token, history ->
             val favTracks = likes.count { it.value == LikeStatus.LIKE }
             val shelves = (library as? UiState.Success)?.data?.shelves.orEmpty()
             val artists = shelves.firstOrNull { it.title.equals("Artists", true) }?.items?.size ?: 0
             val subs = shelves.firstOrNull { it.title.equals("Subscriptions", true) }?.items?.size ?: 0
-            val favArtists = maxOf(artists, subs)
+            // Artists this listener has actually played, not just followed.
+            //
+            // The gate counted likes and the signed-in artist shelf, so somebody with
+            // months of listening and no account was told to like sixteen songs before
+            // the mix would open — while the app already knew exactly what they play.
+            // Plays are the strongest evidence of taste there is, and they were not
+            // being counted at all.
+            val played = (history as? UiState.Success)?.data.orEmpty()
+                .mapNotNull { it.artist.trim().takeIf { name -> name.isNotEmpty() } }
+                .distinct()
+                .size
+            val favArtists = maxOf(artists, subs, played)
             val spotify = token.isNotBlank()
             FlowStatus(
                 unlocked = spotify || FlowRules.isUnlocked(favTracks, favArtists),
