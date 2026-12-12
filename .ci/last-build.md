@@ -1,8 +1,8 @@
 # Last build
 
-Run 343 · commit 8b24674 · status **success**
+Run 348 · commit e644278 · status **success**
 
-Gradle took 8m 29s.
+Gradle took 10m 56s.
 
 ## Errors
 
