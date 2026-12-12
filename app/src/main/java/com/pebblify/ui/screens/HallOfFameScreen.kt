@@ -32,23 +32,32 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pebblify.data.halloffame.HallOfFame
 import com.pebblify.data.halloffame.HofMember
 import com.pebblify.ui.pebble.PebbleDim
 import com.pebblify.ui.pebble.PebbleType
+import com.pebblify.ui.pebble.PebbleWash
 import com.pebblify.ui.pebble.pebble
+import java.util.UUID
 
 /**
  * Everyone who helped build Pebblify.
  *
- * Drawn the way the You tab is drawn — the same wash behind it, the same cards with a
- * hairline, the same type scale. It was built from the palette but not from the layout,
- * so it read as a different app's page wearing the right colours.
+ * The same place as the rest of the app: the You tab's wash behind it, its cards with a
+ * hairline, its type scale and its padding. An earlier version used the palette without
+ * the layout, which is why it read as another app's page wearing the right colours.
  *
- * Seven taps on the version line at the bottom is the way in to the editor, which is
- * where it lives in the source this came from.
+ * It is a dialog rather than a child of About, because About is drawn inside a
+ * vertically scrolling column — anything here that asks for the full height or scrolls
+ * itself is measured against infinity and throws.
+ *
+ * Everyone sees the list. Seven taps on the version line at the bottom opens the
+ * sign-in, and the controls appear once it is answered.
  */
 @Composable
 fun HallOfFameScreen(
@@ -62,12 +71,6 @@ fun HallOfFameScreen(
 
     val open = openId?.let { id -> hof.members.firstOrNull { it.id == id } }
 
-    // Its own window.
-    //
-    // About is drawn inside a vertically scrolling column, so anything here that asks
-    // for the parent's height — fillMaxSize — or scrolls itself is measured against
-    // infinity and throws. The redesign dropped this wrapper and brought the crash
-    // back; the version that opened had it.
     androidx.compose.ui.window.Dialog(
         onDismissRequest = onBack,
         properties = androidx.compose.ui.window.DialogProperties(
@@ -75,136 +78,118 @@ fun HallOfFameScreen(
             decorFitsSystemWindows = false,
         ),
     ) {
-    androidx.compose.material3.Surface(color = pebble.bg) {
-    Box(Modifier.fillMaxSize()) {
-        if (signingIn) {
-            SignIn(onCancel = { signingIn = false }, onSignedIn = { signingIn = false })
-            return@Box
-        }
-        // The same wash the You tab wears: the accent, blurred, behind everything.
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(220.dp)
-                .background(pebble.accent.copy(alpha = 0.10f)),
-        )
-
-        Column(
-            Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
-                .verticalScroll(rememberScrollState()),
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = PebbleDim.gutter, vertical = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    "\u2190",
-                    style = PebbleType.title,
-                    color = pebble.ink,
-                    modifier = Modifier
-                        .clickable { if (open != null) openId = null else onBack() }
-                        .padding(end = 14.dp),
-                )
-                Column {
-                    Text(
-                        if (open != null) open.name else "Hall of Fame",
-                        style = PebbleType.title,
-                        fontWeight = FontWeight.SemiBold,
-                        color = pebble.ink,
-                    )
-                    Text(
-                        if (open != null) {
-                            open.handle.ifBlank { "Supporter" }
-                        } else {
-                            "${hof.members.size} ${if (hof.members.size == 1) "person" else "people"}"
-                        },
-                        style = PebbleType.caption,
-                        color = pebble.muted,
-                    )
-                }
-            }
-
-            if (open != null) {
-                MemberPage(open)
-                if (hof.admin) {
-                    Spacer(Modifier.height(14.dp))
-                    AdminAction("Remove ${open.name}", danger = true) {
-                        hof.remove(open.id)
-                        openId = null
-                    }
-                }
-            } else {
-                hof.members.forEach { member ->
-                    key(member.id) {
-                        MemberCard(member) { openId = member.id }
-                    }
-                }
-                if (hof.admin) {
-                    Spacer(Modifier.height(14.dp))
-                    AdminAction("Add a person") {
-                        hof.add(
-                            HofMember(
-                                id = java.util.UUID.randomUUID().toString(),
-                                name = "New person",
-                                about = "Tap to edit",
-                            ),
+        androidx.compose.material3.Surface(color = pebble.bg) {
+            PebbleWash(cover = null, modifier = Modifier.fillMaxSize()) {
+                Box(Modifier.fillMaxSize()) {
+                    if (signingIn) {
+                        SignIn(
+                            onCancel = { signingIn = false },
+                            onSignedIn = { signingIn = false },
                         )
-                    }
-                }
-            }
+                    } else {
+                        Column(
+                            Modifier
+                                .fillMaxSize()
+                                .statusBarsPadding()
+                                .verticalScroll(rememberScrollState()),
+                        ) {
+                            Header(
+                                title = open?.name ?: "Hall of Fame",
+                                subtitle = open?.let { it.handle.ifBlank { "Supporter" } }
+                                    ?: "${hof.members.size} ${
+                                        if (hof.members.size == 1) "person" else "people"
+                                    }",
+                                onBack = { if (open != null) openId = null else onBack() },
+                            )
 
-            Spacer(Modifier.height(28.dp))
+                            if (open != null) {
+                                MemberPage(open)
+                                if (hof.admin) {
+                                    Spacer(Modifier.height(14.dp))
+                                    Action("Remove ${open.name}", danger = true) {
+                                        hof.remove(open.id)
+                                        openId = null
+                                    }
+                                }
+                            } else {
+                                hof.members.forEach { member ->
+                                    key(member.id) {
+                                        MemberCard(member) { openId = member.id }
+                                    }
+                                }
+                                if (hof.admin) {
+                                    Spacer(Modifier.height(14.dp))
+                                    Action("Add a person") {
+                                        hof.add(
+                                            HofMember(
+                                                id = UUID.randomUUID().toString(),
+                                                name = "New person",
+                                                about = "Tap to edit",
+                                            ),
+                                        )
+                                    }
+                                }
+                            }
 
-            // Seven taps, on the version line.
-            //
-            // The same gesture as the source, in the same place, and quiet until it
-            // is half done: from the fourth tap it says how many are left.
-            Text(
-                text = when {
-                    hof.admin -> "$versionName \u2014 admin"
-                    taps in 1..6 -> "$versionName \u2014 ${7 - taps} more"
-                    else -> versionName
-                },
-                style = PebbleType.caption,
-                color = pebble.muted,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable {
-                        taps += 1
-                        if (taps >= 7) {
-                            taps = 0
-                            if (hof.admin) hof.lock() else signingIn = true
+                            Spacer(Modifier.height(30.dp))
+
+                            // The way in, on the version line.
+                            //
+                            // The whole strip is the target, not the words: the click
+                            // was inside the padding, so most taps on a line this thin
+                            // landed beside it and nothing happened.
+                            Text(
+                                text = when {
+                                    hof.admin -> "$versionName \u2014 admin"
+                                    taps in 1..6 -> "$versionName \u2014 ${7 - taps} more"
+                                    else -> versionName
+                                },
+                                style = PebbleType.caption,
+                                color = pebble.muted,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable {
+                                        taps += 1
+                                        if (taps >= 7) {
+                                            taps = 0
+                                            if (hof.admin) hof.lock() else signingIn = true
+                                        }
+                                    }
+                                    .padding(horizontal = PebbleDim.gutter, vertical = 22.dp),
+                            )
                         }
                     }
-                    .padding(horizontal = PebbleDim.gutter, vertical = 18.dp),
-            )
+                }
+            }
         }
-    }
-    }
     }
 }
 
-/** An admin-only button, drawn like the cards around it. */
 @Composable
-private fun AdminAction(label: String, danger: Boolean = false, onClick: () -> Unit) {
-    Text(
-        text = label,
-        style = PebbleType.row,
-        fontWeight = FontWeight.SemiBold,
-        color = if (danger) pebble.danger else pebble.accent,
+private fun Header(title: String, subtitle: String, onBack: () -> Unit) {
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = PebbleDim.gutter)
-            .clip(RoundedCornerShape(PebbleDim.panel))
-            .clickable(onClick = onClick)
-            .background(pebble.card)
-            .border(1.dp, pebble.hair, RoundedCornerShape(PebbleDim.panel))
-            .padding(horizontal = PebbleDim.cardPad, vertical = 14.dp),
-    )
+            .padding(horizontal = PebbleDim.gutter, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            "\u2190",
+            style = PebbleType.title,
+            color = pebble.ink,
+            modifier = Modifier.clickable(onClick = onBack).padding(end = 16.dp),
+        )
+        Column {
+            Text(
+                title,
+                style = PebbleType.title,
+                fontWeight = FontWeight.SemiBold,
+                color = pebble.ink,
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(subtitle, style = PebbleType.caption, color = pebble.muted)
+        }
+    }
 }
 
 @Composable
@@ -273,9 +258,7 @@ private fun MemberPage(member: HofMember) {
 
         if (member.about.isNotBlank()) {
             Spacer(Modifier.height(14.dp))
-            Tile {
-                Text(member.about, style = PebbleType.row, color = pebble.ink)
-            }
+            Tile { Text(member.about, style = PebbleType.row, color = pebble.ink) }
         }
 
         if (member.helped.isNotEmpty()) {
@@ -306,7 +289,25 @@ private fun Tile(content: @Composable androidx.compose.foundation.layout.ColumnS
 }
 
 @Composable
-private fun Face(member: HofMember, size: androidx.compose.ui.unit.Dp) {
+private fun Action(label: String, danger: Boolean = false, onClick: () -> Unit) {
+    Text(
+        text = label,
+        style = PebbleType.row,
+        fontWeight = FontWeight.SemiBold,
+        color = if (danger) pebble.danger else pebble.accent,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = PebbleDim.gutter)
+            .clip(RoundedCornerShape(PebbleDim.panel))
+            .clickable(onClick = onClick)
+            .background(pebble.card)
+            .border(1.dp, pebble.hair, RoundedCornerShape(PebbleDim.panel))
+            .padding(horizontal = PebbleDim.cardPad, vertical = 14.dp),
+    )
+}
+
+@Composable
+private fun Face(member: HofMember, size: Dp) {
     Box(
         Modifier
             .size(size)
@@ -332,57 +333,59 @@ private fun Face(member: HofMember, size: androidx.compose.ui.unit.Dp) {
     }
 }
 
-/**
- * The admin sign-in.
- *
- * The same credentials as the source, because that is the password the listener
- * already knows.
- */
+/** The admin sign-in: the same credentials as the source. */
 @Composable
 private fun SignIn(onCancel: () -> Unit, onSignedIn: () -> Unit) {
     var user by remember { mutableStateOf("") }
     var pass by remember { mutableStateOf("") }
     var wrong by remember { mutableStateOf(false) }
 
-    Box(
+    Column(
         Modifier
             .fillMaxSize()
-            .background(pebble.bg)
-            .statusBarsPadding(),
+            .statusBarsPadding()
+            .padding(PebbleDim.gutter),
     ) {
-        Column(Modifier.padding(PebbleDim.gutter)) {
-            Text("Admin", style = PebbleType.title, fontWeight = FontWeight.SemiBold, color = pebble.ink)
-            Spacer(Modifier.height(4.dp))
+        Text(
+            "Admin",
+            style = PebbleType.title,
+            fontWeight = FontWeight.SemiBold,
+            color = pebble.ink,
+        )
+        Spacer(Modifier.height(4.dp))
+        Text(
+            if (wrong) "That is not it." else "Sign in to edit the list.",
+            style = PebbleType.caption,
+            color = if (wrong) pebble.danger else pebble.muted,
+        )
+        Spacer(Modifier.height(22.dp))
+        Field("Name", user) { user = it; wrong = false }
+        Spacer(Modifier.height(12.dp))
+        Field("Password", pass, secret = true) { pass = it; wrong = false }
+        Spacer(Modifier.height(24.dp))
+        Row {
             Text(
-                if (wrong) "That is not it." else "Sign in to edit the list.",
-                style = PebbleType.caption,
-                color = if (wrong) pebble.danger else pebble.muted,
+                "Cancel",
+                style = PebbleType.row,
+                color = pebble.muted,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(PebbleDim.panel))
+                    .clickable(onClick = onCancel)
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
             )
-            Spacer(Modifier.height(20.dp))
-            Field("Name", user) { user = it; wrong = false }
-            Spacer(Modifier.height(10.dp))
-            Field("Password", pass, secret = true) { pass = it; wrong = false }
-            Spacer(Modifier.height(22.dp))
-            Row {
-                Text(
-                    "Cancel",
-                    style = PebbleType.row,
-                    color = pebble.muted,
-                    modifier = Modifier.clickable(onClick = onCancel).padding(8.dp),
-                )
-                Spacer(Modifier.width(10.dp))
-                Text(
-                    "Sign in",
-                    style = PebbleType.row,
-                    fontWeight = FontWeight.SemiBold,
-                    color = pebble.accent,
-                    modifier = Modifier
-                        .clickable {
-                            if (HallOfFame.signIn(user.trim(), pass)) onSignedIn() else wrong = true
-                        }
-                        .padding(8.dp),
-                )
-            }
+            Spacer(Modifier.width(10.dp))
+            Text(
+                "Sign in",
+                style = PebbleType.row,
+                fontWeight = FontWeight.SemiBold,
+                color = pebble.accent,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(PebbleDim.panel))
+                    .clickable {
+                        if (HallOfFame.signIn(user.trim(), pass)) onSignedIn() else wrong = true
+                    }
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+            )
         }
     }
 }
@@ -405,9 +408,9 @@ private fun Field(label: String, value: String, secret: Boolean = false, onChang
             textStyle = PebbleType.row.copy(color = pebble.ink),
             cursorBrush = SolidColor(pebble.accent),
             visualTransformation = if (secret) {
-                androidx.compose.ui.text.input.PasswordVisualTransformation()
+                PasswordVisualTransformation()
             } else {
-                androidx.compose.ui.text.input.VisualTransformation.None
+                VisualTransformation.None
             },
         )
     }
