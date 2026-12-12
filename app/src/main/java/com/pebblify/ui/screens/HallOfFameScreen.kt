@@ -113,13 +113,22 @@ fun HallOfFameScreen(
                             )
 
                             if (open != null) {
-                                MemberPage(open)
                                 if (hof.admin) {
+                                    // The fields are inputs, not labels — the source
+                                    // lets you edit a person where you are reading them.
+                                    EditPage(
+                                        member = open,
+                                        onChange = { edited -> hof.save(hof.members.map {
+                                            if (it.id == edited.id) edited else it
+                                        }) },
+                                    )
                                     Spacer(Modifier.height(14.dp))
                                     Action("Remove ${open.name}", danger = true) {
                                         hof.remove(open.id)
                                         openId = null
                                     }
+                                } else {
+                                    MemberPage(open)
                                 }
                             } else {
                                 hof.members.forEach { member ->
@@ -235,6 +244,55 @@ private fun MemberCard(member: HofMember, onClick: () -> Unit) {
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+        }
+    }
+}
+
+/**
+ * A person, editable.
+ *
+ * Every change is written through on the keystroke, so there is no Save to forget and
+ * nothing to lose by backing out.
+ */
+@Composable
+private fun EditPage(member: HofMember, onChange: (HofMember) -> Unit) {
+    Column(Modifier.padding(horizontal = PebbleDim.gutter)) {
+        Tile {
+            Text("Name", style = PebbleType.caption, color = pebble.muted)
+            BasicTextField(
+                value = member.name,
+                onValueChange = { onChange(member.copy(name = it)) },
+                singleLine = true,
+                textStyle = PebbleType.title.copy(color = pebble.ink),
+                cursorBrush = SolidColor(pebble.accent),
+            )
+            Spacer(Modifier.height(14.dp))
+            Text("Handle", style = PebbleType.caption, color = pebble.muted)
+            BasicTextField(
+                value = member.handle,
+                onValueChange = { onChange(member.copy(handle = it)) },
+                singleLine = true,
+                textStyle = PebbleType.row.copy(color = pebble.ink),
+                cursorBrush = SolidColor(pebble.accent),
+            )
+            Spacer(Modifier.height(14.dp))
+            Text("About", style = PebbleType.caption, color = pebble.muted)
+            BasicTextField(
+                value = member.about,
+                onValueChange = { onChange(member.copy(about = it)) },
+                textStyle = PebbleType.row.copy(color = pebble.ink),
+                cursorBrush = SolidColor(pebble.accent),
+            )
+            Spacer(Modifier.height(14.dp))
+            Text("What they did \u2014 one per line", style = PebbleType.caption, color = pebble.muted)
+            BasicTextField(
+                value = member.helped.joinToString("\n"),
+                onValueChange = { text ->
+                    onChange(member.copy(helped = text.split("\n")))
+                },
+                textStyle = PebbleType.row.copy(color = pebble.ink),
+                cursorBrush = SolidColor(pebble.accent),
+            )
         }
     }
 }
