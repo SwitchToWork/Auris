@@ -348,6 +348,16 @@ fun SongActionsSheet(
                 accent = palette.accent,
                 onClick = onToggleDislike,
             )
+            GroupSeparator(palette)
+        }
+
+        // Playlists are on this device too, so these rows are outside the account
+        // gate as well.
+        //
+        // They were inside it, which meant a listener who was not signed in had no
+        // way to put a song into a playlist at all — the picker behind this row is
+        // local, and never needed an account to work.
+        if (!isOffline) {
             ActionRow(
                 icon = PebblifyIcons.PlaylistAdd,
                 label = stringResource(R.string.add_to_playlist),
@@ -362,7 +372,6 @@ fun SongActionsSheet(
                     onClick = it,
                 )
             }
-            GroupSeparator(palette)
         }
 
         // The folders are on this device, not on an account, so these two rows
