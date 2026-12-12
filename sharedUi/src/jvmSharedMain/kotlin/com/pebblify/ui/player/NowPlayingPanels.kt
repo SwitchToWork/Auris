@@ -241,7 +241,15 @@ internal fun BoxScope.PortraitLyricsPane(
                 // reporting interval behind the voice — the lag that stayed
                 // after every other part of the sync had been fixed.
                 currentTimeSampledAtNanos = position.sampledAtNanos,
-                modifier = Modifier.fillMaxSize(),
+                // Inset from the edges, and narrower than the panel.
+                //
+                // Full bleed, the lines ran from glass to glass and the page read as
+                // a wall of text rather than lyrics on a phone. A lyric line wants a
+                // margin on both sides — that is most of what makes Apple's own screen
+                // feel calm at this width.
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 26.dp),
                 isPlaying = isPlaying && position.advancing,
                 style = top.met6.amll.AppleMusicLyricPlayerStyle(
                     // Sized for a phone, now that a line can wrap.
@@ -253,8 +261,11 @@ internal fun BoxScope.PortraitLyricsPane(
                     // ran off the right edge. The spaces are put back in the
                     // bridge now, so the engine's own line breaker can do its
                     // job and the type can be the size a lyric wants to be.
-                    fontSize = 24.sp,
-                    lineWidthFraction = 0.92f,
+                    fontSize = 22.sp,
+                    lineWidthFraction = 1f,
+                    // More air between lines. They were sitting close enough to read
+                    // as paragraphs, which is the clutter.
+                    lineSpacing = 14.dp,
                     // The active line sits further down than the engine's default, so
                     // it clears the player's header instead of scrolling up into it.
                     alignPosition = 0.30f,
