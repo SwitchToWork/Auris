@@ -327,12 +327,19 @@ class HallOfFame(context: Context) {
         (0 until array.length()).mapNotNull { index ->
             val o = array.optJSONObject(index) ?: return@mapNotNull null
             val name = o.optString("name")
-            if (name.isBlank()) return@mapNotNull null
+            val login = cleanLogin(o.optString("login"))
+            val telegram = cleanTelegram(o.optString("telegram"))
+            // A person needs one of the three — the source's own rule.
+            if (name.isBlank() && login.isBlank() && telegram.isBlank()) {
+                return@mapNotNull null
+            }
             HofMember(
                 id = o.optString("id").ifBlank { UUID.randomUUID().toString() },
                 name = name,
-                handle = o.optString("handle"),
+                login = login,
+                telegram = telegram,
                 about = o.optString("about"),
+                contact = o.optString("contact"),
                 helped = o.optJSONArray("helped")?.let { list ->
                     (0 until list.length()).map { list.optString(it) }.filter { it.isNotBlank() }
                 }.orEmpty(),
