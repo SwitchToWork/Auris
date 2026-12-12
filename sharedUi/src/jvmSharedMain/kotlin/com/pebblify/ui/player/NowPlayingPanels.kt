@@ -249,7 +249,7 @@ internal fun BoxScope.PortraitLyricsPane(
                 // feel calm at this width.
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 26.dp),
+                    .padding(horizontal = 10.dp),
                 isPlaying = isPlaying && position.advancing,
                 style = top.met6.amll.AppleMusicLyricPlayerStyle(
                     // Sized for a phone, now that a line can wrap.
@@ -261,7 +261,13 @@ internal fun BoxScope.PortraitLyricsPane(
                     // ran off the right edge. The spaces are put back in the
                     // bridge now, so the engine's own line breaker can do its
                     // job and the type can be the size a lyric wants to be.
-                    fontSize = 22.sp,
+                    // 27sp, and almost the full width.
+                    //
+                    // 22sp inside 26dp margins left the lyrics a narrow column of
+                    // small type that broke every line in two — nothing like the other
+                    // engines, which use the width they have. A lyric line should be
+                    // as large as the panel allows and break only when it must.
+                    fontSize = 27.sp,
                     lineWidthFraction = 1f,
                     // More air between lines. They were sitting close enough to read
                     // as paragraphs, which is the clutter.
