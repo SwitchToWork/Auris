@@ -62,12 +62,25 @@ fun HallOfFameScreen(
 
     val open = openId?.let { id -> hof.members.firstOrNull { it.id == id } }
 
-    if (signingIn) {
-        SignIn(onCancel = { signingIn = false }, onSignedIn = { signingIn = false })
-        return
-    }
-
+    // Its own window.
+    //
+    // About is drawn inside a vertically scrolling column, so anything here that asks
+    // for the parent's height — fillMaxSize — or scrolls itself is measured against
+    // infinity and throws. The redesign dropped this wrapper and brought the crash
+    // back; the version that opened had it.
+    androidx.compose.ui.window.Dialog(
+        onDismissRequest = onBack,
+        properties = androidx.compose.ui.window.DialogProperties(
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false,
+        ),
+    ) {
+    androidx.compose.material3.Surface(color = pebble.bg) {
     Box(Modifier.fillMaxSize()) {
+        if (signingIn) {
+            SignIn(onCancel = { signingIn = false }, onSignedIn = { signingIn = false })
+            return@Box
+        }
         // The same wash the You tab wears: the accent, blurred, behind everything.
         Box(
             Modifier
@@ -117,10 +130,29 @@ fun HallOfFameScreen(
 
             if (open != null) {
                 MemberPage(open)
+                if (hof.admin) {
+                    Spacer(Modifier.height(14.dp))
+                    AdminAction("Remove ${open.name}", danger = true) {
+                        hof.remove(open.id)
+                        openId = null
+                    }
+                }
             } else {
                 hof.members.forEach { member ->
                     key(member.id) {
                         MemberCard(member) { openId = member.id }
+                    }
+                }
+                if (hof.admin) {
+                    Spacer(Modifier.height(14.dp))
+                    AdminAction("Add a person") {
+                        hof.add(
+                            HofMember(
+                                id = java.util.UUID.randomUUID().toString(),
+                                name = "New person",
+                                about = "Tap to edit",
+                            ),
+                        )
                     }
                 }
             }
@@ -152,6 +184,27 @@ fun HallOfFameScreen(
             )
         }
     }
+    }
+    }
+}
+
+/** An admin-only button, drawn like the cards around it. */
+@Composable
+private fun AdminAction(label: String, danger: Boolean = false, onClick: () -> Unit) {
+    Text(
+        text = label,
+        style = PebbleType.row,
+        fontWeight = FontWeight.SemiBold,
+        color = if (danger) pebble.danger else pebble.accent,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = PebbleDim.gutter)
+            .clip(RoundedCornerShape(PebbleDim.panel))
+            .clickable(onClick = onClick)
+            .background(pebble.card)
+            .border(1.dp, pebble.hair, RoundedCornerShape(PebbleDim.panel))
+            .padding(horizontal = PebbleDim.cardPad, vertical = 14.dp),
+    )
 }
 
 @Composable
