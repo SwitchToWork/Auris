@@ -63,11 +63,13 @@ import java.util.UUID
 fun HallOfFameScreen(
     hof: HallOfFame,
     versionName: String,
+    /** Opened from the seven taps in About, so it asks for the password at once. */
+    startSigningIn: Boolean = false,
     onBack: () -> Unit,
 ) {
     var openId by remember { mutableStateOf<String?>(null) }
     var taps by remember { mutableStateOf(0) }
-    var signingIn by remember { mutableStateOf(false) }
+    var signingIn by remember { mutableStateOf(startSigningIn && !hof.admin) }
 
     val open = openId?.let { id -> hof.members.firstOrNull { it.id == id } }
 
@@ -84,7 +86,15 @@ fun HallOfFameScreen(
                     if (signingIn) {
                         SignIn(
                             onCancel = { signingIn = false },
-                            onSignedIn = { signingIn = false },
+                            // The check passed — now actually grant it.
+                            //
+                            // This only closed the screen. The password was verified
+                            // and admin was never set, so the right credentials were
+                            // accepted and the controls still never appeared.
+                            onSignedIn = {
+                                hof.unlock()
+                                signingIn = false
+                            },
                         )
                     } else {
                         Column(

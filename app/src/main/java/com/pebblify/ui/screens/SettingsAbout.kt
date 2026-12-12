@@ -56,6 +56,8 @@ internal fun AboutAppPage() {
         }
     }
     var showHof by remember { mutableStateOf(false) }
+    var versionTaps by remember { mutableStateOf(0) }
+    var askAdmin by remember { mutableStateOf(false) }
     if (showHof && hof != null) {
         com.pebblify.ui.screens.HallOfFameScreen(
             hof = hof,
@@ -104,10 +106,29 @@ internal fun AboutAppPage() {
         }
 
         SettingsGroup(header = "This build") {
+            // Seven taps here opens the Hall of Fame and asks for the password.
+            //
+            // This is where a listener looks for a build number, so it is where the
+            // gesture belongs. From the fourth tap it counts down rather than staying
+            // silent, so it does not feel broken.
             AboutLine(
                 icon = PebblifyIcons.Album,
-                label = "Version",
+                label = if (versionTaps in 1..6) {
+                    "Version \u2014 ${7 - versionTaps} more"
+                } else {
+                    "Version"
+                },
                 value = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                modifier = Modifier.clickable {
+                    versionTaps += 1
+                    if (versionTaps >= 7) {
+                        versionTaps = 0
+                        if (hof != null) {
+                            showHof = true
+                            askAdmin = true
+                        }
+                    }
+                },
             )
             RowDivider()
             AboutLine(
