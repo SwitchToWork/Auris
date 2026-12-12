@@ -212,17 +212,17 @@ object PebblePalette {
         // Pebble's. At 0% the controls change and the room does not, which reads
         // as broken. Six is the value that does both: a blue accent makes a blue
         // room, and sage still looks like the app's own page.
+        // Both settings tint the room; full tints it further.
+        //
+        // The old numbers were 0.06 and 0.05 without full, which on a dark card is
+        // indistinguishable from the plain sage — so the page looked untinted and the
+        // switch looked broken. Twelve and sixteen are the values where the colour is
+        // actually visible without the surfaces turning into the album.
         val mix = when {
-            // Nine and twelve, not twenty-two and sixteen.
-            //
-            // At the higher mix every card in a bright album turned into the
-            // album — the room stopped being a room. This is still four times the
-            // hint, which is what makes the page follow the cover at all, but it
-            // leaves the surfaces dark enough to read on.
-            full && base.dark -> 0.12f
-            full -> 0.09f
-            base.dark -> 0.06f
-            else -> 0.05f
+            full && base.dark -> 0.20f
+            full -> 0.15f
+            base.dark -> 0.12f
+            else -> 0.10f
         }
         val surface = if (base.dark) {
             lerp(base.card, accent, mix)
